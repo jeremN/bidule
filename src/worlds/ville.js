@@ -105,6 +105,65 @@ function railTrack(p, x0, x1, z, o = {}) {
   if (o.sleepers !== false) instanced(p, UB, Math.floor((x1 - x0) / 0.6), (i, d) => { d.position.set(x0 + 0.3 + i * 0.6, y + 0.04, z); d.scale.set(0.22, 0.08, gauge * 2 + 0.6); d.rotation.set(0, 0, 0); return 0x5a4636; });
 }
 /** Railcar along x. ends: 'flat' | 'nose' (pointy front at +x) | 'tail' (pointy at -x) | 'round'. */
+// Two clear boarding bays and two independent sliding leaves on the kerb side.
+function cityCoach(p) {
+  fittings(p,d=>{
+    rbox(d,8.36,.231,2.062,.062,VM.slate,0,.509,0);
+    rbox(d,8.417,.201,2.135,.084,VM.cream,0,2.806,0);
+    rbox(d,8.326,.238,2.108,.061,VM.green,0,2.608,0);
+    for (const s of [-1,1]) {
+      const z = s*1.016;
+      const bays = s>0 ? [[-4.14,-1.1],[-.1,2.4],[3.4,4.14]] : [[-4.14,4.14]];
+      for (const [left,right] of bays) {
+        const x = (left+right)/2, w = right-left;
+        box(d,w,.903,.078,VM.green,x,.911,z);
+        box(d,w,.137,.086,VM.cream,x,1.153,z);
+        box(d,w,1.135,.031,MT.glass,x,1.925,z);
+        for (const y of [1.357,2.346]) box(d,w,.054,.072,VM.slate,x,y,z);
+        const n = Math.ceil(w/1.211);
+        for (let i=0;i<=n;i++) box(d,.077,1.194,.077,VM.slate,left+w*i/n,1.945,z);
+      }
+      for (const x of [-4.127,4.127]) rbox(d,.144,2.34,.126,.046,VM.green,x,1.631,z);
+      for (const x of [-3.61,-2.84,-2.07,-1.34,.283,1.132,1.981]) {
+        if (s>0 && x===-1.34) continue;
+        const seat = grp(d,x,0,s*.663);
+        box(seat,.123,.446,.14,MT.dark,0,.847,0);
+        rbox(seat,.544,.131,.553,.052,VM.blue,0,1.091,0);
+        rbox(seat,.141,.714,.544,.056,VM.blue,-.205,1.445,0).rotation.z=.102;
+        rbox(seat,.145,.16,.472,.042,VM.cream,-.246,1.764,0);
+        rail(seat,[[-.248,1.771,-.177],[-.248,1.921,-.177],[-.248,1.921,.177],[-.248,1.771,.177]],.022,VM.orange);
+      }
+      rail(d,[[-3.97,2.616,s*.384],[-3.97,2.369,s*.384],[3.108,2.369,s*.384],[3.108,2.616,s*.384]],.033,VM.orange);
+      box(d,.096,.902,2.035,VM.green,s*4.144,.897,0);
+      box(d,.037,.132,.308,MT.lamp,4.21,.946,s*.739);
+      box(d,.041,.107,.177,MT.amber,4.213,.806,s*.827);
+      box(d,.097,.083,1.936,VM.cream,s*4.16,1.225,0);
+      box(d,.121,.163,1.63,VM.green,s*4.116,2.461,0);
+    }
+    box(d,.055,1.202,1.957,MT.glass,4.151,1.925,0);
+    box(d,.103,1.202,1.957,VM.green,-4.144,1.925,0);
+    rbox(d,.361,.271,1.707,.059,VM.slate,3.876,1.343,0);
+    box(d,.095,.34,1.773,MT.dark,4.186,2.604,0);
+    for (const z of [-.366,0,.366]) box(d,.024,.094,.223,VM.orange,4.239,2.613,z);
+    for (let j=0;j<4;j++) box(d,.042,.034,.913,MT.dark,4.21,.767+j*.091,0);
+    for (const x of [-.6,2.9]) {
+      box(d,1,.083,.253,MT.dark,x,.411,1.068);
+      box(d,1,.035,.08,VM.orange,x,.463,1.161);
+      box(d,1.961,.067,.08,VM.slate,x-.471,2.539,1.066);
+      for (const dx of [-.496,.496]) cylY(d,.032,1.917,VM.orange,x+dx,1.546,.878,8);
+    }
+  });
+  return [-.6,2.9].map(x=>{
+    const door = grp(p,x,0,1.133);
+    box(door,.995,.676,.063,VM.cream,0,.823,0);
+    box(door,.923,1.247,.036,MT.glass,0,1.798,0);
+    for (const dx of [-.464,0,.464]) box(door,.066,1.976,.072,VM.slate,dx,1.499,0);
+    for (const y of [.523,1.163,2.432]) box(door,.99,.102,.075,VM.cream,0,y,0);
+    for (const dx of [-.115,.115]) box(door,.041,.5,.054,MT.steel,dx,1.284,.047);
+    return freeze(door);
+  });
+}
+
 function railcar(p, x, L, o) {
   const g = grp(p, x, o.y || 0, 0), W = o.w || 1.5, H = o.h || 2.0, b = o.base || 0.45, half = L / 2;
   let pts;
@@ -281,8 +340,38 @@ export default {
       const setLight = (k) => lights.forEach((L) => L.forEach((m, i) => (m.emissiveIntensity = i === k ? 1.6 : 0.12)));
       setLight(0);
       const m = grp(S, START, 0, -1.05); st.m = m; st.lastX = START;
-      ext(m, [[-1.55, 0.32], [1.55, 0.32], [1.62, 0.72], [1.05, 0.92], [0.55, 1.5], [-1.35, 1.52], [-1.6, 1.15]], [0.06, 0.12, 0.2, 0.15, 0.2, 0.2, 0.15], 1.45, VM.teal, 0, 0, 0, 0.05);
-      [1, -1].forEach((s) => { rbox(m, 0.75, 0.42, 0.03, 0.06, MT.glassD, 0.05, 1.18, s * 0.73, 0.01); rbox(m, 0.7, 0.4, 0.03, 0.06, MT.glassD, -0.85, 1.19, s * 0.73, 0.01); box(m, 0.02, 0.6, 0.02, MT.black, -0.35, 0.75, s * 0.735); rbox(m, 0.1, 0.03, 0.02, 0.01, MT.chrome, 0.15, 0.82, s * 0.74, 0.005); });
+      fittings(m, d => {
+        // Separate the cabin from the belt line to keep the driver visible.
+        ext(d,[[-1.55,.32],[1.55,.32],[1.62,.72],[1.05,.92],[-1.52,.92],[-1.61,.76]],
+          .103,1.45,VM.teal,0,0,0,.044);
+        rbox(d,2.025,.107,1.467,.053,VM.cream,-.414,1.504,0);
+        rbox(d,.975,.032,.937,.016,MT.glassD,-.328,1.565,0);
+        box(d,.032,.769,1.345,MT.glass,.815,1.186,0).rotation.z=.706;
+        box(d,.035,.649,1.326,MT.glass,-1.45,1.19,0).rotation.z=-.31;
+        rbox(d,.193,.068,1.39,.031,VM.teal,-1.393,1.493,0);
+        box(d,.046,.048,.563,MT.tail,-1.481,1.484,0);
+        box(d,.037,.113,.456,VM.cream,-1.614,.602,0);
+        rail(d,[[-1.521,.925,0],[-1.47,1.183,.35]],.017,MT.dark);
+        rbox(d,.234,.134,1.284,.038,VM.slate,.754,.933,0);
+        for (const side of [-1,1]) {
+          const z = .701*side;
+          ext(d,[[-1.54,.916],[1.046,.916],[.566,1.466],[-1.346,1.466]],.044,.021,MT.glass,0,0,z);
+          rail(d,[[-1.55,.887,z],[-1.347,1.475,z],[.566,1.475,z],[1.063,.91,z]],.055,VM.teal);
+          box(d,.112,.581,.072,VM.slate,-.353,1.184,z);
+          box(d,2.572,.052,.045,VM.slate,-.247,.936,side*.73);
+          for (const x of [-1,1]) fender(d,.375,.104,x,.324,side*.735,VM.slate,Math.PI*.907);
+          rail(d,[[1.071,.957,side*.162],[.858,1.208,side*.414]],.018,MT.black);
+          rail(d,[[.986,1.061,side*.209],[.833,1.239,side*.591]],.019,MT.black);
+          for (const x of [-.943,-.056]) {
+            rbox(d,.102,.338,.449,.047,VM.slate,x,.986,side*.309);
+            rbox(d,.112,.168,.267,.043,VM.cream,x,1.219,side*.309);
+          }
+          rail(d,[[-1.19,1.548,side*.587],[-1.122,1.623,side*.587],[.33,1.623,side*.587],[.397,1.548,side*.587]],.026,VM.slate);
+          box(d,.244,.09,.028,MT.tail,-1.379,.764,side*.736);
+        }
+        rail(d,[[.704,.916,.298],[.465,1.044,.298]],.024,MT.black);
+        add(d,new THREE.TorusGeometry(.117,.017,6,16),MT.black,.465,1.044,.298).rotation.y=1.1;
+      });
       fittings(m, d => {
         const nose = grp(d,1.619,.625,0);
         nose.rotation.y = Math.PI/2;
@@ -297,11 +386,10 @@ export default {
           box(d, 1.74, .065, .064, MT.dark, -.11, .38, s*.73);
         }
       });
-      const ws = rbox(m, 0.03, 0.5, 1.2, 0.06, MT.glassD, 0.82, 1.2, 0, 0.01); ws.rotation.z = -0.95;
       [0.48, -0.48].forEach((z) => { rbox(m, 0.05, 0.14, 0.26, 0.04, MT.lamp, 1.62, 0.66, z, 0.01); rbox(m, 0.05, 0.12, 0.2, 0.03, MT.tail, -1.6, 0.8, z, 0.01); });
       const blink = MT.amber.clone(); [0.62].forEach((z) => { rbox(m, 0.05, 0.08, 0.12, 0.02, blink, 1.62, 0.66, z, 0.01); rbox(m, 0.05, 0.08, 0.12, 0.02, blink, -1.6, 0.66, z, 0.01); });
       rbox(m, 0.2, 0.18, 1.5, 0.05, MT.dark, 1.6, 0.4, 0, 0.02); rbox(m, 0.2, 0.18, 1.5, 0.05, MT.dark, -1.58, 0.4, 0, 0.02);
-      operator(m, -0.3, 0.45, 0.3).scale.setScalar(0.85);
+      operator(m, .128, .776, .3).scale.setScalar(.713);
       st.wheels = [[1.0, 1], [1.0, -1], [-1.0, 1], [-1.0, -1]].map(([x, s]) => tire(m, 0.32, 0.22, x, 0.32, s * 0.7, MT.grey, s));
       const walkers = [person(S, 0.3, 3.4, Math.PI / 2, { kid: true, hat: MT.hat, bag: VM.cab }), person(S, -0.4, 3.9, Math.PI / 2, {})];
       part(st, 'feu', 'le feu', anchor(S, 1.9, 3.6, -1.1), true);
@@ -331,8 +419,7 @@ export default {
       const stop = grp(S, 0.2, 0, 3.0); rbox(stop, 2.6, 0.08, 0.9, 0.02, VM.slate, 0, 2.2, 0.15); [-1.2, 1.2].forEach((x) => cylY(stop, 0.04, 2.2, MT.dark, x, 1.1, 0.5, 6)); rbox(stop, 2.4, 0.4, 0.06, 0.02, MT.glass, 0, 1.6, 0.55, 0.01); rbox(stop, 2.2, 0.08, 0.35, 0.02, VM.wood, 0, 0.45, 0.35, 0.01);
       cylY(stop, 0.04, 2.6, MT.dark, -1.6, 1.3, 0, 6); cylY(stop, 0.3, 0.05, VM.green, -1.6, 2.5, 0, 16).rotation.z = Math.PI / 2;
       const m = grp(S, START, 0, -0.9); st.m = m; st.lastX = START;
-      const bus = railcar(m, 0, 8.4, { body: VM.green, stripe: VM.cream, ends: 'flat', front: true, w: 2.1, h: 2.9, base: 0.4, doors: [2.9, -0.6], doorW: 1.0, doorM: VM.cream, bogies: false });
-      rbox(m, 0.06, 0.32, 1.2, 0.04, VM.paper, 4.22, 2.6, 0, 0.01);
+      const doorsCurb = cityCoach(m);
       rbox(m, 1.8, 0.3, 1.4, 0.1, std(0xdfe2ea, 0.5, 0.2), -1.5, 3.0, 0, 0.02); // air conditioning on the roof
       fittings(m, d => {
         for (const s of [-1,1]) {
@@ -347,10 +434,10 @@ export default {
       [0.3, -0.3].forEach((z) => rod(m, new V3(4.23, 1.45, z), new V3(4.23, 1.95, z - 0.25), 0.02, MT.black)); // wipers
       [0.75, -0.75].forEach((z) => rbox(m, 0.05, 0.12, 0.22, 0.03, MT.tail, -4.23, 0.95, z, 0.01));
       [1, -1].forEach((s) => { rod(m, new V3(4.1, 2.3, s * 1.0), new V3(4.5, 2.2, s * 1.25), 0.03, MT.black); rbox(m, 0.06, 0.4, 0.18, 0.04, MT.black, 4.5, 1.9, s * 1.27, 0.01); });
-      operator(m, 3.4, 0.55, -0.45).scale.setScalar(0.9);
-      st.wheels = [[2.8, 1], [2.8, -1], [-2.6, 1], [-2.6, -1]].map(([x, s]) => tire(m, 0.5, 0.32, x, 0.5, s * 0.92, MT.grey, s));
-      [[2.8, 1], [2.8, -1], [-2.6, 1], [-2.6, -1]].forEach(([x, s]) => fender(m, 0.6, 0.12, x, 0.5, s * 1.04, MT.dark, Math.PI * 0.9));
-      const doorsCurb = bus.doors.filter((d) => d.position.z > 0);
+      operator(m, 3.4, 1.07, -0.45);
+      st.wheels = [[1.72, 1], [1.72, -1], [-2.6, 1], [-2.6, -1]].map(([x, s]) => tire(m, 0.5, 0.32, x, 0.5, s * 0.92, MT.grey, s));
+      [[1.72, 1], [1.72, -1], [-2.6, 1], [-2.6, -1]].forEach(([x, s]) => fender(m, 0.6, 0.12, x, 0.5, s * 1.04, MT.dark, Math.PI * 0.9));
+
       const riders = [[1.5, 3.9], [0.6, 4.2], [-0.4, 3.8]].map(([x, z], i) => person(S, x, z, Math.PI, { kid: i === 1, hat: i === 1 ? MT.hat : null, bag: i === 1 ? VM.cab : null }));
       const riderHome = riders.map((r) => r.position.clone());
       part(st, 'portes', 'les portes', anchor(m, 2.9, 2.2, 1.2), true);
@@ -360,12 +447,23 @@ export default {
       st.focusAt = anchor(m, 0, 1.5, 1.5); st.size = { w: 15, h: 8 }; st.tagAt = anchor(m, 0, 3.6, 0);
       st.update = (dt) => roll(st, dt);
       st.action = async function () {
-        if (st.done) { m.position.x = START; st.lastX = START; riders.forEach((r, i) => { r.position.copy(riderHome[i]); r.visible = true; }); pop(m, 0.5); st.done = false; }
+        if (st.done) { m.position.x = START; st.lastX = START; riders.forEach((r, i) => { S.add(r); r.position.copy(riderHome[i]); }); pop(m, 0.5); st.done = false; }
         engineOn(55);
         await Promise.all([step('Le car arrive et s’arrête à l’arrêt.', 'arret'), to(m.position, 'x', STOP, 4, (k) => 1 - Math.pow(1 - k, 2))]);
         await Promise.all([step('Pschhh ! Les portes s’ouvrent.', 'portes'), ...doorsCurb.map((d) => to(d.position, 'x', d.position.x - 0.95, 1.0))]);
         await step('Les passagers montent.', 'passagers');
-        for (let i = 0; i < riders.length; i++) { const r = riders[i], tx = STOP + 2.9 - (i % 2) * 3.5; await tw(0.9, (k) => { r.position.x = riderHome[i].x + (tx - riderHome[i].x) * k; r.position.z = riderHome[i].z + (1.4 - riderHome[i].z) * k; }, lin); r.visible = false; }
+        for (let i = 0; i < riders.length; i++) {
+          const rider = riders[i], home = riderHome[i], entrance = i === 1 ? -.6 : 2.9;
+          await tw(1.2, (k) => {
+            const walk = Math.min(1,k/.54), board = clamp((k-.54)/.31,0,1);
+            const aisle = clamp((k-.85)/.15,0,1);
+            rider.position.x = home.x + (STOP + entrance - home.x)*walk - (i === 0 ? .756*aisle : 0);
+            rider.position.z = home.z + (.57-home.z)*walk - board*1.47;
+            rider.position.y = .64*Math.min(1,board*2);
+          }, lin);
+          m.add(rider);
+          rider.position.sub(m.position);
+        }
         await Promise.all([step('Les portes se ferment. Bonjour, monsieur le chauffeur !', 'chauffeur'), ...doorsCurb.map((d) => to(d.position, 'x', d.position.x + 0.95, 1.0))]);
         await Promise.all([step('En route pour la prochaine ville !', null), to(m.position, 'x', END, 4, easeIn)]);
         st.done = true;
