@@ -20,9 +20,11 @@ import { Route as FeteRouteImport } from './routes/fete'
 import { Route as ForetRouteImport } from './routes/foret'
 import { Route as GarageRouteImport } from './routes/garage'
 import { Route as LivraisonRouteImport } from './routes/livraison'
+import { Route as LuneMarsRouteImport } from './routes/lune-mars'
 import { Route as MerRouteImport } from './routes/mer'
 import { Route as MilitaireRouteImport } from './routes/militaire'
 import { Route as MontagneRouteImport } from './routes/montagne'
+import { Route as OrbiteRouteImport } from './routes/orbite'
 import { Route as PortRouteImport } from './routes/port'
 import { Route as RailRouteImport } from './routes/rail'
 import { Route as RecyclageRouteImport } from './routes/recyclage'
@@ -86,6 +88,11 @@ const LivraisonRoute = LivraisonRouteImport.update({
   path: '/livraison',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LuneMarsRoute = LuneMarsRouteImport.update({
+  id: '/lune-mars',
+  path: '/lune-mars',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MerRoute = MerRouteImport.update({
   id: '/mer',
   path: '/mer',
@@ -99,6 +106,11 @@ const MilitaireRoute = MilitaireRouteImport.update({
 const MontagneRoute = MontagneRouteImport.update({
   id: '/montagne',
   path: '/montagne',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrbiteRoute = OrbiteRouteImport.update({
+  id: '/orbite',
+  path: '/orbite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortRoute = PortRouteImport.update({
@@ -149,9 +161,11 @@ export interface FileRoutesByFullPath {
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
   '/livraison': typeof LivraisonRoute
+  '/lune-mars': typeof LuneMarsRoute
   '/mer': typeof MerRoute
   '/militaire': typeof MilitaireRoute
   '/montagne': typeof MontagneRoute
+  '/orbite': typeof OrbiteRoute
   '/port': typeof PortRoute
   '/rail': typeof RailRoute
   '/recyclage': typeof RecyclageRoute
@@ -172,9 +186,11 @@ export interface FileRoutesByTo {
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
   '/livraison': typeof LivraisonRoute
+  '/lune-mars': typeof LuneMarsRoute
   '/mer': typeof MerRoute
   '/militaire': typeof MilitaireRoute
   '/montagne': typeof MontagneRoute
+  '/orbite': typeof OrbiteRoute
   '/port': typeof PortRoute
   '/rail': typeof RailRoute
   '/recyclage': typeof RecyclageRoute
@@ -196,9 +212,11 @@ export interface FileRoutesById {
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
   '/livraison': typeof LivraisonRoute
+  '/lune-mars': typeof LuneMarsRoute
   '/mer': typeof MerRoute
   '/militaire': typeof MilitaireRoute
   '/montagne': typeof MontagneRoute
+  '/orbite': typeof OrbiteRoute
   '/port': typeof PortRoute
   '/rail': typeof RailRoute
   '/recyclage': typeof RecyclageRoute
@@ -221,9 +239,11 @@ export interface FileRouteTypes {
     | '/foret'
     | '/garage'
     | '/livraison'
+    | '/lune-mars'
     | '/mer'
     | '/militaire'
     | '/montagne'
+    | '/orbite'
     | '/port'
     | '/rail'
     | '/recyclage'
@@ -244,9 +264,11 @@ export interface FileRouteTypes {
     | '/foret'
     | '/garage'
     | '/livraison'
+    | '/lune-mars'
     | '/mer'
     | '/militaire'
     | '/montagne'
+    | '/orbite'
     | '/port'
     | '/rail'
     | '/recyclage'
@@ -267,9 +289,11 @@ export interface FileRouteTypes {
     | '/foret'
     | '/garage'
     | '/livraison'
+    | '/lune-mars'
     | '/mer'
     | '/militaire'
     | '/montagne'
+    | '/orbite'
     | '/port'
     | '/rail'
     | '/recyclage'
@@ -291,9 +315,11 @@ export interface RootRouteChildren {
   ForetRoute: typeof ForetRoute
   GarageRoute: typeof GarageRoute
   LivraisonRoute: typeof LivraisonRoute
+  LuneMarsRoute: typeof LuneMarsRoute
   MerRoute: typeof MerRoute
   MilitaireRoute: typeof MilitaireRoute
   MontagneRoute: typeof MontagneRoute
+  OrbiteRoute: typeof OrbiteRoute
   PortRoute: typeof PortRoute
   RailRoute: typeof RailRoute
   RecyclageRoute: typeof RecyclageRoute
@@ -382,6 +408,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LivraisonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lune-mars': {
+      id: '/lune-mars'
+      path: '/lune-mars'
+      fullPath: '/lune-mars'
+      preLoaderRoute: typeof LuneMarsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mer': {
       id: '/mer'
       path: '/mer'
@@ -401,6 +434,13 @@ declare module '@tanstack/react-router' {
       path: '/montagne'
       fullPath: '/montagne'
       preLoaderRoute: typeof MontagneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orbite': {
+      id: '/orbite'
+      path: '/orbite'
+      fullPath: '/orbite'
+      preLoaderRoute: typeof OrbiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/port': {
@@ -467,9 +507,11 @@ const rootRouteChildren: RootRouteChildren = {
   ForetRoute: ForetRoute,
   GarageRoute: GarageRoute,
   LivraisonRoute: LivraisonRoute,
+  LuneMarsRoute: LuneMarsRoute,
   MerRoute: MerRoute,
   MilitaireRoute: MilitaireRoute,
   MontagneRoute: MontagneRoute,
+  OrbiteRoute: OrbiteRoute,
   PortRoute: PortRoute,
   RailRoute: RailRoute,
   RecyclageRoute: RecyclageRoute,

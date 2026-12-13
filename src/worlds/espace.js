@@ -58,7 +58,10 @@ const DATA = {
     use: 'Elle ramène les astronautes sur Terre.',
     how: "En revenant, elle chauffe très fort. Ses parachutes la freinent, puis des petites fusées l'aident à se poser." }
 };
-const ORDER = ['transporteur', 'bus', 'fusee', 'navette', 'station', 'capsule', 'rover', 'module'];
+const ART_ORDER = [
+  'transporteur', 'bus', 'fusee', 'navette', 'station', 'capsule', 'rover', 'module',
+  'atelier', 'integration', 'satellite', 'telescope', 'serre', 'habitat'
+];
 const GND = '<path class="gnd" d="M4 75H116"/>';
 const ICONS = {
   bus: GND + `<rect x="10" y="26" width="92" height="36" rx="12" fill="#c9ced8"/><rect class="g" x="20" y="32" width="60" height="12" rx="3"/><rect class="b" x="10" y="48" width="92" height="5"/><rect class="g" x="86" y="32" width="12" height="14" rx="3"/>
@@ -175,12 +178,12 @@ function astronaut(p, x, y, z, s = 1) {
 }
 
 const base = {
-  id: 'espace', title: "L'Espace", titleHtml: "L'<span>Espace</span>",
-  subtitle: 'Assemble une fusée, pars en orbite et imagine comment vivre sur la Lune ou sur Mars !',
+  id: 'espace', title: 'La base spatiale', titleHtml: 'La base <span>spatiale</span>',
+  subtitle: 'Assemble une fusée, teste un satellite et fais décoller la navette !',
   welcome: "Bienvenue à la base de lancement ! Construis une fusée ou fais décoller la navette.",
   hint: 'Touche un engin pour le découvrir.', backLabel: 'Toute la base',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3c5 4 6 10 4 17h-8C10 13 11 7 16 3z"/><path d="M12 20l-4 5h5M20 20l4 5h-5M14 24l2 5 2-5"/><circle cx="16" cy="12" r="2"/></svg>',
-  zone: 'base', destinations, artOrder: ORDER,
+  zone: 'base', destinations, artOrder: ART_ORDER,
   data: { ...DATA, ...missions }, icons: { ...ICONS, ...icons }, cfg: CFG,
   order: ['transporteur','bus','fusee','navette','atelier','integration','capsule'],
   radius: 68, floating: true, forest: false, tufts: false, sky: 0x090d24,
@@ -868,6 +871,8 @@ export default base;
 export function spaceWorld(zone) {
   if (zone === 'orbit') return {
     ...base, zone, order: ['station','satellite','telescope'],
+    title: 'En orbite', titleHtml: 'En <span>orbite</span>',
+    subtitle: 'Observe les étoiles avec le télescope et rejoins la station au-dessus de la Terre !',
     welcome: 'Nous voilà en orbite autour de la Terre ! Déplie les panneaux du satellite.',
     backLabel: 'En orbite', radius: 34,
     overview: { w: 51, h: 38, focus: [0,2,0], az: YAW, elevation: 25, pins: true },
@@ -875,6 +880,8 @@ export function spaceWorld(zone) {
   };
   if (zone === 'explore') return {
     ...base, zone, order: ['rover','serre','module','habitat'],
+    title: 'La Lune et Mars', titleHtml: 'La Lune et <span>Mars</span>',
+    subtitle: 'Fais rouler le rover sur Mars et explore une future base sur la Lune !',
     welcome: 'À gauche, le sol rouge de Mars. À droite, la Lune. Imagine ta future maison !',
     backLabel: 'Lune et Mars',
     overview: { w: 92, h: 48, focus: [0,2,0], az: YAW, elevation: 36, pins: true },

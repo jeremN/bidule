@@ -13,9 +13,19 @@ export const worlds = [
     page: 0, panel: 1
   },
   {
-    to: '/espace', title: "L'Espace",
-    text: 'Une base spatiale : la fusée, la navette, le bus des astronautes, la station, la capsule, le rover…',
+    to: '/espace', title: 'La base spatiale',
+    text: 'Assemble une fusée, teste un satellite et fais décoller la navette !',
     page: 0, panel: 2
+  },
+  {
+    to: '/orbite', title: 'En orbite',
+    text: 'Déplie le télescope, envoie un signal vers la Terre et rejoins la station spatiale.',
+    image: 'orbite'
+  },
+  {
+    to: '/lune-mars', title: 'La Lune et Mars',
+    text: 'Pilote le rover, fais pousser des tomates sur Mars et découvre une future base lunaire.',
+    image: 'lune-mars'
   },
   {
     to: '/ville', title: 'La Ville',
@@ -105,6 +115,12 @@ export const worlds = [
 ] as const;
 
 export function WorldArt({ world: w, eager = false }: { world: typeof worlds[number], eager?: boolean }) {
+  if ('image' in w) {
+    return <span className="art">
+      <img src={pages[`../art/${w.image}.webp`]} alt="" loading={eager ? 'eager' : 'lazy'}
+        style={{ width: '100%', height: '100%', inset: 0 }} />
+    </span>;
+  }
   return (
     <span className="art">
       <img src={pages[`../art/page-${w.page}.webp`]} alt="" loading={eager || !w.page ? 'eager' : 'lazy'}
