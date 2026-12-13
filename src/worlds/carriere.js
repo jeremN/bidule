@@ -1,3 +1,4 @@
+import { paintedSurface } from '../kit/diorama.js';
 import * as kit from '../kit/machinery.js';
 // La Carrière — an open-pit stone quarry: the rock is drilled, broken, loaded, hauled to the crusher,
 // crushed, sorted into gravel by size, and leaves in a truck for the building sites. No explosives here.
@@ -30,9 +31,9 @@ const ringA = (k) => [-195 + 9 * k, 15 - 9 * k];       // angular range of ring 
 const rampA = (k) => [-185 + 40 * k, -155 + 40 * k];   // ramp k climbs from k·BH to (k + 1)·BH along the face of ring k
 
 const RM = {
-  face: [0xd8c7a4, 0xcfbb96, 0xd6c4a0, 0xcab590].map((c) => std(c, 0.95, 0, { side: THREE.DoubleSide })),
-  strata: std(0xa8957a, 0.95, 0, { side: THREE.DoubleSide }), top: std(0xe2d4b2, 0.95, 0, { side: THREE.DoubleSide }),
-  road: std(0xbfae90, 0.95, 0, { side: THREE.DoubleSide }), berm: std(0xb09d7c, 0.95, 0, { side: THREE.DoubleSide }),
+  face: [0xba8961, 0x99715b, 0xc39770, 0x986551].map((c) => std(c, 0.95, 0, { side: THREE.DoubleSide })),
+  strata: std(0x805642, 0.95, 0, { side: THREE.DoubleSide }), top: std(0xb59774, 0.95, 0, { side: THREE.DoubleSide }),
+  road: std(0xac8c6b, 0.95, 0, { side: THREE.DoubleSide }), berm: std(0x907153, 0.95, 0, { side: THREE.DoubleSide }),
   earth: std(0xb7a27e, 0.95, 0), water: std(0x4a8fd8, 0.12, 0.25), reed: std(0x6f9a3a, 0.8, 0), sand: std(0xe9bf6a, 0.95, 0),
   fine: std(0xa3a3a6, 0.95, 0), coarse: std(0x6e6964, 0.95, 0), stock: std(0x8f9aa8, 0.95, 0), pink: std(0xcf9f8c, 0.95, 0),
   cabin: std(0xf1f2f5, 0.5, 0.1), cabinB: std(0x2f6fe0, 0.45, 0.15), wood: MT.wood
@@ -106,7 +107,7 @@ const road = (pts, w = 5, col = '#c8b48e', al = 0.85) => GP.push({ pts: pts.map(
 road([[0, -24], [-8, -14], [-18, -6], [-28, 0], [-34, 4], [-34, 10], [-30, 14], [-26, 11]], 6.5);           // haul road to the ramp
 road([[-1, -24], [8, -18], [16, -14]], 6.5); road([[2, -16], [6, -2], [10, 6], [14, 10], [26, 10.4]], 5);
 road([[-24, 14], [-2, 14], [6, 12]], 5.5, '#bfa882');                                                     // the dusty track the water truck sprays
-road([[14, 10.4], [26, 10.4], [31, 10.5], [35.5, 13.5], [39, 19], [43, 26], [47, 33], [50, 40]], 4, '#6f6c6a', 0.95);                // asphalt road out of the quarry
+road([[14, 10.4], [26, 10.4], [31, 10.5], [35.5, 13.5], [39, 19], [43, 26], [47, 33], [52, 45]], 4, '#6f6c6a', 0.95);                // asphalt road out of the quarry
 rect(18, 27, 9, 5, '#9a958e', 0.9); rect(8, 25.6, 10, 4.5, '#8c8780', 0.9);
 blob(-6, 8, 6, 'rgba(150,130,100,.35)'); blob(12, -6, 7, 'rgba(240,225,200,.35)'); blob(-14, -16, 5, 'rgba(120,105,85,.35)');
 blob(28, 18, 4, 'rgba(110,140,90,.4)'); blob(-4, 30, 8, 'rgba(110,140,90,.35)'); blob(-30, 22, 6, 'rgba(110,140,90,.35)');
@@ -118,10 +119,9 @@ export default {
   hint: 'Touche un engin pour le découvrir.', backLabel: 'Toute la carrière',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 27h26M5 27v-5h6v-5h6v-5h6v-5h4"/><path d="M8 22l2-2M14 17l2-2M20 12l2-2"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 56, tufts: false,
-  forest: { dark: [0x2f5a2a, 0x3a6a30, 0x284a26, 0x46743a, 0x335f2f], bush: [0x6a8a3a, 0x5a7d34, 0x7a9a44, 0x4f7330] },
-  overview: { w: 94, h: 66, focus: [0, 3, 0] },
-  ground: { base: ['#d4c39f', '#bea883', '#8f7b5c'], rects: GR, blobs: GB, paths: GP },
+  radius: 86, tufts: false, forest: false, sky: 0x749abb, outerColor: 0x749abb,
+  overview: { w: 142, h: 84, focus: [-3, 0, -3], az: YAW+.10, pins: true },
+  ground: { surface: quarryBoard, floorY: -13.51, base: ['#bb9e77', '#aa855f', '#7c6149'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
     const { scene, makeStation, part, roll, step, throwClod, onUpdate } = ctx;
@@ -573,6 +573,7 @@ export default {
       };
     })();
 
+    oreShuttle(scene, onUpdate);
     buildLife(scene, onUpdate);
   }
 };
@@ -594,6 +595,106 @@ function sweep(p, a0, a1, n, prof, M, em, capM = 0) {
 const jit = (a, k) => 0.32 * Math.sin(a * 0.23 + k * 1.7) + 0.2 * Math.sin(a * 0.71 + k * 3.1) + 0.1 * Math.sin(a * 2.3 + k);
 function at(p, h, d, yaw = YAW, y = 0) { const [x, z] = Q(h, d); const g = grp(p, x, y, z); g.rotation.y = yaw; return g; }
 
+// Follow the semicircular rim at the back. The lower shelf projects beyond
+// the yard so the rails remain visible even from the portrait camera.
+const GALLERY = 9, TRACK = 45;
+function pitOutline(front, expand = 0) {
+  const shape = new THREE.Shape(), r = ROUT + 2 + expand;
+  shape.absarc(0, 0, r, 0, Math.PI, false);
+  shape.lineTo(-r, -16);
+  shape.quadraticCurveTo(-r, -front, -48, -front);
+  shape.lineTo(48, -front);
+  shape.quadraticCurveTo(r, -front, r, -16);
+  shape.closePath();
+  return shape;
+}
+
+function quarryBoard(scene, radius) {
+  const base = at(scene, 0, 0);
+  function layer(top, bottom, front, color, expand = 0) {
+    const geo = new THREE.ExtrudeGeometry(pitOutline(front, expand), {
+      depth: top-bottom, bevelEnabled: false, curveSegments: 48
+    });
+    geo.rotateX(-Math.PI/2);
+    add(base, geo, color, 0, bottom, 0);
+  }
+  layer(-.02, -1.6, 43, 0xb98955);
+  layer(-1.6, -4, 38, 0x855338);
+  layer(-4, -4.7, 38, 0xd89051);
+  layer(-4.7, -GALLERY, 38, 0x704637);
+  layer(-GALLERY, -10.2, 50, 0x764939);
+  layer(-10.2, -10.75, 50.4, 0xffb629, .4);
+  layer(-10.75, -13, 50.4, 0x284056, .4);
+  layer(-13, -13.5, 49.8, 0x182b3c, -.2);
+
+  const mine = grp(base, 0, -GALLERY, TRACK);
+  box(mine, 60, 7.4, .3, 0x282133, 0, 3.7, -6.85);
+  for (const side of [-1,1]) {
+    // Rock spurs close the ends of the line and hide the shuttle on reversal.
+    rbox(mine, 19, 7.4, 10.1, .6, 0x965939, side*39.5, 3.7, -2.35, .08);
+    box(mine, 19, .75, .2, 0xe59a57, side*39.5, 4.65, 2.71);
+    for (let i=0; i<12; i++) {
+      const rock = add(mine, BOULDER, i%3 ? 0x593a34 : 0xf1ad52, side*(31+i*1.48), 2+.8*Math.sin(i*2), 2.69);
+      rock.scale.set(.85,.6,.35);
+    }
+    box(mine, .2, 5.9, 5.6, 0x1d1922, side*29.94, 2.95, 0);
+    for (const z of [-3,3]) box(mine, .7, 6, .55, MT.wood, side*29.5, 3, z);
+    box(mine, .86, .65, 6.8, MT.wood, side*29.5, 6, 0);
+    box(mine, 94, .22, .2, MT.grey, 0, .35, side*1.14);
+  }
+  for (let x=-29;x<=29;x+=1.45) box(mine,.45,.24,3.8,MT.wood,x,.12,0);
+  for (let x=-27;x<=27;x+=9) {
+    box(mine,.62,7.4,.62,MT.wood,x,3.7,-2.62);
+    box(mine,8.98,.52,.7,MT.wood,x,7.12,-2.62);
+    for (const s of [-1,1]) box(mine,.45,3,.52,MT.wood,x+s*1.02,5.99,-2.62).rotation.z=-s*.78;
+    box(mine,1.8,.44,1,MT.dark,x,6.6,-2.58);
+    box(mine,1.4,.36,.82,0xffdc73,x,6.25,-2.58);
+  }
+  for (const x of [-23,-14,13,22]) {
+    for (let i=-2;i<=2;i++) {
+      const h=3.9-Math.abs(i)*.78;
+      const crystal=grp(mine,x+i*.72,0,-4.5);
+      crystal.rotation.z=-i*.22;
+      cylY(crystal,.64,h,i%2 ? 0x28bcb7 : 0x56e2dc,0,h/2,0,6);
+      add(crystal,new THREE.ConeGeometry(.64,1,6),0xb6fff1,0,h+.5,0);
+    }
+  }
+  shadows(base);
+  freeze(base);
+  return paintedSurface(pitOutline(43),radius);
+}
+
+function oreShuttle(scene, onUpdate) {
+  const train = at(scene, 0, TRACK, YAW, -GALLERY), axles = [];
+  box(train, 14, .32, .35, MT.dark, 0, 1.36, 0);
+  for (const x of [-5,0,5]) {
+    const cart = grp(train,x,0,0);
+    rbox(cart,4.4,.52,2.95,.1,MT.dark,0,1.47,0);
+    ext(cart,[[-1.6,1.65],[1.6,1.65],[2.25,3.68],[-2.25,3.68]],.12,3,0xff8621,0,0,0);
+    box(cart,4.62,.24,3.28,0xffc634,0,3.7,0);
+    for (const side of [-1,1]) {
+      for (const rib of [-1,0,1]) box(cart,.16,2,.14,0xffc634,rib*1.36,2.67,side*1.53);
+      const axle=grp(cart,side*1.32,1.08,0);
+      axles.push(axle);
+      for (const z of [-1.14,1.14]) {
+        cylZ(axle,.62,.48,MT.black,0,0,z,12);
+        cylZ(axle,.31,.56,MT.grey,0,0,z,10);
+        box(axle,.11,.52,.59,MT.dark,0,0,z);
+      }
+    }
+    for (let i=0;i<7;i++) add(cart,BOULDER,i%2 ? 0xc3b5a1 : 0x85848a,1.43*Math.sin(i*2),3.78+.35*Math.cos(i),.66*Math.cos(i*3)).scale.set(.85,.75,.86);
+  }
+  shadows(train);
+  let phase=-.62;
+  onUpdate(dt => {
+    phase+=dt*.23;
+    const x=38*Math.sin(phase);
+    train.position.x=x*S2+TRACK*S2;
+    train.position.z=(TRACK-x)*S2;
+    for (const axle of axles) axle.rotation.z=-x/.62;
+  });
+}
+
 function buildPit(scene) {
   for (let k = 0; k < 4; k++) {
     const [a0, a1] = ringA(k), base = k * BH, top = base + BH, ri = rB(k);
@@ -602,7 +703,7 @@ function buildPit(scene) {
       const j = jit(a, k), e = Math.max(0.04, Math.min(1, (a - a0) / TA, (a1 - a) / TA)), hh = BH * e * e * (3 - 2 * e), y = base + hh, ln = 0.6 + (1 - e) * 3;
       return [[ri + j, base], [ROUT, base], [ROUT, y], [ri + j + ln, y], [ri + j + ln * 0.7, base + hh * 0.64], [ri + j + ln * 0.25, base + hh * 0.58], [ri + j + 0.06, base + 0.15 * e]];
     },
-      [RM.face[k], RM.top, RM.strata], [-1, -1, 1, 0, 2, 0, 0], 0);
+      [RM.face[k], RM.top, RM.strata], [-1, 0, 1, 0, 2, 0, 0], 0);
     // safety berm along the crest, open where the haul road arrives
     const gaps = [[rampA(k)[1] - 4, rampA(k + 1)[0] + 6]];
     let s0 = a0 + TA + 1;
@@ -669,6 +770,26 @@ function buildYard(scene) {
   // lamps, a few trees at the front
   [[-2, 18], [14, 16], [30, 6], [-14, 6], [6, -10]].forEach(([h, d]) => { const [x, z] = Q(h, d); lamp(scene, x, z, YAW); });
   [[-36, 20], [-30, 30], [-20, 38], [2, 38], [26, 36], [44, 16], [-44, 10], [12, 40]].forEach(([h, d]) => { const [x, z] = Q(h, d); const g = grp(scene, x, 0, z); cylY(g, 0.22, 2.4, 0x5b3e2a, 0, 1.2, 0, 8); for (let i = 0; i < 5; i++) add(g, ICO, pick([0x4f8a3a, 0x5e9a44, 0x3f6f2f]), rnd(-0.9, 0.9), rnd(2.4, 3.6), rnd(-0.9, 0.9)).scale.setScalar(rnd(0.9, 1.4)); });
+  // Guide posts and broken centre line on the exit road.
+  const exit = at(scene, 45, 29.5, YAW-Math.atan2(7,4));
+  for (let x=-10;x<14;x+=3.5) {
+    box(exit,1.65,.035,.16,0xffedb5,x,.027,0);
+    for (const z of [-2.4,2.4]) {
+      cylY(exit,.11,1.15,0xe9e0ca,x,.575,z,7);
+      cylY(exit,.115,.26,0xf34b24,x,.87,z,7);
+    }
+  }
+  for (const [h,d] of [[-52,20],[-44,32],[-37,37],[51,19],[32,37]]) {
+    const bank=at(scene,h,d);
+    for (let i=-2;i<=2;i++) {
+      const stone=add(bank,BOULDER,RM.face[(i+2)%4],i*1.6,.38,Math.sin(i*3+h));
+      stone.scale.set(1.7,2.8-.83*Math.abs(i),1.85);
+    }
+    for (const x of [-2,1.2]) {
+      cylY(bank,.24,3,MT.wood,x,1.5,-1.8,7);
+      add(bank,ICO,0x537839,x,3.8,-1.8).scale.set(2,2.35,2);
+    }
+  }
   // workers standing around
   [[26, -13, 2.4], [16, 17, -0.5], [-24, -14, 0.8], [3, -8, 1.6], [-2, 30, 3.0], [29.5, 8, -1.2]].forEach(([h, d, f]) => { const [x, z] = Q(h, d); worker(scene, x, z, YAW + f); });
   { const p = wpt(-112, 39.5, BH); const w = worker(scene, p.x, p.z, YAW + 1.2); w.position.y = BH; }
