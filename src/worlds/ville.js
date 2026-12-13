@@ -1,3 +1,4 @@
+import { board } from '../kit/diorama.js';
 import { urbanCar, bellows } from '../kit/urban-rail.js';
 import * as kit from '../kit/machinery.js';
 // La Ville — transports in a Japanese-inspired town: car, bus, tram, metro, shinkansen, cable car.
@@ -280,6 +281,76 @@ const CFG = {
   voiture: CF(10, 9, YAWF), car: CF(28, 15.5), tram: CF(0, -17), metro: CF(0, 31), shinkansen: CF(4, -27), telepherique: CF(17, -4)
 };
 
+const UNDERGROUND = 5.4;
+function cityBoard(scene, radius) {
+  // The cutaway leaves the front nine metres open to the subway.
+  const inset = 9.5;
+  return board(scene, radius, 63, 50, 8, -13, (base, layer) => {
+    layer(-.02, .66, 0, 0x658856, inset);
+    layer(-.68, UNDERGROUND-.68, 0, 0x495875, inset);
+    layer(-UNDERGROUND, 1.3, 0, 0x263b58);
+    layer(-6.7, .52, .32, 0xff794a);
+    layer(-7.22, 1.85, .32, 0x2a4664);
+    layer(-9.07, .42, -.3, 0x172b48);
+    box(base,.08,1.8,5,TM.water,-63,-.9,17);
+    for (const s of [-1,1]) {
+      for (const x of [40,46,52]) {
+        box(base,5.6,4.35,.2,0x35455f,s*x,-3,40.5);
+        for (let y=-4; y<=-2; y+=.5) box(base,4.8,.22,.28,0x8597a8,s*x,y,40.65);
+      }
+      for (const y of [-4.9,-1.1]) cylX(base,.13,24,0xe6a24b,s*43,y,40.86,8);
+    }
+  }, inset);
+}
+
+function subwayCutaway(S) {
+  S.position.y = -UNDERGROUND;
+  box(S,23,4.9,.12,0xe8eddf,1,2.48,-3.39);
+  for (let x=-10;x<=12;x++) box(S,.035,4.9,.04,0xaab7be,x,2.48,-3.31);
+  for (let y=.5;y<5;y+=.5) box(S,23,.035,.04,0xaab7be,1,y,-3.31);
+  box(S,23,.48,.12,0xef593a,1,2.75,-3.26);
+  for (const x of [-8,-2,4,10]) box(S,3.8,.2,.4,0xfff5be,x,4.48,-3.1);
+  for (const s of [-1,1]) {
+    const stairs = grp(S,30*s,0,0);
+    for (let i=0;i<12;i++) {
+      const h=UNDERGROUND*(i+1)/12;
+      box(stairs,.61,h,4.4,VM.concrete,s*(i+.5)*.6,h/2,-1);
+      box(stairs,.12,.04,4.4,0xffc442,s*(i*.6+.08),h,-1);
+    }
+    for (const z of [-3,1]) {
+      for (const x of [0,3.6,7.2]) cylY(stairs,.07,1.3,MT.dark,s*x,.65+x*.75,z,8);
+      rod(stairs,new V3(0,1.3,z),new V3(s*7.2,6.7,z),.1,0xe44732);
+    }
+    box(stairs,4,.34,4.8,VM.slate,5.6*s,8,-1);
+    for (const z of [-3,1]) cylY(stairs,.12,3.8,MT.dark,6*s,6.1,z,8);
+    const sign = grp(stairs,5.6*s,7.6,1.48);
+    cylZ(sign,1.14,.24,VM.blue,0,0,0,24);
+    for (const side of [-1,1]) {
+      box(sign,.19,1.15,.06,VM.white,side*.5,0,.14);
+      rod(sign,new V3(side*.5,.53,.14),new V3(0,-.18,.14),.1,VM.white);
+    }
+  }
+}
+
+function expressTunnels(S, height) {
+  for (const s of [-1,1]) {
+    const hill = grp(S,s*34,0,0);
+    hill.rotation.y = -s*Math.PI/2;
+    // A stone gallery carries the tracks through the full length of the hill.
+    rbox(hill,6.6,8.2,23,.5,0x72877c,0,4.08,-11.5,.08);
+    const mound = add(hill,new THREE.SphereGeometry(1,28,14,0,Math.PI*2,0,Math.PI/2),0x79aa53,0,0,-12);
+    mound.scale.set(9.2,12,11.9);
+    ext(hill,[[-3,0],[-1.75,0],[-1.75,2],...arc(0,2,1.75,180,0,12),
+      [1.75,0],[3,0],[3,4.5],[-3,4.5]],0,.8,VM.concrete,0,height,0,.04);
+    box(hill,3.5,3.7,.1,0x172339,0,height+1.85,.06);
+    box(hill,6.5,.4,1.2,VM.slate,0,height+4.6,0);
+    for (const x of [-2.4,2.4]) box(hill,.32,1,.3,0xffdc86,x,height+1.8,.48);
+    for (const [x,z] of [[-2,-6],[2,-10],[-3,-14],[0,-18]]) {
+      pine(hill,x,z,1.4).position.y=12*Math.sqrt(1-(x/9.2)**2-((z+12)/11.9)**2)-.18;
+    }
+  }
+}
+
 // painted ground
 const GR = [], GB = [];
 const rect = (h, d, len, wid, along, col, al = 1, stripes) => { const [cx, cz] = Q(h, d); GR.push({ cx, cz, len, wid, rot: along === 'h' ? -Math.PI / 4 : Math.PI / 4, col, al, stripes }); };
@@ -295,7 +366,7 @@ for (let h = -24; h < 48; h += 3) rect(h, 15.5, 1.4, 0.14, 'h', LINE, 0.85);
 [[-5, 15.5], [-19, 15.5]].forEach(([h, d]) => rect(h, d, 2.2, 4.4, 'h', LINE, 0.95, ROAD));
 [[-2, 1], [-2, 7]].forEach(([h, d]) => rect(h, d, 2.2, 4.4, 'd', LINE, 0.95, ROAD));
 // the river and its stone promenades
-rect(-10, 4, 76, 7.4, 'h', '#b9b2cc'); rect(-10, 4, 76, 5, 'h', '#3f7fd0');
+rect(-17.5, 4, 91, 7.4, 'h', '#b9b2cc'); rect(-17.5, 4, 91, 5, 'h', '#3f7fd0');
 // plazas, park, gardens
 blob(4, -21, 7, 'rgba(230,226,240,.55)'); blob(24, 23, 6, 'rgba(120,200,140,.5)'); blob(35, -4, 10, 'rgba(90,170,110,.55)'); blob(0, 26, 6, 'rgba(230,226,240,.5)');
 blob(-34, -20, 8, 'rgba(120,200,140,.4)'); blob(-32, 22, 8, 'rgba(120,200,140,.4)');
@@ -307,10 +378,9 @@ export default {
   hint: 'Touche un transport pour le découvrir.', backLabel: 'Toute la ville',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="16" rx="4"/><path d="M5 16h22M10 27l2-4M22 27l-2-4M11 3h10"/><circle cx="10" cy="19.5" r="1"/><circle cx="22" cy="19.5" r="1"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 46, outerColor: 0x1d3f7a, tufts: false,
-  forest: { dark: [0x1f4a3a, 0x2a5a44, 0x173a30], bush: [0xf4b2cc, 0xe99ab8, 0xf7c6d8, 0x2f8a5a] },
-  overview: { w: 74, h: 52, focus: [0, 3, 0] },
-  ground: { base: ['#8a92c8', '#6a73ad', '#4c5488'], rects: GR, blobs: GB },
+  radius: 92, outerColor: 0x829fc7, sky: 0x829fc7, tufts: false, forest: false,
+  overview: { w: 148, h: 78, focus: [-8, 3, -8], az: YAW-.11, pins: true },
+  ground: { surface: cityBoard, floorY: -9.5, base: ['#b2d588', '#87b870', '#669758'], rects: GR, blobs: GB },
 
   build(ctx) {
     const { scene, makeStation, part, roll, step, onUpdate, throwClod } = ctx;
@@ -518,16 +588,22 @@ export default {
     /* ---- métro ---- */
     (function () {
       const st = makeStation('metro'), S = st.g, START = -21, STOP = 2, END = 22;
-      railTrack(S, -28, 28, 0);
-      [[-27, -10], [12, 28]].forEach(([a, b], i) => {
+      subwayCutaway(S);
+      railTrack(S, -30, 30, 0);
+      [[-30, -10], [12, 30]].forEach(([a, b], i) => {
         const L = b - a, c = (a + b) / 2;
-        const hill = rbox(S, L, 4.2, 5.6, 1.6, std(0x4f8a5a, 0.9, 0), c, 2.0, 0, 0.1);
+        rbox(S, L, UNDERGROUND, 6.8, .26, 0x607a88, c, UNDERGROUND/2, 0, 0.05);
         const face = i ? a : b, dir = i ? -1 : 1;
         const portal = grp(S, face + dir * 0.05, 0, 0); portal.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
         ext(portal, [[-2.4, 0], [-1.3, 0], [-1.3, 2.4], ...arc(0, 2.4, 1.3, 180, 0, 10), [1.3, 0], [2.4, 0], [2.4, 4.0], [-2.4, 4.0]], 0, 0.5, VM.concrete, 0, 0, 0, 0.03);
         box(portal, 2.6, 3.6, 0.1, 0x0b0d14, 0, 1.8, -0.2);
-        [-1.6, 1.6].forEach((x) => (sakuraTree(S, c + x * 2, (i ? -1 : 1) * 1.2, 0.6).position.y = 4.1));
+        box(S,L,.15,6.8,0x81b75c,c,UNDERGROUND,0);
+        [-1.6, 1.6].forEach((x) => (sakuraTree(S, c + x * 2, (i ? -1 : 1) * 1.2, 0.6).position.y = UNDERGROUND));
       });
+      for (const [a,b] of [[-30,-10],[12,30]]) {
+        box(S,b-a,.28,.16,0xffcb74,(a+b)/2,4.8,3.41);
+        for (let x=a+1;x<b;x+=3) box(S,.33,4.6,.24,VM.concrete,x,2.32,3.43);
+      }
       const plat = grp(S, STOP, 0, -2.0); rbox(plat, 15, 1.0, 1.8, 0.04, VM.concrete, 0, 0.5, -0.1, 0.02); rbox(plat, 15.4, 0.12, 2.6, 0.03, VM.slate, 0, 3.6, -0.3, 0.02);
       for (let x = -7; x <= 7; x += 3.5) cylY(plat, 0.08, 2.6, MT.dark, x, 2.3, -0.8, 8);
       const DOORX = [5.95, 3.75, 1.1, -1.1, -3.75, -5.95], screens = [];
@@ -563,10 +639,11 @@ export default {
     /* ---- shinkansen ---- */
     (function () {
       const st = makeStation('shinkansen'), S = st.g, DY = 3.6, START = 0, OUT = 46;
-      rbox(S, 90, 0.6, 3.2, 0.05, VM.concrete, 0, DY - 0.3, 0, 0.02);
+      expressTunnels(S, DY);
+      rbox(S, 114, 0.6, 3.2, 0.05, VM.concrete, 0, DY - 0.3, 0, 0.02);
       [1.55, -1.55].forEach((z) => rbox(S, 90, 0.5, 0.12, 0.02, VM.concrete, 0, DY + 0.25, z, 0.01));
       for (let x = -44; x <= 44; x += 5) { cylY(S, 0.45, DY - 0.6, VM.concrete, x, (DY - 0.6) / 2, 0, 12); rbox(S, 1.3, 0.4, 2.8, 0.05, VM.concrete, x, DY - 0.75, 0, 0.02); }
-      railTrack(S, -45, 45, 0, { y: DY, gauge: 0.7 });
+      railTrack(S, -57, 57, 0, { y: DY, gauge: 0.7 });
       for (let x = -42; x <= 42; x += 7) { cylY(S, 0.05, 2.8, MT.dark, x, DY + 1.4, -1.5, 6); rod(S, new V3(x, DY + 2.7, -1.5), new V3(x, DY + 2.7, 0), 0.03, MT.dark); }
       rod(S, new V3(-45, DY + 2.6, 0), new V3(45, DY + 2.6, 0), 0.012, MT.black, 4);
       const plat = grp(S, 0, DY, 2.6); rbox(plat, 22, 0.5, 2.0, 0.04, VM.concrete, 0, -0.1, 0, 0.02); for (let x = -10; x <= 10; x += 5) { cylY(plat, 0.05, 1.6, MT.dark, x, 0.95, 0.8, 6); rbox(plat, 0.5, 0.3, 0.1, 0.02, VM.paper, x, 1.8, 0.8, 0.01); }
@@ -582,7 +659,7 @@ export default {
       part(st, 'nez', 'le nez pointu', anchor(lead.g, 3.0, 1.8, 0), true);
       part(st, 'pont', 'le pont', anchor(S, -15, DY - 1, 1.6), true);
       part(st, 'quai', 'la gare', anchor(plat, 0, 3.4, 0), true);
-      st.focus = new V3(0, DY, 0); st.size = { w: 32, h: 9 }; st.tagAt = anchor(m, 0, 3.4, 0);
+      st.focus = new V3(0, DY, 0); st.size = { w: 32, h: 9 }; st.tagAt = anchor(S, 0, DY+3.4, 0);
       let streak = 0;
       st.update = (dt) => { if (st.fast) { streak -= dt; if (streak <= 0) { streak = 0.04; const p = wp(lead.g, 3.5); p.y += rnd(-0.5, 0.8); p.z += rnd(-1, 1); fx.smoke(p, new V3(-25, 0, 0), 0.15, 0xffffff, 0.35); } } };
       st.action = async function () {
@@ -907,10 +984,25 @@ function duck(p) {
 }
 
 function buildTown(scene, onUpdate) {
-  // Mount Fuji far behind the island
-  { const f = grp(scene, -62, 0, -62); add(f, new THREE.ConeGeometry(34, 26, 28), std(0x5a6aa8, 0.9, 0), 0, 13, 0); add(f, new THREE.ConeGeometry(11.5, 8.8, 28), std(0xf4f6fb, 0.6, 0), 0, 21.6, 0); }
+  // The snow line wraps around Fuji behind the station.
+  const fuji = at(scene, 1, -48);
+  add(fuji, new THREE.CylinderGeometry(5.8,14.8,13,24),0x6379b8,0,6.5,0);
+  add(fuji, new THREE.CylinderGeometry(2.4,5.8,5,24),0xfffafa,0,15.5,0);
+  for (let i=0;i<12;i++) {
+    const spur=grp(fuji);
+    spur.rotation.y=i*Math.PI/6;
+    const snow=add(spur,new THREE.ConeGeometry(1.38,3+i%3,6),0xfffafa,0,12.5,5.95);
+    snow.rotation.x=Math.PI-.59;
+  }
+  for (const side of [-1,1]) {
+    for (let i=0;i<26;i++) {
+      const [x,z]=Q(side*(18+i*1.52),-39-((i*7)%19));
+      pine(scene,x,z,1.25+(i%4)*.26);
+    }
+    for (const [h,d] of [[48,22],[52,19],[53,25],[57,13],[56,-5],[50,-13],[45,-15]]) sak(scene,h*side,d,1.55);
+  }
   // the river: water, stone banks, bridges, cherry trees and lanterns along the promenades
-  { const g = at(scene, -10, 4); box(g, 76, 0.06, 5, TM.water, 0, 0.03, 0); [2.55, -2.55].forEach((z) => rbox(g, 76, 0.3, 0.25, 0.05, TM.bank, 0, 0.15, z, 0.02)); }
+  { const g = at(scene, -17.5, 4); box(g, 91, 0.06, 5, TM.water, 0, 0.03, 0); [2.55, -2.55].forEach((z) => rbox(g, 91, 0.3, 0.25, 0.05, TM.bank, 0, 0.15, z, 0.02)); }
   [-22, -2].forEach((h) => carBridge(scene, h)); { const g = at(scene, 10, 4, YAWF); [2.4, -2.4].forEach((z) => { rbox(g, 7.0, 0.5, 0.2, 0.05, TM.hall, 0, 0.35, z, 0.02); }); shadows(g); }
   [-14, 4].forEach((h) => footBridge(scene, h));
   for (let h = -44; h <= 24; h += 4.5) { if ([-22, -14, -2, 4, 10].some((b) => Math.abs(b - h) < 3)) continue; sak(scene, h, -0.3, rnd(0.75, 0.95)); sak(scene, h + 2, 8.3, rnd(0.75, 0.95)); }
@@ -939,7 +1031,7 @@ function buildTown(scene, onUpdate) {
   [[25.5, 20.5], [28.5, 20.5]].forEach(([h, d]) => lan(scene, h, d));
   // left side of town: houses along the side street, pines
   [-7, -3.5, 10, 13].forEach((d) => H(scene, -26.4, d, 'right'));
-  [[-35, 10], [-30, 14], [-36, -2], [-33, 24], [-28, 27]].forEach(([h, d]) => { const [x, z] = Q(h, d); pine(scene, x, z, rnd(1, 1.4)); });
+  [[-35, 10], [-30, 14], [-36, -2], [-33, 24], [-28, 25.5]].forEach(([h, d]) => { const [x, z] = Q(h, d); pine(scene, x, z, rnd(1, 1.4)); });
   [[-30, 18, 'front'], [-26, 22.5, 'front'], [-34, 16, 'front']].forEach(([h, d, f]) => H(scene, h, d, f));
   [[-30, -14], [-36, -10], [-28, -20.5], [-34, -18]].forEach(([h, d]) => sak(scene, h, d, 1));
   // vending machines and lanterns here and there

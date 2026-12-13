@@ -29,15 +29,15 @@ export function paintedSurface(shape, radius, centre = 0) {
   return surface;
 }
 
-export function board(scene, radius, halfWidth, halfDepth, corner, centre, build) {
-  const surface = paintedSurface(outline(halfWidth,halfDepth,corner),radius,centre);
+export function board(scene, radius, halfWidth, halfDepth, corner, centre, build, frontInset = 0) {
+  const surface = paintedSurface(outline(halfWidth,halfDepth-frontInset/2,corner),radius,centre-frontInset/2);
   const base = grp(scene,centre*Math.SQRT1_2,0,centre*Math.SQRT1_2);
   base.rotation.y = Math.PI/4;
-  function layer(top,depth,expand,color) {
-    const section = outline(halfWidth+expand,halfDepth+expand,corner+expand);
+  function layer(top,depth,expand,color,inset=0) {
+    const section = outline(halfWidth+expand,halfDepth+expand-inset/2,corner+expand);
     const geo = new THREE.ExtrudeGeometry(section,{depth,bevelEnabled:false,curveSegments:8});
     geo.rotateX(-Math.PI/2);
-    add(base,geo,color,0,top-depth,0);
+    add(base,geo,color,0,top-depth,-inset/2);
   }
   build(base,layer);
   freeze(base);
