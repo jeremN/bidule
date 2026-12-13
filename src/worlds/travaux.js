@@ -1,3 +1,4 @@
+import { canopy, hopper, spreaders } from '../kit/paver.js';
 import * as kit from '../kit/machinery.js';
 // La Route — a village street being resurfaced, step by step, along one road that changes as you go:
 // old cracked asphalt → milled → swept → tack coat → fresh hot asphalt → rolled → new white lines.
@@ -222,7 +223,7 @@ function planer(st, p) {
   rbox(d, 2.1, 0.07, 2.36, 0.02, K, -0.12, 1.6, 0, 0.01);
   [0.55, -0.55].forEach((z) => { rbox(d, 0.4, 0.95, 0.5, 0.06, K, 0.7, 2.1, z, 0.02); const sc = rbox(d, 0.04, 0.24, 0.32, 0.02, MT.glassD, 0.6, 2.62, z, 0.01); sc.rotation.z = 0.5; [0.1, -0.1].forEach((dz) => cylY(d, 0.025, 0.15, MT.black, 0.78, 2.62, z + dz, 6)); });
   [[1.0, 1.1], [1.0, -1.1], [-1.25, 1.1], [-1.25, -1.1]].forEach(([x, z]) => rbox(d, 0.08, 1.65, 0.08, 0.02, K, x, 2.45, z, 0.01));
-  rbox(d, 2.6, 0.1, 2.5, 0.05, Cm, -0.12, 3.3, 0, 0.02); rbox(d, 2.62, 0.05, 2.52, 0.02, K, -0.12, 3.24, 0, 0.01);
+  canopy(g,-.12,3.3,2.72,2.5,Cm);
   [0.8, -0.8].forEach((z) => rbox(d, 0.08, 0.1, 0.18, 0.02, MT.lamp, 1.15, 3.28, z, 0.01));
   [1, -1].forEach((s) => { rod(d, new V3(1.0, 3.0, s * 1.1), new V3(1.25, 3.05, s * 1.35), 0.02, K); rbox(d, 0.05, 0.28, 0.16, 0.02, MT.black, 1.27, 2.98, s * 1.38, 0.01); });
   // engine top: exhaust, air intake, water filler
@@ -239,7 +240,6 @@ function planer(st, p) {
     markers(d,1.66,1.28,s*1.162,1.42);
   }
   extractor(d,-2.36,2.52,0,.54);
-  bake(d);
   beacon(st, g, -0.12, 3.36, 0);
   // the cutting drum with its picks, spinning under the belly
   const drum = grp(g, -0.42, 0.52, 0); cylZ(drum, 0.46, 2.0, TM.drum, 0, 0, 0, 24);
@@ -260,6 +260,24 @@ function planer(st, p) {
   ext(cd, [[4.7, 0.05], [5.5, 0.05], [5.5, 0.5], [4.9, 0.6]], 0.08, 0.92, Cm, 0, 0, 0, 0.02); cylZ(cd, 0.09, 0.72, MT.steel, 5.25, 0.0, 0, 10);
   rbox(cd, 0.25, 0.25, 0.9, 0.04, K, 2.4, 0.08, 0, 0.02); // fold joint
   rbox(cd, 0.06, 0.1, 0.2, 0.02, MT.lamp, 5.52, 0.3, 0, 0.01);
+  // Conveyor head drive, fold plates and return line mounted on the moving frame.
+  for (const side of [-1,1]) {
+    const z=side*.465;
+    flange(cd,5.19,.25,z,.203,K);
+    rbox(cd,.56,.38,.055,.05,K,2.4,.09,z);
+    flange(cd,2.4,.09,side*.513,.14,MT.steel);
+    rail(cd,[[.15,.16,z],[.42,.235,z],[2.12,.235,z],[2.28,.39,z],
+      [2.55,.39,z],[2.69,.235,z],[4.62,.235,z],[5.06,.36,z]],.032,K);
+    for(let i=0;i<7;i++) box(cd,.062,.157,.046,MT.steel,.53+i*.64,.21,side*.489);
+    box(cd,.68,.131,.034,MT.stripes,4.27,.072,z);
+    flange(d,-.42,.52,side*1.114,.264,K);
+    for(const x of [-1.03,.22]) {
+      cylY(d,.052,.48,MT.chrome,x,.599,side*1.173,10);
+      cylY(d,.076,.31,K,x,.83,side*1.173,10);
+      cylZ(d,.086,.093,MT.steel,x,.35,side*1.196,10);
+    }
+  }
+  bake(d);
   bake(cd);
   st.links.push(hydraulic(g, anchor(g, 2.3, 1.75, 0.33), anchor(cv, 1.9, -0.12, 0.33), { barrel: 0.55, rb: 0.07, mat: K }), hydraulic(g, anchor(g, 2.3, 1.75, -0.33), anchor(cv, 1.9, -0.12, -0.33), { barrel: 0.55, rb: 0.07, mat: K }));
   // millings riding the belt
@@ -357,7 +375,7 @@ function sprayer(st, p) {
   shadows(g); return { g, bar, wings, nozzles, wheels };
 }
 
-/** Tracked asphalt paver. Faces +x; screed rear edge at x ≈ −2.95. Returns { g, tracks, wings, load, augers, screed, exts }. */
+/** Tracked asphalt paver. Faces +x; screed rear edge at x ≈ −2.95. Returns { g, tracks, wings, fill, load, augers, screed, exts }. */
 function paver(st, p) {
   const g = grp(p), d = grp(g), Y = TM.vy, YD = TM.vyD, K = TM.ink;
   const tracks = [1.05, -1.05].map((z) => { const tg = grp(g, -0.2, 0, 0); return trackUnit(tg, { len: 3.0, r: 0.36, w: 0.42, z, frame: K, guard: true }); });
@@ -373,7 +391,7 @@ function paver(st, p) {
   rbox(d, 1.6, 0.08, 2.4, 0.02, K, -1.25, 1.32, 0, 0.01);
   [0.72, -0.72].forEach((z) => { rbox(d, 0.4, 0.55, 0.5, 0.05, K, -0.65, 1.62, z, 0.02); const sc = rbox(d, 0.04, 0.2, 0.3, 0.02, MT.glassD, -0.75, 1.95, z, 0.01); sc.rotation.z = 0.6; });
   [[-0.45, 1.12], [-0.45, -1.12], [-2.0, 1.12], [-2.0, -1.12]].forEach(([x, z]) => rbox(d, 0.07, 1.7, 0.07, 0.02, K, x, 2.17, z, 0.01));
-  rbox(d, 2.0, 0.08, 2.5, 0.04, TM.white, -1.22, 3.05, 0, 0.02); rbox(d, 2.02, 0.05, 2.52, 0.02, Y, -1.22, 3.0, 0, 0.01);
+  canopy(g,-1.22,3.05,2.1,2.52,Y);
   [1, -1].forEach((s) => rail(d, [[-2.05, 1.32, s * 1.18], [-2.05, 2.1, s * 1.18], [-0.45, 2.1, s * 1.18]], 0.025, K));
   operator(d, -1.0, 1.36, 0.62).rotation.y = 0;
   // auger tunnel, tow arms down to the screed
@@ -400,16 +418,10 @@ function paver(st, p) {
   bake(d);
   beacon(st, g, -1.22, 3.12, 0);
   // hopper wings: tip up to push the mix to the middle
-  const wings = [1, -1].map((s) => { const w = grp(g, 2.0, 0.82, s * 1.05); const wd = grp(w);
-    ext(wd, [[-1.05, 0], [1.05, 0], [1.05, 0.55], [-1.0, 0.45]], 0.03, 0.08, Y, 0, 0, 0, 0.01); rbox(wd, 2.1, 0.06, 0.12, 0.02, YD, 0, 0.53, 0, 0.01);
-    kit.hopperRibs(wd,s,2.1,YD);
-    bake(wd);
-    w.rotation.x = s * -0.5; return w; });
+  const { wings, fill } = hopper(g,2,.82,1.05,2.1,Y,YD);
   const load = grp(g, 2.0, 0.8, 0); [[0, 0, 0.45, 0.62], [-0.45, 0.02, -0.4, 0.55], [0.45, 0, -0.1, 0.6], [-0.3, 0, 0.4, 0.5]].forEach(([x, y, z, s]) => { const l = add(load, ICO, TM.hot, x, y, z); l.scale.set(s, s * 0.5, s); });
   // two augers (helical screws) across the width
-  const augers = [1, -1].map((s) => { const a = grp(g, -2.15, 0.32, s * 0.95); cylZ(a, 0.05, 1.8, MT.steel, 0, 0, 0, 8);
-    for (let i = 0; i < 26; i++) { const t = i / 25, ang = i * 0.75 * s, z = -0.88 + t * 1.76; const b = box(a, 0.05, 0.18, 0.1, MT.steel, Math.cos(ang) * 0.12, Math.sin(ang) * 0.12, z); b.rotation.z = ang; b.rotation.x = 0.3 * s; }
-    bake(a); return a; });
+  const augers = spreaders(g,-2.15,.32,3.75,.17);
   // the screed: heated plate, walkway with its rails, control boxes, side plates on the extensions
   const screed = grp(g, -2.6, 0.06, 0);
   rbox(screed, 0.6, 0.45, 2.4, 0.06, Y, 0, 0.27, 0, 0.02); rbox(screed, 0.64, 0.06, 2.42, 0.02, K, 0, 0.02, 0, 0.01);
@@ -425,7 +437,7 @@ function paver(st, p) {
     }
     bake(e); return e; });
   const scWorker = worker(screed, -0.45, 0.75, 0, MT.hat); scWorker.position.y = 0.48; scWorker.rotation.y = 0.2;
-  shadows(g); return { g, tracks, wings, load, augers, screed, exts };
+  shadows(g); return { g, tracks, wings, fill, load, augers, screed, exts };
 }
 
 /** Pneumatic-tyred roller. Returns { g, wheels, hatch }. */
@@ -754,7 +766,7 @@ export default {
       const setHop = (f) => { F.load.visible = f > 0.02; F.load.scale.set(1, Math.max(0.01, f), 1); }; setHop(0.15);
       // two workers with rakes, beside the fresh asphalt
       const rakers = [[-6.0, 1.75, 0.3], [-3.2, -1.6, Math.PI - 0.3]].map(([x, z, ry]) => { const w = worker(S, x, z, ry, MT.hat); const rk = grp(w, 0.25, 0.75, 0.25); rod(rk, new V3(0, 0, 0), new V3(1.1, -0.72, 0), 0.025, MT.wood, 6); rbox(rk, 0.06, 0.08, 0.5, 0.02, MT.dark, 1.12, -0.74, 0, 0.01); return { w, rk }; });
-      part(st, 'tremie', 'la trémie', anchor(F.wings[0], 0, 0.6, 0.2), true);
+      part(st, 'tremie', 'la trémie', anchor(F.wings[1], 0, 0.6, 0), true);
       part(st, 'vis', 'les vis en spirale', anchor(F.augers[0], 0, 0.1, 0.6), false);
       part(st, 'table', 'la table chauffante', anchor(F.exts[0], 0.1, 0.4, 0.6), true);
       part(st, 'camion', 'le camion', anchor(T.bed, 2.4, 1.5, 1.0), false);
@@ -765,7 +777,7 @@ export default {
       st.update = (dt) => {
         T0 += dt; roll(st, dt); spinT(); T.ram.update();
         T.gate.rotation.z = -T.bed.rotation.z * 1.05;
-        F.augers.forEach((a, i) => (a.rotation.z += dt * (st.aug || 0) * (i ? 1 : -1)));
+        F.augers.forEach(a => (a.rotation.z -= dt * (st.aug || 0)));
         steam -= dt;
         if (steam <= 0) { steam = st.pave ? 0.07 : 0.35; const x = rnd(Math.max(X0, fresh.b - 4), fresh.b); if (fresh.b > X0 + 0.3) fx.smoke(L(S, x, 0.15, rnd(-1.6, 1.6)), new V3(0, rnd(0.5, 1.0), 0), rnd(0.25, 0.45), 0xeef0f6, 1.6); }
         if (st.pave) fresh.set(X0, m.position.x + SCR);
@@ -774,7 +786,7 @@ export default {
       st.action = async function () {
         if (st.done) {
           engineOn(46); st.reversing = true; st.beepT = 0;
-          await Promise.all([step('Le finisseur recule. Un autre camion arrive.', 'camion'), to(m.position, 'x', START, 2.6), to(T.g.position, 'x', START + DOCK + 3, 2.6), tw(2.6, () => fresh.set(X0, Math.min(fresh.b, m.position.x + SCR))), ...F.exts.map((e, i) => to(e.position, 'z', (i ? -1 : 1) * 0.55, 1.5))]);
+          await Promise.all([step('Le finisseur recule. Un autre camion arrive.', 'camion'), to(m.position, 'x', START, 2.6), to(T.g.position, 'x', START + DOCK + 3, 2.6), tw(2.6, () => fresh.set(X0, Math.min(fresh.b, m.position.x + SCR))), tw(1.5,k=>F.fill(k),easeSine), ...F.exts.map((e, i) => to(e.position, 'z', (i ? -1 : 1) * 0.55, 1.5))]);
           setLoad(1); setHop(0.15); st.reversing = false; st.done = false;
         }
         engineOn(46); st.aug = 0;
@@ -789,7 +801,7 @@ export default {
           step("Un tapis emmène l'enrobé vers l'arrière, et des vis en spirale l'étalent sur toute la largeur.", 'vis'), tw(1.5, (k) => (st.aug = 7 * k), lin)]);
         await Promise.all([step("La table s'élargit, juste à la bonne taille.", 'table'), ...F.exts.map((e, i) => to(e.position, 'z', (i ? -1 : 1) * 1.28, 1.6, easeSine))]);
         st.pave = true; st.rake = true;
-        await Promise.all([to(m.position, 'x', END, 8, lin), tw(8, (k) => setHop(1 - 0.75 * k), lin),
+        await Promise.all([to(m.position, 'x', END, 8, lin), tw(8, k => { setHop(1 - .75*k); F.fill(1-k); }, lin),
           (async () => { await step('Le finisseur avance. Sa table chaude lisse le goudron, bien à plat.', 'table'); await step("Attention, c'est très chaud : ça fume !", 'enrobe'); await step('Les ouvriers arrangent les bords avec leurs râteaux.', 'ouvriers'); })()]);
         st.pave = false; st.rake = false; await tw(1.2, (k) => (st.aug = 7 * (1 - k)), lin); st.aug = 0;
         chime(); st.done = true;

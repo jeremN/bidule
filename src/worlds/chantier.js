@@ -1,3 +1,4 @@
+import { canopy, hopper, spreaders } from '../kit/paver.js';
 import { tandemRoller } from '../kit/tandem.js';
 import * as kit from '../kit/machinery.js';
 import { roadRoller } from '../kit/road-roller.js';
@@ -975,9 +976,13 @@ export default {
   const m=grp(S,START,0,0);st.m=m;st.lastX=START;
   st.tracks=[trackUnit(m,{len:2.4,r:.32,w:.45,z:1.0}),trackUnit(m,{len:2.4,r:.32,w:.45,z:-1.0})];
   rbox(m,2.6,.7,2.0,.1,MT.yel,-.2,1.05,0);rbox(m,1.0,.5,1.8,.08,MT.dark,-.7,1.6,0);
-  const hop=grp(m,1.55,.95,0);rbox(hop,1.2,.12,2.4,.03,MT.yelD,0,0,0);[1.2,-1.2].forEach(z=>{const w=grp(hop,0,0,z);ext(w,[[-.6,0],[.6,0],[.6,.6],[-.6,.5]],.03,.08,MT.yel,0,0,0,.01);});rbox(hop,.08,.55,2.4,.02,MT.yel,.6,.28,0);
+  const hop=grp(m,1.55,.95,0);rbox(hop,1.2,.12,2.4,.03,MT.yelD,0,0,0);
+  const bin = hopper(hop,0,0,1.2,1.2,MT.yel,MT.yelD);
+  const augers = spreaders(m,-1.35,.32,3.35,.155);
+  rbox(hop,.08,.55,2.4,.02,MT.yel,.6,.28,0);
   const load=grp(hop,0,.15,0);[[0,0,.5,.6],[-.2,.05,-.5,.55],[.2,0,0,.65]].forEach(([x,y,z,s])=>{const l=add(load,ICO,0x26262e,x,y,z);l.scale.set(s,s*.45,s);});
-  rbox(m,1.2,.1,2.1,.03,MT.dark,-1.2,1.88,0);[[-.6,.95],[-.6,-.95],[-1.8,.95],[-1.8,-.95]].forEach(([x,z])=>cylY(m,.04,1.4,MT.dark,x,2.6,z,6));rbox(m,1.6,.08,2.2,.03,std(0xf2f2f6,.6,0),-1.2,3.32,0);
+  rbox(m,1.2,.1,2.1,.03,MT.dark,-1.2,1.88,0);[[-.6,.95],[-.6,-.95],[-1.8,.95],[-1.8,-.95]].forEach(([x,z])=>cylY(m,.04,1.4,MT.dark,x,2.6,z,6));
+  canopy(m,-1.2,3.32,1.84,2.24,MT.yel);
   operator(m,-1.3,1.95,.55);
   fittings(m,d=>{
     kit.bonnet(d,.367,1.676,0,1.068,.546,1.819,MT.yel);
@@ -992,7 +997,6 @@ export default {
     }
   });
   fittings(hop,d=>{
-    for (const side of [-1,1]) kit.hopperRibs(grp(d,0,0,side*1.2),side,1.2,MT.yelD);
     for (let i=0;i<8;i++) box(d,.057,.032,1.23,MT.steel,-.501+.14*i,.072,0);
   });
   const screed=grp(m,-1.8,.1,0);rbox(screed,.6,.4,3.4,.06,MT.yel,0,.2,0);rbox(screed,.62,.08,3.42,.02,MT.dark,0,.02,0);rail(screed,[[-.3,.45,1.7],[-.3,.85,1.7],[-.3,.85,-1.7],[-.3,.45,-1.7]],.025,MT.yel);
@@ -1012,10 +1016,24 @@ export default {
       rbox(d,.28,.18,.36,.04,MT.dark,-.49,3.31,s*.76);
       box(d,.03,.105,.24,MT.lamp,-.34,3.31,s*.76);
     }
-    consoleBox(d,-.73,2.45,.68);
+    // Twin control stations with a raised folding seat and a clear aisle.
+    rbox(d,.42,.1,.45,.04,MT.dark,-1.36,2.03,-.57);
+    rbox(d,.1,.5,.45,.04,MT.dark,-1.56,2.27,-.57).rotation.z=.15;
+    for (const side of [-1,1]) {
+      const z=side*.57;
+      cylY(d,.08,.42,MT.steel,-.8,2.14,z,10);
+      consoleBox(d,-.8,2.35,z);
+      rail(d,[[-1.07,1.95,z*1.41],[-1.07,2.27,z*1.41],[-1,2.34,z*1.41]],.025,MT.dark);
+      sph(d,.055,MT.black,-1,2.34,z*1.41);
+      rail(d,[[-1.77,3.22,z*1.66],[-1.77,2.68,z*1.66],[-1.43,3.22,z*1.66]],.034,MT.yelD);
+    }
   });
   fittings(screed,d => {
     for (const s of [-1,1]) {
+      box(d,.28,.09,1.52,MT.dark,-.41,.4,s*.8);
+      for(let i=0;i<9;i++) box(d,.25,.024,.045,MT.steel,-.41,.45,s*(.12+i*.17));
+      rail(d,[[-.27,.42,s*1.2],[-.27,.87,s*1.2],[-.27,1.05,s*1.48]],.035,MT.dark);
+      consoleBox(d,-.26,1.06,s*1.48,.35);
       box(d,.58,.18,.046,MT.stripes,0,.23,s*1.72);
       cylY(d,.044,.51,MT.chrome,0,.61,s*1.5,8);
       cylY(d,.15,.047,MT.dark,0,.87,s*1.5,12);
@@ -1028,7 +1046,7 @@ export default {
   const tandemScale = .5 / RR;
   r.scale.setScalar(tandemScale);
   r.position.x = START-BEHIND;
-  part(st,'tremie','la trémie',anchor(hop,0,.7,1.0),true);
+  part(st,'tremie','la trémie',anchor(bin.wings[1],0,.62,0),true);
   part(st,'table','la table qui lisse',anchor(screed,0,.5,1.4),true);
   part(st,'enrobe',"l'enrobé tout chaud",anchor(S,X0+1.5,.4,0),false);
   part(st,'tandem','le rouleau tandem',anchor(r,0,3.24,0),true);
@@ -1036,20 +1054,21 @@ export default {
   let T=0,steam=0;
   st.update=dt=>{T+=dt;roll(st,dt);
     const rx=r.position.x,dr=rx-(st.rLast??rx);st.rLast=rx;if(dr)drums.forEach(d=>d.rotation.z-=dr/(RR*tandemScale));
+    if(st.paving) augers.forEach(a=>a.rotation.z-=dt*7);
     if(st.paving){const back=m.position.x-2.1;fresh.scale.x=clamp(back-X0,.001,X1-X0);steam-=dt;if(steam<=0){steam=.12;fx.smoke(W(S,back-rnd(0,2),.3,rnd(-1.4,1.4)),new V3(0,rnd(.6,1.2),0),rnd(.25,.45),0xe8e8f0,1.4);}}
     const sx=clamp(r.position.x+1.5-X0,.001,X1-X0);if(st.rolling){smooth.scale.x=Math.max(smooth.scale.x,sx);drums.forEach(d=>d.position.y=RR+Math.sin(T*60)*.015);}
   };
   const W=(o,x,y,z)=>o.localToWorld(new V3(x,y,z));
   st.action=async function(){
     if(st.done){engineOn(48);st.reversing=true;st.beepT=0;
-      await Promise.all([step('On prépare un nouveau bout de route.','enrobe'),to(m.position,'x',START,2.6),to(r.position,'x',START-BEHIND,2.6),tw(1,k=>{fresh.scale.x=Math.max(.001,fresh.scale.x*(1-k));smooth.scale.x=Math.max(.001,smooth.scale.x*(1-k));})]);
+      await Promise.all([step('On prépare un nouveau bout de route.','enrobe'),to(m.position,'x',START,2.6),to(r.position,'x',START-BEHIND,2.6),tw(1.5,k=>bin.fill(k),easeSine),tw(1,k=>{fresh.scale.x=Math.max(.001,fresh.scale.x*(1-k));smooth.scale.x=Math.max(.001,smooth.scale.x*(1-k));})]);
       dashes.forEach(d=>d.visible=false);load.visible=true;st.reversing=false;st.done=false;}
     engineOn(45);
     load.scale.setScalar(.01);load.visible=true;
     await Promise.all([step('Un camion verse l’enrobé tout chaud dans la trémie.','tremie'),tw(1.4,k=>load.scale.setScalar(Math.max(.01,k)),easeBack),
       tw(1.4,k=>{if(Math.random()<.3)fx.smoke(wp(hop,.6),new V3(0,1,0),.4,0xe8e8f0,1.2);},lin)]);
     st.paving=true;st.rolling=true;
-    await Promise.all([to(m.position,'x',END,8,lin),to(r.position,'x',END-BEHIND+.4,8,lin),tw(8,k=>load.scale.setScalar(Math.max(.2,1-k*.8)),lin),
+    await Promise.all([to(m.position,'x',END,8,lin),to(r.position,'x',END-BEHIND+.4,8,lin),tw(8,k=>{load.scale.setScalar(1-k*.8);bin.fill(1-k);},lin),
       (async()=>{await step('Le finisseur avance, et étale l’enrobé derrière lui.','table');await step('Sa table chauffe et lisse le goudron.','table');await step('Le rouleau tandem suit, et écrase tout bien à plat.','tandem');})()]);
     st.paving=false;st.rolling=false;smooth.scale.x=clamp(r.position.x+1.5-X0,.001,X1-X0);
     await Promise.all([step('Il reste à peindre les lignes. Voilà la nouvelle route !','enrobe'),tw(1,k=>dashes.forEach((d,i)=>d.visible=d.position.x<X0+smooth.scale.x-.4&&k*dashes.length>i))]);
