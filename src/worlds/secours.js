@@ -246,7 +246,29 @@ function fpt(S) {
   [0.42, -0.42].forEach((z) => rbox(d, 7.2, 0.28, 0.16, 0.03, SM.black, -0.3, 0.82, z));
   fireCab(d, 1.1, L);
   rbox(d, 4.75, 2.1, 2.45, 0.12, SM.red, -1.33, 2.15, 0, 0.03); // x −3.7..1.05
-  const lockers = [];
+  // Shutter guides and side access to the hose couplings.
+  for(const side of [-1,1]) {
+    for(const x of [-2.85,-1.35,.15]) {
+      for(const dx of [-.68,.68]) box(d,.043,1.754,.089,SM.alu,x+dx,2.15,side*1.265);
+      if(side>0 && x===-1.35) continue;
+      for(let i=1;i<13;i++) box(d,1.288,.018,.021,SM.dark,x,1.3+i*.13,side*1.26);
+      box(d,.42,.065,.085,SM.chrome,x,1.39,side*1.28);
+    }
+    for(const z of [-.35,-.62]) {
+      cylX(d,.145,.191,SM.chrome,-1.4+side*1.71,3.36,z,14);
+      cylX(d,.124,.046,SM.black,-1.4+side*1.815,3.36,z,12);
+    }
+    for(const x of [-2.94,-.236]) {
+      box(d,.137,.129,.312,SM.dark,x,1.031,side*1.033);
+      cylZ(d,.118,.217,SM.alu,x,1.01,side*1.218,12);
+      cylZ(d,.084,.071,SM.red,x,1.01,side*1.347,12);
+    }
+  }
+  for(const x of [-1.74,-1.35,-.96]) {
+    cylZ(d,.141,.032,SM.alu,x,1.859,1.317,14);
+    cylZ(d,.084,.047,SM.black,x,1.859,1.328,12);
+    for(let i=0;i<4;i++) box(d,.043,.202,.041,SM.yel,x+.089-i*.064,2.306,1.302);
+  }
   [1, -1].forEach((s) => {
     [-2.85, -1.35, 0.15].forEach((x, i) => {
       if (s > 0 && i === 1) { // the locker that opens: equipment inside, the shutter rolls up
@@ -298,10 +320,20 @@ function fpt(S) {
     }
     for(let i=-6;i<=6;i++) cylZ(trim,.493,.045,SM.alu,0,0,i*.115,18);
   });
-  const shutter = grp(m, -1.35, 3.0, 1.36); rbox(shutter, 1.32, 1.7, 0.03, 0.04, SM.shut, 0, -0.85, 0, 0.01); box(shutter, 0.35, 0.04, 0.05, SM.chrome, 0, -1.64, 0.015);
+  // Each slat slides behind the top fascia instead of shrinking the door.
+  const shutter=grp(m,-1.35,3,1.392);
+  const slats=Array.from({length:17},(_,i)=>rbox(shutter,1.31,.097,.039,.014,SM.shut,0,-.05-.1*i,0,.007));
+  const handle=rbox(shutter,.416,.059,.073,.018,SM.chrome,0,-1.628,.049);
+  const openLocker=k=>{
+    slats.forEach((slat,i)=>{
+      slat.position.y=-.05-.1*i+k*1.6;
+      slat.visible=slat.position.y<.024;
+    });
+    handle.position.y=-1.628+k*1.6;
+  };
   const wheels = []; axles(m, [[2.4, 0.5, 0.36, 0.98, false], [-2.2, 0.5, 0.5, 0.92, true]], wheels);
   shadows(m);
-  return { g: m, wheels, L, reel, shutter };
+  return { g: m, wheels, L, reel, openLocker };
 }
 
 /** Panel van (Renault Master-like, high roof): ambulances. o: { body, band, band2, text, color, label } */
@@ -805,7 +837,7 @@ export default {
         S.updateMatrixWorld(true);
         const reelP = S.worldToLocal(F.reel.localToWorld(new V3(0, -0.3, 0.6)));
         [f1, f2].forEach((f, i) => { f.position.set(1.6 - i * 1.1, 0, 1.6); f.rotation.y = 0; pop(f, 0.4); });
-        await Promise.all([step('Les pompiers descendent, ouvrent les rideaux, et déroulent le tuyau.', 'rideaux'), to(F.shutter.scale, 'y', 0.06, 1.2),
+        await Promise.all([step('Les pompiers descendent, ouvrent les rideaux, et déroulent le tuyau.', 'rideaux'), tw(1.2,F.openLocker,easeSine),
           walkTo(f2, -2.9, 1.9, 2.0),
           (async () => { await walkTo(f1, -4.2, 1.5, 1.6); hose.visible = true; const p0 = f1.position.clone(), p1 = new V3(0.9, 0, 2.75);
             f1.rotation.y = Math.atan2(-(p1.z - p0.z), p1.x - p0.x);
@@ -818,7 +850,7 @@ export default {
         await Promise.all([step('Le feu est éteint ! Bravo les pompiers.', 'poubelle'), sleep(1.2)]);
         f1.userData.arms.forEach((a) => (a.rotation.z = 0));
         const p1 = f1.position.clone();
-        await Promise.all([step('On range le tuyau, et on ferme les rideaux.', 'tuyau'), tw(2.2, (k) => { const p = p1.clone().lerp(new V3(-4.2, 0, 1.5), k); f1.position.copy(p); f1.rotation.y = Math.PI; f1.userData.walk(k * 16); F.reel.rotation.z = 9 * (1 - k); setHose(reelP, new V3(p.x + 0.1, 0.75, p.z)); }, lin), to(F.shutter.scale, 'y', 1, 1.6)]);
+        await Promise.all([step('On range le tuyau, et on ferme les rideaux.', 'tuyau'), tw(2.2, (k) => { const p = p1.clone().lerp(new V3(-4.2, 0, 1.5), k); f1.position.copy(p); f1.rotation.y = Math.PI; f1.userData.walk(k * 16); F.reel.rotation.z = 9 * (1 - k); setHose(reelP, new V3(p.x + 0.1, 0.75, p.z)); }, lin), tw(1.6,k=>F.openLocker(1-k),easeSine)]);
         hose.visible = false; st.steam = false;
         await Promise.all([walkTo(f1, 1.6, 1.6, 1.6), walkTo(f2, 0.5, 1.6, 1.2)]);
         f1.visible = false; f2.visible = false; st.flash = false; chime(); st.done = true;

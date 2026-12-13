@@ -7,7 +7,7 @@ import { V3, rad, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
 import { engineOn, engineOff, thud, ding, chime, tone } from '../kit/audio.js';
 import { C, MT, UB, ICO, dummy, tmpCol, mat, std, add, box, grp, cylY, cylZ, cylX, rod, rail, sph, rbox, ext, extY, arc, anchor, beam, wp, shadows, instanced, toonMat, freeze } from '../kit/geo.js';
-import { tire, operator, beacon, truckCab, fender } from '../kit/parts.js';
+import { hydraulic, tire, operator, beacon, truckCab, fender } from '../kit/parts.js';
 import { createFx } from '../kit/fx.js';
 import { lamp } from '../kit/props.js';
 import { route, person as walker, miniCar, traffic } from '../kit/life.js';
@@ -672,9 +672,47 @@ export default {
           for (let i=0; i<5; i++) box(d, .072, 1.21, .07, MT.white, -1.52+.76*i, 1, s*1.06);
         }
       });
-      const rear = grp(m, -3.3, 1.15, 0); rbox(rear, 0.9, 2.0, 2.15, 0.2, GD, -0.35, 1.0, 0, 0.03); rbox(rear, 0.5, 0.6, 1.8, 0.1, MT.dark, -0.7, 0.45, 0, 0.02);
-      const blade = grp(rear, -0.35, 1.7, 0); rbox(blade, 0.12, 1.0, 1.7, 0.03, MT.steel, 0, -0.5, 0, 0.01);
-      const lifter = grp(m, -4.0, 0.95, 0); rbox(lifter, 0.15, 0.5, 1.2, 0.04, MT.dark, 0, 0.25, 0, 0.01);
+      const rear=grp(m,-3.3,1.15,0);
+      // Open hopper: leave room for the packer to sweep through the waste.
+      fittings(rear,d=>{
+        box(d,.87,.146,2.1,GD,-.39,1.93,0);
+        box(d,1.12,.15,2.04,MT.dark,-.49,.163,0);
+        box(d,.142,.352,1.96,MT.steel,-.986,.323,0).rotation.z=.39;
+        for(const side of [-1,1]) {
+          const z=side*1.019;
+          ext(d,[[-1.11,.22],[-.12,.03],[.09,1.97],[-.673,1.97],[-1.043,.896]],.084,.109,GD,0,0,z);
+          rail(d,[[-.92,.454,z],[-.99,.491,z+side*.136],[-.732,1.57,z+side*.136],[-.64,1.65,z]],.032,MT.yel);
+          box(d,.32,.54,.045,MT.stripes,-.365,.954,z+side*.061);
+          cylZ(d,.16,.172,MT.dark,-.51,1.599,z,14);
+          cylZ(d,.086,.206,MT.chrome,-.51,1.599,z,8);
+          box(d,.566,.091,.389,MT.steel,-.79,-.425,side*.959);
+          box(d,.081,.732,.095,MT.dark,-.65,-.097,z);
+        }
+      });
+      const blade=grp(rear,-.51,1.599,0);
+      fittings(blade,d=>{
+        rbox(d,.124,1.045,1.734,.046,MT.steel,0,-.496,0);
+        box(d,.278,.119,1.767,MT.yelD,.078,-1.02,0);
+        for(const z of [-.65,0,.65]) box(d,.085,.936,.076,MT.dark,-.08,-.493,z);
+      });
+      const lifter=grp(m,-4.21,.93,0);
+      fittings(lifter,d=>{
+        box(d,.084,.307,1.15,MT.dark,0,-.072,0);
+        for(let i=-4;i<=4;i++) box(d,.122,.137,.064,MT.yel,-.041,.117,i*.117);
+        for(const side of [-1,1]) {
+          rail(d,[[0,0,side*.571],[0,-.413,side*.571],[-.199,-.454,side*.571]],.062,MT.steel);
+          cylZ(d,.109,.183,MT.yel,0,0,side*.669,12);
+        }
+      });
+      for(const side of [-1,1]) {
+        st.links.push(hydraulic(m,anchor(rear,-.34,.4,side*.779),anchor(lifter,0,0,side*.692),{barrel:.447,rb:.066,mat:G}));
+      }
+      const liftBin=k=>{
+        lifter.position.y=.93+1.36*k;
+        lifter.position.x=-4.21-.294*Math.sin(k*Math.PI);
+        lifter.rotation.z=-2.055*clamp((k-.44)/.56,0,1);
+        lid.rotation.z=1.88*clamp((k-.55)/.45,0,1);
+      };
       [0.85, -0.85].forEach((z) => { rbox(m, 0.06, 0.2, 0.18, 0.03, MT.tail, -4.1, 1.4, z, 0.01); });
       beacon(st, m, -1.2, 3.1, 0.6); beacon(st, m, -1.2, 3.1, -0.6);
       st.wheels = []; [1, -1].forEach((s) => { st.wheels.push(tire(m, 0.55, 0.4, 2.3, 0.55, s * 0.9, MT.grey)); [-1.2, -2.3].forEach((x) => st.wheels.push(tire(m, 0.55, 0.3, x, 0.55, s * 0.95, MT.grey, s))); });
@@ -696,16 +734,17 @@ export default {
         await Promise.all([step("L'éboueur roule la poubelle jusqu'à l'arrière du camion.", 'eboueur'),
           tw(2, (k) => { bin.position.set(binHome.x + (-4.55 - binHome.x) * k, 0, binHome.z + (0.9 - binHome.z) * k); bin.rotation.y = k * 0.3; man.position.set(-1.8 - 1.2 * k, 0, 2.6 - 0.6 * k); man.userData.walk(k * 18); }, lin)]);
         bin.rotation.y = 0; lifter.attach(bin);
-        const b0 = bin.position.clone();
+
         await Promise.all([step('Le lève-conteneur la soulève, et la vide dans la benne.', 'leveur'),
-          tw(1.6, (k) => { bin.position.set(b0.x + 0.6 * k, b0.y + 1.8 * k, b0.z); bin.rotation.z = -k * 2.2; lid.rotation.z = k * 1.8; }, easeSine)]);
+          tw(1.6,liftBin,easeSine)]);
         for (let i = 0; i < 10; i++) throwClod(wp(bin, 0.4), wp(rear, 1.2), rnd(0.1, 0.18), pick([0x6a8a5a, 0x8a7a6a, 0xd8d8e0, 0x5a7aaa]));
         thud();
-        await Promise.all([step('Dedans, une grosse pelle tasse les déchets.', 'pelle'), tw(1.8, (k) => (blade.rotation.z = Math.sin(k * Math.PI) * 1.1), easeSine)]);
-        await tw(1.2, (k) => { bin.position.set(b0.x + 0.6 * (1 - k), b0.y + 1.8 * (1 - k), b0.z); bin.rotation.z = -(1 - k) * 2.2; lid.rotation.z = (1 - k) * 1.8; }, easeSine);
+        await Promise.all([step('Dedans, une grosse pelle tasse les déchets.', 'pelle'), tw(1.8, (k) => (blade.rotation.z = Math.sin(k * Math.PI) * .509), easeSine)]);
+        await tw(1.2,k=>liftBin(1-k),easeSine);
         S.attach(bin);
+        const pickup = bin.position.clone();
         await Promise.all([step("La poubelle est vide, on la remet à sa place. Au revoir !", 'eboueur'),
-          tw(1.6, (k) => { bin.position.lerpVectors(bin.position.clone(), binHome, k); man.position.set(-3 + 1.2 * k, 0, 2.0 + 0.6 * k); man.userData.walk(k * 14); }, lin)]);
+          tw(1.6, (k) => { bin.position.lerpVectors(pickup, binHome, k); man.position.set(-3 + 1.2 * k, 0, 2.0 + 0.6 * k); man.userData.walk(k * 14); }, lin)]);
         bin.position.copy(binHome); bin.rotation.set(0, 0, 0);
         await Promise.all([step('Le camion repart vers la poubelle suivante.', 'benne'), to(m.position, 'x', END, 2.6, easeIn)]);
         st.done = true;
@@ -728,6 +767,18 @@ export default {
         kit.reel(d,-2.653,2.852,.539,.312,.652,MT.red,MT.shoe);
         for (const s of [-1, 1]) for (const x of [-2.32, -1, .32])
           locker(d, x, 1.86, s*1.11, 1.19, 1.12, MT.steel);
+      });
+      fittings(m,d=>{
+        for(const side of [-1,1]) {
+          for(const x of [-2.32,-1,.32]) {
+            for(let i=0;i<8;i++) box(d,1.082,.021,.029,MT.dark,x,1.49+i*.109,side*1.165);
+            box(d,.317,.057,.089,MT.chrome,x,1.427,side*1.179);
+          }
+          rail(d,[[-3.13,2.56,side*1.023],[-3.13,2.772,side*1.023],[1.02,2.772,side*1.023],[1.02,2.56,side*1.023]],.032,MT.steel);
+          cylX(d,.094,2.63,MT.black,-.253,2.668,side*.806,12);
+          for(const x of [-1.52,.962]) cylX(d,.115,.118,MT.chrome,x,2.668,side*.806,12);
+          for(const x of [-1.2,-2.3]) fender(d,.598,.286,x,.55,side*1.034,R,1.93);
+        }
       });
       const legs = [[0.8, 1], [0.8, -1], [-2.7, 1], [-2.7, -1]].map(([x, s]) => { const g = grp(m, x, 1.0, s * 1.0); const a = grp(g); rbox(a, 0.22, 0.22, 0.8, 0.03, MT.dark, 0, 0, s * 0.4); const f = grp(a, 0, 0, s * 0.8); rbox(f, 0.16, 0.9, 0.16, 0.03, MT.dark, 0, -0.45, 0); rbox(f, 0.4, 0.06, 0.4, 0.02, MT.dark, 0, -0.95, 0); a.scale.z = 0.3; f.position.y = 0.4; return { a, f }; });
       // turntable, ladder in three parts, basket
