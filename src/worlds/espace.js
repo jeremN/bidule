@@ -1,3 +1,4 @@
+import { board } from '../kit/diorama.js';
 import * as kit from '../kit/machinery.js';
 // L'Espace — a floating spaceport island with a Moon corner and a Mars corner.
 import { extractor, fittings, grille, locker, markers } from '../kit/workshop.js';
@@ -175,11 +176,11 @@ export default {
   hint: 'Touche un engin pour le découvrir.', backLabel: 'Toute la base',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3c5 4 6 10 4 17h-8C10 13 11 7 16 3z"/><path d="M12 20l-4 5h5M20 20l4 5h-5M14 24l2 5 2-5"/><circle cx="16" cy="12" r="2"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 46, floating: true, forest: false, tufts: false, sky: 0x05060f, rimColor: 0x3d3a52,
+  radius: 68, floating: true, forest: false, tufts: false, sky: 0x090d24,
   lights: { hemi: [0xb8c8ff, 0x3a3050, 0.85], sun: [0xfff0d8, 1.15] },
-  overview: { w: 80, h: 56, focus: [0, 3, 0] },
+  overview: { w: 119, h: 79, focus: [0, 6, 0], az: YAW+.10, elevation: 29, pins: true },
   ground: {
-    base: ['#7d86b6', '#636c9e', '#4a5180'],
+    surface: lunarBoard, floorY: -13.66, base: ['#999abb', '#787ca3', '#51587d'],
     blobs: GB, paths: GP
   },
 
@@ -192,13 +193,14 @@ export default {
     const groundSmoke = (center, k = 1) => { for (let i = 0; i < 2 * k; i++) { const a = rnd(0, Math.PI * 2); fx.smoke(new V3(center.x + Math.cos(a), 0.6, center.z + Math.sin(a)), new V3(Math.cos(a) * rnd(3, 6), rnd(0.2, 1), Math.sin(a) * rnd(3, 6)), rnd(0.9, 1.5)); } };
     const countdown = async () => { for (const n of ['Trois...', 'Deux...', 'Un...']) { tone(880, 0, 0.18, 'square', 0.04); await step(n, null); } };
 
+    const flights = {};
     freeze(buildBase(grp(scene), onUpdate));
 
     /* ---- fusée ---- */
     (function () {
       const st = makeStation('fusee'), S = st.g;
       rbox(S, 7, 0.6, 7, 0.1, SM.concrete, 0, 0.3, 0); box(S, 2.4, 0.04, 5, 0x2a2a33, 0, 0.62, 0);
-      const R = buildRocket(S); R.g.position.y = 1.5; st.m = R.g;
+      const R = buildRocket(S); R.g.position.y = 1.5; st.m = R.g; flights.rocket = R.upper;
       [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([a, b]) => rbox(S, 0.4, 1.0, 0.4, 0.05, SM.grey, a * 1.0, 1.0, b * 1.0));
       const tw0 = grp(S, -3.2, 0.6, 0); const H = 15;
       [[0.5, 0.5], [0.5, -0.5], [-0.5, 0.5], [-0.5, -0.5]].forEach(([x, z]) => rod(tw0, new V3(x, 0, z), new V3(x, H, z), 0.07, SM.red, 6));
@@ -251,7 +253,7 @@ export default {
       const tank = grp(stack); cylY(tank, 1.05, 9.5, SM.tank, 0, 5.2, 0, 28); add(tank, nose(1.05, 2.0, 28), SM.tank, 0, 9.95, 0);
       const srbs = [1, -1].map((sd) => { const b = grp(stack, 0.3, 0, sd * 1.55); cylY(b, 0.45, 9, SM.white, 0, 4.9, 0, 20); add(b, nose(0.45, 1.1, 20), SM.white, 0, 9.4, 0); add(b, bell(0.4, 0.7), SM.grey, 0, 0.4, 0); [2, 7].forEach((y) => cylY(b, 0.46, 0.2, SM.black, 0, y, 0, 20)); return b; });
       // orbiter, built along +x (nose) with belly at y=0, then stood up against the tank
-      const orb = grp(stack, -1.75, 1.2, 0); orb.rotation.z = Math.PI / 2;
+      const orb = grp(stack, -1.75, 1.2, 0); flights.shuttle = orb; orb.rotation.z = Math.PI / 2;
       const ob = grp(orb, 0, -0.65, 0);
       ext(ob, [[0, 0.15], [5.6, 0.12], [6.4, 0.35], [6.9, 0.7], [6.6, 1.1], [5.8, 1.3], [0.4, 1.3], [0, 1.1]], [0.05, 0.1, 0.3, 0.3, 0.2, 0.1, 0.05, 0.05], 1.4, SM.white, 0, 0, 0, 0.04);
       fittings(ob, d => {
@@ -817,17 +819,198 @@ export default {
       };
     })();
 
+    missionControl(scene, onUpdate, flights);
     buildLife(scene, onUpdate);
   }
 };
 
 /* ================= the base around the machines ================= */
 function atQ(p, h, d, yaw = YAW) { const [x, z] = Q(h, d); const g = grp(p, x, 0, z); g.rotation.y = yaw; return g; }
+const CONTROL_Y = -9.6, FRONT = 34;
+function lunarBoard(scene, radius) {
+  return board(scene, radius, 50, 44, 9, 0, (base, layer) => {
+    layer(-.02,1.08,0,0x8990ae,10);
+    layer(-1.1,8.5,0,0x383d61,10);
+    layer(CONTROL_Y,1.15,0,0x525b82);
+    layer(-10.75,.52,.32,0xff8829);
+    layer(-11.27,1.95,.32,0x212946);
+    layer(-13.22,.42,-.22,0x12182c);
+    const room=grp(base,0,CONTROL_Y,FRONT);
+    for (const side of [-1,1]) {
+      const wall=grp(room,side*33,0,4.4);
+      rbox(wall,15,8.5,9.3,.55,0x565e85,0,4.25,0);
+      for (const x of [-5,5]) {
+        box(wall,3.8,6.6,.24,0x242944,x,4,4.68);
+        for (let i=0;i<8;i++) box(wall,3.2,.26,.38,0x9ca5c3,x,1.5+i*.72,4.8);
+      }
+      cylZ(wall,3.1,.38,SM.off,0,4.16,4.71,8);
+      cylZ(wall,2.52,.46,SM.black,0,4.16,4.76,8);
+      cylZ(wall,2.15,.54,SM.panel,0,4.16,4.78,8);
+      box(wall,.18,4.24,.1,SM.silver,0,4.16,5.08);
+      box(wall,4.4,.4,.14,SM.chute,0,4.16,5.13);
+      for (const x of [9,24]) {
+        box(room,.62,8.5,.65,SM.grey,side*x,4.25,.4);
+        box(room,12,.32,.54,MT.lamp,side*16,8,.35);
+      }
+    }
+    for (const x of [-20,-12,12,20]) {
+      rbox(room,6,2.24,2.5,.22,SM.off,x,1.12,5);
+      box(room,6.22,.28,2.82,SM.black,x,2.26,5);
+      box(room,5.5,.44,.12,SM.panel,x,1.65,6.27);
+      for (let j=0;j<4;j++) box(room,.54,.24,.14,j%2 ? MT.lamp : SM.chute,x-1.6+j,1.65,6.34);
+      const crew=astronaut(room,x,0,7.46,2.28);
+      crew.rotation.y=Math.PI/2+.24*Math.sign(x);
+      crew.userData.arms.forEach(a=>a.rotation.z=1.25);
+    }
+    for (const x of [-7,7]) {
+      box(room,1.78,1.85,8.2,0x242944,x,.94,4.26);
+      for (let i=0;i<5;i++) box(room,1.36,.1,.76,0x69deff,x,1.91,1+i*1.52);
+    }
+    for (let x=-23;x<=23;x+=2) box(room,1.26,.04,.32,0xffb032,x,.03,9.25);
+  },10);
+}
+
+function missionControl(scene, onUpdate, flights) {
+  const room=atQ(scene,0,FRONT);
+  room.position.y=CONTROL_Y;
+  const glow=color=>new THREE.MeshBasicMaterial({color});
+  const aqua=glow(0x4fe9fa), gold=glow(0xffaf39);
+  const screens=grp(room);
+  for (const x of [-16,0,16]) {
+    rbox(screens,x ? 12 : 16,6.9,.45,.32,SM.grey,x,4.27,.45);
+    box(screens,x ? 11.46 : 15.46,6.32,.16,0x0d2046,x,4.27,.72);
+  }
+  for (let i=-3;i<=3;i++) box(screens,.06,6,.06,0x25527a,i*2,4.27,.84);
+  for (let i=-2;i<=2;i++) box(screens,15,.06,.06,0x25527a,0,4.27+i,.84);
+  for (const r of [1.22,2.65]) add(screens,new THREE.TorusGeometry(r,.055,4,40),aqua,0,4.27,.91);
+  for (const x of [-5,5]) {
+    for (let j=0;j<4;j++) box(screens,1.4+j*.48,.32,.08,j===3 ? gold : aqua,x,2.74+j,.91);
+  }
+  const sweep=grp(room,0,4.27,1);
+  box(sweep,2.65,.14,.12,gold,1.325,0,0);
+  sph(sweep,.27,gold,2.55,0,0);
+  const markers=[flights.rocket,flights.shuttle].map((vehicle,i)=>{
+    const x=i ? 16 : -16;
+    for (let j=-4;j<=4;j++) {
+      box(screens,.1,.7,.08,aqua,x+j,1.86,.92);
+      box(screens,.1,.7,.08,aqua,x+j,6.7,.92);
+    }
+    for (const side of [-1,1]) box(screens,.28,4.15,.12,aqua,x+side*3.4,4.28,.92);
+    const icon=grp(room,x,2.65,1);
+    cylY(icon,.45,1.55,SM.white,0,0,0,10);
+    add(icon,new THREE.ConeGeometry(.46,.83,10),gold,0,1.15,0);
+    for (const s of [-1,1]) box(icon,.52,.84,.16,gold,s*.53,-.42,0);
+    const bar=box(room,2.54,.22,.12,gold,x,2,1.2);
+    return {vehicle,icon,bar,initialY:vehicle.getWorldPosition(new V3()).y};
+  });
+  freeze(screens);
+  const position=new V3();
+  onUpdate(dt=>{
+    sweep.rotation.z-=dt*1.65;
+    for (const {vehicle,icon,bar,initialY} of markers) {
+      const altitude=clamp((vehicle.getWorldPosition(position).y-initialY)/22,0,1);
+      icon.position.y=2.65+altitude*2.35;
+      bar.scale.x=2.54+altitude*3.6;
+    }
+  });
+}
+
+function crater(scene,h,d,r) {
+  const rim=atQ(scene,h,d);
+  // A low outer slope, broken crest and steep inner wall meet a dark basin.
+  const profile=[[1.35,.01],[.96,.28],[.82,.26],[.62,.02]];
+  const geometry=new THREE.LatheGeometry(profile.map(([x,y])=>new THREE.Vector2(x*r,y*r)),24);
+  const pos=geometry.attributes.position;
+  for (let i=0;i<pos.count;i++) {
+    const a=2*Math.PI*Math.floor(i/profile.length)/24;
+    const k=1+.09*Math.sin(5*a+h)+.05*Math.cos(8*a+d);
+    pos.setXYZ(i,pos.getX(i)*k,pos.getY(i)*(1+.23*Math.cos(7*a+d)),pos.getZ(i)*k);
+  }
+  geometry.computeVertexNormals();
+  add(rim,geometry,0x81839d);
+  cylY(rim,.75*r,.05,0x494c70,0,.026,0,24);
+  for (let i=0;i<6;i++) {
+    const a=h+i*2.4, s=r*(.05+.03*(i%3));
+    add(rim,ICO,0x9393af,Math.cos(a)*r*1.28,s*.28,Math.sin(a)*r*1.28).scale.set(s,s,s*1.25);
+  }
+}
+
+function lunarRidges(scene) {
+  const peaks=atQ(scene,0,0);
+  for (const [h,d,n] of [[-36,-36,8],[-18,-40,4],[12,-39,7],[37,-36,6],[-44,9,3],[43,-17,3]]) {
+    for (let i=0;i<n;i++) {
+      const x=h+(i-(n-1)/2)*2.65;
+      const height=2.2+3.4*Math.cos(i*1.8+h)**2;
+      const rock=add(peaks,ICO,i%2 ? 0x666d95 : 0x888bad,x,0,d+Math.sin(i*7));
+      rock.scale.set(3.2,height,3.8);
+      rock.rotation.y=i*1.3;
+      add(peaks,ICO,0x525b82,x-.9,.24,d+3.2).scale.set(1.7,height*.29,1.3);
+    }
+  }
+  shadows(peaks);
+}
+
+function moonHabitat(scene) {
+  const base=atQ(scene,37,8);
+  for (const x of [-3.6,3.6]) {
+    cylY(base,3.2,1.65,SM.white,x,.83,0,20);
+    cylY(base,3.23,.42,SM.chute,x,.65,0,20);
+    add(base,new THREE.SphereGeometry(3.2,20,10,0,2*Math.PI,0,Math.PI/2),0x6ab7ee,x,1.62,0);
+    for (let j=0;j<5;j++) {
+      const rib=add(base,new THREE.TorusGeometry(3.23,.09,5,20,Math.PI),SM.off,x,1.62,0);
+      rib.rotation.y=j*Math.PI/5;
+    }
+    rbox(base,2.15,2.22,1.8,.46,SM.off,x,1.11,3);
+    cylZ(base,.79,.24,SM.panel,x,1.12,3.9,10);
+  }
+  cylX(base,1.26,5,SM.grey,0,1.36,0);
+  for (let j=0;j<3;j++) {
+    const x=-6+6*j;
+    cylY(base,.18,1.68,SM.silver,x,.84,-8,8);
+    const panel=grp(base,x,1.78,-8);
+    panel.rotation.x=.45;
+    box(panel,5.72,.24,4.64,SM.silver,0,0,0);
+    for (let i=0;i<4;i++) for (let k=0;k<3;k++) {
+      box(panel,1.26,.08,1.36,SM.panel,(i-1.5)*1.38,.14,(k-1)*1.5);
+    }
+  }
+  shadows(base);
+}
+
+function earth(scene,onUpdate) {
+  const globe=atQ(scene,15,-37);
+  globe.position.y=21;
+  globe.userData.dynamic=true;
+  const map=document.createElement('canvas');
+  map.width=768; map.height=384;
+  const pen=map.getContext('2d');
+  pen.fillStyle='#267bdb'; pen.fillRect(0,0,768,384);
+  // Stylised continents in longitude and latitude.
+  for (const points of [
+    [[-167,66],[-107,74],[-55,58],[-82,27],[-82,9],[-118,28],[-130,55]],
+    [[-82,10],[-58,12],[-35,-7],[-52,-32],[-70,-55],[-75,-8]],
+    [[-18,15],[-7,36],[14,37],[33,28],[52,10],[34,-24],[19,-36],[8,-6],[-10,1]],
+    [[-9,38],[1,54],[28,70],[68,65],[116,73],[168,60],[123,27],[106,6],[89,27],[76,9],[56,28],[37,32],[17,46]],
+    [[112,-24],[135,-11],[154,-26],[147,-39],[115,-34]]
+  ]) {
+    pen.beginPath();
+    for (const [lon,lat] of points) pen.lineTo((lon+180)*768/360,(90-lat)*384/180);
+    pen.closePath(); pen.fillStyle='#7ecc58'; pen.fill();
+  }
+  pen.fillStyle='#eefbff'; pen.fillRect(0,0,768,19); pen.fillRect(0,351,768,33);
+  for (let i=0;i<34;i++) {
+    pen.beginPath(); pen.ellipse(i*97%768,52+i*71%280,14+i%17,4+i%4,-.14,0,2*Math.PI); pen.fill();
+  }
+  add(globe,new THREE.SphereGeometry(8,48,28),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(map)}));
+  globe.rotation.z=.27;
+  globe.rotation.y=1.52;
+  onUpdate(dt=>{ globe.rotation.y+=dt*.055; });
+}
+
 function buildBase(scene, onUpdate) {
-  // the Earth, big in the sky behind the base
-  { const [x, z] = Q(0, -78); const e = sph(scene, 9, std(0x3a7bd8, 0.6, 0), x, 30, z); const land = sph(scene, 9.1, std(0x5aa85a, 0.8, 0), x, 30, z); land.scale.set(9.1, 6.2, 7.4);
-    const cl = sph(scene, 9.3, std(0xffffff, 0.9, 0, { transparent: true, opacity: 0.55 }), x, 30, z); cl.scale.set(9.3, 3.2, 9.3);
-    land.userData.dynamic = cl.userData.dynamic = true; onUpdate((dt) => { land.rotation.y += dt * 0.04; cl.rotation.y += dt * 0.06; }); }
+  earth(scene,onUpdate);
+  moonHabitat(scene);
+  lunarRidges(scene);
   // mission control: glass front, dish on the roof
   { const g = atQ(scene, 10.5, -1); rbox(g, 7, 3.6, 5, 0.12, SM.off, 0, 1.8, 0, 0.02); box(g, 6, 1.8, 0.06, MT.glassD, 0, 2.2, 2.52); rbox(g, 7.4, 0.3, 5.4, 0.05, SM.panel, 0, 3.75, 0, 0.02);
     rbox(g, 2, 0.12, 1.2, 0.03, SM.white, 0, 3.9, 2.4, 0.01); const hd = grp(g, -2.2, 4.6, -1); const d = add(hd, new THREE.SphereGeometry(1.1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 3), SM.white); d.material = SM.white.clone(); d.material.side = THREE.DoubleSide; d.rotation.x = -0.8; cylY(g, 0.12, 0.8, SM.grey, -2.2, 4.2, -1, 8);
@@ -838,9 +1021,10 @@ function buildBase(scene, onUpdate) {
   // lamps along the roads
   [[4, -6, 0], [17, -4, Math.PI], [4, 4, 0], [-2.6, -16, 0], [-2.6, -8, 0], [-8, -9, Math.PI / 2], [-20, -9, Math.PI / 2]].forEach(([h, d, r]) => { const [x, z] = Q(h, d); lamp(scene, x, z, YAW + r); });
   // the Moon area: craters and grey rocks
-  [[20, 18, 2.0], [26, 22, 1.4], [15, 13, 1.1], [24, 12, 0.9], [14, 23, 1.2]].forEach(([h, d, r]) => {
-    const [x, z] = Q(h, d); const ring = add(scene, new THREE.TorusGeometry(r, r * 0.22, 6, 20), SM.moonRock, x, 0.05, z); ring.rotation.x = Math.PI / 2; ring.scale.z = 0.5;
-    const hole = add(scene, new THREE.CircleGeometry(r * 0.85, 18), 0xb8bac6, x, 0.03, z); hole.rotation.x = -Math.PI / 2; });
+  for (const [h,d,r] of [[39,23,4.2],[32,28,2.1],[34,18,1.6],[12,28,2.5],[-39,26,3.1],
+    [-41,-24,3.4],[-26,-2,3.2],[-18,1,1.4],[3,-31,2.7],[26,22,1.4],[15,13,1.1],[24,12,.9],[14,23,1.2]]) {
+    crater(scene,h,d,r);
+  }
   instanced(scene, ICO, 60, (i, d) => { const a = rnd(0, 6.28), r = rnd(4, 11); const [x, z] = Q(20 + Math.cos(a) * r, 18 + Math.sin(a) * r); d.position.set(x, 0.1, z); d.scale.setScalar(rnd(0.2, 0.6)); d.rotation.set(rnd(0, 3), rnd(0, 3), 0); return pick([0xa8aab6, 0x8e909c, 0xc2c4d0]); });
   // the Mars area: red rocks, little hills, a dome for the explorers
   instanced(scene, ICO, 90, (i, d) => { const a = rnd(0, 6.28), r = rnd(5, 12); const [x, z] = Q(-22 + Math.cos(a) * r, 18 + Math.sin(a) * r); d.position.set(x, 0.1, z); d.scale.set(rnd(0.2, 0.7), rnd(0.15, 0.5), rnd(0.2, 0.7)); d.rotation.set(rnd(0, 3), rnd(0, 3), 0); return pick([0x9a4a2a, 0xb85a32, 0x7a3a22]); });

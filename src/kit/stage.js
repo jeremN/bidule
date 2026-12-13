@@ -184,9 +184,11 @@ export function createStage(world, root, opts = {}) {
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   if (world.floating) {
     // a floating island: rocky underside, stars all around
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(RAD, RAD * 0.55, 6, 72, 3, true), toonMat({ color: world.rimColor || 0x4a4560 }));
-    rim.position.y = -3.02; scene.add(rim);
-    const bottom = new THREE.Mesh(new THREE.ConeGeometry(RAD * 0.55, 9, 40), mat(world.rimColor || 0x4a4560)); bottom.rotation.x = Math.PI; bottom.position.y = -10.5; scene.add(bottom);
+    if (!G.surface) {
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(RAD, RAD * 0.55, 6, 72, 3, true), toonMat({ color: world.rimColor || 0x4a4560 }));
+      rim.position.y = -3.02; scene.add(rim);
+      const bottom = new THREE.Mesh(new THREE.ConeGeometry(RAD * 0.55, 9, 40), mat(world.rimColor || 0x4a4560)); bottom.rotation.x = Math.PI; bottom.position.y = -10.5; scene.add(bottom);
+    }
     const sp = new Float32Array(2400 * 3);
     for (let i = 0; i < 2400; i++) {
       const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2, r = rnd(150, 260), q = Math.sqrt(1 - u * u);
