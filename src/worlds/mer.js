@@ -1,3 +1,4 @@
+import { board, outline } from '../kit/diorama.js';
 import * as kit from '../kit/machinery.js';
 // Sous la mer — a cut-away ocean: ships float on a see-through surface high above, and below it
 // the sea floor lives (sand, rocks, coral, a wreck, fish, a turtle, a whale). Each machine shows how it
@@ -18,7 +19,7 @@ const S2 = Math.SQRT1_2, YAW = Math.PI / 4, PI = Math.PI;
 const Q = (h, d) => [(h + d) * S2, (d - h) * S2];
 const CF = (h, d, yaw = YAW) => { const [x, z] = Q(h, d); return { x, z, yaw }; };
 const SURF = 12; // height of the sea surface
-const RAD = 50;
+const RAD = 80;
 
 /* ================= materials ================= */
 const SM = {
@@ -223,7 +224,8 @@ function school(parent, n, cols, o) {
     F.forEach((f, i) => {
       const a = T * o.w * dir + f.da, r = o.r + f.dr + Math.sin(T * 0.7 + f.ph) * 0.3;
       D.position.set(o.x + Math.cos(a) * r, o.y + f.dy + Math.sin(T * 1.1 + f.ph) * 0.25, o.z + Math.sin(a) * r);
-      D.rotation.set(0, Math.atan2(-Math.cos(a) * dir, -Math.sin(a) * dir) + Math.sin(T * 9 + f.ph) * 0.12, 0);
+      const heading = Math.sign(o.w) * dir;
+      D.rotation.set(0, Math.atan2(-Math.cos(a) * heading, -Math.sin(a) * heading) + Math.sin(T * 9 + f.ph) * 0.12, 0);
       D.scale.setScalar(f.s); D.updateMatrix(); im.setMatrixAt(i, D.matrix);
     });
     im.instanceMatrix.needsUpdate = true;
@@ -293,7 +295,7 @@ const blob = (h, d, r, col) => { const [x, z] = Q(h, d); GB.push([x, z, r, col])
 [[-6, -6, 30, 14, -0.6], [16, 6, 22, 10, -0.9], [-30, 28, 20, 10, -0.5], [10, -34, 24, 9, -0.75]].forEach(([h, d, l, w, r]) => rect(h, d, l, w, 'rgba(0,0,0,0)', 1, 'rgba(150,120,80,.18)', r));
 [[-20, 30, 10], [-40, 4, 9], [36, -24, 9], [20, 26, 12], [2, 34, 8], [-8, -36, 9]].forEach(([h, d, r]) => blob(h, d, r, 'rgba(60,140,100,.55)'));
 [[-34, -26, 10], [14, -36, 9], [40, 18, 8], [-44, 14, 7], [-8, -34, 6]].forEach(([h, d, r]) => blob(h, d, r, 'rgba(70,80,120,.6)'));
-blob(22, 22, 13, 'rgba(255,190,150,.35)'); blob(-36, -2, 8, 'rgba(110,80,60,.35)');
+blob(22, 22, 13, 'rgba(255,190,150,.35)'); blob(-17, 34, 8, 'rgba(110,80,60,.35)');
 const ZONES = Object.values(CFG).map(({ x, z }) => [x, z, 6]);
 
 export default {
@@ -303,16 +305,16 @@ export default {
   hint: 'Touche un engin pour le découvrir.', backLabel: 'Toute la mer',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9q3-3 6.5 0t6.5 0 6.5 0 6.5 0"/><path d="M8 22q0-6 8-6h4q6 0 6 6-1 5-6 5h-4q-8 0-8-5z"/><path d="M14 16v-4h4M8 22l-4-3v6z"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: RAD, sky: 0x0c2c58, outerColor: 0x123a66, zones: ZONES,
+  radius: RAD, sky: 0x446e99, outerColor: 0x446e99, zones: ZONES,
   lights: { hemi: [0xa8dcff, 0x2a3a78, 0.95], sun: [0xfff2d8, 1.1] },
-  forest: { dark: [0x2a3a5e, 0x334670, 0x243252, 0x3d4a74, 0x1f2d4a], bush: [0xff6a8a, 0xf28a3a, 0xb05ae0, 0x3ad0c0, 0xf2d24a] },
-  tuftColors: [0x3f9a5a, 0x2f8a4a, 0x5ab06a, 0x4a9a3a, 0x6abf7a],
-  overview: { w: 92, h: 66, focus: [0, 6, 0] },
-  ground: { base: ['#e2c890', '#c4a978', '#5f7aa8'], rects: GR, blobs: GB, paths: GP },
+  forest: false, tufts: false,
+  overview: { w: 138, h: 85, focus: [0, 8, 0], az: YAW+.10, elevation: 27, pins: true },
+  ground: { surface: oceanBoard, floorY: -7.23, base: ['#e7c995', '#b69b80', '#507daf'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
     const { scene, makeStation, part, step, onUpdate } = ctx;
     const fx = createFx(scene, 240); onUpdate((dt) => fx.update(dt));
+    lighthouse(scene, onUpdate);
     freeze(buildSeabed(grp(scene)));
     const ups = []; onUpdate((dt) => ups.forEach((f) => f(dt)));
     const foam = (p, n = 1, s = 0.4) => { for (let i = 0; i < n; i++) fx.smoke(new V3(p.x + rnd(-0.4, 0.4), SURF + 0.05, p.z + rnd(-0.4, 0.4)), new V3(rnd(-0.4, 0.4), 0.15, rnd(-0.4, 0.4)), s, 0xffffff, 1.1); };
@@ -1023,7 +1025,118 @@ function coral(g, kind, col, s = 1) {
 }
 function starfish(p, x, z, col, s = 0.35) { const pts = []; for (let i = 0; i < 10; i++) { const a = (i / 10) * PI * 2, r = i % 2 ? 0.38 : 1; pts.push([Math.cos(a) * r * s, Math.sin(a) * r * s]); } const m = ext(p, pts, 0.03, 0.08, mat(col), x, 0.05, z, 0.02); m.rotation.set(-PI / 2, 0, rnd(0, 6)); }
 function urchin(p, x, z) { const g = grp(p, x, 0.15, z); sph(g, 0.18, mat(0x4a2a6a), 0, 0, 0); for (let i = 0; i < 12; i++) { const v = new V3(rnd(-1, 1), rnd(-0.1, 1), rnd(-1, 1)).normalize(); rod(g, v.clone().multiplyScalar(0.1), v.clone().multiplyScalar(0.42), 0.012, mat(0x5a3a7a), 3); } }
+const WIDTH = 58, DEPTH = 52, CORNER = 12;
+function oceanBoard(scene, radius) {
+  return board(scene, radius, WIDTH, DEPTH, CORNER, 0, (base, layer) => {
+    layer(-.02, 1.64, 0, 0xe9bb75);
+    layer(-1.66, 2.45, 0, 0xbb7848);
+    layer(-4.11, .52, .35, 0x44e0d1);
+    layer(-4.63, 2.14, .35, 0x175094);
+    layer(-6.77, .44, -.3, 0x102e5c);
+    for (let i=-18; i<=18; i++) {
+      const pebble = add(base, ICO, i%3 ? 0xf6c77e : 0x885239, i*2.44,-2.81+.42*Math.sin(i*4),DEPTH);
+      pebble.scale.set(.74+.31*Math.cos(i),.4,.15);
+    }
+  });
+}
+
+function waterSlice(scene, surfaceMaterial) {
+  const shape=outline(WIDTH,DEPTH,CORNER);
+  const water=at(scene,0,0);
+  water.userData.dynamic=true; // keep the texture coordinates and the side gradient
+  const top=new THREE.ShapeGeometry(shape);
+  const { position, uv }=top.attributes;
+  for (let i=0;i<position.count;i++) {
+    uv.setXY(i,position.getX(i)/(2*WIDTH),position.getY(i)/(2*DEPTH));
+  }
+  top.rotateX(-PI/2);
+  add(water,top,surfaceMaterial,0,SURF,0);
+
+  // The cut faces stay clear enough to see the fish from a low camera.
+  const path=shape.getPoints(), vertices=[], colors=[], indices=[];
+  const bottom=new THREE.Color(0x07549a), crest=new THREE.Color(0x35efd8);
+  path.forEach(({x,y},i) => {
+    vertices.push(x,0,-y,x,SURF,-y);
+    colors.push(bottom.r,bottom.g,bottom.b,crest.r,crest.g,crest.b);
+    const j=2*i;
+    if (i) indices.push(j-2,j-1,j,j,j-1,j+1);
+  });
+  const sides=new THREE.BufferGeometry();
+  sides.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  sides.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  sides.setIndex(indices);
+  const glass=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide});
+  add(water,sides,glass);
+  const rim=new THREE.BufferGeometry().setFromPoints(path.map(p=>new V3(p.x,SURF,-p.y)));
+  water.add(new THREE.Line(rim,new THREE.LineBasicMaterial({color:0xabfff9})));
+}
+
+function lighthouse(scene, onUpdate) {
+  const island=at(scene,-46,-37);
+  const stone=grp(island);
+  add(stone,new THREE.CylinderGeometry(5.2,8,14,10),0x526581,0,7,0);
+  for (let i=0;i<12;i++) {
+    const a=2*PI*i/12;
+    const b=add(stone,ICO,i%2 ? 0x71899a : 0x526581,5.4*Math.cos(a),11.7,5.4*Math.sin(a));
+    b.scale.set(2.4,1.5+Math.cos(i*4)*.84,2.1);
+  }
+  cylY(stone,5.3,.65,0x76ad51,0,14.22,0,14);
+  const tower=grp(stone,0,14.54,0);
+  for (let i=0;i<5;i++) {
+    add(tower,new THREE.CylinderGeometry(2.6-(i+1)*.2,2.6-i*.2,2.15,20),i%2 ? SM.red : SM.white,0,(i+.5)*2.15,0);
+    if (i>0) cylZ(tower,.35,.32,SM.navy,0,(i+.5)*2.15,2.48-i*.2,12);
+  }
+  rbox(tower,1.3,1.95,.32,.15,SM.navy,0,1,2.48);
+  cylY(tower,2.65,.46,SM.navy,0,10.94,0,24);
+  cylY(tower,1.5,2.1,MT.lamp,0,12.2,0,16);
+  add(tower,new THREE.ConeGeometry(2.12,1.45,16),SM.red,0,14,0);
+  for (let i=0;i<16;i++) {
+    const post=grp(tower);
+    post.rotation.y=PI*i/8;
+    cylY(post,.06,1,SM.white,0,11.63,2.43,6);
+    box(post,.99,.1,.1,SM.white,0,12.13,2.4);
+    if (i%2===0) cylY(post,.1,2.12,SM.navy,0,12.2,1.48,6);
+  }
+  for (let i=0;i<3;i++) {
+    const foam=add(stone,new THREE.TorusGeometry(7.5+i*.62,.115,5,32,PI*(.9-i*.18)),0xc4faff,0,SURF+.025,0);
+    foam.rotation.set(PI/2,0,i*.47);
+  }
+  shadows(stone);
+  freeze(stone);
+  const light=grp(island,0,26.75,0);
+  cylZ(light,.66,.28,SM.yel,0,0,1.58,16);
+  cylZ(light,.52,.32,new THREE.MeshBasicMaterial({color:0xfff9ad}),0,0,1.61,16);
+  onUpdate(dt=>{ light.rotation.y+=dt*1.1; });
+}
+
+function outerReef(scene) {
+  for (const [h,d] of [[-46,36],[-32,42],[-6,39],[12,42],[30,40],[45,22],[49,-18],[34,-38]]) {
+    const patch=at(scene,h,d);
+    for (let i=-2;i<=2;i++) {
+      const b=add(patch,ICO,i%2 ? 0x537598 : 0x467988,i*1.93,.36,Math.sin(h+i)*1.3);
+      b.scale.set(2.3,1.35+.44*Math.cos(i+h),1.85);
+    }
+    patch.rotation.y=.32*Math.sin(h);
+    patch.scale.setScalar(.91+.14*Math.cos(h));
+    coral(grp(patch,-2,1,0),'branch',0xff5463,2.3);
+    coral(grp(patch,1,1,-1),'fan',h%3 ? 0xffae24 : 0xc859dc,1.72);
+    coral(grp(patch,2.8,.92,1),h%4 ? 'tube' : 'brain',0xff904d,1.56);
+    coral(grp(patch,-.5,.9,1.9),'table',0x2fe6ad,1.65);
+    starfish(patch,3,3.8,0xff653b,.88);
+  }
+  const arch=at(scene,42,39);
+  for (let i=0;i<=10;i++) {
+    const a=PI*i/10;
+    const b=add(arch,ICO,i%2 ? 0x47648a : 0x65819a,6*Math.cos(a),7*Math.sin(a),0);
+    b.scale.set(2.18,2.14,2.5);
+    b.rotation.z=a;
+  }
+  coral(grp(arch,1,8,0),'branch',0xff6a86,1.6);
+  coral(grp(arch,-3,7.2,0),'tube',0xffb52b,1.8);
+}
+
 function buildSeabed(scene) {
+  outerReef(scene);
   const SEA = SM;
   // the reef in front-right, where the diver goes
   const reef = [[16, 19, 'branch', 0xff6a8a, 1.1], [18, 22, 'brain', 0xf2d24a, 1.2], [19, 18, 'fan', 0xb05ae0, 1.2], [21, 21, 'tube', 0xf28a3a, 1], [23, 24, 'table', 0x3ad0c0, 1.1],
@@ -1038,46 +1151,66 @@ function buildSeabed(scene) {
   // shells
   for (let i = 0; i < 24; i++) { const a = rnd(0, 6.28), r = rnd(6, 42), s = add(scene, new THREE.SphereGeometry(1, 8, 5, 0, PI * 2, 0, PI / 2), mat(pick([0xf6e6d0, 0xf2c4b0, 0xfff2e0])), Math.cos(a) * r, 0, Math.sin(a) * r); s.scale.set(0.2, 0.1, 0.16); s.rotation.y = rnd(0, 3); }
   // the old wreck, lying on its side, with a treasure chest
-  { const g = at(scene, -36, -2, YAW + 0.4, -0.7); g.rotation.z = 0.28;
+  { const g = at(scene, -17, 34, YAW + .24, -.36); g.rotation.z = .18;
+    g.scale.setScalar(1.58);
+    for (const x of [-2.7,-1.6,-.5]) {
+      cylZ(g,.3,.2,SEA.gold,x,1.77,1.65,14);
+      cylZ(g,.21,.23,SEA.navy,x,1.77,1.65,14);
+    }
+    cylY(g,.12,3.8,SEA.woodD,.6,4.14,0,8).rotation.z=.22;
+    cylX(g,.09,3.9,SEA.woodD,.36,5.4,0,8);
+    ext(g,[[-1.42,5.34],[1.87,5.34],[1.49,3.81],[.63,4.3],[.08,3.66],[-1.2,4.19]],.02,.08,0xffdc97,0,0,.24);
     shipHull(g, { L: 11, B: 3.4, D: 2.4, wl: 0.3, sheer: 0.9, top: SEA.wood, bottom: SEA.woodD, boot: SEA.woodD, deck: std(0x8a6a48, 0.9, 0), inner: SEA.woodD, closed: true });
     for (let x = -4.5; x < 4.5; x += 0.45) [1, -1].forEach((s) => box(g, 0.05, 0.08, 0.02, SEA.woodD, x, 2.2, s * 1.72));
     rbox(g, 2.6, 1.2, 2.6, 0.06, SEA.wood, -3.6, 3.0, 0, 0.02); [-0.8, 0, 0.8].forEach((z) => box(g, 0.04, 0.4, 0.4, mat(0x2a2440), -2.3, 3.1, z));
     const hole = sph(g, 0.6, mat(0x2a2014), 1.0, 1.2, 1.55); hole.scale.multiply(new V3(1.3, 0.8, 0.2));
     cylY(g, 0.16, 2.2, SEA.woodD, 1.5, 3.4, 0, 8); for (let i = 0; i < 6; i++) add(g, new THREE.ConeGeometry(0.12, rnd(0.6, 1.2), 5), mat(0x3f9a5a), rnd(-3, 3), 2.6, rnd(-1, 1)); }
-  { const g = at(scene, -31, -9, 0.5); cylY(g, 0.18, 6, SEA.woodD, 0, 0.18, 0, 8).rotation.z = PI / 2; rbox(g, 0.2, 0.2, 3.2, 0.05, SEA.woodD, 1.2, 0.2, 0, 0.02); }
-  { const g = at(scene, -30, -1, 1.2); rbox(g, 1.0, 0.55, 0.65, 0.06, SEA.wood, 0, 0.28, 0, 0.02); box(g, 1.02, 0.08, 0.67, SEA.gold, 0, 0.3, 0); const lid = grp(g, 0, 0.56, -0.32); rbox(lid, 1.0, 0.12, 0.65, 0.06, SEA.wood, 0, 0.06, 0.32, 0.02); lid.rotation.x = -1.0;
+  { const g = at(scene, -23, 38, 0.5); cylY(g, 0.18, 6, SEA.woodD, 0, 0.18, 0, 8).rotation.z = PI / 2; rbox(g, 0.2, 0.2, 3.2, 0.05, SEA.woodD, 1.2, 0.2, 0, 0.02); }
+  { const g = at(scene, -12, 38, YAW+.25); g.scale.setScalar(2.8); rbox(g, 1.0, 0.55, 0.65, 0.06, SEA.wood, 0, 0.28, 0, 0.02); box(g, 1.02, 0.08, 0.67, SEA.gold, 0, 0.3, 0); const lid = grp(g, 0, 0.56, -0.32); rbox(lid, 1.0, 0.12, 0.65, 0.06, SEA.wood, 0, 0.06, 0.32, 0.02); lid.rotation.x = -1.0;
     for (let i = 0; i < 9; i++) { const c = cylY(g, 0.09, 0.02, SEA.gold, rnd(-0.4, 0.4), 0.58 + rnd(0, 0.06), rnd(-0.2, 0.2), 12); c.rotation.x = rnd(-0.4, 0.4); } for (let i = 0; i < 6; i++) cylY(g, 0.09, 0.02, SEA.gold, rnd(0.6, 1.2), 0.01, rnd(-0.6, 0.6), 12); }
-  { const g = at(scene, -27, -6, 2.0); rod(g, new V3(0, 0.1, 0), new V3(1.8, 0.1, 0), 0.08, mat(0x6a5a52)); rod(g, new V3(1.8, 0.1, 0), new V3(2.3, 0.1, 0.5), 0.07, mat(0x6a5a52)); rod(g, new V3(1.8, 0.1, 0), new V3(2.3, 0.1, -0.5), 0.07, mat(0x6a5a52)); add(g, new THREE.TorusGeometry(0.2, 0.05, 6, 12), mat(0x6a5a52), -0.15, 0.06, 0).rotation.x = PI / 2; }
+  { const g = at(scene, -10, 36, 2.0); rod(g, new V3(0, 0.1, 0), new V3(1.8, 0.1, 0), 0.08, mat(0x6a5a52)); rod(g, new V3(1.8, 0.1, 0), new V3(2.3, 0.1, 0.5), 0.07, mat(0x6a5a52)); rod(g, new V3(1.8, 0.1, 0), new V3(2.3, 0.1, -0.5), 0.07, mat(0x6a5a52)); add(g, new THREE.TorusGeometry(0.2, 0.05, 6, 12), mat(0x6a5a52), -0.15, 0.06, 0).rotation.x = PI / 2; }
   // rocks
-  const clusters = [[-8, -34, 5], [14, -36, 4], [36, -22, 5], [-34, -26, 5], [40, 18, 4], [-44, 14, 3], [-18, 34, 3], [30, 34, 3], [-40, 30, 3], [2, -12, 2], [-16, -12, 2], [12, 12, 2], [-42, -14, 3], [44, -8, 3]];
+  const clusters = [[-8, -34, 5], [14, -36, 4], [36, -22, 5], [-34, -26, 5], [40, 18, 4], [-44, 14, 3], [-26, 34, 3], [30, 34, 3], [-40, 30, 3], [2, -12, 2], [-16, -12, 2], [12, 12, 2], [-42, -14, 3], [44, -8, 3]];
   const rocks = []; clusters.forEach(([h, d, n]) => { for (let i = 0; i < n * 3; i++) { const [x, z] = Q(h + rnd(-n, n), d + rnd(-n, n)); rocks.push([x, z, rnd(0.4, 1.6) * (i < 2 ? 1.6 : 1)]); } });
   const ri = instanced(scene, ICO, rocks.length, (i, dm) => { const [x, z, s] = rocks[i]; dm.position.set(x, s * 0.25, z); dm.rotation.set(rnd(0, 3), rnd(0, 3), rnd(0, 3)); dm.scale.set(s * rnd(0.8, 1.3), s * rnd(0.5, 0.8), s * rnd(0.8, 1.3)); return pick([0x6f7590, 0x5d6584, 0x7a7f9a, 0x8a8ea6, 0x58607a]); });
   ri.frustumCulled = false;
   // buoys' chains and blocks (the buoys themselves bob, in buildLife)
   BUOYS.forEach(([h, d]) => { const [x, z] = Q(h, d); rbox(scene, 0.8, 0.4, 0.8, 0.04, SEA.grey, x, 0.2, z, 0.02); rod(scene, new V3(x, 0.3, z), new V3(x, SURF - 0.6, z), 0.03, MT.dark, 4); });
+  // Short paired crests make the waterline visible against the sand.
+  const crests=at(scene,0,0,YAW,SURF+.035);
+  for (const [h,d] of [[-45,-22],[-13,-42],[18,-35],[46,-28],[42,-4],[-49,16],[-33,29],[3,36],[26,33],[51,26],[4,-9]]) {
+    for (let i=0;i<2;i++) {
+      const arc=add(crests,new THREE.TorusGeometry(2.3-i*.56,.095,5,12,PI*.56),0xb9f9ff,h+i*1.63,0,d+i*.9);
+      arc.rotation.set(PI/2,0,PI*.22);
+      arc.scale.y=.48;
+    }
+  }
   // the sea surface: a see-through rippled plane high above, light shafts underneath
-  const wt = canvasTex(256, 256, (x) => { x.fillStyle = '#3a9ee0'; x.fillRect(0, 0, 256, 256); x.strokeStyle = 'rgba(200,240,255,.5)'; x.lineWidth = 3; for (let i = 0; i < 26; i++) { const y0 = rnd(0, 256), x0 = rnd(0, 256), l = rnd(30, 80); x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(x0 + l / 2, y0 - 8, x0 + l, y0); x.stroke(); } x.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 40; i++) x.fillRect(rnd(0, 256), rnd(0, 256), rnd(4, 20), 2); });
+  const wt = canvasTex(256, 256, (x) => { x.fillStyle = '#147ee6'; x.fillRect(0, 0, 256, 256); x.strokeStyle = 'rgba(200,240,255,.5)'; x.lineWidth = 3; for (let i = 0; i < 26; i++) { const y0 = rnd(0, 256), x0 = rnd(0, 256), l = rnd(30, 80); x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(x0 + l / 2, y0 - 8, x0 + l, y0); x.stroke(); } x.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 40; i++) x.fillRect(rnd(0, 256), rnd(0, 256), rnd(4, 20), 2); });
   wt.repeat.set(9, 9); WATER.tex = wt;
-  const sm = std(0xffffff, 0.15, 0.1, { map: wt, transparent: true, opacity: 0.34, depthWrite: false });
-  const surf = add(scene, new THREE.CircleGeometry(RAD + 14, 64), sm, 0, SURF, 0); surf.rotation.x = -PI / 2; surf.userData.dynamic = true; surf.castShadow = false; surf.receiveShadow = false;
+  const sm = std(0xffffff, 0.15, 0.1, { map: wt, transparent: true, opacity: 0.26, depthWrite: false });
+  waterSlice(scene, sm);
   const shaft = new THREE.MeshBasicMaterial({ color: 0xbfe8ff, transparent: true, opacity: 0.035, blending: THREE.AdditiveBlending, depthWrite: false });
   [[-14, -6], [6, 10], [-30, 20], [24, -4], [10, -24], [-8, 18]].forEach(([h, d]) => { const [x, z] = Q(h, d); const g = new THREE.CylinderGeometry(1.6, 3.2, SURF, 14, 1, true); const c = add(scene, g, shaft, x + 1.5, SURF / 2, z - 1); c.rotation.set(0.12, 0, 0.18); c.userData.dynamic = true; });
   return scene;
 }
 const WATER = { tex: null };
-const BUOYS = [[38, -26, 'r'], [-16, -40, 'g'], [-44, -4, 'r'], [14, 38, 'g']];
+// Leave the 45-unit whale circuit clear of mooring chains, including the flippers.
+const BUOYS = [[31, -20, 'r'], [-15, -33, 'g'], [-36, -4, 'r'], [14, 33, 'g']];
 
 /* ================= life ================= */
 function buildLife(scene, onUpdate, fx, bubbles) {
   const ups = [];
   // fish schools
+  const [reefX,reefZ]=Q(15,38);
+  ups.push(school(scene,16,[0xff9a27,0xff6065,0xffef6a],{x:reefX,z:reefZ,y:7,r:7,spread:1.55,w:.3,size:1.52,arc:1.9}));
   ups.push(school(scene, 26, [0xf2d24a, 0xffe07a], { x: Q(-12, -4)[0], z: Q(-12, -4)[1], y: 6.5, r: 5, spread: 1.0, w: 0.35, size: 0.8, arc: 1.2 }));
   ups.push(school(scene, 34, [0xc8d8f0, 0xa8c0e0, 0xe0ecf8], { x: Q(-6, 14)[0], z: Q(-6, 14)[1], y: 9, r: 4, spread: 0.7, w: -0.5, dir: 1, size: 0.55, arc: 2 }));
   ups.push(school(scene, 18, [0xff8a2a, 0xff6a8a], { x: Q(14, 6)[0], z: Q(14, 6)[1], y: 3.5, r: 3.5, spread: 0.8, w: 0.45, size: 0.7, arc: 1.4 }));
   ups.push(school(scene, 22, [0x3ad0c0, 0x4a8ae0, 0xf2d24a], { x: Q(22, 22)[0], z: Q(22, 22)[1], y: 2.2, r: 5, spread: 1.6, w: 0.3, size: 0.5, arc: 6.28 }));
   ups.push(school(scene, 14, [0xb05ae0, 0xff9ad8], { x: Q(30, -6)[0], z: Q(30, -6)[1], y: 5, r: 3, spread: 0.8, w: -0.4, size: 0.65, arc: 1.5 }));
   // the whale, slowly going round the edge
-  const W = whale(scene), wr = ring(0, 0, 44, 5.2), wtail = W.userData.tail, wfins = W.userData.fins; let ws = 0;
+  const W = whale(scene), wr = ring(0, 0, 45, 8.2), wtail = W.userData.tail, wfins = W.userData.fins; let ws = 13;
   // the turtle round the reef
   const Tt = turtle(scene), tr = ring(...Q(24, 24), 5, 3.4); let ts = 0;
   // jellyfish
@@ -1087,7 +1220,7 @@ function buildLife(scene, onUpdate, fx, bubbles) {
   // clownfish around their anemone
   const [ax, az] = Q(17, 25); const clowns = [0, 1].map(() => { const f = add(scene, FISH, mat(0xff7a1a)); f.scale.setScalar(0.45); [0.1, -0.2].forEach((x) => cylX(f, 0.26, 0.07, mat(0xffffff), x, 0, 0, 10).scale.set(1, 1, 0.5)); return f; });
   // kelp swaying
-  const kelps = []; [[-22, 30], [-19, 33], [-24, 34], [-17, 29], [-42, 20], [-40, 24], [34, -30], [37, -27], [6, 36], [-2, 38]].forEach(([h, d]) => { const [x, z] = Q(h, d); kelps.push(kelp(scene, x, z, rnd(4, 7))); });
+  const kelps = []; [[-22, 30], [-26, 33], [-25, 35], [-17, 29], [-42, 20], [-40, 24], [34, -30], [37, -27], [6, 36], [-2, 38]].forEach(([h, d]) => { const [x, z] = Q(h, d); kelps.push(kelp(scene, x, z, rnd(4, 7))); });
   // buoys bobbing on the surface
   const buoys = BUOYS.map(([h, d, c]) => { const [x, z] = Q(h, d); const g = grp(scene, x, SURF, z); const m = std(c === 'r' ? 0xe5452c : 0x2fae5a, 0.4, 0.1);
     if (c === 'r') cylY(g, 0.45, 1.3, m, 0, 0.35, 0, 14); else add(g, new THREE.ConeGeometry(0.55, 1.5, 14), m, 0, 0.45, 0);
@@ -1101,7 +1234,7 @@ function buildLife(scene, onUpdate, fx, bubbles) {
   let T = 0;
   onUpdate((dt) => {
     T += dt; ups.forEach((f) => f(dt));
-    ws += dt * 1.7; placeOn(W, wr, ws); W.position.y = 5.2 + Math.sin(T * 0.4) * 0.5; W.rotation.z = Math.sin(T * 0.4 + 1) * 0.04; wtail.rotation.z = Math.sin(T * 1.3) * 0.28; wfins.forEach((f, i) => (f.rotation.x = (i ? -1 : 1) * (0.2 + Math.sin(T * 0.9) * 0.15)));
+    ws += dt * 1.7; placeOn(W, wr, ws); W.position.y = 8.2 + Math.sin(T * 0.4) * 0.35; W.rotation.z = Math.sin(T * 0.4 + 1) * 0.04; wtail.rotation.z = Math.sin(T * 1.3) * 0.28; wfins.forEach((f, i) => (f.rotation.x = (i ? -1 : 1) * (0.2 + Math.sin(T * 0.9) * 0.15)));
     if (Math.random() < 0.01) { const p = W.localToWorld(new V3(4, 2, 0)); bubbles(p, 4, 0.2); }
     ts += dt * 1.1; placeOn(Tt, tr, ts); Tt.position.y = 3.4 + Math.sin(T * 0.8) * 0.3; Tt.userData.flip.forEach((f, i) => (f.rotation.x = Math.sin(T * 2.2 + (i % 2) * 0.4) * 0.5 * (i < 2 ? 1 : 0.5) * (i % 2 ? -1 : 1)));
     jel.forEach((j) => { const u = j.userData; j.position.y = u.y + Math.sin(T * 0.7 + u.ph) * 0.8; const s = 1 + Math.sin(T * 2.2 + u.ph) * 0.1; j.scale.set(s, 1 / s, s); });
