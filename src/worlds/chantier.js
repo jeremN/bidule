@@ -1,3 +1,4 @@
+import { tandemRoller } from '../kit/tandem.js';
 import * as kit from '../kit/machinery.js';
 import { roadRoller } from '../kit/road-roller.js';
 // Le Chantier — a whole neighbourhood being built: the earthworks, a block of flats going up with the crane,
@@ -977,7 +978,23 @@ export default {
   const hop=grp(m,1.55,.95,0);rbox(hop,1.2,.12,2.4,.03,MT.yelD,0,0,0);[1.2,-1.2].forEach(z=>{const w=grp(hop,0,0,z);ext(w,[[-.6,0],[.6,0],[.6,.6],[-.6,.5]],.03,.08,MT.yel,0,0,0,.01);});rbox(hop,.08,.55,2.4,.02,MT.yel,.6,.28,0);
   const load=grp(hop,0,.15,0);[[0,0,.5,.6],[-.2,.05,-.5,.55],[.2,0,0,.65]].forEach(([x,y,z,s])=>{const l=add(load,ICO,0x26262e,x,y,z);l.scale.set(s,s*.45,s);});
   rbox(m,1.2,.1,2.1,.03,MT.dark,-1.2,1.88,0);[[-.6,.95],[-.6,-.95],[-1.8,.95],[-1.8,-.95]].forEach(([x,z])=>cylY(m,.04,1.4,MT.dark,x,2.6,z,6));rbox(m,1.6,.08,2.2,.03,std(0xf2f2f6,.6,0),-1.2,3.32,0);
-  const drv=operator(m,-1.3,1.95,.4);drv.rotation.y=Math.PI/2;
+  operator(m,-1.3,1.95,.55);
+  fittings(m,d=>{
+    kit.bonnet(d,.367,1.676,0,1.068,.546,1.819,MT.yel);
+    cylY(d,.072,.85,MT.steel,.395,2.316,-.687,10);
+    cylY(d,.106,.08,MT.black,.395,2.74,-.687,10);
+    for (const side of [-1,1]) {
+      kit.paverArm(d,-1.38,.473,side*1.318,.865,MT.yel);
+      rail(d,[[-1.78,2.197,side*.99],[-.612,2.197,side*.99]],.028,MT.dark);
+      cylZ(d,.148,.41,MT.black,2.23,.858,side*.828,16);
+      cylZ(d,.07,.49,MT.steel,2.23,.858,side*.828,10);
+      box(d,.325,.207,.097,MT.yelD,2.107,.874,side*1.056);
+    }
+  });
+  fittings(hop,d=>{
+    for (const side of [-1,1]) kit.hopperRibs(grp(d,0,0,side*1.2),side,1.2,MT.yelD);
+    for (let i=0;i<8;i++) box(d,.057,.032,1.23,MT.steel,-.501+.14*i,.072,0);
+  });
   const screed=grp(m,-1.8,.1,0);rbox(screed,.6,.4,3.4,.06,MT.yel,0,.2,0);rbox(screed,.62,.08,3.42,.02,MT.dark,0,.02,0);rail(screed,[[-.3,.45,1.7],[-.3,.85,1.7],[-.3,.85,-1.7],[-.3,.45,-1.7]],.025,MT.yel);
   beacon(st,m,-.4,3.4,0);
   fittings(m,d => {
@@ -1005,19 +1022,20 @@ export default {
     }
   });
   // the tandem roller that follows
-  const r=grp(S,START-BEHIND,0,0);const RR=.5,drums=[];
-  [1.0,-1.0].forEach(x=>{const d=grp(r,x,RR,0);cylZ(d,RR,1.8,MT.steel,0,0,0,24);[.92,-.92].forEach(z=>cylZ(d,RR+.02,.05,MT.dark,0,0,z,24));drums.push(d);});
-  rbox(r,1.2,.5,1.6,.08,MT.yel,0,1.15,0);[1,-1].forEach(s=>{rbox(r,2.6,.35,.12,.04,MT.yel,0,1.0,s*.95);});
-  const rcab=grp(r,0,1.4,0);[[.4,.45],[.4,-.45],[-.4,.45],[-.4,-.45]].forEach(([x,z])=>cylY(rcab,.03,1.2,MT.dark,x,.6,z,6));rbox(rcab,1.1,.08,1.1,.03,std(0xf2f2f6,.6,0),0,1.2,0);
-  const rdrv=operator(rcab,-.1,0,0);beacon(st,rcab,0,1.25,0);
+  const { g: r, RR, drums } = tandemRoller(st,S,{
+    hm: MT.yel, hmD: MT.yelD, ink: MT.dark, drum: MT.steel
+  });
+  const tandemScale = .5 / RR;
+  r.scale.setScalar(tandemScale);
+  r.position.x = START-BEHIND;
   part(st,'tremie','la trémie',anchor(hop,0,.7,1.0),true);
   part(st,'table','la table qui lisse',anchor(screed,0,.5,1.4),true);
   part(st,'enrobe',"l'enrobé tout chaud",anchor(S,X0+1.5,.4,0),false);
-  part(st,'tandem','le rouleau tandem',anchor(r,0,2.9,0),true);
+  part(st,'tandem','le rouleau tandem',anchor(r,0,3.24,0),true);
   st.focusAt=anchor(m,-2.2,1.2,0);st.size={w:15,h:7};st.tagAt=anchor(m,0,4.2,0);
   let T=0,steam=0;
   st.update=dt=>{T+=dt;roll(st,dt);
-    const rx=r.position.x,dr=rx-(st.rLast??rx);st.rLast=rx;if(dr)drums.forEach(d=>d.rotation.z-=dr/RR);
+    const rx=r.position.x,dr=rx-(st.rLast??rx);st.rLast=rx;if(dr)drums.forEach(d=>d.rotation.z-=dr/(RR*tandemScale));
     if(st.paving){const back=m.position.x-2.1;fresh.scale.x=clamp(back-X0,.001,X1-X0);steam-=dt;if(steam<=0){steam=.12;fx.smoke(W(S,back-rnd(0,2),.3,rnd(-1.4,1.4)),new V3(0,rnd(.6,1.2),0),rnd(.25,.45),0xe8e8f0,1.4);}}
     const sx=clamp(r.position.x+1.5-X0,.001,X1-X0);if(st.rolling){smooth.scale.x=Math.max(smooth.scale.x,sx);drums.forEach(d=>d.position.y=RR+Math.sin(T*60)*.015);}
   };

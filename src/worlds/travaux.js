@@ -3,7 +3,7 @@ import * as kit from '../kit/machinery.js';
 // old cracked asphalt → milled → swept → tack coat → fresh hot asphalt → rolled → new white lines.
 // Traffic still passes on the other lane, one way at a time, managed by two flaggers with their K10 paddles.
 import { extractor, fittings, flange, grille, locker, markers, steps } from '../kit/workshop.js';
-import { bolts, wipers } from '../kit/fittings.js';
+import { rollerCab, tandemRoller } from '../kit/tandem.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
@@ -384,12 +384,26 @@ function paver(st, p) {
     steps(d,-1.33,.81,s*1.045,.58,2);
     markers(d,.24,1.13,s*1.016,1.14);
   }
+  kit.workLights(d,-.36,3.09,0,1.89);
+  for (const s of [-1,1]) {
+    kit.paverArm(d,-1.92,.56,s*1.35,1,Y);
+    rail(d,[[-1.95,1.72,s*1.17],[-.52,1.72,s*1.17]],.025,K);
+    if (s < 0) {
+      rbox(d,.46,.1,.51,.04,K,-1.34,1.44,-.73);
+      rbox(d,.1,.52,.51,.04,K,-1.53,1.74,-.73).rotation.z=.12;
+    }
+    rail(d,[[-.82,1.68,s*.965],[-.88,1.95,s*.965]],.029,MT.steel);
+    cylY(d,.055,.091,K,-.88,1.96,s*.965,10);
+    for (let i=0;i<4;i++) box(d,.068,.035,.07,i===0?MT.amber:MT.steel,-.672,1.913,s*(.55+i*.104));
+  }
   extractor(d,-.135,1.935,.32,.334);
   bake(d);
   beacon(st, g, -1.22, 3.12, 0);
   // hopper wings: tip up to push the mix to the middle
   const wings = [1, -1].map((s) => { const w = grp(g, 2.0, 0.82, s * 1.05); const wd = grp(w);
-    ext(wd, [[-1.05, 0], [1.05, 0], [1.05, 0.55], [-1.0, 0.45]], 0.03, 0.08, Y, 0, 0, 0, 0.01); rbox(wd, 2.1, 0.06, 0.12, 0.02, YD, 0, 0.53, 0, 0.01); bake(wd);
+    ext(wd, [[-1.05, 0], [1.05, 0], [1.05, 0.55], [-1.0, 0.45]], 0.03, 0.08, Y, 0, 0, 0, 0.01); rbox(wd, 2.1, 0.06, 0.12, 0.02, YD, 0, 0.53, 0, 0.01);
+    kit.hopperRibs(wd,s,2.1,YD);
+    bake(wd);
     w.rotation.x = s * -0.5; return w; });
   const load = grp(g, 2.0, 0.8, 0); [[0, 0, 0.45, 0.62], [-0.45, 0.02, -0.4, 0.55], [0.45, 0, -0.1, 0.6], [-0.3, 0, 0.4, 0.5]].forEach(([x, y, z, s]) => { const l = add(load, ICO, TM.hot, x, y, z); l.scale.set(s, s * 0.5, s); });
   // two augers (helical screws) across the width
@@ -403,93 +417,15 @@ function paver(st, p) {
   for (let k = 0; k < 4; k++) box(screed, 0.02, 0.25, 0.3, K, 0.31, 0.3, -0.9 + k * 0.6);
   bake(screed);
   const exts = [1, -1].map((s) => { const e = grp(screed, -0.05, 0, s * 0.55); rbox(e, 0.55, 0.42, 1.25, 0.05, YD, 0, 0.25, s * 0.0, 0.02);
-    rbox(e, 0.7, 0.55, 0.06, 0.02, Y, 0.05, 0.3, s * 0.62, 0.01); rbox(e, 0.32, 0.4, 0.25, 0.04, K, -0.35, 0.75, s * 0.4, 0.02); rbox(e, 0.02, 0.18, 0.18, 0.01, MT.glassD, -0.52, 0.8, s * 0.4, 0.01); bake(e); return e; });
+    rbox(e, 0.7, 0.55, 0.06, 0.02, Y, 0.05, 0.3, s * 0.62, 0.01); rbox(e, 0.32, 0.4, 0.25, 0.04, K, -0.35, 0.75, s * 0.4, 0.02); rbox(e, 0.02, 0.18, 0.18, 0.01, MT.glassD, -0.52, 0.8, s * 0.4, 0.01);
+    rail(e,[[-.32,.42,s*.53],[-.43,.57,s*.58],[-.42,.84,s*.54]],.022,K);
+    for (const x of [-.19,.28]) {
+      cylZ(e,.078,.045,K,x,.29,s*.663,10);
+      cylZ(e,.042,.058,MT.chrome,x,.29,s*.674,6);
+    }
+    bake(e); return e; });
   const scWorker = worker(screed, -0.45, 0.75, 0, MT.hat); scWorker.position.y = 0.48; scWorker.rotation.y = 0.2;
   shadows(g); return { g, tracks, wings, load, augers, screed, exts };
-}
-
-/** Articulated tandem roller. Returns { g, drums, sprays }. */
-function rollerCab(cab, length, width) {
-  kit.workLights(cab, length/2-.077, 1.527, 0, width*.833);
-  wipers(cab, length/2-.05, .786, width-.18, 1.11, 0);
-  rbox(cab,.643,.046,.621,.022,MT.dark,0,1.539,0);
-  rbox(cab,.526,.026,.528,.012,MT.glassD,0,1.572,0);
-  for (const s of [-1,1]) {
-    const z=s*(width/2-.027);
-    box(cab,length-.126,.243,.059,TM.hmD,0,.179,z);
-    box(cab,.061,1.184,.051,MT.black,-.208,.859,z);
-    box(cab,.176,.047,.045,MT.steel,-.06,.431,z+s*.03);
-    rail(cab,[[-.492,.325,z],[-.492,.347,z+s*.101],[-.492,1.24,z+s*.101],[-.492,1.26,z]],.023,MT.dark);
-  }
-  bake(cab);
-}
-
-function tandemRoller(st, p) {
-  const g = grp(p), H = TM.hm, HD = TM.hmD, K = TM.ink, RR = 0.58;
-  const drums = [1.45, -1.45].map((x) => { const dr = grp(g, x, RR, 0); cylZ(dr, RR, 1.7, TM.drum, 0, 0, 0, 30); [0.86, -0.86].forEach((z) => { cylZ(dr, RR + 0.01, 0.04, K, 0, 0, z, 30); cylZ(dr, 0.18, 0.06, HD, 0, 0, z * 1.04, 12); }); dr.userData.r = RR; return dr; });
-  for (const dr of drums) fittings(dr, body => {
-    for (const s of [-1,1]) {
-      cylZ(body,.562,.026,MT.steel,0,0,s*.888,32);
-      cylZ(body,.524,.028,MT.dark,0,0,s*.904,32);
-      bolts(body,0,0,s*.921,.422,MT.chrome,10);
-    }
-  });
-  const d = grp(g);
-  [1.45, -1.45].forEach((x) => {
-    const sx = Math.sign(x);
-    for (const s of [-1,1]) {
-      const z = s*.96;
-      // The drum remains exposed between the bracket and the fixed scraper.
-      ext(d,[[-.798,.654],[-.753,.93],[-.546,1.249],[-.327,1.249],
-        [-.255,.835],[.256,.835],[.391,1.249],[.596,1.249],
-        [.814,.889],[.758,.632],[.296,.557],[0,.352],[-.346,.569]],.058,.114,H,x,0,z,.017);
-      rail(d,[[x-sx*.53,1.276,z],[x-sx*.392,.984,s*1.052],
-        [x-sx*.196,.964,s*1.067],[x,.817,s*1.068]],.031,K);
-      for (const dx of [-.66,.66]) {
-        cylZ(d,.055,.061,MT.chrome,x+dx,.733,s*1.023,6);
-      }
-    }
-    for (const side of [-1, 1]) {
-      cylZ(d, 0.27, 0.08, K, x, RR, side * 1.03, 20);
-      cylZ(d, 0.14, 0.1, HD, x, RR, side * 1.055, 16);
-      bolts(d, x, RR, side * 1.08, 0.205, MT.chrome);
-      box(d, 0.38, 0.12, 0.03, MT.stripes, x + sx * 0.55, 0.878, side * 1.02);
-    }
-    rbox(d, 1.7, 0.3, 2.0, 0.08, H, x, 1.3, 0, 0.03); // frame top
-    ext(d, [[-.504,-.205],[.504,-.205],[.498,.021],[.325,.205],[-.325,.205],[-.498,.021]],
-      .052,1.7,H,x+sx*.05,1.66,0,.026); // chamfered water tank
-    for (const side of [-1,1]) {
-      kit.hatch(d, x+sx*.05, 1.66, side*.854, .681, .317, H);
-      rail(d, [[x-.318,1.84,side*.682],[x-.318,1.984,side*.682],
-        [x+.318,1.984,side*.682],[x+.318,1.84,side*.682]], .026, K);
-    }
-    cylY(d, 0.12, 0.06, K, x + sx * 0.2, 1.9, 0.4, 12);
-    rbox(d, 0.06, 0.06, 1.75, 0.02, K, x + sx * 0.66, 0.7, 0, 0.01); rbox(d, 0.06, 0.06, 1.75, 0.02, K, x - sx * 0.66, 0.7, 0, 0.01); // scrapers
-    cylZ(d, 0.03, 1.75, MT.chrome, x + sx * 0.72, 1.12, 0, 6); for (let z = -0.75; z <= 0.76; z += 0.25) cylY(d, 0.02, 0.05, K, x + sx * 0.72, 1.08, z, 6); // sprinkler bar
-    rbox(d, 0.06, 0.12, 0.22, 0.02, sx > 0 ? MT.lamp : MT.tail, x + sx * 0.82, 1.35, 0.7, 0.01); rbox(d, 0.06, 0.12, 0.22, 0.02, sx > 0 ? MT.lamp : MT.tail, x + sx * 0.82, 1.35, -0.7, 0.01);
-    rbox(d,.102,.164,1.919,.028,HD,x+sx*.798,.943,0);
-    box(d,.032,.112,1.131,MT.stripes,x+sx*.851,.943,0);
-  });
-  rbox(d, 1.3, 0.75, 1.5, 0.1, HD, 0, 1.1, 0, 0.03); for (let k = 0; k < 5; k++) box(d, 0.05, 0.4, 0.02, K, -0.4 + k * 0.2, 1.1, 0.76);
-  for (const s of [-1,1]) {
-    cylX(d, .074, .664, MT.steel, 0, .852, s*.556, 10);
-    cylX(d, .104, .31, H, -.164, .852, s*.556, 12);
-  }
-  cylY(d, 0.22, 0.25, K, 0, 0.6, 0, 14); // articulation
-  for (const s of [-1,1]) {
-    steps(d, 0, .427, s*.867, .559, 3, .329);
-    for (const x of [-.243,.243]) box(d,.054,.074,.214,K,x,1.235,s*.82);
-  }
-  cylY(d, 0.06, 0.55, MT.steel, -0.5, 1.9, -0.55, 10);
-  for(const x of [-1.45,1.45]) {
-    for(const s of [-1,1]) {
-      markers(d,x,1.33,s*1.018,1.24);
-    }
-  }
-  bake(d);
-  const cab = glassCab(g, 0, 1.48, 0, { len: 1.3, wid: 1.4, h: 1.45, mat: H, roof: HD, hat: MT.hat }); beacon(st, cab, -0.3, 1.55, 0.4); rollerCab(cab,1.3,1.4);
-  const sprays = [1.45 + 0.72, -1.45 - 0.72];
-  shadows(g); return { g, drums, sprays, RR };
 }
 
 /** Pneumatic-tyred roller. Returns { g, wheels, hatch }. */
@@ -520,7 +456,7 @@ function tyreRoller(st, p) {
   bake(d);
   const hatch = grp(g, 1.25, 2.1, 0.35); rbox(hatch, 0.7, 0.06, 0.7, 0.03, HD, 0.35, 0.03, 0, 0.01); box(hatch, 0.3, 0.05, 0.05, MT.chrome, 0.55, 0.08, 0);
   const sand = add(g, new THREE.CircleGeometry(0.3, 14), TM.sand, 1.6, 2.1, 0.35); sand.rotation.x = -Math.PI / 2;
-  const cab = glassCab(g, 0, 2.08, 0, { len: 1.4, wid: 1.5, h: 1.45, mat: H, roof: HD, hat: MT.hat }); beacon(st, cab, -0.4, 1.55, 0.4); rollerCab(cab,1.4,1.5);
+  const cab = glassCab(g, 0, 2.08, 0, { len: 1.4, wid: 1.5, h: 1.45, mat: H, roof: HD, hat: MT.hat }); beacon(st, cab, -0.4, 1.55, 0.4); rollerCab(cab,1.4,1.5,HD);
   shadows(g); return { g, wheels, hatch };
 }
 
@@ -528,7 +464,22 @@ function tyreRoller(st, p) {
 function marker(st, p) {
   const g = grp(p), d = grp(g), Wm = TM.white, R = TM.red, K = TM.ink;
   rbox(d, 2.9, 0.32, 1.4, 0.08, Wm, -0.1, 0.48, 0, 0.02); rbox(d, 2.92, 0.08, 1.42, 0.02, R, -0.1, 0.36, 0, 0.01);
-  [0.35, -0.35].forEach((z) => { cylY(d, 0.28, 0.85, Wm, 0.05, 1.07, z, 20); cylY(d, 0.285, 0.08, R, 0.05, 1.2, z, 20); sph(d, 0.28, Wm, 0.05, 1.5, z).scale.y = 0.35; cylY(d, 0.06, 0.06, MT.chrome, 0.05, 1.62, z, 8); cylX(d, 0.06, 0.05, MT.white, 0.33, 1.3, z, 10); });
+  // Offset the far tank to leave room for the steering column and the driver.
+  for (const side of [-1,1]) {
+    const tank = grp(d,side > 0 ? .05 : .856,.64,side*.35);
+    cylY(tank,.28,.85,Wm,0,.425,0,24);
+    sph(tank,.28,Wm,0,.85,0).scale.y=.35;
+    for (const y of [.062,.56,.831]) cylY(tank,.291,.061,y===.56?R:MT.steel,0,y,0,24);
+    cylY(tank,.092,.113,K,0,.974,0,12);
+    cylY(tank,.128,.043,R,0,1.04,0,12);
+    box(tank,.052,.044,.219,MT.steel,0,1.078,0);
+    rail(tank,[[0,.96,0],[.236,.96,side*.155],[.29,.68,side*.28],[.29,.02,side*.28]],.024,K);
+    cylZ(tank,.092,.121,K,0,.54,side*.292,12);
+    cylZ(tank,.074,.028,MT.white,0,.54,side*.357,12);
+    box(tank,.017,.092,.021,R,0,.54,side*.376).rotation.z=.62;
+    rail(tank,[[-.095,.16,side*.273],[-.095,.446,side*.273]],.025,MT.chrome);
+    for(let i=0;i<4;i++) box(tank,.059,.013,.024,K,-.046,.18+i*.078,side*.28);
+  }
   cylY(d, 0.2, 0.55, std(0xe8f2ff, 0.2, 0.3), 0.85, 0.92, 0.35, 16); cylY(d, 0.21, 0.06, R, 0.85, 1.22, 0.35, 16); // glass-bead hopper
   kit.bonnet(d, -1.15, .95, 0, .8, .62, 1.3, R, true);
   cylY(d, 0.05, 0.4, MT.steel, -1.4, 1.45, -0.45, 8);
@@ -543,16 +494,30 @@ function marker(st, p) {
   [0.45, -0.45].forEach((z) => rbox(d, 0.06, 0.1, 0.16, 0.02, MT.lamp, 1.35, 0.55, z, 0.01));
   // a stack of cones at the back
   for (let i = 0; i < 4; i++) add(d, new THREE.ConeGeometry(0.2, 0.55, 10), C.orange, -1.65, 0.6 + i * 0.12, 0.35);
-  for(const s of [-1,1]) {
-    rail(d,[[.05,1.54,s*.35],[.36,1.55,s*.48],[.45,1.23,s*.62],[.45,.54,s*.71]],.035,MT.steel);
-    cylZ(d,.092,.064,MT.dark,.05,1.18,s*.656,12);
-    cylZ(d,.071,.045,MT.white,.05,1.18,s*.701,12);
-    box(d,.017,.088,.021,R,.05,1.18,s*.73).rotation.z=.62;
+  for (const s of [-1,1]) {
+    fender(d,.371,.256,-.85,.32,s*.7,R,Math.PI*.78);
+    box(d,.74,.057,.091,K,.675,.47,s*.708);
+    for (const x of [.371,.672,.979]) box(d,.105,.047,.024,MT.amber,x,.47,s*.764);
+    box(d,.048,.118,.185,K,1.098,.279,s*.112);
+    cylZ(d,.055,.056,MT.chrome,1.1,.257,s*.126,6);
   }
+  rail(d,[[.05,.75,.622],[.392,.68,.728],[1.24,.653,.721],[1.375,.609,.3],
+    [1.375,.578,-.624],[1.135,.49,-.872],[.816,.462,-1.121]],.032,K);
+  rail(d,[[.854,.76,-.62],[.695,.602,-.805],[.68,.481,-1.18]],.029,R);
+  for (const x of [.59,.91]) cylY(d,.049,.218,MT.steel,x,.437,-1.15,10);
+  box(d,.449,.062,.374,K,.75,.182,-1.15);
+  for (let i=0;i<5;i++) box(d,.05,.19,.024,MT.steel,.608+i*.07,.31,-1.28);
+  box(d,.486,.072,.46,K,-1.645,.332,.35);
+  for (let i=0;i<4;i++) box(d,.401,.035,.401,C.orange,-1.65,.365+i*.12,.35);
   bake(d);
   const gun = grp(g, 0.75, 0.15, -1.15); cylY(gun, 0.05, 0.18, MT.chrome, 0.08, 0.05, 0, 8); cylY(gun, 0.05, 0.18, MT.chrome, -0.08, 0.05, 0, 8); cylY(gun, 0.04, 0.1, std(0xe8f2ff, 0.2, 0.3), -0.25, 0.08, 0, 8);
   const pole = grp(g, -0.95, 0.7, 0.4); cylY(pole, 0.03, 1.6, K, 0, 0.8, 0, 6); beacon(st, pole, 0, 1.62, 0);
   const umb = grp(g, -0.6, 0.7, -0.2); cylY(umb, 0.02, 1.7, MT.steel, 0, 0.85, 0, 6); const top = grp(umb, 0, 1.75, 0); add(top, new THREE.ConeGeometry(0.85, 0.32, 8, 1, true), std(0xf06a2a, 0.7, 0, { side: THREE.DoubleSide }), 0, 0, 0);
+  for(let i=0;i<8;i++) {
+    const edge = (j) => [.85*Math.sin(j*Math.PI/4),-.16,.85*Math.cos(j*Math.PI/4)];
+    rail(top,[[0,.16,0],edge(i),edge(i+1)],.014,Wm);
+  }
+  bake(umb);
   const wheels = [];
   [1, -1].forEach((s) => wheels.push(wheel(g, 0.32, 0.22, -0.85, 0.32, s * 0.7, MT.grey, s)));
   rod(g, new V3(1.1, 0.55, 0), new V3(1.1, 0.25, 0), 0.04, K); wheels.push(wheel(g, 0.25, 0.16, 1.1, 0.25, 0, MT.grey, 1));
@@ -836,7 +801,7 @@ export default {
       const st = makeStation('tandem'), S = st.g, X0 = -4, X1 = 4.5, START = -1.6, END = 1.9, FR = 1.45 + 0.58;
       layer(S, LM.fresh(), 0, 3.8, 0.025, 4).set(X0, X1);
       const comp = layer(S, LM.comp(), 0, 3.8, 0.035, 4).set(X0, START + FR);
-      const Rr = tandemRoller(st, S), m = Rr.g; st.m = m; st.wheels = Rr.drums; m.position.x = START; st.lastX = START;
+      const Rr = tandemRoller(st, S, TM), m = Rr.g; st.m = m; st.wheels = Rr.drums; m.position.x = START; st.lastX = START;
       part(st, 'rouleaux', 'les deux rouleaux', anchor(Rr.drums[0], 0, 0.2, 1.0), true);
       part(st, 'cabine', 'la cabine', anchor(m, 0, 3.1, 0.4), true);
       part(st, 'eau', "l'arrosage", anchor(m, 2.17, 1.15, 0.9), false);

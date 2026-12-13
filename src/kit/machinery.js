@@ -116,3 +116,30 @@ export function reel(p, x, y, z, r, width, paint = MT.yel, line = MT.black) {
     bolts(d, 0, 0, end+s*r*.092, r*.654, MT.chrome);
   }
 }
+
+// Keep the stiffeners on the hopper panel so they tip with it.
+export function hopperRibs(p, side, length, paint) {
+  box(p,length,.065,.09,MT.dark,0,.528,side*.04);
+  for (const f of [-.42,-.14,.14,.42]) {
+    const x = f*length;
+    ext(p,[[-.073,.022],[.073,.022],[.035,.49],[-.035,.49]],.015,.057,paint,x,0,side*.065);
+    for (const y of [.098,.432]) cylZ(p,.029,.035,MT.steel,x,y,side*.101,6);
+    cylX(p,.059,.216,MT.dark,x,.044,side*.042,10);
+  }
+}
+
+// Tow beam and lift cylinder running from the screed up to the platform.
+export function paverArm(p, x, y, z, scale, paint) {
+  const a = grp(p,x,y,z);
+  a.scale.setScalar(scale);
+  const side = Math.sign(z);
+  ext(a,[[-.48,-.114],[-.34,.097],[.63,.133],[1.17,.071],[1.2,-.07]],.042,.127,paint,0,0,0);
+  rail(a,[[0,0,0],[.758,.937,0]],.048,MT.chrome);
+  rail(a,[[.294,.363,0],[.758,.937,0]],.083,paint);
+  rail(a,[[.758,.937,0],[.758,.937,-side*.41]],.071,MT.dark);
+  rail(a,[[.655,.93,side*.072],[.416,.781,side*.123],[.197,.285,side*.133],[-.251,.113,side*.127]],.023,MT.black);
+  for (const [px,py] of [[-.315,0],[0,0],[.758,.937],[1.066,0]]) {
+    cylZ(a,.091,.149,MT.dark,px,py,0,12);
+    cylZ(a,.053,.18,MT.chrome,px,py,0,6);
+  }
+}
