@@ -129,8 +129,15 @@ export function tgvPower(p, x, flip) {
   ext(d, [[4.7, 0.25], [5.95, 0.4], [5.95, 0.85], [4.7, 0.85]], 0.1, 2.0, RM.anth, 0, 0, 0, 0.04);
   // sides: anthracite skirt band, carmillon stripe, cab door and window, cooling grilles, name
   [1, -1].forEach((s) => {
-    box(d, 7.0, 0.36, 0.02, RM.anth, -2.3, 1.0, s * 1.456); box(d, 7.0, 0.1, 0.02, RM.carm, -2.3, 1.3, s * 1.456);
-    rbox(d, 0.95, 0.5, 0.03, 0.08, MT.glassD, 2.0, 2.85, s * zs(2.0), 0.01);
+    // Duplex livery: the ribbon climbs along the flanks to meet the saloon band.
+    box(d, 7.0, .36, .02, RM.anth, -2.3, 1.0, s*1.456);
+    ext(d, [[-5.86,2.05],[-4.8,2.05],[-3.72,1.18],[1.23,1.18],
+      [1.23,1.41],[-3.59,1.41],[-4.68,2.35],[-5.86,2.35]],.04,.024,RM.carm,0,0,s*1.459,.005);
+    const surround = ext(d, [[1.52,2.49],[2.5,2.49],[3.86,2.91],[2.31,3.54],[1.52,3.34]],
+      .11,.026,RM.anth,0,0,0,.006);
+    surround.geometry.translate(0,0,s*1.46);
+    taperZ(surround,tgvTap);
+    rbox(d, 0.95, 0.5, 0.03, 0.08, MT.glassD, 2.0, 2.85, s * (zs(2.0)+.023), 0.01);
     [[0.6, 1.9], [1.45, 1.9]].forEach(([xx, h]) => box(d, 0.025, h, 0.02, RM.greyD, xx, 2.1, s * 1.457)); box(d, 0.85, 0.025, 0.02, RM.greyD, 1.02, 3.05, s * 1.457);
     rod(d, new V3(0.5, 1.3, s * 1.5), new V3(0.5, 2.6, s * 1.5), 0.02, MT.chrome, 6); rbox(d, 0.12, 0.03, 0.04, 0.01, MT.chrome, 1.3, 2.05, s * 1.47, 0.005);
     [0.55, 0.85].forEach((yy) => rbox(d, 0.6, 0.05, 0.28, 0.02, RM.frame, 1.0, yy, s * 1.32, 0.01));
@@ -166,13 +173,14 @@ export function tgvTrailer(p, x, o = {}) {
     const z = s * 1.456;
     [-2.6, -0.87, 0.87, 2.6].forEach((xx) => { if (Math.abs(xx - e * 4.15) < 1.2) return; rbox(d, 1.4, 0.55, 0.03, 0.1, MT.glassD, xx, 1.38, z, 0.01); rbox(d, 1.4, 0.62, 0.03, 0.1, MT.glassD, xx, 3.0, z, 0.01); });
     rbox(d, 0.8, 0.55, 0.03, 0.1, MT.glassD, -e * 4.0, 3.0, z, 0.01);
-    box(d, 9.4, 0.1, 0.02, RM.carm, 0, 2.2, z); box(d, 6.6, 0.3, 0.02, RM.anth, 0, 0.62, z);
+    for (const y of [1.38,3]) rbox(d,6.85,.78,.014,.14,RM.greyD,0,y,s*1.452,.003);
+    box(d, 9.4, .3, .02, RM.carm, 0, 2.2, z); box(d, 6.6, 0.3, 0.02, RM.anth, 0, 0.62, z);
     rbox(d, 1.0, 2.0, 0.02, 0.08, RM.anth, e * 4.15, 2.12, z, 0.01); // door opening
     const n = decal(d, o.cls || '2', 0.4, 0.5, '#a8183c', e * 3.2, 3.62, s * 1.47); if (s < 0) n.rotation.y = Math.PI;
   });
   rbox(d, 2.4, 0.26, 1.5, 0.08, RM.grey, -e * 1.5, 4.36, 0, 0.02);
   bake(d);
-  const doors = [1, -1].map((s) => { const dg = grp(g, e * 4.15, 0, s * 1.48); rbox(dg, 0.86, 1.9, 0.04, 0.06, RM.white, 0, 2.12, 0, 0.01); rbox(dg, 0.5, 0.5, 0.045, 0.06, MT.glassD, 0, 2.6, 0, 0.01); box(dg, 0.86, 0.08, 0.05, RM.carm, 0, 1.3, 0); return dg; });
+  const doors = [1, -1].map((s) => { const dg = grp(g, e * 4.15, 0, s * 1.48); rbox(dg, 0.86, 1.9, 0.04, 0.06, RM.carm, 0, 2.12, 0, 0.01); rbox(dg, 0.5, 0.5, 0.045, 0.06, MT.glassD, 0, 2.6, 0, 0.01); box(dg, 0.86, 0.08, 0.05, RM.white, 0, 1.3, 0); return dg; });
   return { g, doors };
 }
 /** A whole TGV: two power cars and two Duplex trailers, ≈44 long, centred on x = 0. */

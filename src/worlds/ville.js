@@ -1,5 +1,5 @@
 import { board } from '../kit/diorama.js';
-import { urbanCar, bellows } from '../kit/urban-rail.js';
+import { urbanCar, bellows, shinkansen } from '../kit/urban-rail.js';
 import * as kit from '../kit/machinery.js';
 // La Ville — transports in a Japanese-inspired town: car, bus, tram, metro, shinkansen, cable car.
 import { extractor, fittings, grille, handrail, locker, markers } from '../kit/workshop.js';
@@ -106,7 +106,6 @@ function railTrack(p, x0, x1, z, o = {}) {
   [gauge, -gauge].forEach((zz) => box(p, x1 - x0, 0.08, 0.08, MT.steel, (x0 + x1) / 2, y + 0.1, z + zz));
   if (o.sleepers !== false) instanced(p, UB, Math.floor((x1 - x0) / 0.6), (i, d) => { d.position.set(x0 + 0.3 + i * 0.6, y + 0.04, z); d.scale.set(0.22, 0.08, gauge * 2 + 0.6); d.rotation.set(0, 0, 0); return 0x5a4636; });
 }
-/** Railcar along x. ends: 'flat' | 'nose' (pointy front at +x) | 'tail' (pointy at -x) | 'round'. */
 // Two clear boarding bays and two independent sliding leaves on the kerb side.
 function cityCoach(p) {
   fittings(p,d=>{
@@ -166,61 +165,6 @@ function cityCoach(p) {
   });
 }
 
-function railcar(p, x, L, o) {
-  const g = grp(p, x, o.y || 0, 0), W = o.w || 1.5, H = o.h || 2.0, b = o.base || 0.45, half = L / 2;
-  let pts;
-  if (o.ends === 'nose') pts = [[-half, b], [half - 0.3, b], [half, b + 0.3], [half - 0.6, b + 0.75], [half - 1.9, H - 0.3], [half - 3.4, H], [-half, H]];
-  else if (o.ends === 'tail') pts = [[-half + 0.3, b], [half, b], [half, H], [-half + 3.4, H], [-half + 1.9, H - 0.3], [-half + 0.6, b + 0.75], [-half, b + 0.3]];
-  else pts = [[-half, b], [half, b], [half, H], [-half, H]];
-  ext(g, pts, o.ends === 'flat' ? 0.25 : o.ends === 'round' ? 0.5 : 0.3, W, o.body, 0, 0, 0, 0.06);
-  const winY = b + (H - b) * 0.62, inset = o.ends === 'nose' || o.ends === 'tail' ? 3.4 : 0.4;
-  [1, -1].forEach((s) => {
-    rbox(g, L - inset - 0.6, (H - b) * 0.28, 0.04, 0.08, MT.glassD, o.ends === 'nose' ? -inset / 2 + 0.1 : o.ends === 'tail' ? inset / 2 - 0.1 : 0, winY, s * (W / 2 + 0.005), 0.01);
-    if (o.stripe) rbox(g, L - 0.4, 0.14, 0.03, 0.03, o.stripe, 0, b + (H - b) * 0.3, s * (W / 2 + 0.01), 0.01);
-    // window pillars, rain gutter
-    const x0 = o.ends === 'nose' ? -half + 0.6 : o.ends === 'tail' ? -half + inset + 0.3 : -half + 0.6, x1 = o.ends === 'nose' ? half - inset - 0.3 : half - 0.6;
-    for (let x = x0 + 1.05; x < x1 - 0.3; x += 1.05) box(g, 0.09, (H - b) * 0.3, 0.05, o.body, x, winY, s * (W / 2 + 0.012));
-    box(g, L - (o.ends === 'flat' ? 0.5 : 1.0), 0.05, 0.05, MT.dark, o.ends === 'nose' ? -0.5 : o.ends === 'tail' ? 0.5 : 0, H - 0.08, s * (W / 2 + 0.01));
-  });
-  rbox(g, L - 1.0, 0.22, W - 0.12, 0.05, MT.dark, 0, b - 0.02, 0, 0.02); // underframe
-  if (o.bogies !== false) [-L / 4, L / 4].forEach((rx) => rbox(g, 1.3, 0.22, W * 0.6, 0.08, std(0xc2c5ce, 0.5, 0.3), rx, H + 0.08, 0, 0.02)); // roof units
-  if (o.ends === 'nose') { const ws = rbox(g, 1.2, 0.35, W * 0.7, 0.12, MT.glassD, half - 2.2, H - 0.42, 0, 0.02); ws.rotation.z = -0.38; [0.35, -0.35].forEach((zz) => rbox(g, 0.1, 0.12, 0.25, 0.04, MT.lamp, half - 0.25, b + 0.35, zz, 0.01)); }
-  if (o.ends === 'flat' || o.ends === 'round') { if (o.front) { rbox(g, 0.05, (H - b) * 0.38, W * 0.8, 0.08, MT.glassD, half + 0.01, winY, 0, 0.01); [0.45, -0.45].forEach((zz) => rbox(g, 0.05, 0.12, 0.22, 0.03, MT.lamp, half + 0.02, b + 0.3, zz * W / 1.5, 0.01)); } }
-  const doors = (o.doors || []).map((dx) => [1, -1].map((s) => { const d = grp(g, dx, 0, s * (W / 2 + 0.025)); rbox(d, o.doorW || 0.9, (H - b) * 0.82, 0.03, 0.04, o.doorM || VM.grey, 0, b + (H - b) * 0.45, 0, 0.01); rbox(d, (o.doorW || 0.9) * 0.6, (H - b) * 0.32, 0.035, 0.04, MT.glassD, 0, b + (H - b) * 0.6, 0, 0.01); return d; })).flat();
-  for (const door of doors) {
-    const w = o.doorW || .9, h = H-b, s = Math.sign(door.position.z);
-    fittings(door, d => {
-      box(d,.032,h*.803,.032,MT.dark,0,b+h*.45,s*.024);
-      for (const side of [-1,1]) {
-        box(d,.042,h*.194,.04,MT.steel,side*w*.11,b+h*.336,s*.04);
-        box(d,w*.354,.052,.033,MT.amber,side*w*.241,b+h*.091,s*.026);
-      }
-    });
-  }
-  if (o.bogies !== false) [-(half - 1.3), half - 1.3].forEach((bx) => { rbox(g, 1.6, 0.25, W * 0.8, 0.05, MT.dark, bx, 0.3, 0, 0.02); [-0.45, 0.45].forEach((wx) => [1, -1].forEach((s) => cylZ(g, 0.2, 0.08, MT.black, bx + wx, 0.22, s * 0.68, 12))); });
-  if (o.bogies !== false) {
-    for (const side of [-1, 1]) {
-      for (let i = -3; i <= 3; i++) box(g, 0.082, 0.025, W * 0.45, MT.dark, side * L / 4 + i * 0.15, H + 0.195, 0);
-      for (const offset of [-0.45, 0.45]) {
-        const x = side * (half - 1.3) + offset;
-        for (const s of [-1,1]) {
-          cylZ(g,.154,.132,MT.black,x,.202,s*W*.415,14);
-          cylZ(g,.084,.144,MT.steel,x,.202,s*W*.419,10);
-        }
-        cylZ(g, 0.103, 1.48, MT.steel, x, 0.22, 0, 10);
-      }
-    }
-  }
-  for (const door of doors) door.userData.dynamic = true;
-  if (o.stripe === VM.blue) {
-    for (const s of [-1,1]) kit.radiator(g,0,b+.137,s*W/2,1.093,.218,VM.white);
-    rbox(g, 1.48, .105, .87, .05, MT.grey, -.65, H, 0, .02);
-    for (let i=0; i<7; i++) box(g, .054, .035, .65, MT.steel, -1.16+i*.17, H+.061, 0);
-  }
-  freeze(g);
-  return { g, doors };
-}
-
 const DATA = {
   voiture: { short: 'La voiture', full: 'La voiture', verb: 'Rouler', horn: 'horn',
     use: 'Elle emmène la famille partout.',
@@ -236,7 +180,7 @@ const DATA = {
     how: 'Il s’arrête pile devant les portes du quai, et toutes les portes s’ouvrent ensemble.' },
   shinkansen: { short: 'Le Shinkansen', full: 'Le Shinkansen', verb: 'Foncer', horn: 'bell',
     use: 'C’est un train à grande vitesse, au Japon.',
-    how: 'Son long nez pointu l’aide à fendre l’air. Il roule sur un pont très haut pour aller tout droit.' },
+    how: 'Son long nez aplati pousse l’air en douceur. Ça fait moins de bruit quand il entre dans un tunnel !' },
   telepherique: { short: 'Le téléphérique', full: 'Le téléphérique', verb: 'Monter', horn: 'bell',
     use: 'Il monte en haut de la colline, accroché à un câble.',
     how: 'Une grande roue dans la gare tourne et tire le câble. La cabine glisse le long du câble.' },
@@ -267,7 +211,7 @@ const ICONS = {
   metro: GND + `<path d="M4 72V30a24 24 0 0 1 48 0v42" fill="#3a4258"/><path d="M12 72V32a16 16 0 0 1 32 0v40" fill="#11141c"/>
     <rect x="30" y="34" width="86" height="34" rx="5" fill="#d4d8e0"/><rect x="30" y="54" width="86" height="5" fill="#f2a81e"/><rect class="g" x="36" y="38" width="20" height="11" rx="2"/><rect class="g" x="62" y="38" width="20" height="11" rx="2"/><rect class="g" x="88" y="38" width="20" height="11" rx="2"/>`,
   shinkansen: GND + `<rect class="c" x="20" y="60" width="8" height="14"/><rect class="c" x="80" y="60" width="8" height="14"/><rect class="c" x="4" y="56" width="112" height="5"/>
-    <path class="w" d="M4 54V36h60q30 0 50 18z"/><rect x="4" y="48" width="104" height="4" fill="#1f4fb8"/><path class="g" d="M70 38q14 2 22 10H70z"/><rect class="g" x="10" y="40" width="54" height="5" rx="2"/>`,
+    <path fill="#00a393" d="M4 54V33h58q8 0 15 9t26 6q11 1 11 6z"/><path fill="white" stroke="#fc247c" stroke-width="2" d="M4 48H70L112 54H4"/><path class="g" d="M65 34q7 1 13 9H65z"/><rect class="g" x="10" y="40" width="54" height="5" rx="2"/>`,
   telepherique: GND + `<path d="M70 75L96 30l20 45z" fill="#2f6a4a"/><path class="ln" d="M6 30L114 10"/><rect class="k" x="56" y="20" width="3" height="10"/>
     <rect x="44" y="28" width="28" height="22" rx="5" fill="#d8402a"/><rect class="g" x="48" y="32" width="9" height="9" rx="1"/><rect class="g" x="60" y="32" width="9" height="9" rx="1"/><rect class="c" x="4" y="30" width="18" height="44"/>`
 };
@@ -649,29 +593,31 @@ export default {
       const plat = grp(S, 0, DY, 2.6); rbox(plat, 22, 0.5, 2.0, 0.04, VM.concrete, 0, -0.1, 0, 0.02); for (let x = -10; x <= 10; x += 5) { cylY(plat, 0.05, 1.6, MT.dark, x, 0.95, 0.8, 6); rbox(plat, 0.5, 0.3, 0.1, 0.02, VM.paper, x, 1.8, 0.8, 0.01); }
       [-10.5, 10.5].forEach((x) => { const g = grp(S, x, 0, 4.2); rbox(g, 1.2, DY + 0.2, 1.4, 0.05, VM.concrete, 0, (DY + 0.2) / 2, 0, 0.02); });
       const m = grp(S, START, DY, 0); st.m = m;
-      const opt = { body: VM.white, stripe: VM.blue, w: 1.55, h: 2.0, base: 0.35 };
-      const lead = railcar(m, 6.5, 7, { ...opt, ends: 'nose', doors: [-1.8] }), mid = railcar(m, 0, 6, { ...opt, ends: 'flat', doors: [2.2, -2.2] }), tail = railcar(m, -6.5, 7, { ...opt, ends: 'tail', doors: [1.8] });
-      [3.05, -3.05].forEach((x) => rbox(m, 0.15, 1.5, 1.3, 0.05, MT.dark, x, 1.2, 0, 0.02));
-      const pg = grp(m, 0, 2.0, 0); rbox(pg, 0.6, 0.1, 0.5, 0.02, MT.dark, 0, 0.05, 0, 0.01); rod(pg, new V3(0, 0.1, 0), new V3(0.3, 0.55, 0), 0.03, MT.dark); rbox(pg, 0.08, 0.04, 0.6, 0.01, MT.chrome, 0.3, 0.58, 0, 0.01);
-      const allDoors = [...lead.doors, ...mid.doors, ...tail.doors];
-      const passengers = [[-3, 3.0], [2, 3.2], [5, 2.9]].map(([x, z], i) => person(S, x, z, -Math.PI / 2, { kid: i === 1, hat: i === 1 ? MT.hat : null, bag: i === 1 ? VM.cab : null }));
+      const slide = shinkansen(st);
+      const passengers = [[-3.7, 3.0], [2.4, 3.2], [3.7, 2.9]].map(([x, z], i) => person(S, x, z, -Math.PI / 2, { kid: i === 1, hat: i === 1 ? MT.hat : null, bag: i === 1 ? VM.cab : null }));
       passengers.forEach((p) => (p.position.y = DY + 0.15));
-      part(st, 'nez', 'le nez pointu', anchor(lead.g, 3.0, 1.8, 0), true);
+      const nose = anchor(m, 10.9, .88, 0);
+      part(st, 'nez', 'le long nez', nose, true);
       part(st, 'pont', 'le pont', anchor(S, -15, DY - 1, 1.6), true);
       part(st, 'quai', 'la gare', anchor(plat, 0, 3.4, 0), true);
-      st.focus = new V3(0, DY, 0); st.size = { w: 32, h: 9 }; st.tagAt = anchor(S, 0, DY+3.4, 0);
+      st.focus = new V3(0, DY, 0); st.size = { w: 27, h: 8 }; st.el = .32; st.az = S.rotation.y + .32; st.tagAt = anchor(S, 0, DY+3.4, 0);
       let streak = 0;
-      st.update = (dt) => { if (st.fast) { streak -= dt; if (streak <= 0) { streak = 0.04; const p = wp(lead.g, 3.5); p.y += rnd(-0.5, 0.8); p.z += rnd(-1, 1); fx.smoke(p, new V3(-25, 0, 0), 0.15, 0xffffff, 0.35); } } };
+      st.update = (dt) => { roll(st, dt); if (st.fast) { streak -= dt; if (streak <= 0) { streak = 0.04; const p = wp(nose); p.y += rnd(-0.5, 0.8); p.z += rnd(-1, 1); fx.smoke(p, new V3(-25, 0, 0), 0.15, 0xffffff, 0.35); } } };
       st.action = async function () {
-        await Promise.all([step('Les passagers montent dans le train.', 'quai'), ...passengers.map((p, i) => tw(1.4, (k) => (p.position.z = 3.0 - k * 1.6), lin).then(() => (p.visible = false)))]);
-        await step('Les portes se ferment. Attention au départ !', null);
+        await tw(.65, slide);
+        await Promise.all([step('Les passagers montent dans le train.', 'quai'),
+          ...passengers.map(p => to(p.position, 'z', .92, 1.4).then(() => (p.visible = false)))]);
+        await Promise.all([step('Les portes se ferment. Attention au départ !', null), tw(.65,k=>slide(1-k))]);
         engineOn(140); st.fast = true;
-        await Promise.all([step('Il accélère très, très vite... Son long nez pointu fend l’air !', 'nez'), to(m.position, 'x', OUT, 4.2, easeIn)]);
+        await Promise.all([step('Il accélère très, très vite... Son long nez fend l’air !', 'nez'), to(m.position, 'x', OUT, 4.2, easeIn)]);
         m.visible = false; m.position.x = -OUT; await sleep(0.6); m.visible = true;
         await Promise.all([step('Le voilà qui revient, sur son grand pont !', 'pont'), to(m.position, 'x', START, 4.6, (k) => 1 - Math.pow(1 - k, 2.5))]);
         st.fast = false; engineOff(); chime();
-        passengers.forEach((p, i) => { p.visible = true; p.position.z = 3.0; });
-        await step('Arrivé à la gare. Tout le monde descend !', 'quai');
+        await tw(.65, slide);
+        passengers.forEach(p => { p.visible = true; });
+        await Promise.all([step('Arrivé à la gare. Tout le monde descend !', 'quai'),
+          ...passengers.map(p=>to(p.position,'z',3,1.4))]);
+        await tw(.65,k=>slide(1-k));
       };
     })();
 

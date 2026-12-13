@@ -1,4 +1,5 @@
-import { MT, grp, box, cylY, cylZ, rbox, rail, freeze } from './geo.js';
+import * as THREE from 'three';
+import { MT, add, std, grp, box, cylY, cylZ, rbox, rail, freeze } from './geo.js';
 import { extractor, fittings } from './workshop.js';
 import { operator } from './parts.js';
 
@@ -113,4 +114,102 @@ export function urbanCar(st,x,{tram=false,body,stripe,doorXs,cab=0}) {
   }
   freeze(frame);
   return doors;
+}
+
+// E5 inspired end cars. Each cross-section specifies x, half-width, belly,
+// waist stripe and roof. The cab drops away before the long flattened bill.
+const sections = [
+  [3.1,.82,.46,1.08,2.1], [6.1,.82,.46,1.08,2.1],
+  [6.55,.818,.46,1.075,2.075], [6.92,.81,.46,1.06,1.97],
+  [7.28,.8,.46,1.04,1.75], [7.62,.78,.46,1.01,1.49],
+  [7.95,.75,.46,.98,1.31], [8.44,.71,.46,.93,1.18],
+  [9.4,.65,.46,.84,1.055], [10.5,.57,.465,.76,.95],
+  [11.18,.48,.5,.715,.875], [11.5,.34,.54,.69,.82],
+  [11.66,.19,.59,.68,.77], [11.72,0,.68,.68,.68]
+];
+const jade=std(0x009f91,.28,.32), pearl=std(0xe4edf7,.32,.18), pink=0xfa237c;
+const winds=std(0x0a2441,.19,.4);
+
+function bulletShell(frame,rows) {
+  // Upper and lower arcs become progressively flatter toward the tip.
+  function point([x,w,low,belt,high],a) {
+    const r=Math.cos(a), exponent=.5+.4*Math.min(1,Math.max(0,(x-6.1)/2));
+    return [x,belt+(r>0 ? high-belt : belt-low)*Math.sign(r)*Math.abs(r)**exponent,
+      w*Math.sign(Math.sin(a))*Math.abs(Math.sin(a))**exponent];
+  }
+  function skin(material,slices) {
+    const positions=[],indices=[],n=slices[0].length;
+    slices.forEach((slice,i)=>slice.forEach((v,j)=>{
+      positions.push(...v);
+      if(i && j) {
+        const k=i*n+j;
+        indices.push(k-n-1,k-n,k-1,k-n,k,k-1);
+      }
+    }));
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    add(frame,geo,material);
+  }
+  for(const [color,start] of [[jade,-Math.PI/2],[pearl,Math.PI/2]]) {
+    skin(color,rows.map(row=>Array.from({length:25},(_,j)=>point(row,start+j*Math.PI/24))));
+  }
+  for(const s of [-1,1]) {
+    skin(pink,rows.map(([x,w,low,belt,high])=>{
+      const h=Math.min(.056,(high-low)*.115);
+      return [[x,belt+s*h,s*(w+.006)],[x,belt-s*h,s*(w+.006)]];
+    }));
+  }
+  if(rows===sections) {
+    // Wrap the glass around the shoulders, tapering to the base of the screen.
+    skin(winds,rows.slice(2,7).map((row,i)=>Array.from({length:25},(_,j)=>{
+      const [x,y,z]=point(row,(j/12-1)*[.86,1.18,1.13,.91,.36][i]);
+      return [x+.009,y+.014,z*1.012];
+    })));
+  }
+}
+
+export function shinkansen(st) {
+  const train=st.m, doors=[];
+  const frame=grp(train);
+  bulletShell(frame,[[-2.9,.82,.46,1.08,2.1],[2.9,.82,.46,1.08,2.1]]);
+  for(const s of [-1,1]) {
+    const end=grp(frame);
+    if(s<0) end.rotation.y=Math.PI;
+    bulletShell(end,sections);
+    bellows(train,3*s,1.49,1.46);
+    for(const z of [-1,1]) {
+      // High-mounted lights either side of the windscreen.
+      rbox(end,.5,.16,.09,.07,MT.black,6.65,1.66,z*.766).rotation.z=-.23;
+      rbox(end,.34,.09,.1,.04,s>0 ? MT.lamp : MT.tail,6.68,1.66,z*.77).rotation.z=-.23;
+      for(const x of [.32,.96,1.6,4.52,5.15,5.78]) {
+        rbox(end,.43,.48,.046,.12,winds,x,1.48,z*.812,.01);
+        box(end,.28,.027,.02,MT.chrome,x,1.654,z*.837);
+      }
+      for(const x of [2.4,3.7]) {
+        rbox(end,.72,1.31,.04,.07,MT.dark,x,1.14,z*.809);
+        const door=grp(train,s*x,0,s*z*.855);
+        rbox(door,.67,1.25,.04,.05,pearl,0,1.14,0);
+        rbox(door,.67,.67,.052,.045,jade,0,1.43,0);
+        box(door,.67,.112,.062,pink,0,1.08,0);
+        rbox(door,.29,.43,.075,.075,winds,0,1.46,0);
+        box(door,.07,.12,.064,MT.chrome,.23,.95,0);
+        freeze(door);
+        if(s*z>0) doors.push({door,x:s*x,slide:s*(x<3 ? -.72 : .72)});
+      }
+      for(let j=0;j<8;j++) box(end,.042,.18,.045,MT.steel,5.1+j*.088,.72,z*.79);
+    }
+    for(const x of [2,4.15,7.12]) bogie(frame,train,s*x,.7,st.wheels);
+    rbox(end,1.64,.13,.95,.06,jade,4.93,2.1,0);
+    for(let i=0;i<9;i++) box(end,.071,.04,.68,MT.dark,4.36+i*.14,2.17,0);
+    rbox(end,1.4,.32,1.44,.1,pearl,5.62,.43,0);
+    rbox(end,1.65,.21,1.19,.1,pearl,8.52,.41,0);
+    box(end,1.24,.12,.89,MT.steel,.65,.39,0);
+    rbox(end,1.62,.25,.19,.09,jade,0,2.18,s*.49);
+  }
+  rail(frame,[[-.48,2.12,0],[.47,2.37,0],[-.18,2.55,0]],.04,MT.dark);
+  box(frame,.105,.07,.72,MT.chrome,-.18,2.56,0);
+  freeze(frame);
+  return k=>doors.forEach(({door,x,slide})=>{door.position.x=x+k*slide;});
 }
