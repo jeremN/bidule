@@ -1,3 +1,4 @@
+import { cutaway, grove } from '../kit/cutaway.js';
 import { vanShell, innerDoor } from '../kit/van.js';
 import * as kit from '../kit/machinery.js';
 // Les Secours — a small French town with its fire station, police station and hospital.
@@ -715,7 +716,7 @@ rect(-33, -15, 22, 5, '#bdbdc6'); rect(-12, -10.45, 10.4, 1.9, '#5a5c6e'); for (
 rect(-20.2, -20, 3, 15, WALK); rect(17, -14.2, 16, 3.4, '#c4c6ce');
 rect(0, -11, 120, 3, WALK); rect(0, -6, 120, 7, ROAD); rect(0, -1.5, 120, 2, WALK);
 for (let h = -50; h < 50; h += 4.5) if (Math.abs(h - 4) > 5 && Math.abs(h + 20.5) > 2.5) rect(h, -6, 2.2, 0.16, LINE);
-rect(4, -4, 5, 96, ROAD); rect(0.75, 18, 1.5, 37, WALK); rect(7.25, 18, 1.5, 37, WALK); rect(0.75, -20, 1.5, 15, WALK); rect(7.25, -20, 1.5, 15, WALK);
+rect(4, -3, 5, 102, ROAD); rect(0.75, 18, 1.5, 37, WALK); rect(7.25, 18, 1.5, 37, WALK); rect(0.75, -20, 1.5, 15, WALK); rect(7.25, -20, 1.5, 15, WALK);
 for (let d = -48; d < 42; d += 4.5) if (Math.abs(d + 6) > 7) rect(4, d, 0.16, 2.2, LINE);
 for (let d = -9; d <= -3; d += 1) { rect(-20.5, d, 2.6, 0.5, LINE); rect(0.75, d, 1.5, 0.45, LINE); rect(7.25, d, 1.5, 0.45, LINE); }
 for (let h = 2; h <= 6; h += 1) { rect(h, -11, 0.45, 2.4, LINE); rect(h, -1.5, 0.45, 1.8, LINE); }
@@ -726,6 +727,41 @@ blob(-38, 18, 4.2, 'rgba(232,210,154,.95)'); blob(-27, 31, 3, 'rgba(240,120,150,
 rect(27, 18, 38, 34, PAVE); rect(27, 10, 38, 4, ROAD); rect(27, 7.6, 38, 0.8, WALK); rect(27, 12.4, 38, 0.8, WALK);
 blob(34, 21, 3.4, 'rgba(160,200,230,.6)');
 
+const modelBase = cutaway({
+  width: 57, back: 56, front: 50, accent: 0xffdd56, trim: 0xbd3541, height: 85,
+  scenery(root) {
+    grove(root, [[-49,29],[-28,38],[-8,37],[16,38],[38,35],[49,26],[-48,-21],[48,-20]]);
+  }
+});
+
+function buildCutaway(fixed, room) {
+  for (const s of [-1,1]) {
+    const g=grp(fixed,s*23,0,0);
+    rbox(g,14,7.88,5,.3,0xeae3d5,0,4,0);
+    box(g,13.3,1.44,.2,0xd63e36,0,3.15,2.54);
+    for (const x of [-4.6,4.6]) {
+      box(g,3.36,5.7,.26,0x396784,x,4,2.55);
+      for (let j=0;j<3;j++) box(g,3.36,.18,.28,0x9bd0dc,x,2.72+j*1.34,2.62);
+    }
+    cylZ(g,2.27,.45,0xf9fcff,0,4,2.61,24);
+    for(const angle of [0,Math.PI/2]) box(g,1.1,3.55,.24,0x269d84,0,4,2.82).rotation.z=angle;
+  }
+  rbox(fixed,30,7.9,1,.4,0x95aabc,0,4.04,-3);
+  box(fixed,29,6.84,.22,0x113348,0,4,-2.41);
+  const trace=[], points=[0,0,.24,.38,0,0,-.55,2.72,-1.62,0,0,.58,.64,.24,0,0];
+  for(let i=0;i<48;i++) {
+    const x=i*.58-13.92;
+    const a=points[i%16],b=points[(i+1)%16];
+    rod(fixed,new V3(x,4+a,-2.12),new V3(x+.58,4+b,-2.12),.095,0x29867d,6);
+    trace.push(rod(room,new V3(x,4+a,-1.9),new V3(x+.58,4+b,-1.9),.145,0x60ffe8,6));
+  }
+  let t=0;
+  return dt=>{
+    t=(t+dt*13)%48;
+    trace.forEach((segment,i)=>{segment.visible=(t-i+48)%48<25;});
+  };
+}
+
 export default {
   id: 'secours', title: 'Les Secours', titleHtml: 'Les <span>Secours</span>',
   subtitle: 'La caserne des pompiers, la police et l’hôpital : tous les véhicules qui viennent nous aider.',
@@ -733,13 +769,11 @@ export default {
   hint: 'Touche un véhicule pour le découvrir.', backLabel: 'Toute la ville',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="18" height="10" rx="2"/><path d="M21 17h5l3 4v3h-8z"/><circle cx="9" cy="25" r="2.4"/><circle cx="24" cy="25" r="2.4"/><path d="M6 14L22 5M9 9h4"/><path d="M12 9.5l4-2.4"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 54, tufts: false,
-  forest: { dark: [0x1f4a2e, 0x2a5a36, 0x183a2a, 0x2f6a3a, 0x214a33], bush: [0x4a8a3a, 0x3f7a34, 0x5a9a44, 0x6aa84c] },
-  outerColor: 0x1a3226,
-  overview: { w: 92, h: 64, focus: [0, 3, 0] },
-  ground: { base: ['#8cbc6a', '#6f9f52', '#4f7a3e'], rects: GR, blobs: GB, paths: GP },
+  ...modelBase.settings,
+  ground: { ...modelBase.ground, base: ['#8cbc6a', '#6f9f52', '#4f7a3e'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
+    modelBase.build(ctx, buildCutaway);
     const { scene, makeStation, part, roll, step, onUpdate } = ctx;
     const fx = createFx(scene, 200); onUpdate((dt) => fx.update(dt));
     freeze(buildTown(grp(scene)));

@@ -1,3 +1,4 @@
+import { cutaway, grove } from '../kit/cutaway.js';
 import * as kit from '../kit/machinery.js';
 // L'Énergie — the journey of electricity, from where it is made to the plug of a house.
 // The dam, the wind turbine and the solar farm make it; the substation and the big pylons carry it;
@@ -186,6 +187,39 @@ function setRod(m, a, b, r) { _dv.subVectors(b, a); const L = _dv.length() || 0.
 const V = (x, y, z) => new V3(x, y, z);
 
 /* ================= the world ================= */
+const modelBase = cutaway({
+  width: 56, back: 52, front: 45, accent: 0x4deee1, trim: 0x126b80, height: 87,
+  scenery(root) {
+    grove(root, [[-50,-24],[-42,-37],[-20,-44],[12,-42],[46,-34],[50,29],[44,36],[-48,34]]);
+  }
+});
+
+function buildCutaway(fixed, room, span) {
+  const cells=[];
+  const charge=[0xffb937,0x33fdb2].map(color=>new THREE.MeshBasicMaterial({color}));
+  for (const y of [1,6.8]) {
+    cylX(fixed,.34,2*span,0xf2a544,0,y,-2.25,10);
+    for(let i=-4;i<=4;i++) cylX(fixed,.51,.65,0xd7e3ed,i*7,y,-2.25,10);
+  }
+  for (let i=-3;i<=3;i++) {
+    const x=i*8.15;
+    rbox(fixed,6.42,6.7,3.8,.4,0xe3eff4,x,3.48,0);
+    rbox(fixed,5.04,5.86,.24,.25,0x114265,x,3.48,1.92);
+    for (const s of [-1,1]) cylY(fixed,.64,.65,s<0 ? 0x376fe1 : 0xe0562e,x+s*1.5,7.1,0,10);
+    for (let j=0;j<5;j++) {
+      const strip=box(room,4.2,.83,.26,charge[j<2 ? 0 : 1],x,1.32+1.08*j,2.1);
+      cells.push({strip,i,j});
+    }
+  }
+  const pulse=sph(room,.52,MT.lamp,0,7.82,1);
+  let t=0;
+  return dt=>{
+    t=(t+dt*.11)%1;
+    pulse.position.x=(t-.5)*60;
+    for (const {strip,i,j} of cells) strip.visible=j<1+4*((t-i/7+1)%1);
+  };
+}
+
 export default {
   id: 'energie', title: "L'Énergie", titleHtml: "L'<span>Énergie</span>",
   subtitle: "D'où vient l'électricité de la prise ? Du barrage, du vent et du soleil, jusqu'à la lampe de la maison.",
@@ -193,12 +227,11 @@ export default {
   hint: 'Touche une machine pour la découvrir.', backLabel: 'Tout le voyage',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3L8 18h7l-2 11 11-16h-7z"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 56, tufts: false, outerColor: 0x1e3a24,
-  forest: { dark: [0x1f4a2a, 0x275a30, 0x1a3f26, 0x2f6a36, 0x22502c], bush: [0x4f8a3a, 0x5a9a44, 0x3f7a34, 0x6aa84a] },
-  overview: { w: 96, h: 64, focus: [0, 3, -1] },
-  ground: { base: ['#8cb862', '#6f9c4e', '#4a7638'], rects: GR, blobs: GB, paths: GP },
+  ...modelBase.settings,
+  ground: { ...modelBase.ground, base: ['#8cb862', '#6f9c4e', '#4a7638'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
+    modelBase.build(ctx, buildCutaway);
     const { scene, makeStation, part, roll, step, onUpdate } = ctx;
     WIND = 0.2;
     const fx = createFx(scene, 160); onUpdate((dt) => fx.update(dt));

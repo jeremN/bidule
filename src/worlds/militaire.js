@@ -1,3 +1,4 @@
+import { cutaway, grove } from '../kit/cutaway.js';
 import * as kit from '../kit/machinery.js';
 // La Base militaire — tanks, a bridge-laying tank, an amphibious vehicle, a helicopter, a drone, a fighter and a big transport plane.
 // No fighting here: the machines show how they move, cross obstacles, fly and carry things.
@@ -73,6 +74,40 @@ blob(-26, 22, 15, 'rgba(140,100,60,.75)'); blob(-30, 14, 7, 'rgba(120,85,50,.6)'
 blob(-4, 20, 9, 'rgba(60,110,180,.0)'); blob(30, 12, 5, 'rgba(70,74,90,.9)'); blob(18, 22, 3, 'rgba(70,74,90,.9)');
 road([[-44, 0], [44, 0]], 3.2); road([[0, 0], [0, -13]], 3); road([[14, 0], [14, 40]], 3); road([[-40, 0], [-40, 36]], 2.6, '#9a7a5a', 0.8);
 
+const modelBase = cutaway({
+  width: 59, back: 51, front: 46, accent: 0xe7be68, trim: 0x52654d, height: 86,
+  scenery(root) {
+    grove(root, [[-50,-36],[-48,-44],[-22,-44],[3,-44],[48,4],[49,26],[43,34],[-50,24]]);
+  }
+});
+
+function buildCutaway(fixed,room,span) {
+  // A spring winds through the limestone below the landscape.
+  box(fixed,span*2,.68,8,0x318bd3,0,.37,0);
+  for(let i=-11;i<=11;i++) {
+    const x=i*3;
+    const h=1.6+Math.cos(i*4.6);
+    add(fixed,new THREE.ConeGeometry(1.45,h,6),0xbc916b,x,8-h/2,1.7).rotation.z=Math.PI;
+    add(fixed,ICO,0x827a69,x,7.98,1.7).scale.set(2.2,1.34,1.92);
+    add(fixed,ICO,0x627775,x,.76,-2.75).scale.set(2.24,1.48+Math.sin(i),1.2);
+  }
+  for(const x of [-24,-8,8,24]) {
+    for(let j=-2;j<=2;j++) {
+      const crystal=grp(fixed,x+j,.6,-1.39);
+      crystal.rotation.z=-j*.21;
+      const h=3.65-Math.abs(j)*.81;
+      cylY(crystal,.68,h,j%2 ? 0x1db3bf : 0x32d4b8,0,h/2,0,6);
+      add(crystal,new THREE.ConeGeometry(.68,.9,6),0xa4fcff,0,h+.45,0);
+    }
+  }
+  const ripples=Array.from({length:14},(_,i)=>box(room,2.1,.05,.22,0xa8ecff,0,.73,1+i%3));
+  let t=0;
+  return dt=>{
+    t+=dt;
+    ripples.forEach((wave,i)=>{wave.position.x=(t*2+i*4.6)%64-32;});
+  };
+}
+
 export default {
   id: 'militaire', title: 'La Base militaire', titleHtml: 'La Base <span>militaire</span>',
   subtitle: 'Des chars qui passent partout, un pont qui se déplie, des hélicoptères et des avions très rapides.',
@@ -80,11 +115,11 @@ export default {
   hint: 'Touche un engin pour le découvrir.', backLabel: 'Toute la base',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="18" width="24" height="7" rx="3.5"/><path d="M6 18l3-5h12l3 5M14 13V9h5M19 11h10"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 54, tufts: false,
-  overview: { w: 90, h: 62, focus: [0, 3, 0] },
-  ground: { base: ['#7c8a6a', '#5d6a50', '#3e4a38'], rects: GR, blobs: GB, paths: GP },
+  ...modelBase.settings,
+  ground: { ...modelBase.ground, base: ['#7c8a6a', '#5d6a50', '#3e4a38'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
+    modelBase.build(ctx, buildCutaway);
     const { scene, makeStation, part, roll, step, throwClod, onUpdate } = ctx;
     const fx = createFx(scene, 180); onUpdate((dt) => fx.update(dt));
     freeze(buildBase(grp(scene)));
@@ -320,7 +355,7 @@ export default {
       part(st, 'cockpit', 'le cockpit', anchor(F, 2.6, F.userData.Y + 1.0, 0), true);
       part(st, 'ailes', 'les ailes en triangle', anchor(F, -3, F.userData.Y, 3.6), false);
       part(st, 'abri', "l'abri", anchor(sh, -1, 5.4, 2), false);
-      st.focusAt = anchor(F, 0, 1.4, 0); st.size = { w: 20, h: 9 }; st.tagAt = anchor(F, 0, 4, 0);
+      st.focusAt = anchor(F, 0, 1.4, 0); st.size = { w: 20, h: 9 }; st.tagAt = anchor(S, 0, 4, 0);
       st.update = () => { spinW(); if (st.ab) { const p = wp(F.userData.nozzle); for (let i = 0; i < 3; i++) fx.fire(p, new V3(-Math.cos(F.rotation.y), 0, Math.sin(F.rotation.y)), 8, 0.4, rnd(0.3, 0.55)); } };
       st.action = async function () {
         if (st.done) { F.visible = true; F.rotation.set(0, 0, 0); F.userData.gear.forEach((g) => (g.scale.y = 1)); placeOn(F, taxi, 0); F.position.y = 0; pop(F, 0.6); st.done = false; await sleep(0.6); }
@@ -390,7 +425,7 @@ function buildBase(scene) {
   { const g = at(scene, 6, -40); rbox(g, 4, 9, 4, 0.1, KM.concrete, 0, 4.5, 0, 0.02); rbox(g, 5, 2, 5, 0.1, KM.glass, 0, 10, 0, 0.02); rbox(g, 5.4, 0.3, 5.4, 0.05, KM.oliveD, 0, 11.1, 0, 0.02); }
   { const g = at(scene, -14, -40); cylY(g, 0.4, 4, KM.grey, 0, 2, 0, 10); const r = grp(g, 0, 4.3, 0); r.userData.dynamic = true; RADAR = r; const d = add(r, new THREE.SphereGeometry(2.2, 18, 8, 0, Math.PI * 2, 0, Math.PI / 3), std(0xf4f5f8, 0.4, 0.1, { side: THREE.DoubleSide })); d.rotation.x = -1.2; }
   // hangars for the transport plane and the helicopters
-  [[34, -40], [42, -30]].forEach(([h, d]) => { const g = at(scene, h, d); add(g, new THREE.CylinderGeometry(6, 6, 12, 24, 1, false, -Math.PI / 2, Math.PI), std(0x8a8e7a, 0.6, 0.1)).rotation.x = Math.PI / 2; box(g, 10, 5, 0.1, KM.dark, 0, 2.5, 6); });
+  [[26, -41], [42, -41]].forEach(([h, d]) => { const g = at(scene, h, d); add(g, new THREE.CylinderGeometry(6, 6, 12, 24, 1, false, Math.PI / 2, Math.PI), std(0x8a8e7a, 0.6, 0.1)).rotation.x = Math.PI / 2; box(g, 10, 5, 0.1, KM.dark, 0, 2.5, 6); });
   // barracks, mess hall and the flag
   [[-10, 8, 10, 4], [-10, 14, 10, 4], [4, 34, 8, 4]].forEach(([h, d, w, dd]) => { const g = at(scene, h, d); rbox(g, w, 2.6, dd, 0.08, std(0xc8c0a0, 0.8, 0), 0, 1.3, 0, 0.02); rbox(g, w + 0.4, 0.3, dd + 0.4, 0.05, KM.oliveD, 0, 2.75, 0, 0.02); for (let x = -w / 2 + 1; x < w / 2; x += 1.6) box(g, 0.7, 0.7, 0.05, KM.glass, x, 1.5, dd / 2 + 0.01); });
   { const g = at(scene, 0, 6); cylY(g, 0.07, 7, KM.white, 0, 3.5, 0, 8); const f = grp(g, 0, 6.2, 0); f.userData.dynamic = true; FLAG = f; [KM.blue, KM.white, KM.red].forEach((m, i) => box(f, 0.6, 1.2, 0.04, m, 0.3 + i * 0.6, 0, 0)); }
