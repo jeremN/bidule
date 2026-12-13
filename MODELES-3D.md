@@ -4,6 +4,30 @@ Une fiche correspond à une sélection dans le jeu, avec ses accessoires. Les 20
 
 La première colonne de détails décrit les ajouts entre `4deb868` et `14c94a5`. La dernière donne des exemples de la passe suivante. L’ampleur varie selon la fiche, de la reprise du châssis et des tambours du tandem à l’ajout de ferrures sur les ailes de l’avion à hélice.
 
+## Reprises ciblées après `4f32dae`
+
+Ces 17 fiches incluent les variantes qui partagent la même passerelle ou le même poste de conduite.
+
+| Monde | Fiche | Modifications |
+| --- | --- | --- |
+| Le Chemin de fer | La locomotive à vapeur | Poste de conduite ouvert, équipage, tuyauteries cuivrées et bielles. |
+| Le Chemin de fer | L'aiguillage | Cabine vitrée et poste de conduite du locotracteur. |
+| Le Chemin de fer | La bourreuse | Vitrages, pupitre et équipage de la machine. |
+| Le Chemin de fer | La caténaire | Cabine vitrée et commandes du véhicule de maintenance. |
+| Le Port | Le bateau-pilote | Passerelle vitrée et équipage de la vedette. |
+| Le Port | Le remorqueur | Treuil animé et passerelle aménagée. |
+| Le Port | Le porte-conteneurs | Radar et ponts du porte-conteneurs. |
+| L'Aéroport | L'avion | Volets, hublots et train qui pivote avant de rentrer. |
+| L'Aéroport | L'avion à hélice | Cockpit vitré, équipage et pales de l’hélice. |
+| L'Aéroport | Le pushback | Arche du tracteur de repoussage et habillage du châssis. |
+| L'Aéroport | Les bagages | Cabine et rouleaux mobiles du convoyeur. |
+| Sous la mer | Le navire | Passerelle vitrée et équipage du navire. |
+| Sous la mer | Le chalutier | Passerelle et équipage du chalutier. |
+| Sous la mer | Le câblier | Passerelle et équipage du câblier. |
+| Sous la mer | Le robot | Bras articulé et pince qui saisit un caillou rose. |
+| Sous la mer | Le sous-marin jaune | Bras et pince articulés du sous-marin. |
+| Sous la mer | Le plongeur | Pont du pneumatique, bouteilles et trousse de secours. |
+
 ## Reprises ciblées après `233cded`
 
 Ces douze fiches font déjà partie des 160 ci-dessus. Le tandem qui suit le finisseur du Chantier partage désormais son modèle avec celui de la Route.
