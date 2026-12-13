@@ -19,7 +19,7 @@ Sur 166 fiches, 39 ont fait l’objet de la première passe sur les quatre premi
 | La nacelle | `nacelle` | Plinthes de sécurité, pupitre et joystick |
 | Le bulldozer | `bulldozer` | Poste de conduite et marches |
 | La niveleuse | `niveleuse` | Accès, garde-corps et articulations |
-| Le rouleau | `rouleau` | Rampe d’arrosage et moyeux du cylindre |
+| Le rouleau | `rouleau` | Châssis articulé, vérins de direction, fourche ouverte, tambour à rayons, rampe d’arrosage, capot ventilé, marches et cabine équipée |
 | Le finisseur | `finisseur` | Grilles, passerelle et commandes |
 
 ## La Ferme

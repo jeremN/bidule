@@ -1,3 +1,4 @@
+import { roadRoller } from '../kit/road-roller.js';
 // Le Chantier — a whole neighbourhood being built: the earthworks, a block of flats going up with the crane,
 // a new street with its houses, and the site base. Each machine works where it would on a real site.
 import { cabKit, consoleBox, fittings, flange, grille, steps } from '../kit/workshop.js';
@@ -588,48 +589,19 @@ export default {
   function writeStones(k){stones.forEach((s,i)=>{const sc=s.flat?.001:s.s*k;dummy.position.set(s.x,.09,s.z);dummy.rotation.set(s.r[0],s.r[1],s.r[2]);dummy.scale.set(sc,sc*.8,sc);dummy.updateMatrix();gm.setMatrixAt(i,dummy.matrix);});gm.instanceMatrix.needsUpdate=true;}
   writeStones(1);
   const m=grp(S,START,0,0);st.m=m;st.lastX=START;
-  const drum=grp(m,1.6,.82,0);cylZ(drum,.8,2.1,MT.steel,0,0,0,28);
-  [1.07,-1.07].forEach(z=>{cylZ(drum,.82,.06,MT.dark,0,0,z,28);cylZ(drum,.4,.08,MT.yelD,0,0,z*1.03,16);box(drum,.75,.1,.1,MT.dark,0,0,z*1.06);});
-  drum.userData.r=.8;
-  [1.2,-1.2].forEach(z=>ext(m,[[.7,.35],[2.45,.35],[2.55,1.0],[2.1,1.75],[.7,1.75]],[.05,.15,.3,.2,.05],.12,MT.yel,0,0,z,.02));
-  rbox(m,1.6,.3,2.5,.06,MT.yel,1.6,1.82,0);rbox(m,.08,.08,2.25,.02,MT.dark,2.48,.55,0);rbox(m,.08,.08,2.25,.02,MT.dark,.72,.6,0);
-  [.6,-.6].forEach(z=>rbox(m,.1,.12,.18,.02,MT.lamp,2.47,1.6,z,.01));
-  rbox(m,.6,.55,.85,.06,MT.dark,.45,1.15,0);cylY(m,.1,.75,MT.chrome,.45,1.15,0,10);
-  [.35,-.35].forEach(z=>rod(m,new V3(-.1,1.05,z),new V3(.85,1.05,z*1.2),.05,MT.chrome));
-  ext(m,[[-2.55,.62],[.05,.62],[.05,1.85],[-1.9,1.85],[-2.55,1.45]],[.05,.05,.1,.25,.2],1.75,MT.yel,0,0,0,.04);
-  [1,-1].forEach(s=>{for(let k=0;k<5;k++)box(m,.05,.35,.02,MT.black,-2.15+k*.14,1.35,s*.885);});
-  rbox(m,.04,.2,1.2,.02,MT.stripes,-2.58,.9,0,.01);[.65,-.65].forEach(z=>rbox(m,.04,.1,.18,.02,MT.tail,-2.58,1.25,z,.01));
-  const cab=grp(m,-.75,1.85,0);
-  rbox(cab,1.35,.08,1.5,.03,MT.dark,0,.04,0);
-  [[.6,.72],[.6,-.72],[-.6,.72],[-.6,-.72]].forEach(([x,z])=>rbox(cab,.08,1.42,.08,.03,MT.yel,x,.75,z,.01));
-  rbox(cab,1.45,.12,1.65,.05,MT.yel,0,1.5,0);
-  box(cab,.02,1.2,1.38,MT.glass,.6,.8,0);box(cab,.02,1.2,1.38,MT.glass,-.6,.8,0);box(cab,1.15,1.2,.02,MT.glass,0,.8,.72);box(cab,1.15,1.2,.02,MT.glass,0,.8,-.72);
-  rod(cab,new V3(.55,1.2,.72),new V3(.78,1.3,.88),.02,MT.black);rbox(cab,.04,.24,.15,.03,MT.black,.8,1.28,.9);
-  [.5,-.5].forEach(z=>rbox(cab,.08,.09,.14,.02,MT.lamp,.65,1.52,z,.01));
-  beacon(st,cab,-.4,1.56,.4);
-  cabKit(cab,1.56,.72,.6);
-  fittings(m, d => {
-    badge(d,'RC 12',1.45,1.48,1.28,1.02,.26);
-    for (const s of [-1,1]) {
-      flange(d,1.6,.82,s*1.285,.34);
-      box(d,.35,.13,.06,MT.stripes,2.17,.71,s*1.27);
-      rail(d,[[.31,1.28,s*.38],[.7,1.54,s*.94],[1,1.19,s*1.31],[1.55,1,s*1.31]],.036,MT.black);
-    }
-    cylZ(d,.045,2.22,MT.chrome,2.45,1.31,0,8);
-    for(let i=-4;i<=4;i++) cylY(d,.039,.115,MT.black,2.45,1.27,i*.24,6);
-  });
-  operator(cab,-.15,.08,0);
-  const swh=add(cab,new THREE.TorusGeometry(.17,.025,6,16),MT.black,.32,.6,0);swh.rotation.y=Math.PI/2;swh.rotation.z=.6;rod(cab,new V3(.42,.1,0),new V3(.32,.58,0),.03,MT.black);
-  cylY(m,.07,.6,MT.black,-1.9,2.1,-.5,10);
-  st.wheels=[tire(m,.78,.62,-1.55,.78,.92,MT.yel),tire(m,.78,.62,-1.55,.78,-.92,MT.yel),drum];
-  [1,-1].forEach(s=>fender(m,.86,.68,-1.55,.78,s*.92,MT.yelD));
-  part(st,'rouleau','le rouleau',anchor(drum,0,1.25,0),true);
+  const { front: fork, hinge, drum } = roadRoller(st, m);
+  part(st,'rouleau','le rouleau',anchor(fork,1.6,1.83,0),true);
   part(st,'cabine','la cabine',anchor(m,-.75,3.6,0),true);
   part(st,'cailloux','les cailloux',anchor(S,2.5,.5,0),false);
   part(st,'route','la route',anchor(S,0,.4,0),false);
   st.focus=new V3(0,1.1,0);st.size={w:15,h:6.5};st.tagAt=anchor(S,0,4.6,0);
   let T=0;
-  st.update=dt=>{T+=dt;roll(st,dt);const front=m.position.x+1.6;
+  st.update=dt=>{
+    T+=dt;
+    const progress = (m.position.x-START)/(END-START);
+    hinge.rotation.y = Math.sin(progress * Math.PI * 2) * .058;
+    roll(st,dt);
+    const front=m.position.x+1.6;
     if(st.rolling){let dirty=false;stones.forEach(s=>{if(!s.flat&&s.x<front){s.flat=true;dirty=true;}});if(dirty)writeStones(1);
       const len=clamp(front-X0,.001,X1-X0);asphalt.scale.x=len;dashes.forEach(d=>d.visible=false);
       drum.position.y=.82+Math.sin(T*70)*.025;}else drum.position.y=.82;};
