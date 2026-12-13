@@ -1,3 +1,4 @@
+import { board } from '../kit/diorama.js';
 import * as kit from '../kit/machinery.js';
 // La Ferme — a big farm: the yard with its animals, and fields at every stage, each with the machine that works it.
 import { fittings, flange, grille, steps } from '../kit/workshop.js';
@@ -123,7 +124,19 @@ const CFG = {
 const GR = [], GB = [], GP = [];
 const rect = (h, d, len, wid, col, al = 1, stripes) => { const [cx, cz] = Q(h, d); GR.push({ cx, cz, len, wid, rot: -Math.PI / 4, col, al, stripes }); };
 const blob = (h, d, r, col) => { const [x, z] = Q(h, d); GB.push([x, z, r, col]); };
-const track = (pts, w = 2.6) => GP.push({ pts: pts.map(([h, d]) => Q(h, d)), w, col: '#c9a68a', al: 0.85 });
+function track(pts, w = 2.6) {
+  const vertical = pts[0][0] === pts[1][0];
+  GP.push({pts: pts.map(([h,d])=>Q(h,d)), w, col:'#e3b46b', al:1});
+  for (const k of [-.29,.29]) {
+    const marks = pts.map(([h,d])=>vertical ? Q(h+w*k,d) : Q(h,d+w*k));
+    GP.push({pts:marks,w:.19,col:'#a77247',al:.65});
+  }
+}
+for (const side of [-1,1]) track([[40*side,-8.5],[40*side,12.5]],3);
+track([[-41,-33],[-10,-33]]);
+track([[9,-33],[40,-33]]);
+track([[-42,35],[42,35]]);
+
 rect(-21, 24, 32, 19, '#d6ae48', 1, '#c49a3a');            // wheat, front left
 rect(21, 24, 32, 19, '#76a654', 1, '#6a9a4a');             // stubble to plough, front right
 rect(21, 19.5, 32, 6, '#8a5a3a', 0.9, '#6e4428');           // already ploughed headland
@@ -226,16 +239,16 @@ export default {
   hint: 'Touche une machine pour la découvrir.', backLabel: 'Toute la ferme',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="22" r="6"/><circle cx="25" cy="25" r="3"/><path d="M14 18V8h8l3 8h3v6M4 18h10"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  overview: { w: 76, h: 52, focus: [0, 2, 0] },
-  radius: 46, tufts: false,
-  forest: { bush: [0x2f8a5a, 0x2a6fb8, 0x3f9a6a, 0x4a6ef0] },
-  ground: { base: ['#7a86c4', '#5b66a6', '#3d467e'], rects: GR, paths: GP, blobs: GB },
+  overview: { w: 105, h: 60, focus: [0, 1, 0], az: YAW-.12, pins: true },
+  radius: 63, tufts: false, forest: false, outerColor: 0x78a4c4, sky: 0x78a4c4,
+  ground: { surface: farmBoard, floorY: -5.42, base: ['#9ec250', '#8ebc50', '#74ab43'], rects: GR, paths: GP, blobs: GB },
 
   build(ctx) {
     const { scene, makeStation, part, roll, step, throwClod, onUpdate } = ctx;
     const W = (o, x, y, z) => o.localToWorld(new V3(x, y, z));
 
     freeze(buildFarm(grp(scene)));
+    windmill(scene,onUpdate);
 
     /* ---- tracteur + charrue ---- */
     (function () {
@@ -1136,7 +1149,75 @@ function crop(p, h0, h1, d0, d1, step, geo, colors, size, holes = []) {
   instanced(p, geo, pts.length, (i, dm) => { const [x, z] = Q(pts[i][0], pts[i][1]); dm.position.set(x, 0, z); dm.rotation.set(rnd(-0.15, 0.15), rnd(0, 3), rnd(-0.15, 0.15)); const s = rnd(size[0], size[1]); dm.scale.set(1, s, 1); return pick(colors); });
 }
 
+function farmBoard(scene,radius) {
+  return board(scene,radius,46,41,9,0,(base,layer)=>{
+    layer(-.01,.54,0,0x679332);
+    layer(-.55,1.53,-.05,0x8c4a31);
+    layer(-2.08,1.76,-.05,0xd78f4c);
+    layer(-3.84,.32,.28,0xffcb59);
+    layer(-4.16,.94,.28,0x225e52);
+    layer(-5.1,.3,-.48,0x183a40);
+    for(const sign of [-1,1]) {
+      const wall=grp(base);
+      if(sign<0) wall.rotation.y=Math.PI;
+      for(let i=-16;i<=16;i++) {
+        const x=i*2.15, y=-2.9+.43*Math.sin(i*17);
+        add(wall,ICO,i%3 ? 0x975139 : 0xf6bf65,x,y,40.93).scale.set(.47,.22,.11);
+        const root=grp(wall,x,-.52,40.96);
+        rod(root,new V3(),new V3(.27,-.78,0),.064,0xefaf67,5);
+        rod(root,new V3(.15,-.43,0),new V3(-.25,-.98,0),.048,0xefaf67,5);
+      }
+    }
+  });
+}
+
+function windmill(scene,onUpdate) {
+  const tower=at(scene,-39,-27);
+  add(tower,new THREE.CylinderGeometry(1.63,2.38,7.8,16),0xffedbf,0,3.9,0);
+  add(tower,new THREE.ConeGeometry(2.2,2.7,16),0xb54327,0,9.13,0);
+  cylY(tower,2.16,.25,0x78442c,0,5.1,0,20);
+  box(tower,1.22,2.35,.34,0x71412d,0,1.175,2.13);
+  for(const s of [-1,1]) box(tower,.35,1.1,.84,0x285777,s*2.01,3.6,0);
+  cylZ(tower,.32,1.43,MT.dark,0,7.54,2.06,12);
+  freeze(tower);
+  const rotor=grp(tower,0,7.54,2.88);
+  for(let i=0;i<4;i++) {
+    const sail=grp(rotor);
+    sail.rotation.z=i*Math.PI/2;
+    box(sail,.2,5.7,.18,0x723a27,0,2.85,0);
+    box(sail,1.06,4.35,.088,0xfff6d4,.58,3.48,0);
+    for(let n=0;n<6;n++) box(sail,1.11,.085,.12,0xb05d2e,.55,1.34+.85*n,.044);
+  }
+  cylZ(rotor,.51,.48,0xdb4424,0,0,0,16);
+  freeze(rotor);
+  shadows(tower);
+  onUpdate(dt=>{rotor.rotation.z-=dt*.34;});
+}
+
 function buildFarm(scene) {
+  // Raised furrows outside the drill path and low banks around the paddocks.
+  for(const d of [-5,-4,-3,5,6,7]) {
+    const row=at(scene,-22,d);
+    cylX(row,.18,32,0x895335,0,0,0,6);
+  }
+  for(const s of [-1,1]) {
+    fence(scene,Q(s*8,-38),Q(0,-38),4);
+    fence(scene,Q(s*5,36.4),Q(s*36,36.4),14);
+    for(let i=0;i<7;i++) {
+      const h=s*(13+i*4.05);
+      const bank=at(scene,h,-36.6);
+      add(bank,ICO,i%2 ? 0x639738 : 0x79ab43).scale.set(4.3,1.4+(i%3)*.52,3.12);
+      const [x,z]=Q(h,-36.5);
+      autumnTree(scene,x,z,[0x307b46,0x679e29,0xa6c436]).position.y=1.48;
+    }
+    for(let i=0;i<8;i++) {
+      const [x,z]=Q(s*(6+i*4.15),38.1);
+      const tree=autumnTree(scene,x,z,[0x4a932d,0x86b829,0x9aca38]);
+      tree.scale.setScalar(.68);
+      for(const dx of [-.96,.16,.83]) sph(tree,.26,0xe04422,dx,3.36+dx*.74,1.02);
+    }
+  }
+
   // ---- the farmyard ----
   { const [x, z] = Q(0, -27.5); barn(scene, x, z, YAW); }
   { const [x, z] = Q(-7, -20); silo(scene, x, z, 7.5); } { const [x, z] = Q(-7.4, -15.8); silo(scene, x, z, 6); }
@@ -1153,7 +1234,7 @@ function buildFarm(scene) {
   hedge(scene, [-38, 10.8], [-2, 10.8]); hedge(scene, [2, 10.8], [38, 10.8]);
   hedge(scene, [-38, 14.2], [-2, 14.2]); hedge(scene, [2, 14.2], [38, 14.2]);
   hedge(scene, [-36, -6.8], [-2, -6.8]); hedge(scene, [2, -6.8], [36, -6.8]);
-  [[-6, -12], [6, -12], [-2, 36], [2.4, 30], [-38, 4], [38, -2], [-36, -14], [36, -14], [-3, 12.5], [3, 12.5]].forEach(([h, d], i) => { const [x, z] = Q(h, d); autumnTree(scene, x, z, i % 3 === 0 ? [0xf2b21c, 0xe8901e, 0xf6cf3a] : i % 3 === 1 ? [0x5aa85a, 0x4a9a4a, 0x6ab86a] : [0xe8721e, 0xd13f1f, 0xf2a12a]); });
+  [[-6, -12], [6, -12], [-2, 36], [2.4, 30], [-43, 4], [43, -2], [-36, -14], [36, -14], [-3, 10.4], [3, 10.4]].forEach(([h, d], i) => { const [x, z] = Q(h, d); autumnTree(scene, x, z, i % 3 === 0 ? [0xf2b21c, 0xe8901e, 0xf6cf3a] : i % 3 === 1 ? [0x5aa85a, 0x4a9a4a, 0x6ab86a] : [0xe8721e, 0xd13f1f, 0xf2a12a]); });
   // ---- crops filling the fields around each machine ----
   const STEM = new THREE.CylinderGeometry(0.03, 0.05, 1.1, 4); STEM.translate(0, 0.55, 0);
   crop(scene, -36, -5, 15.5, 33, 0.42, STEM, [0xd9a838, 0xe8b840, 0xc99a30], [0.85, 1.15], [[-37, -13, 19.4, 26.6], [-27, -14, 15.5, 19]]);
@@ -1171,7 +1252,7 @@ function buildFarm(scene) {
 function buildLife(scene, onUpdate) {
   const all = [];
   // a tractor with its trailer and the farm pick-up going round the middle fields
-  const loop = route([[-38, -8.5], [38, -8.5], [38, 12.5], [-38, 12.5]].map(([h, d]) => Q(h, d)), true, 0.12);
+  const loop = route([[-36,-8.5],[36,-8.5],[40,-7],[40,11],[36,12.5],[-36,12.5],[-40,11],[-40,-7]].map(([h, d]) => Q(h, d)), true, 0.12);
   const tg = grp(scene); const T = tractor({}, tg, FM.green, MT.yel); const trl = grp(tg, -3.4, 0, 0);
   rbox(trl, 3.4, 0.1, 1.9, 0.03, FM.red, 0, 0.95, 0); [0.95, -0.95].forEach((z) => rbox(trl, 3.4, 0.7, 0.08, 0.03, FM.red, 0, 1.35, z)); [1.66, -1.66].forEach((x) => rbox(trl, 0.08, 0.7, 1.9, 0.03, FM.red, x, 1.35, 0));
   [1, -1].forEach((s) => tire(trl, 0.45, 0.28, 0, 0.45, s * 0.85, MT.grey, s)); beam(tg, new V3(-1.0, 0.65, 0), new V3(-1.7, 0.75, 0), 0.1, MT.dark);

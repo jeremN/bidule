@@ -1,41 +1,12 @@
-// The play surface and every soil layer use the same rounded footprint.
-import * as THREE from 'three';
-import { add, cylZ, grp, ICO, freeze } from './geo.js';
-
-function outline(w, h, r) {
-  const shape = new THREE.Shape();
-  shape.moveTo(-w+r,-h);
-  shape.lineTo(w-r,-h);
-  shape.quadraticCurveTo(w,-h,w,-h+r);
-  shape.lineTo(w,h-r);
-  shape.quadraticCurveTo(w,h,w-r,h);
-  shape.lineTo(-w+r,h);
-  shape.quadraticCurveTo(-w,h,-w,h-r);
-  shape.lineTo(-w,-h+r);
-  shape.quadraticCurveTo(-w,-h,-w+r,-h);
-  return shape;
-}
+import { board } from './diorama.js';
+import { add, cylZ, grp, ICO } from './geo.js';
 
 export function siteBoard(scene, radius) {
-  const yaw = Math.PI/4, halfWidth = 48, halfDepth = 41;
-  const shape = outline(halfWidth,halfDepth,6);
-  // Match the stage's world-space paint coordinates before it rotates the plane flat.
-  const surface = new THREE.ShapeGeometry(shape);
-  surface.translate(0,-3,0);
-  surface.rotateZ(yaw);
-  const { position, uv } = surface.attributes;
-  for (let i=0;i<position.count;i++) {
-    uv.setXY(i,.5+position.getX(i)/(2*radius),.5+position.getY(i)/(2*radius));
-  }
+  return board(scene,radius,48,41,6,3,buildSite);
+}
 
-  const base = grp(scene,3*Math.SQRT1_2,0,3*Math.SQRT1_2);
-  base.rotation.y = yaw;
-  function layer(top,depth,expand,color) {
-    const section = outline(halfWidth+expand,halfDepth+expand,6+expand);
-    const geo = new THREE.ExtrudeGeometry(section,{depth,bevelEnabled:false,curveSegments:8});
-    geo.rotateX(-Math.PI/2);
-    add(base,geo,color,0,top-depth,0);
-  }
+function buildSite(base, layer) {
+  const halfWidth = 48, halfDepth = 41;
   layer(-.018, .56, 0, 0x658842);
   layer(-.578, 1.08, -.04, 0xa65737);
   layer(-1.658, 2.16, -.04, 0xe7a25b);
@@ -67,7 +38,4 @@ export function siteBoard(scene, radius) {
       cylZ(face,r*.64,.6,0x22334b,x,-2.72,halfDepth,24);
     }
   }
-  freeze(base);
-  base.traverse(o => { if (o.isMesh) o.castShadow = true; });
-  return surface;
 }
