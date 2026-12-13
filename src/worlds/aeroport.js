@@ -1,3 +1,4 @@
+import { board } from '../kit/diorama.js';
 import * as kit from '../kit/machinery.js';
 // L'Aéroport — a whole airport: planes taking off and landing, and all the little vehicles that look after them.
 import { fittings, flange, grille } from '../kit/workshop.js';
@@ -74,10 +75,15 @@ const GR = [], GB = [];
 const rect = (h, d, len, wid, col, al = 1, stripes) => { const [cx, cz] = Q(h, d); GR.push({ cx, cz, len, wid, rot: -Math.PI / 4, col, al, stripes }); };
 const blob = (h, d, r, col) => { const [x, z] = Q(h, d); GB.push([x, z, r, col]); };
 rect(0, -12, 108, 34, '#77798c');                                       // tarmac
+rect(-30, -38, 29, 14, '#737d8e');
+rect(-23, -35, 3.8, 12, '#737d8e');
+rect(-23, -35, .18, 12, '#f3bd32');
+rect(42, -37, 13, 12, '#929aa6');
+rect(0, -40, 13, 9, '#919ca2');
 rect(0, -26, 112, 7, '#4a4c5e'); for (let h = -50; h < 50; h += 5) rect(h, -26, 2.6, 0.24, '#f3efe2');
 for (let k = -2; k <= 2; k++) { rect(-44, -26 + k * 1.1, 4, 0.5, '#f3efe2'); rect(44, -26 + k * 1.1, 4, 0.5, '#f3efe2'); }
 rect(0, -14, 110, 3.6, '#5c5e70'); rect(0, -14, 110, 0.16, '#f2b21c');
-rect(0, 8.4, 70, 2.8, '#5c5e70'); [-16, 10, 34].forEach((h) => { rect(h, -2, 20, 0.16, '#f2b21c'); });
+rect(-5, 8.8, 108, 4.2, '#5c5e70'); [-16, 10, 34].forEach((h) => { rect(h, -2, 20, 0.16, '#f2b21c'); });
 rect(0, 21, 100, 5, '#3a3c4e'); rect(0, 18, 100, 1.4, '#c9c4d8'); for (let h = -46; h < 46; h += 3) rect(h, 21, 1.4, 0.14, '#f3efe2');
 rect(0, 28, 60, 8, '#4a4c5e', 1, '#5c5e70');
 blob(0, -38, 9, 'rgba(120,200,140,.4)'); blob(-42, 0, 7, 'rgba(230,200,180,.5)'); blob(-34, -4, 3.5, 'rgba(60,50,60,.6)');
@@ -89,9 +95,9 @@ export default {
   hint: 'Touche un engin pour le découvrir.', backLabel: "Tout l'aéroport",
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l10-2 6-10h3l-3 10 7-1 2-3h2l-1 5 1 5h-2l-2-3-7-1 3 10h-3l-6-10-10-2z"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 54, tufts: false,
-  overview: { w: 90, h: 62, focus: [0, 3, 0] },
-  ground: { base: ['#7c8ac8', '#5d6aa8', '#3e477e'], rects: GR, blobs: GB },
+  radius: 84, tufts: false, forest: false, sky: 0x749fca, outerColor: 0x749fca,
+  overview: { w: 145, h: 84, focus: [0, 2, 0], az: YAW+.10, pins: true },
+  ground: { surface: airportBoard, floorY: -12.58, base: ['#9dc95f', '#78ad55', '#518445'], rects: GR, blobs: GB },
 
   build(ctx) {
     const { scene, makeStation, part, roll, step, throwClod, onUpdate } = ctx;
@@ -184,7 +190,6 @@ export default {
       st.update = (dt) => { spinW(); P.userData.fans.forEach((f) => (f.rotation.x += dt * (st.thrust || 0.6) * 20)); if (st.thrust > 1.5 && Math.random() < 0.6) [3.3, -3.3].forEach((z) => exhaust(P, -1.2, P.userData.Y - 1.25, z, 1, 0xd8dce8)); };
       const RW = route([[30, -12], [30 + RUN, -12]], false, 0);
       st.action = async function () {
-        if (st.done) { P.visible = true; P.rotation.set(0, 0, 0); retract(0); flaps(0); placeOn(P, taxi, 0); P.position.y = 0; pop(P, 0.6); st.done = false; await sleep(0.6); }
         st.thrust = 0.8; engineOn(110);
         await Promise.all([step("L'avion roule doucement vers la piste.", 'roues'), along(P, taxi, 0, taxi.len, 7, easeSine), tw(2,flaps,easeSine)]);
         await Promise.all([step('Le pilote pousse les manettes : les réacteurs rugissent !', 'reacteurs'), tw(1.6, (k) => (st.thrust = 0.8 + k * 2.4), lin), tone(120, 0, 1.6, 'sawtooth', 0.03, 260)]);
@@ -194,7 +199,11 @@ export default {
           tw(4, (k) => { placeOn(P, RW, 30 + 26 * k + 4 * k * k); P.position.y = 7 * k * k; P.rotation.z = Math.min(0.2, k * 0.5); }, lin)]);
         await Promise.all([step('Il rentre ses roues, et monte dans le ciel. Bon voyage !', 'roues'), tw(1.2,retract,easeSine), tw(4,k=>flaps(1-k),easeSine),
           tw(5, (k) => { placeOn(P, RW, 60 + 30 * k); P.position.y = 7 + 26 * k; }, lin)]);
-        st.thrust = 0.6; engineOff(); P.visible = false; st.done = true;
+        st.thrust = 0.6; engineOff();
+        await tw(.5, k => P.scale.setScalar(1-k), easeSine);
+        P.rotation.set(0, 0, 0); retract(0); flaps(0);
+        placeOn(P, taxi, 0);
+        await tw(.65, k => P.scale.setScalar(k), easeSine);
       };
     })();
 
@@ -722,6 +731,7 @@ export default {
       };
     })();
 
+    baggageClaim(scene, onUpdate);
     buildLife(scene, onUpdate);
   }
 };
@@ -729,23 +739,169 @@ export default {
 /* ================= the airport around the machines ================= */
 let RADAR = null;
 function at(p, h, d, yaw = YAW) { const [x, z] = Q(h, d); const g = grp(p, x, 0, z); g.rotation.y = yaw; return g; }
+const BELT_Y = -8.6, BELT_Z = 45.5, TURN = 2.8, STRAIGHT = 27;
+const LAP = 4*STRAIGHT + 2*Math.PI*TURN;
+
+// Two straight runs and two semicircles. Slats and bags share the same
+// distance coordinate so the cases stay on the belt through the turns.
+function beltPose(item, distance) {
+  const d = distance % LAP, half = LAP/2;
+  const side = d < half ? 1 : -1;
+  const u = d % half;
+  const angle = Math.max(0, u-2*STRAIGHT)/TURN;
+  item.position.x = side*(Math.min(u-STRAIGHT,STRAIGHT) + TURN*Math.sin(angle));
+  item.position.z = side*TURN*Math.cos(angle);
+  item.rotation.y = angle + (side < 0 ? Math.PI : 0);
+}
+
+function airportBoard(scene, radius) {
+  return board(scene, radius, 62, 51, 10, 0, (base, layer) => {
+    layer(-.02, 1.05, 0, 0x619354, 11);
+    layer(-1.07, -BELT_Y-1.07, 0, 0x304764, 11);
+    layer(BELT_Y, 1.12, 0, 0x24446b);
+    layer(-9.72, .6, .32, 0xffb520);
+    layer(-10.32, 1.82, .32, 0x155097);
+    layer(-12.14, .42, -.22, 0x142a46);
+    const hall = grp(base, 0, BELT_Y, BELT_Z);
+    for (const s of [-1,1]) {
+      rbox(hall, 18, 7.5, 9.8, .38, 0x3866a2, s*42, 3.75, -.64);
+      box(hall, 18, .35, .18, XM.yel, s*42, 6.4, 4.3);
+      for (const x of [37,42,47]) {
+        box(hall, 4.4, 4.8, .2, XM.dark, s*x, 2.4, 4.3);
+        for (let i=0;i<7;i++) box(hall, 4,.54,.24,XM.grey,s*x,.45+i*.63,4.34);
+        box(hall, 1.3,.24,.3, XM.lime, s*x,5.26,4.35);
+      }
+    }
+    for (let x=-30;x<=30;x+=6) {
+      box(hall,5.84,5.6,.18,0x5983a8,x,3.55,-5.43);
+      box(hall,4.1,.24,.48,MT.lamp,x,6.83,-5.26);
+    }
+    box(hall,66,.46,.25,XM.yel,0,2.4,-5.27);
+    for (const x of [-21,0,21]) {
+      box(hall,11,2.48,.3,0x142d55,x,4.94,-5.16);
+      decal(hall, x===0 ? 'BAGAGES' : x<0 ? 'A  →' : '→  B', 10,2.24,'#ffffff',x,4.94,-4.98);
+    }
+    for (const side of [-1,1]) {
+      cylY(hall,TURN+1.6,1.48,XM.dark,side*STRAIGHT,.79,0,32);
+    }
+    for (let i=0;i<144;i++) {
+      const slat=grp(hall,0,1.08,0);
+      beltPose(slat,i*LAP/144);
+      box(slat,.9,1.58,3.26,0x192f4a,0,-.28,0);
+      box(slat,.83,.15,3.16,0x485567,0,.58,0);
+      box(slat,Math.abs(slat.position.x)>STRAIGHT ? 1.4 : .89,.3,.16,XM.yel,0,.28,1.62);
+    }
+  }, 11);
+}
+
+function baggageClaim(scene, onUpdate) {
+  const hall=at(scene,0,BELT_Z);
+  hall.position.y=BELT_Y+1.74;
+  const cases=Array.from({length:17}, (_,i) => {
+    const bag=grp(hall), h=i%3===0 ? 2.65 : 2.13;
+    rbox(bag,3.16,h,1.78,.32,XM.bag[i%XM.bag.length],0,h/2+.18,0,.08);
+    for (const s of [-1,1]) {
+      box(bag,.18,h+.04,1.85,XM.dark,s*.88,h/2+.18,0);
+      cylZ(bag,.21,1.48,MT.black,s*1.14,.21,0,8);
+      box(bag,.15,.44,.2,XM.dark,s*.53,h+.4,0);
+      box(bag,.56,.45,.06,XM.white,-.32,h-.38,s*.905);
+    }
+    box(bag,1.2,.17,.22,XM.dark,0,h+.64,0);
+    shadows(bag);
+    return freeze(bag);
+  });
+  let travel=0;
+  onUpdate(dt => {
+    travel=(travel+dt*4.2)%LAP;
+    cases.forEach((bag,i)=>beltPose(bag,travel+i*LAP/cases.length));
+  });
+}
+
+function terminalDetails(g) {
+  for (let x=-27;x<=27;x+=3) box(g,.16,3,.16,XM.grey,x,2.6,3.32);
+  for (const x of [-18,0,18]) {
+    const door=grp(g,x,0,3.45);
+    box(door,5.4,3.6,.24,XM.dark,0,1.8,0);
+    for (const s of [-1,1]) {
+      box(door,2.46,3.34,.16,0x3278a1,s*1.29,1.7,.16);
+      box(door,2.46,.18,.18,XM.yel,s*1.29,1.7,.18);
+    }
+    rbox(door,8,.28,1.86,.1,XM.blue,0,3.86,.56);
+    box(door,7.8,.18,.12,XM.yel,0,3.72,1.44);
+  }
+  decal(g,'BIDULE AIR',8.6,.96,'#ffffff',0,6.9,3.73);
+  for (let x=-28;x<=28;x+=4) {
+    const rib=add(g,new THREE.TorusGeometry(4.22,.09,6,16,Math.PI),XM.grey,x,3.1,0);
+    rib.rotation.y=Math.PI/2;
+    rib.scale.x=.94;
+  }
+}
+
+function towerDetails(g) {
+  for (const y of [2,3.2,12.4]) cylY(g,1.43,.58,XM.red,0,y,0,16);
+  cylY(g,3.14,.29,XM.dark,0,13.85,0,24);
+  for (let i=0;i<16;i++) {
+    const frame=grp(g);
+    frame.rotation.y=i*Math.PI/8;
+    box(frame,.13,1.8,.16,XM.dark,0,15.3,2.4);
+    cylY(frame,.046,.95,XM.white,0,14.4,3.02,6);
+    box(frame,1.22,.08,.08,XM.yel,0,14.88,2.98);
+  }
+  for (const x of [-1.76,1.76]) {
+    cylY(g,.07,2.7,XM.grey,x,17.74,0,8);
+    cylY(g,.16,.3,XM.red,x,19.1,0,8);
+  }
+}
+
+function hangar(scene) {
+  const g=at(scene,-36,-40);
+  const roof=add(g,new THREE.CylinderGeometry(6,6,12,24,1,false,Math.PI/2,Math.PI),0xaebccd,0,1.3,0);
+  roof.rotation.x=Math.PI/2;
+  for (const z of [-6,-3,0,3,6]) {
+    add(g,new THREE.TorusGeometry(6,.16,6,24,Math.PI),XM.blue,0,1.3,z);
+  }
+  box(g,12,1.35,12,XM.blue,0,.675,0);
+  box(g,9.8,4.76,.18,XM.dark,0,2.38,6.12);
+  for (const s of [-1,1]) {
+    box(g,2.3,4.7,.22,XM.grey,s*3.76,2.35,6.25);
+    for (let y=.55;y<4.7;y+=.65) box(g,2.3,.09,.16,XM.white,s*3.76,y,6.34);
+  }
+  box(g,4.8,1.24,.3,XM.blue,0,5.48,6.15);
+  decal(g,'H 01',4.4,1.18,'#ffffff',0,5.48,6.32);
+  const plane=propPlane(at(scene,-23,-39,YAW-.52),0xffb71c);
+  plane.scale.setScalar(.87);
+  for (const h of [-51,-46,-41,-36,-31,-26,-21,-16,-11,11,16,21,26,31,36,41,46,51]) {
+    autumnTree(scene,...Q(h,-47.5),[0x498644,0x68a74c,0x377665]);
+  }
+  for (const s of [-1,1]) {
+    for (const [h,d] of [[53,14],[54,25],[49,31],[42,32],[37,35]]) {
+      autumnTree(scene,...Q(s*h,d),[0x498644,0x68a74c,0x377665]);
+    }
+  }
+}
+
 function buildAirport(scene) {
   // terminal: long hall with glass front, roof, sign
-  { const g = at(scene, -2, 14.5); rbox(g, 58, 5, 6.5, 0.1, XM.white, 0, 2.5, 0, 0.02); box(g, 56, 2.6, 0.06, XM.glass, 0, 2.6, -3.26); box(g, 56, 2.6, 0.06, XM.glass, 0, 2.6, 3.26);
+  { const g = at(scene, -2, 14.5); terminalDetails(g); rbox(g, 58, 5, 6.5, 0.1, XM.white, 0, 2.5, 0, 0.02); box(g, 56, 2.6, 0.06, XM.glass, 0, 2.6, -3.26); box(g, 56, 2.6, 0.06, XM.glass, 0, 2.6, 3.26);
     for (let x = -27; x <= 27; x += 3) box(g, 0.14, 3, 0.1, XM.grey, x, 2.6, -3.3);
-    const roof = add(g, new THREE.CylinderGeometry(4.2, 4.2, 59, 24, 1, false, -Math.PI / 2.6, Math.PI / 1.3), std(0xd4d8e0, 0.3, 0.5)); roof.rotation.z = Math.PI / 2; roof.position.y = 3.1; roof.scale.z = 0.95;
+    const roof = add(g, new THREE.CylinderGeometry(4.2, 4.2, 59, 24, 1, false, 0, Math.PI), std(0xd4d8e0, 0.3, 0.5)); roof.rotation.z = Math.PI / 2; roof.position.y = 3.1; roof.scale.z = 0.94;
     rbox(g, 9, 1.0, 0.2, 0.05, XM.blue, 0, 6.9, 3.6, 0.02); }
   // control tower beyond the runway
-  { const g = at(scene, 0, -40); cylY(g, 1.4, 14, XM.white, 0, 7, 0, 16); cylY(g, 2.6, 0.4, XM.white, 0, 14.2, 0, 16); cylY(g, 2.4, 1.8, XM.glass, 0, 15.3, 0, 16); cylY(g, 2.7, 0.35, XM.blue, 0, 16.4, 0, 16);
+  { const g = at(scene, 0, -40); towerDetails(g); cylY(g, 1.4, 14, XM.white, 0, 7, 0, 16); cylY(g, 2.6, 0.4, XM.white, 0, 14.2, 0, 16); cylY(g, 2.4, 1.8, XM.glass, 0, 15.3, 0, 16); cylY(g, 2.7, 0.35, XM.blue, 0, 16.4, 0, 16);
     const radar = grp(g, 0, 17, 0); radar.userData.dynamic = true; RADAR = radar; rbox(radar, 2.4, 0.5, 0.1, 0.04, XM.white, 0, 0.3, 0, 0.01); cylY(g, 0.08, 0.6, XM.grey, 0, 16.8, 0, 6); }
   // fire station
   { const g = at(scene, -46, -1); rbox(g, 5, 4, 7, 0.1, XM.red, -2, 2, 0, 0.02); rbox(g, 5.2, 0.3, 7.2, 0.05, XM.white, -2, 4.1, 0, 0.02); box(g, 0.06, 3.2, 3, XM.dark, 0.52, 1.6, 0); }
-  // hangar on the left
-  { const g = at(scene, -36, -40); const hm = std(0xc9ccd8, 0.5, 0.4); add(g, new THREE.CylinderGeometry(6, 6, 12, 24, 1, false, -Math.PI / 2, Math.PI), hm).rotation.x = Math.PI / 2; box(g, 10, 5, 0.1, XM.dark, 0, 2.5, 6); }
+  hangar(scene);
   // fuel farm on the right
   [[40, -38], [44, -34]].forEach(([h, d]) => { const g = at(scene, h, d); cylY(g, 2.2, 3, XM.white, 0, 1.5, 0, 20); cylY(g, 2.25, 0.3, XM.red, 0, 2.6, 0, 20); });
+  // Link the taxiway to the runway along the aircraft paths.
+  for (const [h,angle] of [[-25,-.52],[7,.2]]) {
+    const link=at(scene,h,-20,YAW+angle);
+    box(link,.19,.035,12.4,XM.yel,0,.025,0);
+  }
   // runway lights, windsock
-  for (let h = -50; h <= 50; h += 4) [-29.6, -22.4].forEach((d) => { const [x, z] = Q(h, d); const l = cylY(scene, 0.12, 0.25, std(0xffffff, 0.3, 0, { emissive: 0xfff0b0, emissiveIntensity: 0.8 }), x, 0.12, z, 6); l.castShadow = false; });
+  const runwayLight=std(0xffffff, 0.3, 0, { emissive: 0xfff0b0, emissiveIntensity: 0.8 });
+  for (let h = -50; h <= 50; h += 4) [-29.6, -22.4].forEach((d) => { const [x, z] = Q(h, d); const l = cylY(scene, 0.16, 0.25, runwayLight, x, 0.12, z, 6); l.castShadow = false; });
   { const g = at(scene, 20, -32); rod(g, new V3(0, 0, 0), new V3(0, 3.5, 0), 0.05, XM.grey); const s = add(g, new THREE.ConeGeometry(0.4, 2, 10, 1, true), std(0xf26a2a, 0.5, 0, { side: THREE.DoubleSide }), 1.0, 3.3, 0); s.rotation.z = Math.PI / 2 + 0.2; }
   // car park and trees on the land side
   for (let h = -26; h <= 26; h += 3.2) [26, 30].forEach((d) => { if (Math.random() < 0.75) { const c = miniCar(scene, pick(['car', 'kei', 'van', 'car'])); const [x, z] = Q(h, d); c.position.set(x, 0, z); c.rotation.y = YAW + Math.PI / 2 + (d > 28 ? Math.PI : 0); } });
@@ -770,7 +926,7 @@ function buildLife(scene, onUpdate) {
   const apron = R([[22, 8.2], [46, 8.2], [46, 9.6], [22, 9.6]], 0.2);
   const bus = miniCar(scene, 'van', 0x2f6fe0); bus.scale.set(1.6, 1.2, 1.2); const t3 = traffic(apron, [bus], 2.6, { gap: 3 });
   // a plane flying in circles high up
-  const sky = route([[-60, 10, 26], [0, -40, 30], [60, 10, 26], [0, 60, 24]], true, 0.5);
+  const sky = route([[-49, 3], [0, -25], [49, 3], [0, 40]].map(([h,d]) => [...Q(h,d), 22]), true, 0.5);
   const flyer = airliner(scene, { tail: XM.red }); flyer.userData.gear.forEach((g) => (g.visible = false)); flyer.scale.setScalar(0.6);
   let s = 0;
   const radar = RADAR;
