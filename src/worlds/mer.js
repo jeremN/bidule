@@ -8,8 +8,8 @@ import { BufferGeometryUtils } from 'three/examples/jsm/utils/BufferGeometryUtil
 import { V3, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, lin } from '../kit/tween.js';
 import { engineOn, engineOff, thud, ding, chime, tone } from '../kit/audio.js';
-import { MT, ICO, std, toonMat, mat, add, box, grp, cylY, cylZ, cylX, cylGeo, rod, sph, rbox, ext, anchor, shadows, instanced, freeze } from '../kit/geo.js';
-import { hydraulic, worker } from '../kit/parts.js';
+import { MT, ICO, std, toonMat, mat, add, box, grp, cylY, cylZ, cylX, cylGeo, rod, rail, sph, rbox, ext, anchor, shadows, instanced, freeze } from '../kit/geo.js';
+import { hydraulic, worker, operator } from '../kit/parts.js';
 import { createFx } from '../kit/fx.js';
 import { route, placeOn, person as walker, traffic } from '../kit/life.js';
 import { AM, body, skin, plate, fin, decal } from '../kit/aircraft.js';
@@ -114,11 +114,30 @@ function house(p, x, y, L, H, W, m, o = {}) {
 }
 /** The bridge: raked front windows, a window band all round, bridge wings with navigation lights. */
 function bridge(p, x, y, L, H, W, m, roof) {
-  ext(p, [[-L / 2, 0], [L / 2, 0], [L / 2 + 0.22, H * 0.5], [L / 2 + 0.05, H], [-L / 2, H]], [0.04, 0.04, 0.06, 0.08, 0.04], W, m, x, y, 0, 0.02);
-  const fw = box(p, 0.04, H * 0.38, W * 0.9, MT.glassD, x + L / 2 + 0.155, y + H * 0.74, 0); fw.rotation.z = Math.atan(0.17 / (0.5 * H));
-  for (let i = 1; i < 5; i++) { const mm = box(p, 0.06, H * 0.4, 0.04, m, x + L / 2 + 0.16, y + H * 0.74, -W * 0.45 + (W * 0.9 * i) / 5); mm.rotation.z = fw.rotation.z; }
-  [1, -1].forEach((s) => {
-    rbox(p, L * 0.82, H * 0.34, 0.04, 0.015, MT.glassD, x + 0.05, y + H * 0.72, s * (W / 2 + 0.005), 0.01);
+  const front=x+L/2, rear=x-L/2, sill=y+H*.486;
+  ext(p,[[-L/2,0],[L/2,0],[L/2+.22,H*.49],[-L/2,H*.49]],.03,W,m,x,y,0,.014);
+  const tilt=Math.atan(.17/(H*.51));
+  box(p,.028,Math.hypot(H*.51,.17),W-.08,SM.tankGlass,front+.136,y+H*.745,0).rotation.z=tilt;
+  box(p,.048,H*.52,W,m,rear,y+H*.744,0);
+  for(let i=0;i<=5;i++) {
+    box(p,.069,H*.55,.061,m,front+.137,y+H*.744,(W-.062)*(i/5-.5)).rotation.z=tilt;
+  }
+  rbox(p,.306,.174,W-.247,.026,SM.navy,front-.165,sill+.052,0);
+  operator(p,front-.647,sill-.233,.302,SM.navy).scale.setScalar(.743);
+  for(const s of [-1,1]) {
+    const z=s*W/2;
+    ext(p,[[rear,sill],[front+.22,sill],[front+.05,y+H],[rear,y+H]],.015,.034,SM.tankGlass,0,0,z,.006);
+    box(p,L+.164,.071,.047,roof||m,x+.082,sill,z);
+    box(p,.096,H*.55,.074,m,rear,y+H*.74,z);
+    rail(p,[[front+.254,sill,z*.405],[front+.165,y+.807*H,z*.714]],.016,MT.black);
+    box(p,.087,.134,.276,MT.dark,front-.25,sill+.155,s*.574);
+    box(p,.018,.081,.227,SM.blue,front-.299,sill+.165,s*.574);
+    rail(p,[[front-.726,y+.466*H,z+s*.787],[front-.726,y+.901*H,z+s*.787],
+      [front-.059,y+.901*H,z+s*.787],[front-.059,y+.466*H,z+s*.787]],.024,m);
+    for(const dx of [-.7,-.064]) rail(p,[[front+dx,y+.879*H,z+s*.787],[front+dx,y+.879*H,z]],.02,m);
+    cylY(p,.114,.179,SM.dark,rear+.317,y+H+.171,s*W*.364,12);
+    cylX(p,.126,.204,m,rear+.317,y+H+.306,s*W*.364,12);
+    cylX(p,.099,.034,MT.lamp,rear+.431,y+H+.306,s*W*.364,12);
     for (const offset of [-0.21, 0, 0.21]) {
       box(p, 0.046, H * 0.36, 0.06, m, x + 0.05 + offset * L, y + H * 0.72, s * (W / 2 + 0.01));
       const px = x + (offset - 0.1) * L;
@@ -128,7 +147,7 @@ function bridge(p, x, y, L, H, W, m, roof) {
     rbox(p, 0.7, 0.1, 0.9, 0.03, m, x + L / 2 - 0.4, y + H * 0.42, s * (W / 2 + 0.4), 0.02);
     rbox(p, 0.7, 0.32, 0.04, 0.02, m, x + L / 2 - 0.4, y + H * 0.6, s * (W / 2 + 0.83), 0.01);
     sph(p, 0.07, s > 0 ? AM.navG : AM.navR, x + L / 2 - 0.4, y + H * 0.82, s * (W / 2 + 0.83));
-  });
+  }
   rbox(p, L + 0.35, 0.1, W + 0.25, 0.03, roof || m, x + 0.1, y + H + 0.05, 0, 0.02);
 }
 /** Mast with a yard, masthead light and antennas (the spinning radar is added by the caller). */
@@ -149,7 +168,10 @@ function funnel(p, x, y, h, m, band, band2) {
   if (band2) ext(p, [[-0.56, h - 0.62], [0.38, h - 0.62], [0.36, h - 0.48], [-0.58, h - 0.48]], 0.02, 1.13, band2, x, y, 0, 0.01);
   [0.2, -0.2].forEach((z) => cylY(p, 0.08, 0.3, MT.black, x - 0.2, y + h + 0.1, z, 8));
 }
-function lifering(p, x, y, z, s) { const t = add(p, new THREE.TorusGeometry(0.17, 0.05, 6, 14), SM.orange, x, y, z); if (s) t.rotation.y = 0; return t; }
+function lifering(p,x,y,z) {
+  add(p,new THREE.TorusGeometry(.17,.05,6,20),SM.orange,x,y,z);
+  for(let i=0;i<4;i++) add(p,new THREE.TorusGeometry(.17,.055,6,3,.342),SM.white,x,y,z).rotation.z=i*PI/2;
+}
 function bollards(p, x, y, z) { [0.12, -0.12].forEach((dx) => cylY(p, 0.07, 0.22, MT.black, x + dx, y + 0.11, z, 8)); }
 function rails(p, x0, x1, y, z, h = 0.5) { const n = Math.max(2, Math.round((x1 - x0) / 0.6)); for (let i = 0; i <= n; i++) rod(p, new V3(x0 + ((x1 - x0) * i) / n, y, z), new V3(x0 + ((x1 - x0) * i) / n, y + h, z), 0.018, SM.white, 4); rod(p, new V3(x0, y + h, z), new V3(x1, y + h, z), 0.022, SM.white, 4); }
 /** Two-joint manipulator arm on (x, y, z), folded. Returns { sh, el, claw, tip }. */
@@ -159,9 +181,29 @@ function arm(p, x, y, z, s, m) {
   const el = grp(sh, 0.6 * s, 0, 0); cylZ(el, 0.07 * s, 0.14 * s, MT.black, 0, 0, 0, 10);
   rbox(el, 0.5 * s, 0.08 * s, 0.08 * s, 0.03, m, 0.25 * s, 0, 0, 0.01);
   const claw = grp(el, 0.5 * s, 0, 0); cylX(claw, 0.06 * s, 0.1 * s, MT.dark, 0.03 * s, 0, 0, 8);
-  [1, -1].forEach((k) => { const f = rbox(claw, 0.2 * s, 0.03 * s, 0.04 * s, 0.01, MT.steel, 0.15 * s, k * 0.04 * s, 0, 0.005); f.rotation.z = -k * 0.35; });
+  for(const [joint,len] of [[sh,.6],[el,.5]]) {
+    const panel=grp(joint);
+    panel.scale.setScalar(s);
+    for(const side of [-1,1]) {
+      cylZ(panel,.054,.042,SM.orange,0,0,.088*side,10);
+      cylZ(panel,.032,.058,SM.steel,0,0,.098*side,6);
+      rail(panel,[[0,.047,.061*side],[.126,.074,.061*side],[len-.11,.074,.061*side],[len,.036,.061*side]],.016,MT.black);
+      cylX(panel,.027,.093,SM.yel,.17,.074,.061*side,8);
+    }
+    freeze(panel);
+  }
+  const jaws=[-1,1].map(side=>{
+    const f=grp(claw,.062*s,.046*s*side,0);
+    f.scale.setScalar(s);
+    cylZ(f,.038,.112,SM.orange,0,0,0,10);
+    rail(f,[[0,0,0],[.12,.063*side,0],[.208,.012*side,0]],.023,MT.steel);
+    box(f,.048,.048,.083,MT.dark,.204,.014*side,0);
+    return freeze(f);
+  });
+  const grip=k=>jaws.forEach((f,i)=>{f.rotation.z=(2*i-1)*(.617-.518*k);});
+  grip(0);
   const tip = anchor(claw, 0.22 * s, 0, 0);
-  sh.rotation.z = 1.2; el.rotation.z = -2.4; return { sh, el, claw, tip };
+  sh.rotation.z = 1.2; el.rotation.z = -2.4; return { sh, el, claw, tip, grip };
 }
 
 /* fish: a little body and a tail, facing +x */
@@ -400,6 +442,30 @@ export default {
         for (let i=0; i<4; i++) box(d,.052,.109,.106,SM.steel,.038+i*.19,-.077,s*1.041);
         for (const x of [-1.2, 1.4]) flange(d, x, -1.28, s*.68, .087);
       }
+      // A raised access hatch, protective hoops and the camera and lamp assembly.
+      cylY(d,.338,.135,SM.dark,1.097,1.019,0,24);
+      cylY(d,.299,.084,SM.orange,1.097,1.115,0,24);
+      rail(d,[[.961,1.157,0],[.961,1.246,0],[1.235,1.246,0],[1.235,1.157,0]],.031,MT.steel);
+      for(const x of [-1.245,.884]) {
+        add(d,new THREE.TorusGeometry(1.038,.033,6,32),SM.steel,x,0,0).rotation.y=PI/2;
+      }
+      for(const side of [-1,1]) {
+        rail(d,[[-1.88,.522,side*.704],[-1.184,.91,side*.769],[.738,.932,side*.769],[1.847,.634,side*.736]],.041,SM.orange);
+        for(const x of [-1.167,-.286,.654]) cylY(d,.026,.267,SM.steel,x,.803,side*.769,8);
+        rail(d,[[1.54,.647,side*.691],[2.464,.35,side*.729],[2.473,-.096,side*.694]],.038,SM.steel);
+        cylX(d,.151,.239,SM.dark,2.382,.352,side*.55,16);
+        cylX(d,.183,.058,SM.orange,2.472,.352,side*.55,16);
+        for (const x of [-1.759,1.424]) {
+          cylZ(d,.248,.197,SM.dark,x,.023,side*.941,18);
+          add(d,new THREE.TorusGeometry(.218,.033,6,18),SM.orange,x,.023,side*1.043);
+          for(let i=0;i<4;i++) box(d,.361,.026,.028,SM.steel,x,.023,side*1.049).rotation.z=i*PI/4;
+        }
+        rail(d,[[-1.612,-1.28,side*.62],[-1.941,-1.164,side*.62],[-2.043,-.773,side*.387]],.052,SM.steel);
+        rail(d,[[1.947,-1.28,side*.62],[2.512,-1.223,side*.451]],.046,SM.steel);
+      }
+      rbox(d,.412,.267,.343,.043,SM.dark,2.45,.448,0);
+      cylX(d,.106,.114,MT.chrome,2.674,.454,0,16);
+      cylX(d,.081,.034,MT.glassD,2.747,.454,0,16);
       bake(d);
       const lampM = toonMat({ color: 0xfff3c8, emissive: 0xffe6a0, emissiveIntensity: 0.05 }), beams = [], BEAMO = 0.42;
       [[2.5, 0.35, 0.55], [2.5, 0.35, -0.55], [2.6, -1.0, 0.25], [2.6, -1.0, -0.25]].forEach(([x, y, z]) => { cylX(m, 0.09, 0.14, MT.dark, x, y, z, 10); cylX(m, 0.075, 0.03, lampM, x + 0.08, y, z, 10); });
@@ -438,8 +504,10 @@ export default {
         st.sink = false; thud();
         await Promise.all([step('Au fond, il fait tout noir. Il allume ses phares !', 'phares'), (async () => { ding(); await tw(0.6, (k) => lamps(k)); })()]);
         await Promise.all([step('Son bras attrape un joli caillou rose...', 'bras'), to(A.sh.rotation, 'z', REACH[0], 2, easeSine), to(A.el.rotation, 'z', REACH[1], 2, easeSine)]);
+        await tw(.36,A.grip,easeSine);
         A.claw.attach(rock); ding();
         await Promise.all([step('...et le range dans son panier.', 'bras'), to(A.sh.rotation, 'z', -0.05, 1.6, easeSine), to(A.el.rotation, 'z', -1.25, 1.6, easeSine)]);
+        await tw(.254,k=>A.grip(1-k),easeSine);
         m.attach(rock); await tw(0.6, (k) => rock.position.lerp(new V3(2.85, -1.1, 0), k * 0.5)); await Promise.all([to(A.sh.rotation, 'z', 1.2, 1.2), to(A.el.rotation, 'z', -2.4, 1.2)]);
         weights.forEach((w) => S.attach(w)); thud();
         await Promise.all([step('Il lâche ses lests... et il remonte, comme un bouchon !', 'lests'),
@@ -496,6 +564,19 @@ export default {
         for (const x of [-.85, .85]) flange(rd, x, .45, s*.644, .094, SM.yel);
         handrail(rd, 0, .04, s*.61, 1.47, .38, SM.yel);
       }
+      for(const side of [-1,1]) {
+        const z=side*.51;
+        rail(rd,[[-.825,.122,z],[-.387,.953,z],[.458,.113,z],[.827,.914,z]],.027,MT.steel);
+        rail(rd,[[-.417,1.556,0],[-.282,1.622,z],[-.097,1.622,z],[.052,1.5,z]],.036,SM.dark);
+        rail(rd,[[-.664,.55,z],[-.378,.874,z],[.413,.886,z],[.662,.383,z]],.027,SM.orange);
+        for(const x of [-.554,.073]) cylX(rd,.171,.071,MT.black,x,.62,side*.25,14);
+        box(rd,.855,.043,.043,SM.steel,.929,.323,side*.448);
+        for(let i=0;i<5;i++) box(rd,.032,.212,.039,SM.dark,.943+.102*i,.217,side*.456);
+        box(rd,.664,.074,.113,SM.orange,0,.068,side*.636);
+      }
+      cylX(camG,.094,.035,SM.orange,.257,.101,0,14);
+      cylX(camG,.061,.068,MT.glassD,.301,.101,0,16);
+      for (const s of [-1,1]) cylZ(camG,.062,.047,MT.chrome,.056,.091,s*.126,12);
       bake(rd);
       const A = arm(rv, 0.85, 0.45, -0.35, 0.95, SM.steel);
       const cab = rope(S, 1, 0.035, SM.ycable), wcab = rope(S, 1, 0.035, SM.ycable);
@@ -534,8 +615,10 @@ export default {
         scr.color.setHex(0xffffff);
         await Promise.all([step('Sa caméra filme le fond. Sur le bateau, les pilotes regardent sur leur écran !', 'ecran'), tw(3, (k) => (camG.rotation.z = -Math.sin(k * PI) * 0.5)), sleep(1)]);
         await Promise.all([step('Avec sa pince, il ramasse un petit caillou pour les savants.', 'pince'), to(A.sh.rotation, 'z', REACH[0], 2, easeSine), to(A.el.rotation, 'z', REACH[1], 2, easeSine)]);
+        await tw(.36,A.grip,easeSine);
         A.claw.attach(rock); ding();
         await Promise.all([to(A.sh.rotation, 'z', 0.1, 1.4, easeSine), to(A.el.rotation, 'z', -1.6, 1.4, easeSine)]);
+        await tw(.254,k=>A.grip(1-k),easeSine);
         rv.attach(rock); await tw(0.5, (k) => rock.position.lerp(new V3(1.15, 0.25, 0), k * 0.6));
         await Promise.all([to(A.sh.rotation, 'z', 1.2, 1), to(A.el.rotation, 'z', -2.4, 1)]);
         st.rpm = 2;
@@ -855,6 +938,21 @@ export default {
         box(bd,.171,.082,.098,SM.steel,x,.946,s*.816);
       }
       grille(bd, -2.4, 1.09, .21, .29, .21);
+      for(const s of [-1,1]) {
+        for(const x of [-1.77,-.931,-.087]) {
+          rail(bd,[[x,.972,s*.816],[x+.418,.84,s*1.079],[x+.841,.972,s*.816]],.023,SM.orange);
+        }
+        rail(bd,[[.748,.947,s*.818],[1.161,1.013,s*.812],[1.65,.964,s*.607],[1.949,.935,0]],.024,SM.steel);
+        rail(bd,[[-2.053,.759,s*.311],[-2.242,.966,s*.287],[-2.429,.865,s*.228]],.032,SM.steel);
+        box(bd,.395,.059,.044,SM.orange,-2.409,1.245,s*.199);
+        rbox(bd,.326,.124,.092,.032,SM.dark,.39,1.25,s*.207);
+        cylX(bd,.048,.059,MT.glassD,.222,1.249,s*.207,12);
+      }
+      rbox(bd,.536,.295,.397,.053,SM.orange,-1.314,.751,.226);
+      for(const x of [-1.481,-1.15]) box(bd,.042,.032,.431,SM.dark,x,.897,.226);
+      box(bd,.06,.168,.034,SM.white,-1.318,.75,.431);
+      box(bd,.169,.059,.034,SM.white,-1.318,.75,.431);
+      rail(bd,[[-1.516,.572,-.527],[-1.516,1.232,-.572],[-1.141,1.232,-.572],[-1.141,.572,-.527]],.028,SM.steel);
       bake(bd);
       const driver = walker(boat, 0.0, -0.25, { top: 0xe5452c }); driver.position.y = 0.55;
       // the diver, built lying along +x (head in front, tank on the back)
