@@ -1,7 +1,8 @@
 // Le Chantier — a whole neighbourhood being built: the earthworks, a block of flats going up with the crane,
 // a new street with its houses, and the site base. Each machine works where it would on a real site.
+import { cabKit, consoleBox, fittings, flange, grille, steps } from '../kit/workshop.js';
 import { bucketLinkage, excavatorDetails } from '../kit/details.js';
-import { roof, tipperDetails } from '../kit/finish.js';
+import { badge, roof, tipperDetails } from '../kit/finish.js';
 import * as THREE from 'three';
 import { V3, rad, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
@@ -202,6 +203,12 @@ export default {
     hydraulic(tur,anchor(tur,1.0,.42,-.19),anchor(boom,1.35,-.08,-.17),{barrel:1.0,rb:.1}),
     hydraulic(boom,anchor(boom,1.95,.78,0),anchor(stick,-.55,.32,0),{barrel:1.15,rb:.1}),
     linkage, hydraulic(stick,anchor(stick,.25,.38,0),linkage.joint,{barrel:1.3,rb:.085})];
+  fittings(boom, d => {
+    for (const s of [-1,1]) {
+      rail(d, [[.28,.27,s*.19],[1.68,.74,s*.19],[2.92,.34,s*.19]], .028, MT.black);
+      for (const [x,y] of [[.7,.4],[1.69,.73],[2.48,.47]]) box(d,.075,.19,.09,MT.steel,x,y,s*.19);
+    }
+  });
   st.links.push(excavatorDetails(tur, cab, boom, stick, bucket));
   const REST={boom:35,stick:-105,bucket:-50};
   const setPose=p=>{boom.rotation.z=rad(p.boom);stick.rotation.z=rad(p.stick);bucket.rotation.z=rad(p.bucket);};
@@ -264,6 +271,13 @@ export default {
   const gate=grp(bed,-.02,1.08,0);rbox(gate,.1,1.02,2.12,.03,MT.orange,-.04,-.52,0);[.6,0,-.6].forEach(z=>rbox(gate,.05,.95,.07,.01,MT.orangeD,-.1,-.5,z,.01));
   cylZ(bed,.05,2.3,MT.chrome,-.02,1.08,0,8);
   tipperDetails(m,bed,gate);
+  fittings(bed, d => {
+    // Upper tie rail with sockets for the removable cover.
+    for (const s of [-1,1]) {
+      box(d,3.54,.065,.09,MT.steel,1.86,1.31,s*1.1);
+      for (const x of [.55,1.3,2.05,2.8]) box(d,.1,.246,.09,MT.orangeD,x,1.226,s*1.14);
+    }
+  });
   st.az=S.rotation.y+.53; st.el=rad(22);
   const dirt=grp(bed,0,0,0);
   box(dirt,3.3,.55,1.85,C.dirt,1.9,.36,0);
@@ -333,6 +347,21 @@ export default {
   ext(blade,bo.concat(bi),0,3.6,MT.yel,0,0,0,.02);
   rbox(blade,.12,.14,3.62,.02,MT.steel,.2,.12,0);rbox(blade,.2,.12,3.6,.03,MT.yelD,.1,1.4,0);
   [1.78,-1.78].forEach(z=>{ext(blade,[[.17,.06],[-.18,.28],[-.18,1.2],[.12,1.42]],.04,.07,MT.yelD,0,0,z,.01);rbox(blade,.16,.3,.08,.02,MT.steel,.22,.2,z*1.01,.01);});
+  cabKit(cab,1.65,.78);
+  fittings(m, d => {
+    badge(d,'D 85',-1.36,1.57,.884,.78,.26);
+    for (const s of [-1,1]) {
+      steps(d,-.82,1.19,s*.98,.68,2,.34);
+      box(d,1.78,.09,.16,MT.dark,.61,1.07,s*.78);
+    }
+  });
+  fittings(blade, d => {
+    for (let i=-6;i<=6;i++) cylX(d,.036,.035,MT.black,.269,.125,i*.25,6);
+    for (const s of [-1,1]) {
+      box(d,.115,.18,.43,MT.stripes,.14,1.42,s*1.52);
+      rail(d,[[.07,1.4,s*1.1],[.05,1.61,s*1.1],[.05,1.61,s*.65],[.07,1.4,s*.65]],.032,MT.dark);
+    }
+  });
   [1.2,0,-1.2].forEach(z=>rbox(blade,.18,1.0,.1,.02,MT.yelD,-.12,.75,z,.01));
   const bladeAnch={pa:anchor(blade,-.18,.35,1.35),pb:anchor(blade,-.18,.35,-1.35),la:anchor(blade,-.18,1.15,.55),lb:anchor(blade,-.18,1.15,-.55)};
   st.links=[strut(m,anchor(m,-.1,.55,1.42),bladeAnch.pa,.16,MT.yelD),strut(m,anchor(m,-.1,.55,-1.42),bladeAnch.pb,.16,MT.yelD),
@@ -407,6 +436,19 @@ export default {
   cylY(hook,.04,.15,MT.steel,0,-.1,0,8);
   const hc=new THREE.CatmullRomCurve3([new V3(0,-.17,0),new V3(0,-.38,0),new V3(.1,-.5,0),new V3(.2,-.42,0),new V3(.2,-.32,0)]);
   add(hook,new THREE.TubeGeometry(hc,16,.035,8),MT.steel);
+  fittings(slew, d => {
+    for (const s of [-1,1]) {
+      for (let x=-4.65;x<-.4;x+=.65) box(d,.045,.58,.045,MT.yel,x,.64,s*.55);
+      box(d,4.35,.055,.05,MT.yel,-2.61,.91,s*.55);
+      box(d,1.44,.22,.07,MT.stripes,-4,-.79,s*.56);
+      box(d,2.18,.56,.05,MT.white,2.45,.65,s*.395);
+      box(d,.11,1.22,.1,MT.dark,-3.28,-.29,s*.54);
+    }
+    badge(d,'BIDULE',2.45,.65,.431,2.02,.5);
+  });
+  fittings(hook, d => {
+    for (const s of [-1,1]) flange(d,0,.24,s*.17,.118);
+  });
   st.L=3.5;
   const polar=(x,z)=>({a:Math.atan2(-z,x),r:Math.hypot(x,z)});
   const P1={x:-6,z:3},P2={x:6,z:-3};
@@ -478,6 +520,25 @@ export default {
   rbox(m,.5,.35,.6,.04,MT.steel,-3.15,2.02,0);
   const chute=grp(m,-3.28,1.68,0);
   ext(chute,[[0,0],[-1.6,0],[-1.6,.18],[0,.18]],.03,.5,MT.steel,0,-.09,0,.01);box(chute,1.6,.04,.4,MT.dark,-.8,.02,0);
+  fittings(drum, d => {
+    for (const [x,r] of [[-1.46,.878],[.25,1.23],[1.1,1.13]]) {
+      add(d,new THREE.TorusGeometry(r,.038,5,32),MT.steel,x,0,0).rotation.y=Math.PI/2;
+    }
+  });
+  fittings(m, d => {
+    cylZ(d,.25,1.99,MT.white,1.09,2.53,0,16);
+    for (const s of [-1,1]) {
+      flange(d,1.09,2.53,s,.21);
+      rail(d,[[1.1,2.35,s*.82],[1.1,1.33,s*.9],[-2.85,1.33,s*.9],[-2.88,2.76,s*.55]],.034,MT.black);
+      rail(d,[[-3.34,2.75,s*.39],[-3.34,3.52,s*.39],[-3.01,3.52,s*.39]],.03,MT.yel);
+    }
+  });
+  fittings(chute, d => {
+    for (const s of [-1,1]) {
+      box(d,1.57,.14,.045,MT.orange,-.8,.14,s*.23);
+      flange(d,-.1,.03,s*.25,.105);
+    }
+  });
   chute.rotation.z=-1.1;
   st.wheels=[];
   [1,-1].forEach(s=>{st.wheels.push(tire(m,.55,.4,2.3,.55,s*.9,MT.grey));
@@ -546,6 +607,17 @@ export default {
   rod(cab,new V3(.55,1.2,.72),new V3(.78,1.3,.88),.02,MT.black);rbox(cab,.04,.24,.15,.03,MT.black,.8,1.28,.9);
   [.5,-.5].forEach(z=>rbox(cab,.08,.09,.14,.02,MT.lamp,.65,1.52,z,.01));
   beacon(st,cab,-.4,1.56,.4);
+  cabKit(cab,1.56,.72,.6);
+  fittings(m, d => {
+    badge(d,'RC 12',1.45,1.48,1.28,1.02,.26);
+    for (const s of [-1,1]) {
+      flange(d,1.6,.82,s*1.285,.34);
+      box(d,.35,.13,.06,MT.stripes,2.17,.71,s*1.27);
+      rail(d,[[.31,1.28,s*.38],[.7,1.54,s*.94],[1,1.19,s*1.31],[1.55,1,s*1.31]],.036,MT.black);
+    }
+    cylZ(d,.045,2.22,MT.chrome,2.45,1.31,0,8);
+    for(let i=-4;i<=4;i++) cylY(d,.039,.115,MT.black,2.45,1.27,i*.24,6);
+  });
   operator(cab,-.15,.08,0);
   const swh=add(cab,new THREE.TorusGeometry(.17,.025,6,16),MT.black,.32,.6,0);swh.rotation.y=Math.PI/2;swh.rotation.z=.6;rod(cab,new V3(.42,.1,0),new V3(.32,.58,0),.03,MT.black);
   cylY(m,.07,.6,MT.black,-1.9,2.1,-.5,10);
@@ -595,6 +667,21 @@ export default {
   const skip=grp(m,1.6,1.2,0);
   ext(skip,[[-1.5,.02],[0,.02],[.32,.95],[.3,1.05],[-1.62,1.08]],.06,1.6,MT.yel,0,0,0,.02);
   rbox(skip,1.5,.06,1.62,.02,MT.yelD,-.75,.02,0,.01);
+  fittings(skip, d => {
+    badge(d,'DS 4',-.76,.63,.843,.63,.21);
+    for (const s of [-1,1]) {
+      box(d,1.97,.086,.102,MT.yelD,-.65,1.055,s*.8);
+      for(const x of [-1.34,-.24]) box(d,.094,.92,.106,MT.yelD,x,.55,s*.81).rotation.z=-.16;
+      flange(d,-.06,.12,s*.82,.14);
+      box(d,.65,.105,.055,MT.stripes,-.8,.22,s*.81);
+    }
+  });
+  fittings(m,d => {
+    steps(d,-.23,.46,.58,.39,2);
+    consoleBox(d,-.38,1.64,.35,.27);
+    rail(d,[[-.38,1.66,.35],[-.4,1.96,.35]],.028,MT.black);
+    sph(d,.063,MT.red,-.4,1.96,.35);
+  });
   const load=grp(skip,0,0,0);rbox(load,1.55,.22,1.45,.1,mat(GRAV),-.62,1.0,0);
   [[-1.0,1.15,.3,.45],[-.4,1.18,-.3,.5],[-.7,1.2,0,.55]].forEach(([x,y,z,s])=>{const l=add(load,ICO,0x8a7d70,x,y,z);l.scale.set(s,s*.5,s);});
   st.links=[hydraulic(m,anchor(m,.2,.95,.3),anchor(skip,-1.1,.15,.3),{barrel:.55,rb:.07}),hydraulic(m,anchor(m,.2,.95,-.3),anchor(skip,-1.1,.15,-.3),{barrel:.55,rb:.07})];
@@ -655,6 +742,22 @@ export default {
   [1.25,-1.25].forEach(z=>ext(bucket,[[-.1,.52],[-.1,-.48],[1.05,-.48],[.2,.25]],0,.06,MT.yelD,0,0,z,.01));
   rbox(bucket,.16,.07,2.55,.02,MT.steel,1.05,-.46,0,.01);
   const TOOTH=new THREE.ConeGeometry(.05,.2,4);TOOTH.rotateZ(-Math.PI/2);for(let i=-4;i<=4;i++)add(bucket,TOOTH,MT.steel,1.18,-.45,i*.28);
+  cabKit(cab,1.69,.62);
+  fittings(arm, d => {
+    badge(d,'WL 90',.54,-.04,.762,.76,.19,-.09);
+    for(const s of [-1,1]) {
+      flange(d,0,0,s*.784,.166);
+      flange(d,1.17,-.13,s*.752,.135);
+      rail(d,[[0,.17,s*.735],[1.12,.08,s*.735],[2.48,-1.23,s*.735]],.032,MT.dark);
+    }
+  });
+  fittings(bucket,d => {
+    for(const s of [-1,1]) {
+      flange(d,.045,-.06,s*1.28,.155);
+      box(d,.89,.073,.064,MT.steel,.42,-.36,s*1.28);
+    }
+    for(const z of [-1,-.5,0,.5,1]) box(d,.145,.83,.078,MT.yel,-.11,.02,z);
+  });
   const load=grp(bucket,0,0,0);[[.35,-.2,.5,.55],[.5,-.15,-.4,.6],[.3,-.1,0,.65]].forEach(([x,y,z,s])=>{const l=add(load,ICO,GRAV,x,y,z);l.scale.set(s,s*.6,s);});load.visible=false;
   st.links=[
     hydraulic(m,anchor(m,1.55,.95,.42),anchor(arm,1.3,-.5,.42),{barrel:.85,rb:.09}),hydraulic(m,anchor(m,1.55,.95,-.42),anchor(arm,1.3,-.5,-.42),{barrel:.85,rb:.09}),
@@ -737,6 +840,21 @@ export default {
   [[.62],[-.62]].forEach(([z])=>rail(plat,[[-1.3,.1,z],[-1.3,1.1,z],[1.3,1.1,z],[1.3,.1,z]],.03,MT.yel));
   rail(plat,[[1.3,1.1,.62],[1.3,1.1,-.62]],.03,MT.yel);rail(plat,[[-1.3,1.1,.62],[-1.3,1.1,-.62]],.03,MT.yel);rail(plat,[[-1.3,.6,.62],[1.3,.6,.62]],.025,MT.yel);
   rbox(plat,.3,.4,.25,.04,MT.dark,-1.05,.3,.4);
+  fittings(plat,d => {
+    for(const s of [-1,1]) {
+      box(d,2.66,.186,.06,MT.orange,0,.18,s*.63);
+      for (const x of [-1.09,1.09]) box(d,.38,.15,.07,MT.stripes,x,.18,s*.64);
+      box(d,.053,1,.053,MT.yel,-.63,.61,s*.62);
+    }
+    consoleBox(d,-1.03,.86,.54);
+    box(d,.095,.43,.09,MT.dark,-1.04,.67,.48);
+    cylY(d,.026,.18,MT.black,-1.11,1.03,.51,8);
+    sph(d,.057,MT.black,-1.11,1.14,.51);
+  });
+  fittings(m,d => {
+    badge(d,'SL 10',0,.57,.632,.73,.218);
+    for (const s of [-1,1]) box(d,1.18,.08,.08,MT.dark,0,.39,s*.617);
+  });
   const man=person(plat,.3,0,{vest:true,hat:MT.hat});man.position.set(.3,.08,-.2);man.rotation.y=Math.PI/2;
   const drill=rbox(man.userData.arms[0],.1,.1,.32,.03,std(0x2f7de0,.5,.1),0,-.38,.15);
   let theta=.1;
@@ -792,6 +910,19 @@ export default {
   const bo=arc(.0,.3,.55,150,215,10),bi=arc(.0,.3,.47,215,150,10);ext(bladeG,bo.concat(bi),0,3.5,MT.yelD,0,-.2,0,.02);rbox(bladeG,.08,.06,3.5,.02,MT.steel,-.47,-.42,0,.01);
   rod(m,new V3(3.1,.85,0),new V3(.9,.85,0),.07,MT.dark,8);cylY(m,.55,.06,MT.dark,.9,.85,0,20);
   st.links=[hydraulic(m,anchor(m,1.4,1.85,.45),anchor(bladeG,-.3,.25,.9),{barrel:.55,rb:.07}),hydraulic(m,anchor(m,1.4,1.85,-.45),anchor(bladeG,-.3,.25,-.9),{barrel:.55,rb:.07})];
+  cabKit(cab,1.62,.62,.6);
+  fittings(m, d => {
+    badge(d,'GR 160',-1.55,1.35,.772,.78,.21);
+    for(const s of [-1,1]) {
+      rail(d,[[-.2,1.63,s*.24],[1.49,2.09,s*.24],[3.23,1.34,s*.24]],.039,MT.black);
+      steps(d,-.55,.47,s*.78,.55);
+      flange(d,1.51,1.89,s*.23,.17);
+    }
+  });
+  fittings(bladeG, d => {
+    for (let i=-5;i<=5;i++) cylX(d,.031,.042,MT.steel,-.57,.1,i*.29,6);
+    for(const s of [-1,1]) rail(d,[[-.51,.17,s*.92],[0,.24,s*.89],[0,.24,0]],.064,MT.yel);
+  });
   part(st,'lame','la longue lame',anchor(bladeG,-.3,.2,1.6),true);
   part(st,'cou','le long cou',anchor(m,1.6,2.2,0),true);
   part(st,'cailloux','les tas de cailloux',anchor(S,4.5,.8,0),false);
@@ -831,6 +962,23 @@ export default {
   const drv=operator(m,-1.3,1.95,.4);drv.rotation.y=Math.PI/2;
   const screed=grp(m,-1.8,.1,0);rbox(screed,.6,.4,3.4,.06,MT.yel,0,.2,0);rbox(screed,.62,.08,3.42,.02,MT.dark,0,.02,0);rail(screed,[[-.3,.45,1.7],[-.3,.85,1.7],[-.3,.85,-1.7],[-.3,.45,-1.7]],.025,MT.yel);
   beacon(st,m,-.4,3.4,0);
+  fittings(m,d => {
+    for (const s of [-1,1]) {
+      grille(d,.15,1.08,s*1.005,1.03,.44);
+      rail(d,[[-1.85,1.93,s*.99],[-1.85,2.48,s*.99],[-.6,2.48,s*.99],[-.6,1.92,s*.99]],.037,MT.yel);
+      steps(d,-1.23,.92,s*1.02,.74,3,.33);
+      rbox(d,.28,.18,.36,.04,MT.dark,-.49,3.31,s*.76);
+      box(d,.03,.105,.24,MT.lamp,-.34,3.31,s*.76);
+    }
+    consoleBox(d,-.73,2.45,.68);
+  });
+  fittings(screed,d => {
+    for (const s of [-1,1]) {
+      box(d,.58,.18,.046,MT.stripes,0,.23,s*1.72);
+      cylY(d,.044,.51,MT.chrome,0,.61,s*1.5,8);
+      cylY(d,.15,.047,MT.dark,0,.87,s*1.5,12);
+    }
+  });
   // the tandem roller that follows
   const r=grp(S,START-BEHIND,0,0);const RR=.5,drums=[];
   [1.0,-1.0].forEach(x=>{const d=grp(r,x,RR,0);cylZ(d,RR,1.8,MT.steel,0,0,0,24);[.92,-.92].forEach(z=>cylZ(d,RR+.02,.05,MT.dark,0,0,z,24));drums.push(d);});
@@ -889,6 +1037,23 @@ export default {
   const setArm=(a,b,c)=>{boom.rotation.z=a;stick.rotation.z=b;bk.rotation.z=c;};
   const REST=[1.2,-2.6,-1.4];setArm(...REST);
   st.links=[hydraulic(sw,anchor(sw,.1,.05,0),anchor(boom,1.0,.15,0),{barrel:.6,rb:.07}),hydraulic(boom,anchor(boom,1.4,1.05,0),anchor(stick,-.1,.15,0),{barrel:.55,rb:.06})];
+  cabKit(cab,1.71,.65);
+  fittings(boom,d => {
+    for(const s of [-1,1]) {
+      rail(d,[[0,.1,s*.137],[1.17,1.02,s*.137],[2.32,.82,s*.137]],.032,MT.black);
+      flange(d,2.3,.7,s*.149,.137);
+    }
+    badge(d,'BH 70',1.7,.8,.143,.77,.17,-.13);
+  });
+  fittings(la,d => {
+    for(const s of [-1,1]) {
+      flange(d,0,0,s*.71,.138);
+      rail(d,[[.02,.08,s*.715],[2.24,-.69,s*.715]],.026,MT.black);
+    }
+  });
+  fittings(fb,d => {
+    for(let i=-3;i<=3;i++) box(d,.23,.076,.124,MT.steel,.69,-.32,i*.3);
+  });
   // the trench along the sidewalk, the pipe, the dirt pile
   const tr=grp(S,0,0,TZ);const TG=new THREE.BoxGeometry(1,.06,.9);TG.translate(-.5,0,0);const trench=add(tr,TG,0x24160f,-2.6,.03,0);trench.scale.x=.001;
   const lip=add(tr,TG,0x8a5634,-2.6,.02,0);lip.scale.set(.001,1,1.6);
@@ -938,6 +1103,33 @@ export default {
   const b1=grp(tur,0,1.4,0),b2=grp(b1,4.6,.32,0),b3=grp(b2,4.3,-.3,0);
   [[b1,4.6,.34],[b2,4.3,.28],[b3,3.8,.22]].forEach(([g,L,t])=>{rbox(g,L,t,t,.04,MT.red,L/2,0,0);cylY(g,.08,L,MT.steel,L/2,t/2+.05,0,8).rotation.z=Math.PI/2;cylZ(g,t*.7,t+.1,MT.dark,0,0,0,10);});
   const hose=grp(b3,3.8,0,0);const hoseM=cylY(hose,.1,1.4,MT.black,0,-.7,0,10);
+  // The swivel and its fork support the boom even when fully extended.
+  fittings(tur,d => {
+    cylY(d,.54,.105,MT.dark,0,.49,0,24);
+    cylY(d,.42,.49,MT.red,0,.76,0,18);
+    for(const s of [-1,1]) {
+      ext(d,[[-.39,.75],[.39,.75],[.21,1.57],[-.18,1.57]],.07,.098,MT.red,0,0,s*.246,.018);
+      flange(d,0,1.4,s*.31,.18);
+    }
+  });
+  for (const [arm,len,t,offset] of [[b1,4.6,.34,.32],[b2,4.3,.28,-.3],[b3,3.8,.22,0]]) fittings(arm,d => {
+    for (let i=1;i<=4;i++) cylX(d,.105,.062,MT.dark,len*i/5,t/2+.05,0,10);
+    for(const s of [-1,1]) {
+      rail(d,[[0,-.045,s*t*.55],[len-.16,-.045,s*t*.55],[len,.02,s*t*.55]],.025,MT.black);
+      if (offset) {
+        const z=s*(t/2+.065);
+        box(d,.236,Math.abs(offset)+.112,.098,MT.red,len,offset/2,z);
+        flange(d,len,offset,z+s*.045,t*.44);
+      } else flange(d,len-.1,0,s*t*.54,t*.46);
+    }
+  });
+  fittings(m,d => {
+    for(const s of [-1,1]) {
+      grille(d,-2.28,1.42,s*1.02,1.05,.34);
+      box(d,1.26,.24,.055,MT.stripes,-.89,1.45,s*1.02);
+    }
+    rail(d,[[-3.6,1.97,0],[-3.6,2.34,0],[-2.96,2.34,0],[-2.96,1.69,0],[-1.61,1.69,0]],.12,MT.steel);
+  });
   // the concrete going into the top floor of the block of flats
   S.updateMatrixWorld(true);const target=S.worldToLocal(new V3(...(()=>{const [x,z]=Q(-29,-22);return [x,10.2,z];})()));
   const fG=new THREE.BoxGeometry(5.2,1,3.6);fG.translate(0,.5,0);const fill=add(S,fG,mat(C.wet),target.x,10.05,target.z);fill.scale.y=.01;fill.rotation.y=-YAW+YAW;

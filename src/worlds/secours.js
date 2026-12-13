@@ -1,6 +1,7 @@
 // Les Secours — a small French town with its fire station, police station and hospital.
 // Everybody here helps: the big ladder saves a cat, the pump truck puts out a bin fire, the ambulances take care of people,
 // the police help children cross and guide the traffic, the helicopter lands at the hospital and the boat fishes a ball out of the river.
+import { fittings, flange, grille, steps } from '../kit/workshop.js';
 import { wipers } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
@@ -177,6 +178,14 @@ function epa(S) {
   box(d, 0.03, 0.5, 1.5, SM.chev, -4.05, 1.55, 0); rbox(d, 0.2, 0.18, 2.4, 0.04, SM.dark, -4.1, 0.85, 0, 0.02);
   rbox(d, 0.18, 0.5, 0.9, 0.04, SM.redD, 2.0, 3.45, 0, 0.02); // ladder rest on the cab roof
   cylY(d, 1.0, 0.18, SM.dark, -2.7, 2.08, 0, 24);
+  for(const s of [-1,1]) {
+    steps(d,.096,1.14,s*1.25,.62,3,.28);
+    rail(d,[[-.36,1.24,s*1.24],[-.36,2.14,s*1.34],[.49,2.14,s*1.34],[.49,1.32,s*1.24]],.035,SM.alu);
+    for(const x of [-3.35,-2.05,-.75]) {
+      box(d,.49,.107,.04,SM.dark,x,1.36,s*1.26);
+      box(d,.28,.039,.079,SM.alu,x,1.37,s*1.29);
+    }
+  }
   bake(d);
   const wheels = []; axles(m, [[2.3, 0.5, 0.36, 0.98, false], [-2.4, 0.5, 0.48, 0.92, true]], wheels);
   // four stabiliser legs
@@ -197,6 +206,11 @@ function epa(S) {
   rbox(td, 0.36, 0.95, 0.3, 0.04, SM.dark, -0.6, 0.6, 0.66, 0.02); rbox(td, 0.06, 0.25, 0.26, 0.02, SM.alu, -0.42, 0.95, 0.66, 0.01);
   [0.08, -0.08].forEach((z) => sph(td, 0.03, z > 0 ? MT.tail : std(0x3aff7a, 0.4, 0, { emissive: 0x2ad04a, emissiveIntensity: 0.6 }), -0.38, 1.0, 0.66 + z));
   const op = pompier(td, -0.95, 0.66); op.position.y = 0.14; op.scale.setScalar(0.85);
+  for(const s of [-1,1]) {
+    flange(td,.3,1.55,s*.57,.21);
+    rail(td,[[.68,.22,s*.58],[.72,.45,s*.59],[.47,1.18,s*.59],[.29,1.42,s*.59]],.04,SM.dark);
+    box(td,.57,.18,.04,SM.chev,.23,.55,s*.573);
+  }
   bake(td);
   const elev = grp(tt, 0.3, 1.55, 0);
   const LS = 5.2, secs = []; let par = elev;
@@ -208,6 +222,11 @@ function epa(S) {
   rail(cd, [[0.18, 0.62, 0.58], [1.14, 0.62, 0.58], [1.14, 0.62, -0.58], [0.18, 0.62, -0.58]], 0.03, SM.alu);
   rbox(cd, 0.04, 0.5, 1.18, 0.02, SM.red, 1.15, -0.1, 0, 0.01); [0.6, -0.6].forEach((z) => rbox(cd, 0.98, 0.5, 0.04, 0.02, SM.red, 0.66, -0.1, z, 0.01));
   box(cd, 0.05, 0.08, 1.2, SM.white, 1.17, 0.08, 0); [0.62, -0.62].forEach((z) => box(cd, 0.98, 0.08, 0.05, SM.white, 0.66, 0.08, z));
+  for(const s of [-1,1]) {
+    box(cd,.88,.13,.06,SM.yel,.66,-.28,s*.582);
+    cylX(cd,.086,.14,SM.dark,1.15,.42,s*.48,10);
+    cylX(cd,.061,.03,MT.lamp,1.23,.42,s*.48,10);
+  }
   bake(cd);
   const fig = pompier(cage, 0.62, 0); fig.position.y = -0.34; fig.scale.setScalar(0.85);
   const ram = hydraulic(tt, anchor(tt, 1.0, 0.25, 0), anchor(elev, 1.6, -0.12, 0), { barrel: 1.0, mat: SM.redD, rb: 0.1 });
@@ -247,8 +266,30 @@ function fpt(S) {
   rbox(d, 4.4, 0.04, 2.2, 0.02, SM.aluD, -1.33, 3.22, 0, 0.01);
   { const lg = grp(d, -1.4, 3.32, 0.5); [0.22, -0.22].forEach((z) => box(lg, 4.0, 0.06, 0.05, SM.alu, 0, 0, z)); for (let x = -1.85; x <= 1.9; x += 0.3) cylZ(lg, 0.02, 0.44, SM.alu, x, 0, 0, 6); }
   [-0.35, -0.62].forEach((z) => cylX(d, 0.12, 3.6, SM.black, -1.4, 3.36, z, 12));
+  for (const s of [-1,1]) {
+    rail(d,[[-3.54,3.15,s*1.07],[-3.54,3.47,s*1.07],[.87,3.47,s*1.07],[.87,3.15,s*1.07]],.04,SM.alu);
+    for(const x of [-2.4,-1.28,-.16]) cylY(d,.036,.31,SM.alu,x,3.33,s*1.07,6);
+    for (const x of [-3.04,-.04]) flange(d,x,1.08,s*1.24,.104);
+  }
+  for (const z of [-.74,-.45,.45,.74]) {
+    cylX(d,.114,.12,SM.alu,-3.76,2.79,z,12);
+    cylX(d,.086,.035,SM.white,-3.83,2.79,z,12);
+    box(d,.025,.113,.017,SM.black,-3.855,2.79,z).rotation.x=.64;
+  }
   bake(d);
   const reel = grp(m, -4.15, 1.75, 0); { cylZ(reel, 0.62, 0.06, SM.red, 0, 0, 0.8, 20); cylZ(reel, 0.62, 0.06, SM.red, 0, 0, -0.8, 20); cylZ(reel, 0.48, 1.55, std(0xd8d4c8, 0.8, 0), 0, 0, 0, 18); cylZ(reel, 0.12, 1.75, SM.dark, 0, 0, 0, 10); for (let k = 0; k < 6; k++) { const s = grp(reel); s.rotation.z = (k / 6) * Math.PI * 2; box(s, 0.05, 0.62, 0.05, SM.redD, 0, 0.31, 0.8); box(s, 0.05, 0.62, 0.05, SM.redD, 0, 0.31, -0.8); } }
+  fittings(reel, trim => {
+    for(const s of [-1,1]) {
+      flange(trim,0,0,s*.861,.212);
+      add(trim,new THREE.TorusGeometry(.506,.042,6,22),SM.yel,0,0,s*.834);
+      for(let i=0;i<6;i++) {
+        const spoke=grp(trim);
+        spoke.rotation.z=i*Math.PI/3;
+        box(spoke,.27,.044,.035,SM.alu,.35,0,s*.847);
+      }
+    }
+    for(let i=-6;i<=6;i++) cylZ(trim,.493,.045,SM.alu,0,0,i*.115,18);
+  });
   const shutter = grp(m, -1.35, 3.0, 1.36); rbox(shutter, 1.32, 1.7, 0.03, 0.04, SM.shut, 0, -0.85, 0, 0.01); box(shutter, 0.35, 0.04, 0.05, SM.chrome, 0, -1.64, 0.015);
   const wheels = []; axles(m, [[2.4, 0.5, 0.36, 0.98, false], [-2.2, 0.5, 0.5, 0.92, true]], wheels);
   shadows(m);
@@ -279,8 +320,33 @@ function van(S, o) {
   if (o.label) { const t = decal(d, o.label, 1.1, 0.2, o.color, 1.35, 2.53, 0, null); t.rotation.order = 'YXZ'; t.rotation.set(-0.46, Math.PI / 2, 0); }
   box(d, 0.01, 1.95, 1.9, std(0xdfe6ee, 0.6, 0), -2.815, 1.6, 0); // the inside, seen when the doors open
   rbox(d, 0.05, 0.08, 1.8, 0.02, SM.alu, -2.8, 0.62, 0, 0.01);
+  wipers(d,1.83,1.92,W-.22,1.08,ws.rotation.z);
+  for (const s of [-1,1]) {
+    box(d,3.18,.058,.056,SM.alu,-.98,2.52,s*1.039);
+    box(d,.26,.061,.065,SM.black,.92,1.41,s*1.044);
+    box(d,.86,.06,.25,SM.alu,1.12,.48,s*1.035);
+    for (let i=0;i<6;i++) box(d,.041,.018,.2,SM.black,.84+i*.11,.52,s*1.054);
+    rbox(d,.74,.15,.11,.05,SM.dark,-1.18,2.65,s*.99);
+    box(d,.61,.082,.041,MT.lamp,-1.18,2.665,s*1.05);
+  }
+  for(const y of [.91,1,1.09]) box(d,.04,.027,1,SM.chrome,2.79,y,0);
+  if (o.star) {
+    // Medical van with roof ventilation and communications aerial.
+    rbox(d,1.32,.22,1.16,.093,SM.white,-.85,2.8,0);
+    for(let i=-3;i<=3;i++) box(d,.073,.04,.82,SM.dark,-.85+i*.143,2.91,0);
+    cylY(d,.094,.1,SM.dark,.38,2.76,.55,10);
+    cylY(d,.019,.57,SM.black,.38,3.04,.55,6);
+  } else {
+    // Raised stretcher rails and non-slip rear step on the fire service van.
+    for(const z of [-.64,.64]) rail(d,[[-2.45,2.69,z],[-2.45,2.85,z],[.45,2.85,z],[.45,2.69,z]],.038,SM.alu);
+    for(const x of [-2.22,-1.4,-.58,.24]) box(d,.081,.05,1.43,SM.alu,x,2.85,0);
+    box(d,.36,.065,1.67,SM.alu,-2.99,.47,0);
+    for(let i=-6;i<=6;i++) box(d,.26,.018,.046,SM.black,-3,.51,i*.12);
+  }
   bake(d);
   const doors = [1, -1].map((s) => { const h = grp(m, -2.86, 1.58, s * 1.0); const p = rbox(h, 0.05, 2.12, 0.98, 0.04, B, 0, 0, -s * 0.49, 0.01); void p;
+    for (const y of [-.66,.68]) cylY(h,.048,.22,SM.alu,-.048,y,-s*.035,8);
+    box(h,.061,.19,.074,SM.black,-.048,.079,-s*.87);
     rbox(h, 0.03, 0.55, 0.8, 0.04, SM.glass, -0.02, 0.55, -s * 0.5, 0.01); box(h, 0.03, 0.45, 0.94, SM.chev, -0.03, -0.62, -s * 0.49); box(h, 0.03, 0.22, 0.94, o.band, -0.03, -0.12, -s * 0.49); return h; });
   const wheels = []; axles(m, [[1.95, 0.38, 0.26, 0.86, true], [-1.85, 0.38, 0.3, 0.84, true]], wheels, SM.dark);
   shadows(m);
@@ -309,6 +375,20 @@ function policeCar(S) {
   rbox(d, 0.08, 0.2, 1.0, 0.04, SM.black, 2.3, 0.68, 0, 0.01); rbox(d, 0.2, 0.22, 1.9, 0.06, SM.dark, 2.28, 0.44, 0, 0.02); rbox(d, 0.2, 0.22, 1.9, 0.06, SM.dark, -2.3, 0.46, 0, 0.02);
   { const t = decal(d, 'POLICE', 1.0, 0.22, '#1c3f9a', 1.7, 1.0, 0, null); t.rotation.order = 'YXZ'; t.rotation.set(-Math.PI / 2 + 0.14, Math.PI / 2, 0); }
   const drv = sit(policier(d, 0.0, 0.36)); drv.position.y = 0.42; drv.scale.setScalar(0.8);
+  wipers(d,.83,1.335,1.5,.86,.95);
+  rbox(d,.32,.073,1.75,.034,SM.blue,-2,1.611,0);
+  cylY(d,.065,.09,SM.dark,-1.45,1.646,0,10);
+  cylY(d,.018,.52,SM.dark,-1.54,1.89,0,6).rotation.z=.34;
+  for (const s of [-1,1]) {
+    rbox(d,.49,.084,.085,.027,SM.blue,-.57,1.66,s*.68);
+    for(const x of [-1.14,.02]) box(d,.205,.048,.064,SM.chrome,x,1.024,s*.936);
+    rail(d,[[.76,1.1,s*.84],[.63,1.14,s*1.02]],.037,SM.dark);
+    rbox(d,.12,.128,.21,.046,W,.6,1.16,s*1.064);
+    box(d,.022,.092,.146,SM.chrome,.54,1.16,s*1.064);
+    cylX(d,.069,.056,MT.lamp,2.38,.46,s*.695,10);
+    box(d,.028,.077,.21,L[s>0?0:1],2.352,.68,s*.26);
+  }
+  box(d,.04,.128,.56,W,2.39,.446,0);
   bake(d);
   const wheels = []; axles(m, [[1.42, 0.36, 0.24, 0.8, true], [-1.42, 0.36, 0.24, 0.8, true]], wheels, SM.alu);
   shadows(m);
@@ -329,6 +409,20 @@ function policeMoto(S) {
   rod(d, new V3(-1.05, 1.35, 0), new V3(-1.05, 1.9, 0), 0.02, SM.dark, 4); rbox(d, 0.1, 0.1, 0.1, 0.02, L[0], -1.05, 1.92, 0, 0.01);
   [0.06, -0.06].forEach((z) => rod(d, new V3(0.78, 0.32, z), new V3(0.62, 0.9, z), 0.035, SM.alu, 6));
   cylX(d, 0.07, 0.7, SM.chrome, -0.6, 0.42, 0.22, 10); rbox(d, 0.4, 0.3, 0.4, 0.06, SM.dark, 0.0, 0.55, 0, 0.02);
+  // Boxer cylinder fins, engine guards, fork sliders and pannier fasteners.
+  for (const s of [-1,1]) {
+    flange(d,.015,.52,s*.225,.161);
+    for(let i=0;i<4;i++) box(d,.25,.034,.22,SM.alu,.184,.56+i*.062,s*.225);
+    rail(d,[[.4,.74,s*.21],[.35,.43,s*.322],[.28,.35,s*.322],[-.12,.37,s*.22]],.028,SM.chrome);
+    box(d,.56,.05,.255,SM.dark,-.7,.881,s*.38);
+    box(d,.076,.085,.035,SM.alu,-.7,.87,s*.504);
+    rod(d,new V3(.78,.32,s*.095),new V3(.704,.596,s*.095),.048,SM.dark,8);
+    cylZ(d,.178,.018,SM.alu,.78,.32,s*.084,18);
+    cylZ(d,.065,.055,SM.dark,.78,.32,s*.098,8);
+    box(d,.035,.108,.174,MT.lamp,.987,1.122,s*.116);
+  }
+  cylX(d,.086,.51,SM.alu,-.74,.417,.235,12);
+  cylX(d,.05,.032,SM.black,-1.006,.417,.235,10);
   bake(d);
   const wheels = [tire(m, 0.32, 0.14, 0.78, 0.32, 0, SM.dark, 1, MT.rubber), tire(m, 0.32, 0.16, -0.72, 0.32, 0, SM.dark, 1, MT.rubber)];
   const rider = sit(walker(m, -0.32, 0, { top: 0x2a3f7a, bottom: 0x1c2440, hat: SM.white }), 1.3, 1.25); rider.position.y = 0.6; rider.scale.setScalar(0.9);
@@ -352,6 +446,20 @@ function fireBoat(S) {
   rbox(d, 0.5, 0.7, 0.42, 0.12, SM.dark, -2.85, 0.9, 0, 0.02); rbox(d, 0.18, 0.7, 0.14, 0.04, SM.dark, -2.85, 0.3, 0, 0.02); box(d, 0.3, 0.06, 0.44, SM.white, -2.85, 1.02, 0);
   rail(d, [[2.1, 0.62, 0.5], [2.5, 0.95, 0.2], [2.5, 0.95, -0.2], [2.1, 0.62, -0.5]], 0.025, SM.alu);
   const helm = pompier(d, -0.45, 0.0, { vest: true }); helm.position.y = 0.45; helm.scale.setScalar(0.9);
+  for(const s of [-1,1]) {
+    rail(d,[[-2.4,.57,s*1.05],[-2.23,.86,s*1.04],[.94,.86,s*1.04],[1.23,.57,s*1.05]],.026,SM.alu);
+    for(const x of [-1.84,-.64,.61]) {
+      cylY(d,.024,.32,SM.alu,x,.711,s*1.04,6);
+      cylY(d,.098,.387,SM.white,x,.405,s*1.186,10);
+      cylY(d,.106,.064,SM.blue,x,.52,s*1.186,10);
+      rail(d,[[x,.58,s*1.18],[x,.86,s*1.04]],.016,SM.dark);
+    }
+    cylY(d,.063,.17,SM.alu,1.48,.621,s*.79,8);
+    box(d,.32,.049,.091,SM.alu,1.48,.73,s*.79);
+  }
+  box(d,.16,.13,.39,SM.dark,-1.55,2.4,0);
+  cylX(d,.167,.26,SM.white,-1.55,2.55,0,14);
+  cylX(d,.122,.034,MT.lamp,-1.417,2.55,0,14);
   bake(d);
   const crew = pompier(m, 1.35, 0.25, { vest: true }); crew.position.y = 0.45; crew.scale.setScalar(0.9);
   const net = grp(crew, 0.18, 0.85, 0.22); rod(net, new V3(0, 0, 0), new V3(2.2, 0, 0), 0.025, SM.alu, 6);
@@ -388,8 +496,30 @@ function dragon(S) {
   rod(g, new V3(0.5, Y + 0.85, 1.5), new V3(0.5, Y + 0.45, 1.5), 0.012, SM.dark, 4); sph(g, 0.05, SM.yel, 0.5, Y + 0.43, 1.5);
   sph(g, 0.12, SM.alu, 2.2, Y - 0.82, 0.3); // search light
   const pil = walker(g, 1.6, 0.35, { top: 0xf2781c, bottom: 0x23305a, hat: SM.white }); sit(pil); pil.position.y = Y - 0.95; pil.scale.setScalar(0.8);
+  fittings(g,d => {
+    for (const s of [-1,1]) {
+      // Engine fairings and cooling slots, high above the side doors.
+      rbox(d,1.49,.47,.52,.18,R,-.79,Y+1.01,s*.381);
+      grille(d,-.82,Y+1.055,s*.64,.91,.26,SM.dark);
+      cylX(d,.17,.48,SM.alu,-1.625,Y+1.029,s*.38,14);
+      cylX(d,.124,.034,SM.black,-1.873,Y+1.029,s*.38,14);
+      rail(d,[[-1,.21,s*.96],[-1,.32,s*1.23],[.88,.32,s*1.23],[.9,.21,s*.96]],.04,SM.alu);
+      for(const x of [-.92,.8]) box(d,.29,.046,.265,SM.dark,x,.32,s*1.119);
+      rail(d,[[.16,Y-.29,s*.997],[.16,Y-.27,s*1.087],[.47,Y-.27,s*1.087],[.47,Y-.29,s*1.01]],.022,SM.dark);
+    }
+    cylY(d,.43,.37,SM.dark,-.6,Y+1.258,0,16);
+    cylY(d,.247,.25,SM.alu,-.6,Y+1.49,0,14);
+  });
   const rotor = grp(g, -0.6, Y + 1.75, 0); cylY(rotor, 0.12, 0.4, AM.metal, 0, -0.15, 0, 10); cylY(rotor, 0.3, 0.16, SM.dark, 0, 0.05, 0, 12);
   for (let k = 0; k < 4; k++) { const b = grp(rotor); b.rotation.y = (k / 4) * Math.PI * 2; box(b, 0.6, 0.1, 0.16, AM.metal, 0.4, 0.06, 0); rbox(b, 5.0, 0.05, 0.32, 0.05, SM.dark, 3.0, 0.1, 0, 0.01); box(b, 0.3, 0.052, 0.32, SM.yel, 5.35, 0.1, 0); }
+  fittings(rotor,d => {
+    for(let i=0;i<4;i++){
+      const blade=grp(d);
+      blade.rotation.y=i*Math.PI/2;
+      cylY(blade,.061,.168,SM.alu,.22,.07,0,8);
+      box(blade,.29,.036,.18,SM.yel,.44,.071,0);
+    }
+  });
   const tail = grp(g, -6.55, Y + 0.95, -0.12); cylZ(tail, 0.08, 0.12, AM.metal, 0, 0, 0, 8); for (let k = 0; k < 2; k++) { const b = grp(tail); box(b, 0.06, 1.0, 0.12, SM.dark, 0, 0.5, -0.04); b.rotation.z = k * Math.PI; }
   g.userData = { rotor, tail, Y };
   shadows(g); return g;

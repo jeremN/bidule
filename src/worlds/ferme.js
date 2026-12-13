@@ -1,6 +1,7 @@
 // La Ferme — a big farm: the yard with its animals, and fields at every stage, each with the machine that works it.
+import { fittings, flange, grille, steps } from '../kit/workshop.js';
 import { tractorDetails } from '../kit/details.js';
-import { roof } from '../kit/finish.js';
+import { badge, roof } from '../kit/finish.js';
 import * as THREE from 'three';
 import { V3, rad, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
@@ -244,6 +245,16 @@ export default {
       cylZ(p,.068,.36,MT.steel,-3.55,-.25,-1.43);
       tire(p, 0.3, 0.16, -3.55, -0.25, -1.55, MT.grey, -1);
       T.imp.position.y = 0.85; T.imp.rotation.z = -0.12;
+      fittings(p, d => {
+        // Reinforced clamps where the plough legs meet the diagonal beam.
+        for (let i=0; i<4; i++) {
+          const q = A.clone().lerp(B,(i+.7)/4.3);
+          box(d,.23,.27,.25,MT.dark,q.x,.59,q.z).rotation.y=-.375;
+          flange(d,q.x,.6,q.z+.143,.091);
+          rail(d,[[q.x,.57,q.z],[q.x+.22,.43,q.z],[q.x,.23,q.z]],.036,MT.steel);
+        }
+        box(d,.085,.29,.48,MT.stripes,-3.49,.74,-1.31);
+      });
       part(st, 'roues', 'les grandes roues', anchor(m, 0, 2.05, 1.15), true);
       part(st, 'relevage', 'le relevage', anchor(m, -1.05, 1.45, 0.5), true);
       part(st, 'charrue', 'la charrue', anchor(p, -1.8, 0.5, -0.6), true);
@@ -303,6 +314,19 @@ export default {
       });
       [1, -1].forEach((s) => rail(p, [[-0.7, 0.15, s * 1.5], [-0.7, 1.3, s * 1.6], [-1.0, 1.35, s * 1.6]], 0.03, colD));
       T.imp.position.y = 0.85; T.imp.rotation.z = -0.1;
+      fittings(p, d => {
+        rbox(d,1.34,.075,2.77,.035,colD,-.75,1.14,0);
+        for(const z of ROWS) {
+          rail(d,[[-1.21,.35,z],[-1.23,.08,z],[-.69,-.19,z]],.038,MT.dark);
+          box(d,1.06,.04,.055,MT.steel,-.76,1.188,z);
+        }
+        for(const s of [-1,1]) {
+          flange(d,-.6,-.31,s*1.48,.13);
+          box(d,.055,.33,.31,MT.stripes,-1.416,.79,s*1.21);
+          rail(d,[[-1.4,.94,s*.58],[-1.52,1.26,s*.58],[-1.1,1.26,s*.58],[-1.1,1.15,s*.58]],.032,MT.black);
+        }
+        badge(d,'SD 30',-.75,.65,1.47,.84,.29);
+      });
       part(st, 'relevage', 'le relevage', anchor(m, -1.05, 1.45, 0.5), true);
       part(st, 'tremie', 'la trémie à graines', anchor(p, -0.75, 1.3, 0.6), true);
       part(st, 'disques', 'les disques', anchor(p, -0.6, -0.1, 1.45), true);
@@ -361,11 +385,28 @@ export default {
       [-1.6, -0.3].forEach((x) => cylX(m, 0.74, 0.06, MT.dark, x, 2.48, 0, 24));
       cylY(m, 0.18, 0.12, MT.dark, -0.95, 3.22, 0, 14);
       rail(m, [[0.8, 0.4, 0.62], [0.8, 1.9, 0.62]], 0.025, MT.grey); for (let y = 0.6; y < 1.9; y += 0.3) rod(m, new V3(0.8, y, 0.62), new V3(1.05, y, 0.62), 0.02, MT.grey);
+      roof(cab,0,1.49,1.22,1.39,FM.orange);
+      fittings(m,d => {
+        for (const s of [-1,1]) {
+          rail(d,[[-1.94,1.9,s*.6],[-1.94,2.44,s*.76],[-.51,2.44,s*.76],[-.12,2.03,s*.66],[.5,2.03,s*.66]],.043,FM.blue);
+          box(d,1.17,.085,.12,MT.steel,-.95,2.5,s*.73);
+          grille(d,.37,2.28,s*.679,.57,.45);
+        }
+        badge(d,'SP 36',-.95,2.69,.738,.91,.26);
+        steps(d,1.44,.52,.79,.53,5,.27);
+        cylY(d,.21,.057,FM.orange,-.95,3.3,0);
+      });
       rbox(m, 0.25, 0.9, 1.9, 0.04, FM.orange, -2.35, 1.55, 0);
       const wings = [], nozzles = [];
       [1, -1].forEach((s) => {
         const h = grp(m, -2.45, 1.25, s * 0.95), w = grp(h, 0, 0, 0); wings.push({ w, s });
         const zz = s * 0.35;
+        for (let i=0;i<6;i++) {
+          const x = .27+i*.6;
+          cylY(w,.036,.16,MT.steel,x,-.045,zz,6);
+          cylY(w,.052,.066,FM.blue,x,-.15,zz,8);
+        }
+        box(w,.28,.126,.094,MT.stripes,3.48,.03,zz);
         rod(w, new V3(0, 0, zz), new V3(3.6, 0, zz), 0.04, FM.orange); rod(w, new V3(0, 0.5, zz), new V3(3.4, 0.15, zz), 0.035, FM.orange);
         for (let k = 0; k < 6; k++) { const x = k * 0.6; rod(w, new V3(x, 0, zz), new V3(x + 0.3, 0.5 - (x + 0.3) * 0.1, zz), 0.025, FM.orange); rod(w, new V3(x + 0.3, 0.5 - (x + 0.3) * 0.1, zz), new V3(x + 0.6, 0, zz), 0.025, FM.orange); }
         rod(w, new V3(0.05, -0.1, zz), new V3(3.6, -0.1, zz), 0.018, MT.black);
@@ -479,6 +520,27 @@ export default {
       const SG = new THREE.CylinderGeometry(0.1, 0.16, 1, 8); SG.translate(0, -0.5, 0);
       const stream = add(S, SG, FM.grain, TX, 3.05, TZ); stream.visible = false;
       st.grain = 0; st.reel = 0.6; st.load = 0;
+      roof(cab,0,1.65,1.43,1.67,G);
+      fittings(m,d => {
+        for(const s of [-1,1]) {
+          rbox(d,2.71,1.14,.11,.14,GD,-.63,2.12,s*1.15);
+          rbox(d,2.59,1.04,.095,.12,G,-.63,2.12,s*1.215);
+          grille(d,-1.44,2.16,s*1.27,.68,.72,GD);
+          box(d,2.67,.11,.056,MT.yel,-.64,1.77,s*1.27);
+          box(d,2.88,.092,.13,GD,-.3,3.9,s*1.06);
+          rail(d,[[.83,2.49,s*1.16],[.83,2.99,s*1.16],[1.35,2.99,s*1.16],[1.35,2.43,s*1.16]],.034,MT.yel);
+        }
+        badge(d,'CX 780',-.19,2.22,1.28,1.34,.4);
+        cylY(d,.127,1.21,MT.dark,-2.16,3.52,.62);
+        cylY(d,.152,.46,MT.steel,-2.16,3.57,.62);
+        cylY(d,.159,.06,MT.black,-2.16,4.14,.62);
+      });
+      fittings(reel,d => {
+        for (const s of [-1,1]) {
+          flange(d,0,0,s*2.71,.19,MT.yel);
+          add(d,new THREE.TorusGeometry(.57,.03,5,24),GD,0,0,s*2.65);
+        }
+      });
       part(st, 'rabatteur', 'le rabatteur', anchor(hdr, 0.45, 2.0, 1.6), true);
       part(st, 'barre', 'la barre de coupe', anchor(hdr, 0.8, 0.4, 2.0), true);
       part(st, 'batteuse', 'la batteuse', anchor(m, -0.8, 2.2, 1.25), false);
@@ -551,6 +613,20 @@ export default {
       rod(bal, new V3(2.3, 0.75, 0.15), new V3(0.9, 0.95, 0.15), 0.04, MT.dark);
       let bale = newBale(bal, 0, 1.05, 0); bale.scale.set(0.05, 0.05, 1);
       const field = [];
+      fittings(gate,d => {
+        for(const s of [-1,1]) {
+          flange(d,0,0,s*.866,.118);
+          flange(d,-.35,-.9,s*.861,.27,RB);
+          box(d,.084,.26,.23,MT.tail,-.894,-.87,s*.61);
+          rail(d,[[-.18,-.22,s*.82],[-.57,-.44,s*.82],[-.79,-.77,s*.82],[-.77,-1.17,s*.82]],.035,MT.steel);
+        }
+      });
+      fittings(bal,d => {
+        badge(d,'RB 120',.26,1.21,.855,.67,.23);
+        for (const s of [-1,1]) grille(d,.81,.78,s*.818,.44,.28);
+        box(d,.115,.115,1.94,RB,1.36,.54,0);
+        for(let i=-5;i<=5;i++) box(d,.24,.048,.045,MT.yel,1.35,.47,i*.166).rotation.z=-.49;
+      });
       part(st, 'pickup', 'le pick-up', anchor(pu, 0.1, 0.4, 0.9), true);
       part(st, 'presse', 'la presse', anchor(bal, 0, 2.15, 0), true);
       part(st, 'porte', 'la porte', anchor(gate, -0.7, -0.4, 0.85), false);
@@ -611,6 +687,20 @@ export default {
       rbox(car, 0.12, 0.95, 1.15, 0.03, MT.dark, 0.06, 0, 0);
       [0.3, -0.3].forEach((z) => rod(car, new V3(0.1, 0, z), new V3(1.35, 0, z), 0.035, MT.steel, 6));
       rod(car, new V3(0.1, 0.25, 0), new V3(1.1, 0.25, 0), 0.03, MT.steel, 6);
+      roof(cab,0,1.54,1.54,.99,R);
+      fittings(boom,d => {
+        badge(d,'TL 75',OUT*.51,0,.235,1.23,.29);
+        box(d,.22,.52,.5,MT.dark,OUT-.125,0,0);
+        for(const s of [-1,1]) {
+          flange(d,0,0,s*.28,.176);
+          rail(d,[[0,.17,s*.23],[.28,.27,s*.17],[OUT-.32,.27,s*.17],[OUT-.15,.16,s*.17]],.028,MT.black);
+        }
+      });
+      fittings(car,d => {
+        for(const z of [-.3,.3]) cylX(d,.089,.092,MT.yel,.157,0,z,10);
+        box(d,.068,.14,1.13,MT.stripes,.14,.399,0);
+      });
+      fittings(m,d => steps(d,.15,.41,1.15,.59,2));
       st.links.push(hydraulic(m, anchor(m, -0.15, 0.95, -0.08), anchor(boom, 1.45, -0.27, 0), { barrel: 1.0, rb: 0.11 }));
       st.links.push(hydraulic(inner, anchor(inner, 3.0, 0.22, 0), anchor(car, 0.0, 0.4, 0), { barrel: 0.35, rb: 0.055, mat: MT.dark }));
       function setCarriage(cx, cy) { const dx = cx - PV.x, dy = cy - PV.y, L = Math.hypot(dx, dy), a = Math.atan2(dy, dx); boom.rotation.z = a; inner.position.x = Math.max(0, L - 3.75); car.rotation.z = -a; st.cx = cx; st.cy = cy; }
@@ -664,6 +754,17 @@ export default {
       rbox(bar, 0.42, 0.1, 2.9, 0.03, MT.dark, 0, 0, 1.95); ext(bar, [[-0.35, 0.05], [0.3, 0.05], [0.22, 0.45], [-0.3, 0.45]], 0.08, 2.9, FM.red, 0, 0, 1.95, 0.02);
       const discs = []; for (let z = 0.75; z <= 3.3; z += 0.5) { const d = grp(bar, 0.05, -0.02, z); cylY(d, 0.2, 0.06, MT.steel, 0, 0, 0, 14); [0, 1].forEach((k) => box(d, 0.48, 0.02, 0.06, MT.dark, 0, 0, 0).rotation.y = k * Math.PI / 2); discs.push(d); }
       st.links.push(hydraulic(m, anchor(m, -0.9, 1.45, 0.45), anchor(arm, 0, 0.1, 0.5), { barrel: 0.45, rb: 0.055, mat: MT.dark }));
+      fittings(bar,d => {
+        box(d,.105,.17,2.84,MT.yel,-.324,.16,1.95);
+        box(d,.11,.105,2.84,MT.black,-.318,.05,1.95);
+        for(let i=0;i<6;i++) {
+          const z=.75+i*.48;
+          box(d,.55,.055,.058,MT.dark,-.045,.457,z);
+          cylY(d,.044,.046,MT.steel,-.17,.496,z,6);
+        }
+        for (const z of [.74,3.14]) box(d,.046,.2,.39,MT.stripes,-.326,.31,z);
+        flange(d,0,.23,3.42,.156);
+      });
       part(st, 'bras', 'le bras de la faucheuse', anchor(arm, 0, 0.3, 0.5), true);
       part(st, 'disques', 'les disques qui coupent', anchor(bar, 0, 0.5, 2.6), false);
       part(st, 'herbe', "l'herbe haute", anchor(S, 2, 1.0, 3.2), true);
@@ -715,6 +816,23 @@ export default {
       for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); rod(rotor, new V3(c * 0.2, 0, s * 0.2), new V3(c * 1.7, -0.25, s * 1.7), 0.03, MT.dark, 5); [1.3, 1.6].forEach((r) => rod(rotor, new V3(c * r, -0.22, s * r), new V3(c * r, -0.85, s * r), 0.016, MT.steel, 4)); }
       const curtain = grp(rk, 0, 0, 0); rbox(curtain, 0.06, 0.6, 2.2, 0.02, std(0x3a7a3a, 0.8, 0), -0.6, 0.55, 0, 0.01); curtain.visible = true;
       rotor.position.y = 1.65;
+      fittings(rotor,d => {
+        cylY(d,.39,.115,MT.dark,0,.088,0,20);
+        cylY(d,.3,.087,FM.amber,0,.19,0,20);
+        for(let i=0;i<10;i++) {
+          const spoke=grp(d);
+          spoke.rotation.y=i*Math.PI/5;
+          cylY(spoke,.041,.046,MT.steel,.245,.247,0,6);
+          cylX(spoke,.057,.37,FM.amber,.51,-.05,0,8).rotation.z=-.165;
+          box(spoke,.19,.09,.11,MT.steel,1.47,-.211,0);
+        }
+      });
+      fittings(rk,d => {
+        for (const z of [-.75,.75]) {
+          rail(d,[[0,.85,0],[-.48,1.45,z],[-1.28,1.45,z]],.04,FM.amber);
+          box(d,.075,.22,.38,MT.stripes,-1.29,1.47,z);
+        }
+      });
       part(st, 'rateaux', 'les râteaux qui tournent', anchor(rotor, 0, 0.6, 1.2), true);
       part(st, 'foin', 'le foin', anchor(S, 2.5, 0.6, 1.4), true);
       part(st, 'andain', "l'andain", anchor(S, -3, 0.9, 0), false);
@@ -771,6 +889,20 @@ export default {
       const fresh = () => { pending.length = 0; for (let i = 0; i < 3; i++) { const b = newBale(S, W0.x + 2.2 * i, 0.85, W0.z); pending.push(b); } };
       fresh();
       let cur = null, film = null;
+      fittings(sat,d => {
+        for(const y of [1.32,2.08]) cylY(d,.18,.07,FM.amber,1.3,y,0,14);
+        cylY(d,.052,.87,MT.chrome,1.1,1.7,0,10);
+        for(const y of [1.3,2.1]) box(d,.34,.058,.094,MT.dark,1.2,y,0);
+        rail(d,[[0,2.56,0],[.46,2.9,0],[.96,2.9,0],[1.3,2.57,0]],.04,MT.dark);
+        cylY(d,.14,.19,MT.dark,0,2.9,0,12);
+      });
+      fittings(wr,d => {
+        for(const s of [-1,1]) {
+          rbox(d,1.97,.23,.11,.05,FM.amber,0,.68,s*.81);
+          box(d,.56,.14,.04,MT.stripes,-.61,.69,s*.877);
+          box(d,.1,.14,.34,MT.tail,-1.02,.64,s*.55);
+        }
+      });
       part(st, 'bras', 'le bras qui attrape', anchor(laArm, 0, 0.3, 1.6), false);
       part(st, 'film', 'le film plastique', anchor(sat, 1.3, 2.3, 0.2), true);
       part(st, 'balle', 'la balle de foin', anchor(table, 0, 1.2, 0), false);
@@ -819,6 +951,20 @@ export default {
       // the beaters at the back
       const beaters = [1.0, 1.9].map((y) => { const b = grp(sp, -2.0, y, 0); cylZ(b, 0.18, 1.9, MT.dark, 0, 0, 0, 12); for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; for (let z = -0.8; z <= 0.81; z += 0.4) rod(b, new V3(0, 0, z), new V3(Math.cos(a) * 0.42, Math.sin(a) * 0.42, z + 0.1), 0.03, MT.steel, 4); } return b; });
       [0.98, -0.98].forEach((z) => rbox(sp, 0.5, 1.6, 0.08, 0.03, FM.green, -1.95, 1.5, z));
+      fittings(sp,d => {
+        for(const s of [-1,1]) {
+          box(d,3.85,.114,.146,MT.dark,0,1.95,s*.99);
+          for(const x of [-1.76,-1.1,.42,1.09,1.77]) {
+            box(d,.094,.86,.074,FM.green,x,1.5,s*1.05);
+            for(const y of [1.19,1.84]) cylZ(d,.033,.047,MT.steel,x,y,s*1.096,6);
+          }
+          for(const y of [1,1.9]) flange(d,-1.98,y,s*.96,.173);
+          box(d,.158,1.16,.135,MT.dark,-1.96,1.47,s*.934);
+          box(d,.091,.25,.25,MT.tail,-1.94,.86,s*.8);
+        }
+        badge(d,'EP 14',-.32,1.62,1.039,1.08,.29);
+        box(d,3.47,.18,1.43,MT.dark,0,.84,0);
+      });
       part(st, 'epandeur', "l'épandeur", anchor(sp, 0.5, 2.3, 0.9), true);
       part(st, 'fumier', 'le fumier', anchor(load, 0.4, 0.9, 0), true);
       part(st, 'rouleaux', 'les rouleaux à pointes', anchor(beaters[1], -0.3, 0.4, 0.9), false);

@@ -1,4 +1,7 @@
 // L'Aéroport — a whole airport: planes taking off and landing, and all the little vehicles that look after them.
+import { fittings, flange, grille } from '../kit/workshop.js';
+import { badge } from '../kit/finish.js';
+import { wipers } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
@@ -102,6 +105,28 @@ export default {
     (function () {
       const st = makeStation('avion'), S = st.g;
       const P = airliner(S, { tail: XM.blue }); st.m = P;
+      fittings(P,d => {
+        const y=P.userData.Y;
+        for (const s of [-1,1]) {
+          // Separate spoiler panels and chordwise joints on the wing.
+          for(let i=0;i<5;i++){
+            const z=1.96+i*1.12;
+            box(d,.49,.034,1.044,MT.grey,-1.62-(z-.9)/7.7,y-.429,z*s).rotation.y=-s*.129;
+            box(d,.043,.039,1.02,MT.steel,-1.81-(z-.9)/7.7,y-.405,z*s).rotation.y=-s*.129;
+          }
+          for (const x of [6.8,-4.8]) {
+            cylY(d,.072,.113,MT.chrome,x,y+1.062,s*.07,8);
+          }
+          cylX(d,.114,.12,MT.lamp,1.345,y-.49,s*1.78,10);
+        }
+        const dome=sph(d,.42,MT.white,-1.77,y+1.096,0);
+        dome.scale.set(.74,.218,.36);
+        for(const x of [3.7,-3.04]) ext(d,[[0,0],[.36,0],[.07,.33]],.012,.052,MT.grey,x,y+1.13,0,.009);
+      });
+      for(const leg of P.userData.gear) fittings(leg,d=>{
+        cylY(d,.157,.082,MT.steel,0,1.03,0,12);
+        for(const s of [-1,1]) rail(d,[[0,.54,s*.066],[-.26,.78,s*.091],[0,1.04,s*.106]],.036,MT.dark);
+      });
       // path in station space: taxi along, turn onto the runway, take off along it
       const taxi = route([[0, 0], [8, 0], [12.5, -4.5], [16, -11], [22, -12], [30, -12]], false, 0.4), RUN = 96, DY = 0;
       placeOn(P, taxi, 0);
@@ -134,6 +159,20 @@ export default {
     (function () {
       const st = makeStation('helice'), S = st.g;
       const P = propPlane(S, 0xe5452c); st.m = P;
+      fittings(P,d => {
+        const y=P.userData.Y;
+        for(const s of [-1,1]) {
+          grille(d,2.38,y,s*.549,.45,.217,MT.steel);
+          rail(d,[[.93,y-.21,s*.52],[.98,y+.58,s*2.12]],.027,MT.white);
+          box(d,.18,.025,3.54,MT.red,1.065,y+.685,s*2.38);
+          for(const z of [1.32,2.83,3.83]) box(d,.93,.018,.026,MT.steel,.74,y+.686,z*s);
+          cylX(d,.073,.056,MT.lamp,1.23,y+.62,3.76*s,12);
+        }
+        cylX(d,.377,.067,MT.steel,2.96,y,0,22);
+        cylX(d,.227,.072,MT.dark,2.992,y,0,18);
+        cylY(d,.061,.084,MT.dark,-.34,y+.561,0,8);
+        rod(d,new V3(-.34,y+.58,0),new V3(-.49,y+.94,0),.018,MT.dark,6);
+      });
       const LAND = route([[-80, -12], [-14, -12], [8, -12], [12, -10], [12.5, -5], [8, -1.5], [0, 0]], false, 0.35);
       const TD = 66; // distance where the wheels touch the runway
       placeOn(P, LAND, LAND.len); P.rotation.y += 0;
@@ -176,6 +215,17 @@ export default {
       rbox(tug, 1.6, 0.42, 0.62, 0.1, XM.yelD, -0.2, 1.17, 0.62, 0.02); for (let i = 0; i < 6; i++) box(tug, 0.06, 0.03, 0.5, XM.dark, -0.7 + i * 0.2, 1.39, 0.62); // engine cover + grille
       cylY(tug, 0.05, 0.9, MT.steel, -1.15, 1.5, 0.75, 8); cylY(tug, 0.07, 0.06, MT.black, -1.15, 1.96, 0.75, 8); // exhaust
       [1, -1].forEach((s) => { box(tug, 2.6, 0.04, 0.04, MT.steel, 0, 1.0, s * 1.07); rbox(tug, 0.5, 0.06, 0.25, 0.02, MT.black, -1.3, 0.35, s * 1.1, 0.01); }); // grab rails, step
+      fittings(tug,d => {
+        for(const s of [-1,1]) {
+          grille(d,.024,.715,s*1.057,.84,.325);
+          for (const x of [-1.46,1.42]) box(d,.25,.13,.048,MT.amber,x,.81,s*1.066);
+          rail(d,[[.41,1,s*.92],[.41,1.27,s*.92],[1.36,1.27,s*.92],[1.36,1,s*.92]],.032,XM.yel);
+        }
+        for(let i=0;i<8;i++) box(d,.07,.032,1.41,MT.steel,.59+i*.119,1.013,0);
+        box(d,.192,.238,.694,MT.dark,1.821,.522,0);
+        cylY(d,.115,.091,MT.chrome,1.97,.736,0,10);
+        badge(d,'TUG 06',-.18,1.183,.949,.87,.234);
+      });
       beacon(st, tug, -0.55, 2.08, -0.35);
       const tw0 = []; [[0.9, 1], [0.9, -1], [-0.9, 1], [-0.9, -1]].forEach(([x, s]) => { tw0.push(tire(tug, 0.4, 0.3, x, 0.4, s * 0.95, XM.grey, s)); fender(tug, 0.5, 0.36, x, 0.4, s * 0.95, XM.dark, Math.PI * 0.7); });
       const bar = grp(S); const barM = rod(bar, new V3(0, 0, 0), new V3(1, 0, 0), 0.08, XM.yelD, 6); bar.visible = false;
@@ -227,6 +277,26 @@ export default {
       const cab = grp(t2, 0, 0, -6.0); rbox(cab, 1.8, 1.7, 1.6, 0.12, XM.white, 0, 0, -0.6, 0.02); rbox(cab, 1.5, 1.5, 0.5, 0.2, XM.dark, 0, 0, -1.5, 0.02);
       const wheelsG = grp(cab, 0, -2.58, 0); rod(wheelsG, new V3(0, 0.2, 0), new V3(0, 1.9, 0), 0.12, XM.grey, 8); rbox(wheelsG, 1.4, 0.3, 0.4, 0.05, XM.dark, 0, 0.25, 0, 0.02);
       const bw = [0.5, -0.5].map((x) => tire(wheelsG, 0.32, 0.26, x, 0, 0, XM.grey));
+      for(const [tunnel,r] of [[t1,.71],[t2,.636]]) fittings(tunnel,d => {
+        for(const s of [-1,1]){
+          for(let i=1;i<8;i++) box(d,.052,.639,.081,XM.grey,s*r,.2,-.75*i);
+          box(d,.053,.119,5.84,XM.blue,s*r,-.29,-3);
+          box(d,.061,.086,5.96,MT.steel,s*r,-.576,-3);
+        }
+        for(const z of [-5.81,-3,-.24]) box(d,r*2,.07,.083,MT.steel,0,r+.04,z);
+      });
+      fittings(cab,d => {
+        for(const s of [-1,1]) {
+          box(d,.058,.67,.91,XM.glass,.9*s,.153,-.59);
+          box(d,.065,.152,1.39,XM.blue,.9*s,-.37,-.59);
+          for(let i=0;i<4;i++) box(d,.079,1.41,.054,MT.black,s*.762,0,-1.45-i*.084);
+        }
+        cylY(d,.094,.18,MT.amber,0,.93,-.7,10);
+      });
+      fittings(wheelsG,d => {
+        cylY(d,.162,.72,MT.chrome,0,.893,0,12);
+        box(d,1.44,.169,.056,MT.stripes,0,.28,.217);
+      });
       // the tunnel aims at the door: unfolded length L
       const start = new V3(rot.position.x, 2.9, rot.position.z), target = new V3(door.x, 2.9, door.z + 0.2);
       const LMAX = start.distanceTo(target) - 1.8, LMIN = 6.6, yaw = Math.atan2(-(target.x - start.x), -(target.z - start.z));
@@ -270,6 +340,19 @@ export default {
       [0.42, -0.42].forEach((z) => { rbox(beltB, 4.6, 0.16, 0.06, 0.02, XM.yel, 2.3, 0.12, z, 0.01); for (let x = 0.3; x < 4.5; x += 0.55) cylZ(beltB, 0.06, 0.04, MT.steel, x, -0.04, z * 1.05, 8); rail(beltB, [[0.2, 0.2, z * 1.1], [0.2, 0.55, z * 1.1], [4.4, 0.55, z * 1.1], [4.4, 0.2, z * 1.1]], 0.02, XM.yel); });
       { const CL = new THREE.BoxGeometry(0.04, 0.05, 0.7); const cl = []; for (let x = 0.15; x < 4.5; x += 0.3) cl.push(x); instanced(beltB, CL, cl.length, (i, d) => { d.position.set(cl[i], 0.1, 0); d.rotation.set(0, 0, 0); d.scale.set(1, 1, 1); return 0x1d1f26; }); }
       rbox(beltB, 0.16, 0.3, 0.9, 0.06, MT.black, 4.62, 0.05, 0, 0.02); // rubber bumper against the plane
+      fittings(bl,d=>{
+        box(d,.81,.81,.028,MT.glass,-1.33,1.682,.78);
+        box(d,.029,.81,.69,MT.glass,-.9,1.682,.426);
+        grille(d,.03,.586,.76,1.04,.34);
+        box(d,.73,.11,.041,MT.stripes,1.07,.756,.759);
+      });
+      fittings(beltB,d=>{
+        for(const s of [-1,1]) {
+          for(const x of [.16,4.44]) flange(d,x,.059,s*.449,.114);
+          if(s>0) for(let i=1;i<7;i++) cylZ(d,.053,.93,MT.steel,i*.65,-.04,0,8);
+          box(d,.68,.105,.047,MT.stripes,3.71,.12,s*.452);
+        }
+      });
       const ramA = anchor(bl, 0.6, 0.85, -0.2), ramB = anchor(beltB, 2.6, -0.1, 0); const ram = hydraulic(bl, ramA, ramB, { barrel: 0.7, mat: XM.yelD, rb: 0.08 });
       belt.rotation.z = 0.05;
       // the baggage tractor and its carts
@@ -332,6 +415,23 @@ export default {
       rbox(truck, 0.16, 0.22, 2.2, 0.03, MT.stripes, -4.25, 0.72, 0, 0.01); [0.85, -0.85].forEach((z) => rbox(truck, 0.06, 0.14, 0.24, 0.02, MT.tail, -4.3, 0.95, z, 0.01));
       // side lockers between the axles, under-run guards
       [1, -1].forEach((s) => { rbox(truck, 1.2, 0.55, 0.06, 0.03, XM.grey, 0.5, 1.15, s * 1.05, 0.01); box(truck, 1.0, 0.03, 0.07, XM.dark, 0.5, 1.15, s * 1.07); [0.7, 0.4].forEach((y) => box(truck, 1.0, 0.06, 0.05, MT.steel, 0.5 - 0.0, y, s * 1.02)); });
+      fittings(truck,d=>{
+        for(const s of [-1,1]) {
+          for(const x of [-2.4,-1.03,.31]) cylY(d,.025,.55,XM.yel,x,3.33,s*.32,6);
+          box(d,.78,1.12,.05,XM.dark,-3.75,1.8,s*1.104);
+          flange(d,-3.75,1.676,s*1.15,.297,XM.red);
+          for(const x of [-3.92,-3.58]) {
+            cylZ(d,.118,.074,MT.steel,x,2.143,s*1.153,14);
+            cylZ(d,.083,.045,MT.white,x,2.143,s*1.201,14);
+            box(d,.017,.106,.019,MT.red,x,2.143,s*1.23).rotation.z=.62;
+          }
+          rail(d,[[-3.29,1.51,s*1.086],[-3.14,1.24,s*1.08],[-1.85,1.24,s*1.08],[-1.68,1.44,s*.91]],.056,XM.dark);
+        }
+        for(const x of [-2.08,.08]) {
+          cylY(d,.279,.08,MT.steel,x,3.102,0,16);
+          box(d,.32,.045,.087,XM.red,x,3.167,0);
+        }
+      });
       const tw1 = []; [1, -1].forEach((s) => { tw1.push(tire(truck, 0.55, 0.4, 2.3, 0.55, s * 0.9, XM.grey)); [-1.2, -2.4].forEach((x) => tw1.push(tire(truck, 0.55, 0.3, x, 0.55, s * 0.95, XM.grey, s))); [-1.2, -2.4].forEach((x) => fender(truck, 0.66, 0.36, x, 0.55, s * 0.95, XM.dark, Math.PI * 0.6)); });
       beacon(st, truck, 3.0, 3.0, 0);
       const man = walker(S, 0, 0, { vest: true, hat: XM.yel }); man.visible = false;
@@ -381,6 +481,20 @@ export default {
       const front = grp(boxG, -1.82, 0.05, 0); rbox(front, 0.9, 0.06, 1.1, 0.02, XM.grey, -0.45, 0, 0, 0.01); front.rotation.z = -Math.PI / 2;
       [0.52, -0.52].forEach((z) => rail(front, [[-0.08, 0.03, z], [-0.08, 0.6, z], [-0.85, 0.6, z], [-0.85, 0.03, z]], 0.022, XM.yel));
       const trolley = rbox(boxG, 0.5, 0.9, 0.4, 0.04, XM.grey, -1.2, 0.55, 0, 0.02);
+      fittings(boxG,d=>{
+        for (const s of [-1,1]) {
+          for(const x of [-1.68,1.68]) box(d,.097,2.07,.078,MT.steel,x,1.11,s*1.052);
+          box(d,3.49,.086,.084,MT.steel,0,2.14,s*1.049);
+          for(const x of [-1.39,1.39]) box(d,.219,.087,.07,MT.amber,x,2.05,s*1.08);
+          grille(d,.6,2.345,s*.518,.964,.21);
+          rail(d,[[-1.86,.19,s*.701],[-1.86,1.14,s*.701],[-1.76,1.14,s*.701]],.031,XM.blue);
+        }
+        for(let i=0;i<8;i++) box(d,.087,.034,.81,MT.steel,.135+i*.131,2.489,0);
+        box(d,3.25,.126,.043,MT.stripes,0,.057,1.116);
+      });
+      fittings(front,d=>{
+        for(let i=1;i<7;i++) box(d,.043,.024,.98,MT.dark,-i*.128,.039,0);
+      });
       const tw1 = []; [1, -1].forEach((s) => { tw1.push(tire(truck, 0.5, 0.36, 2.1, 0.5, s * 0.9, XM.grey)); tw1.push(tire(truck, 0.5, 0.3, -2.2, 0.5, s * 0.95, XM.grey, s)); fender(truck, 0.62, 0.36, -2.2, 0.5, s * 0.95, XM.dark, Math.PI * 0.6);
         [0.75, 0.45].forEach((y) => box(truck, 2.6, 0.06, 0.05, MT.steel, -0.2, y, s * 1.0)); });
       rbox(truck, 0.14, 0.22, 2.1, 0.03, MT.stripes, -3.38, 0.75, 0, 0.01); [0.8, -0.8].forEach((z) => rbox(truck, 0.06, 0.14, 0.22, 0.02, MT.tail, -3.44, 0.98, z, 0.01));
@@ -438,6 +552,23 @@ export default {
       }));
       rail(truck, [[-4.12, 0.9, 0.6], [-4.12, 3.45, 0.6]], 0.03, MT.steel); rail(truck, [[-4.12, 0.9, 0.2], [-4.12, 3.45, 0.2]], 0.03, MT.steel); for (let y = 1.1; y < 3.4; y += 0.3) rod(truck, new V3(-4.12, y, 0.6), new V3(-4.12, y, 0.2), 0.02, MT.steel);
       [0.95, -0.95].forEach((z) => rbox(truck, 0.06, 0.2, 0.25, 0.03, MT.tail, -4.12, 1.35, z, 0.01)); rbox(truck, 5.2, 0.05, 2.0, 0.02, XM.dark, -1.5, 3.44, 0, 0.01);
+      fittings(truck,d=>{
+        wipers(d,3.55,2.8,2.2,1.1,.32);
+        for(const s of [-1,1]) {
+          box(d,2.01,.135,.041,XM.yel,2.54,1.93,s*1.268);
+          box(d,.241,.052,.07,MT.chrome,2.11,2.274,s*1.277);
+          rail(d,[[-3.91,3.37,s*.93],[-3.91,3.746,s*.93],[.74,3.746,s*.93],[.74,3.39,s*.93]],.032,MT.steel);
+          for(const x of [-3.08,-1.84,-.61,.56]) {
+            cylY(d,.031,.31,MT.steel,x,3.59,s*.93,8);
+            box(d,.246,.089,.056,MT.amber,x,1.414,s*1.279);
+            box(d,.47,.108,.071,MT.lamp,x,3.249,s*1.238);
+          }
+        }
+        for(const z of [-.64,0,.64]) cylX(d,.095,.134,MT.steel,3.786,1.769,z,12);
+        grille(d,-2.61,3.57,.503,1.57,.218);
+        rbox(d,1.71,.248,1.02,.06,XM.red,-2.61,3.569,0);
+        for(let i=0;i<7;i++) box(d,.086,.04,.89,MT.steel,-3.28+i*.219,3.71,0);
+      });
       const lights = []; [0.75, 0.25, -0.25, -0.75].forEach((z) => { const L = std(0x3a6aff, 0.3, 0, { emissive: 0x2a4aff, emissiveIntensity: 0.2 }); rbox(truck, 0.22, 0.16, 0.42, 0.05, L, 2.9, 3.53, z, 0.02); lights.push(L); });
       box(truck, 0.26, 0.08, 2.0, XM.dark, 2.9, 3.46, 0);
       const tw1 = []; [3.0, 0.4, -2.2].forEach((x) => [1, -1].forEach((s) => { tw1.push(tire(truck, 0.75, 0.5, x, 0.75, s * 1.15, XM.grey, s)); fender(truck, 0.86, 0.55, x, 0.75, s * 1.15, XM.dark, Math.PI * 0.55); }));
