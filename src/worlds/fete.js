@@ -1,3 +1,4 @@
+import { cutaway, grove } from '../kit/cutaway.js';
 import * as kit from '../kit/machinery.js';
 // La Fête foraine — a fairground seen as a collection of machines: the big wheel and its drive tyres, the merry-go-round
 // and its gears and cranks, the bumper cars and their electric ceiling, the caterpillar, the roller coaster with its chain
@@ -7,7 +8,7 @@ import * as THREE from 'three';
 import { V3, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeIO, lin } from '../kit/tween.js';
 import { engineOn, engineOff, thud, ding, chime, tone } from '../kit/audio.js';
-import { MT, std, add, box, grp, cylY, cylZ, cylX, rod, rail, rbox, ext, anchor, wp, shadows, freeze, dummy, gearShape } from '../kit/geo.js';
+import { MT, std, add, box, grp, sph, cylY, cylZ, cylX, rod, rail, rbox, ext, anchor, wp, shadows, freeze, dummy, gearShape } from '../kit/geo.js';
 import { tire, truckCab, hydraulic, telescopic } from '../kit/parts.js';
 import { createFx } from '../kit/fx.js';
 import { autumnTree, lamp } from '../kit/props.js';
@@ -163,6 +164,43 @@ rect(28, 25, 15, 11, '#5e626e'); for (let h = 22.2; h <= 34; h += 2.6) rect(h, 2
 blob(-12, 27, 9, 'rgba(110,160,80,.75)'); blob(-26, 25, 7, 'rgba(110,160,80,.7)');
 rect(-2, -38, 46, 9, 'rgba(150,170,110,.8)');
 
+const modelBase = cutaway({
+  width: 53, back: 45, front: 41, accent: 0xffc42c, trim: 0xb53262, height: 84, sky: 0x534985,
+  scenery(root) {
+    grove(root, [[-45,-32],[-37,-38],[35,-37],[42,-31],[45,22],[38,31],[-42,30]]);
+  }
+});
+
+function buildCutaway(fixed, room) {
+  const gears = [];
+  for (let i=-4;i<=4;i++) {
+    const gear=grp(room,i*6.2,4.15,0);
+    const color=i%2 ? 0x27ced2 : 0xffc13b;
+    cylZ(gear,2.82,.86,color,0,0,0,32);
+    cylZ(gear,2.28,.92,0x982652,0,0,0,32);
+    for (let j=0;j<12;j++) {
+      const spoke=grp(gear);
+      spoke.rotation.z=j*Math.PI/6;
+      box(spoke,.68,.72,.82,color,0,3,0);
+      if (j%2===0) box(spoke,.44,2.5,1,color,0,1.2,0);
+    }
+    cylZ(gear,.8,1.22,0xff7844,0,0,0,16);
+    cylZ(gear,.39,1.32,0xfff1d8,0,0,0,6);
+    gears.push(freeze(gear));
+    cylY(fixed,.34,4,0xebd697,i*6.2,6.2,-1);
+  }
+  const bulbs=[0xffe98a,0xff5d96,0x57f9ff].map(color=>new THREE.MeshBasicMaterial({color}));
+  for (let i=-33;i<=33;i++) {
+    sph(fixed,.29,bulbs[(i+33)%3],i*1.28,8.74,-4.35);
+  }
+  let t=0;
+  return dt=>{
+    t+=dt;
+    gears.forEach((g,i)=>{g.rotation.z=i%2 ? Math.PI/12-t : t;});
+    bulbs.forEach((m,i)=>m.color.setHSL((i*.32+t*.11)%1,.96,.68));
+  };
+}
+
 export default {
   id: 'fete', title: 'La Fête foraine', titleHtml: 'La Fête <span>foraine</span>',
   subtitle: 'La grande roue, le carrousel, les autos tamponneuses, les montagnes russes… et comment toutes ces machines font tourner les manèges.',
@@ -170,12 +208,12 @@ export default {
   hint: 'Touche un manège pour le découvrir.', backLabel: 'Toute la fête',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="13" r="9"/><path d="M16 4v18M7 13h18M9.6 6.6l12.8 12.8M22.4 6.6L9.6 19.4M10 29l6-16 6 16"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 54, tufts: false, outerColor: 0x1f3a2a,
-  forest: { dark: [0x1f4a2e, 0x2a5a36, 0x183a2a, 0x2f6a3a, 0x214a33], bush: [0x4a8a3a, 0xf27aa8, 0x5a9a44, 0xf6c22a] },
-  overview: { w: 92, h: 64, focus: [0, 4, 0] },
-  ground: { base: ['#d8c79e', '#c4b083', '#6f8f4f'], rects: GR, blobs: GB, paths: GP },
+  ...modelBase.settings,
+  lights: { hemi: [0xffe7ff, 0x4c376d, .86], sun: [0xffe2b9, .88] },
+  ground: { ...modelBase.ground, base: ['#d8c79e', '#c4b083', '#6f8f4f'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
+    modelBase.build(ctx, buildCutaway);
     const { scene, makeStation, part, step, throwClod, onUpdate } = ctx;
     const fx = createFx(scene, 160); onUpdate((dt) => fx.update(dt));
     freeze(buildFair(grp(scene)));

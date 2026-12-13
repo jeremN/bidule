@@ -1,3 +1,4 @@
+import { cutaway, grove } from '../kit/cutaway.js';
 import { canopy, hopper, spreaders } from '../kit/paver.js';
 import * as kit from '../kit/machinery.js';
 // La Route — a village street being resurfaced, step by step, along one road that changes as you go:
@@ -629,6 +630,43 @@ function flagger(p, x, z, ry) {
   shadows(f); return { g: f, paddle, radioArm: armR };
 }
 
+const modelBase = cutaway({
+  width: 68, back: 31, front: 32, accent: 0xffad22, trim: 0x855840, height: 67,
+  scenery(root) {
+    grove(root, [[-60,-21],[-50,-24],[-35,-22],[27,-26],[45,-23],[60,-21],[-55,23],[55,22]]);
+  }
+});
+
+function buildCutaway(fixed, room, span) {
+  box(fixed,span*2,8,1,0x714939,0,4,-3.95);
+  for (let j=0;j<3;j++) {
+    const y=1.6+j*2.35, col=[0x3989cf,0xffaa26,0xd34b32][j];
+    cylX(fixed,.89,span*2,col,0,y,-.4,16);
+    for (let x=-40;x<=40;x+=8) {
+      cylX(fixed,1.1,.6,0x52647c,x,y,-.4,14);
+      cylX(fixed,1.13,.14,0xb2c9d1,x+.21,y,-.4,14);
+    }
+  }
+  const drops=[];
+  for (const x of [-32,-8,16,32]) {
+    cylY(fixed,1,4.2,0xe06a32,x,6.1,-.4,16);
+    cylZ(fixed,2.68,.7,0x263954,x,4,1,20);
+    cylZ(fixed,2.3,.86,0x2977b8,x,4,1,20);
+    for (let i=0;i<3;i++) {
+      drops.push(sph(room,.28,0x9df6ff,x,4,1.55));
+    }
+  }
+  let t=0;
+  return dt=>{
+    t+=dt;
+    drops.forEach((bubble,i)=>{
+      const u=(t*.46+i/3)%1;
+      bubble.position.x=[-32,-8,16,32][Math.floor(i/3)]+3.6*u-1.8;
+      bubble.position.y=4+.65*Math.sin(u*5+i);
+    });
+  };
+}
+
 export default {
   id: 'travaux', title: 'La Route', titleHtml: 'La <span>Route</span>',
   subtitle: 'Dans la rue du village, on refait la route : on enlève le vieux goudron, on pose du neuf tout chaud, et on peint les lignes.',
@@ -636,12 +674,11 @@ export default {
   hint: 'Touche un engin pour le découvrir.', backLabel: 'Toute la route',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l3 9h-6zM12 17h8M10 23h12M8 28h16"/><path d="M11 17l-3 11M21 17l3 11"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 58, tufts: false,
-  forest: { dark: [0x2f5a2a, 0x3a6a30, 0x284a26, 0x46743a, 0x335f2f], bush: [0x6a8a3a, 0x5a7d34, 0x7a9a44, 0x4f7330] },
-  overview: { w: 88, h: 56, focus: [0, 2, 0], az: YAW + 0.6 },
-  ground: { base: ['#93b06c', '#74954f', '#4c6a3a'], rects: GR, blobs: GB, paths: GP },
+  ...modelBase.settings,
+  ground: { ...modelBase.ground, base: ['#93b06c', '#74954f', '#4c6a3a'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
+    modelBase.build(ctx, buildCutaway);
     const { scene, makeStation, part, roll, step, throwClod, onUpdate } = ctx;
     const fx = createFx(scene, 200); onUpdate((dt) => fx.update(dt));
     const SF = surfaces();
@@ -649,7 +686,7 @@ export default {
     const L = (o, x, y, z) => o.localToWorld(new V3(x, y, z));
     const spinner = (obj, wheels) => { let px = obj.position.x; return () => { const dx = obj.position.x - px; px = obj.position.x; if (dx) wheels.forEach((w) => (w.rotation.z -= dx / (w.userData.r || 0.5))); }; };
     const until = async (fn, max) => { let t = 0; while (!fn() && t < max) { await sleep(0.25); t += 0.25; } };
-    const LM = { mill: () => texMat(SF.mill, 0xffffff), fresh: () => texMat(SF.asph, 0x6c6c74), comp: () => texMat(SF.asph, 0x4e4e56), closed: () => texMat(SF.asph, 0x45454c, 0.42) };
+    const LM = { mill: () => texMat(SF.mill, 0x818593), fresh: () => texMat(SF.asph, 0x6c6c74), comp: () => texMat(SF.asph, 0x4e4e56), closed: () => texMat(SF.asph, 0x45454c, 0.42) };
 
     /* ---- la raboteuse ---- */
     (function () {
@@ -1093,7 +1130,7 @@ function akSign(p, x, z, ry) {
 }
 function buildVillage(scene, SF) {
   // the road itself: old asphalt everywhere (the stations lay their new layers on top), kerbs, faded old lines
-  const R = at(scene, 0, 0); layer(R, texMat(SF.old, 0xffffff), 0, 7.6, 0.012, 8).set(-66, 66);
+  const R = at(scene, 0, 0); layer(R, texMat(SF.old, 0x585965), 0, 7.6, 0.012, 8).set(-66, 66);
   [3.85, -3.85].forEach((z) => rbox(R, 132, 0.14, 0.2, 0.02, VM.curb, 0, 0.07, z, 0.01));
   for (let x = -64; x < 64; x += 4) if (Math.abs(x) > 47) box(R, 2, 0.01, 0.14, std(0xcfcfc8, 0.8, 0), x, 0.02, 0);
   box(R, 132, 0.01, 0.12, std(0xcfcfc8, 0.8, 0), 0, 0.02, -3.55);

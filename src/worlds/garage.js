@@ -1,3 +1,4 @@
+import { cutaway, grove } from '../kit/cutaway.js';
 import * as kit from '../kit/machinery.js';
 // Le Garage — the family car has a flat tyre and won't start. A tow truck brings it in, the garage lifts it, changes the tyre,
 // the oil and the battery, checks the headlights, washes it, and it fills up at the station before going home.
@@ -11,7 +12,7 @@ import { MT, ICO, std, add, box, grp, cylGeo, cylY, cylZ, cylX, rod, rail, sph, 
 import { tire, fender, hydraulic, truckCab, beacon } from '../kit/parts.js';
 import { createFx } from '../kit/fx.js';
 import { lamp } from '../kit/props.js';
-import { route, person as walker, traffic } from '../kit/life.js';
+import { miniCar, route, person as walker, traffic } from '../kit/life.js';
 import { decal } from '../kit/aircraft.js';
 
 const S2 = Math.SQRT1_2, YAW = Math.PI / 4;
@@ -573,6 +574,46 @@ rect(26, 4.6, 16, 9.6, '#a09c92'); rect(31.5, 3.5, 5.4, 2.8, '#3aa46a', 0.75);
 [-36.5, -31.5, -26.5].forEach((h) => rect(h, 4.6, 0.12, 5, '#f3efe2'));
 blob(-20.5, -9.5, 1.4, 'rgba(30,30,40,.35)'); blob(-9, -8.6, 1.1, 'rgba(30,30,40,.4)'); blob(12, -8.5, 0.9, 'rgba(30,30,40,.3)'); blob(26, 6, 1.2, 'rgba(30,30,40,.3)');
 
+const modelBase = cutaway({
+  width: 55, back: 30, front: 38, accent: 0xffad29, trim: 0x286496, height: 68,
+  scenery(root) {
+    grove(root, [[-45,-22],[-37,-24],[35,-23],[44,-22],[49,-14],[-48,27],[46,30]]);
+  }
+});
+
+function buildCutaway(fixed, room) {
+  const lift=grp(room);
+  const car=miniCar(lift,'car',0xff4326);
+  car.scale.setScalar(3.2);
+  car.position.y=.23;
+  box(lift,10,.46,4.8,0xf5b728,0,0,0);
+  const pistons=[];
+  for (const s of [-1,1]) {
+    const x=s*3.2;
+    pistons.push(cylY(room,.44,1,0xb7d2ef,x,0,0));
+    box(fixed,1.1,7.7,1.2,0x2d78ce,s*5.7,3.85,-1.7);
+    for (let i=0;i<3;i++) {
+      const rack=grp(fixed,s*(10+i*4.6),0,-1);
+      box(rack,4.55,7.5,1.4,0x1a2945,0,3.75,-.9);
+      for (let j=0;j<2;j++) {
+        const y=2+j*3.65;
+        box(rack,4.6,.24,2.6,0xffad29,0,y-1.73,0);
+        add(rack,new THREE.TorusGeometry(1.27,.44,8,24),0x111726,0,y,0);
+        cylZ(rack,.92,.6,0xadbed1,0,y,0,12);
+        cylZ(rack,.46,.74,0x324059,0,y,0,6);
+      }
+    }
+    for (let i=0;i<6;i++) box(fixed,6,.86,3,0xd93e32,s*26, .56+i,0);
+    for (let i=0;i<6;i++) box(fixed,3,.18,.2,0xf2eeea,s*26,.72+i,1.54);
+  }
+  let t=0;
+  return dt=>{
+    t+=dt;
+    lift.position.y=2.42-1.5*Math.cos(t);
+    for (const p of pistons) { p.position.y=lift.position.y/2; p.scale.y=lift.position.y; }
+  };
+}
+
 export default {
   id: 'garage', title: 'Le Garage', titleHtml: 'Le <span>Garage</span>',
   subtitle: "La voiture de la famille est en panne. La dépanneuse l'amène au garage, et tout le monde l'aide à repartir !",
@@ -580,12 +621,11 @@ export default {
   hint: 'Touche une machine pour la découvrir.', backLabel: 'Tout le garage',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l2-6 4-1 3-5h8l4 5 3 1v6z"/><circle cx="10" cy="21" r="3"/><circle cx="23" cy="21" r="3"/><path d="M6 27h20"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 50, tufts: false,
-  forest: { dark: [0x1d4a2a, 0x245a30, 0x183c26, 0x2a5a36], bush: [0x3f8a3a, 0x4a9a42, 0x357a32] },
-  overview: { w: 84, h: 58, focus: [2, 2, 2] },
-  ground: { base: ['#93b874', '#7aa25e', '#557a44'], rects: GR, blobs: GB },
+  ...modelBase.settings,
+  ground: { ...modelBase.ground, base: ['#93b874', '#7aa25e', '#557a44'], rects: GR, blobs: GB },
 
   build(ctx) {
+    modelBase.build(ctx, buildCutaway);
     const { scene, makeStation, part, roll, step, onUpdate } = ctx;
     const fx = createFx(scene, 220); onUpdate((dt) => fx.update(dt));
     { const s = buildGarage(grp(scene)); shadows(s); freeze(s); }
