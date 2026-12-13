@@ -1,4 +1,4 @@
-import { grp, box, cylY, rbox, rail } from '../kit/geo.js';
+import { grp, box, cylZ, freeze, cylY, rbox, rail } from '../kit/geo.js';
 import { discovery, oval, sides, ink, blue, red, cream, wood, gold, green } from '../kit/discovery.js';
 import { tone } from '../kit/audio.js';
 import { lin } from '../kit/tween.js';
@@ -20,9 +20,41 @@ function keyboard(g,label,piano){
   rbox(base,8.65,.58,3.5,.18,piano?ink:wood,0,0,0);
   if(piano){
     rbox(base,8.69,3.6,1.44,.32,0x7735ba,0,1.48,-1.72);
+    rbox(base,8.94,.26,1.69,.12,ink,0,3.28,-1.72);
+    rbox(g,7.49,2,.48,.15,0x7735ba,0,1,-1.14);
+    box(g,6.87,.15,.16,gold,0,.42,-.88);
+    for(const s of sides){
+      rbox(base,.35,1.2,2.92,.17,0x7735ba,s*4.15,.42,.31);
+      cylY(g,.36,.19,gold,s*3,.16,1);
+      cylY(g,.36,.19,gold,s*3,1.61,1);
+    }
+    // A little open songbook on the music stand.
+    rbox(base,3.71,.16,.63,.07,gold,0,1.13,-.69);
+    for(const s of sides){
+      const page=grp(base,s*.78,1.96,-.73);page.rotation.y=s*.15;
+      rbox(page,1.57,1.51,.1,.049,cream,0,0,0);
+      for(let i=-2;i<=2;i++)box(page,1.29,.019,.02,wood,0,i*.16,.06);
+      for(let i=-1;i<=1;i++){
+        oval(page,ink,i*.41,i*s*.16,.08,.107,.079,.046);
+        box(page,.037,.39,.042,ink,i*.41+.08,i*s*.16+.17,.084);
+      }
+    }
     box(base,7.88,.14,.16,gold,0,2.7,-.99);
     for(let i=-1;i<=1;i++)box(g,.29,.15,.85,gold,i*.61,.23,1.14);
   }
+  if(!piano){
+    for(let i=0;i<8;i++){
+      const x=i-3.5;
+      cylY(base,.337,.86-i*.066,palette[i],x,-.62+i*.033,0);
+      cylZ(base,.19,.08,gold,x,0,1.77);
+      cylZ(base,.105,.1,ink,x,0,1.78);
+    }
+    for(const x of [-3,3])for(const s of sides){
+      cylZ(g,.37,.27,ink,x,.37,s*1.27);
+      cylZ(g,.19,.31,red,x,.37,s*1.27);
+    }
+  }
+  freeze(base);
   const keys=palette.map((color,i)=>{
     const key=grp(base,i-3.5,.58,0);
     const length=piano?2.75:4.6-i*.37;
@@ -67,6 +99,16 @@ export default discovery('musique','La musique','Écoute le tambour, le piano et
           const a=i*Math.PI/8;
           cylY(g,.081,2.9,cream,2.58*Math.cos(a),1.68,2.58*Math.sin(a));
         }
+        for(let i=0;i<16;i++){
+          const lug=grp(g);lug.rotation.y=i*Math.PI/8;
+          for(const y of [.57,2.85]){
+            rbox(lug,.26,.41,.26,.07,ink,0,y,2.57);
+            cylZ(lug,.075,.09,gold,0,y,2.72);
+          }
+          box(lug,.66,.66,.09,i%2?blue:cream,.51,1.66,2.51).rotation.z=Math.PI/4;
+          cylZ(lug,.17,.1,gold,.51,1.66,2.57);
+        }
+        freeze(g);
         const skin=cylY(g,2.46,.21,cream,0,3.25,0,32);
         const sticks=sides.map(s=>{
           const pivot=grp(g,s*2.3,4.85,0);

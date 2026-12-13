@@ -14,6 +14,13 @@ function fish(g,x,y,z,color){
     oval(f,color,0,-.16,.54*s,.45,.16,.28).rotation.z=.22;
   }
   oval(f,color,0,.69,0,.65,.38,.16);
+  for(const s of sides){
+    rail(f,[[1.27,-.17,.133*s],[1.14,-.24,.249*s],[.99,-.14,.36*s]],.03,ink);
+    for(let i=-1;i<=1;i++)rail(f,[[.27,-.12,.69*s],[-.29,-.19+.078*i,.735*s]],.022,cream);
+    oval(f,gold,.78,-.079,.433*s,.115,.07,.044);
+    oval(f,color,-.24,-.69,.13*s,.37,.22,.105).rotation.z=.34;
+  }
+  for(let i=-2;i<=2;i++)oval(f,gold,.19*i,.87-.043*i*i,.1,.041,.19,.052).rotation.z=-.42;
   freeze(f);
   const tail=grp(f,-1.03,0,0);
   for(const s of sides)oval(tail,color,-.53,s*.23,0,.65,.34,.15).rotation.z=-s*.51;
@@ -27,6 +34,14 @@ function reef(g,ctx){
     for(let j=-1;j<=1;j++){
       const seg=oval(plant,[0xf77064,green,0x29b79f,gold][i%4],.37*j,1,0,.26,(z>6?.65:1.26)+.48*Math.sin(i+j),.24);
       seg.rotation.z=-j*.47;
+    }
+  }
+  for(const [x,z] of [[-8,3],[7,6],[-4,-8],[11,-1]]){
+    const star=grp(g,x,.17,z);
+    for(let i=0;i<5;i++){
+      const ray=grp(star);ray.rotation.y=i*2*Math.PI/5;
+      oval(ray,0xf96839,.46,0,0,.68,.21,.286);
+      for(let j=1;j<=3;j++)oval(ray,gold,.27*j,.18,0,.064,.06,.065);
     }
   }
   const bubbles=grp(g);bubbles.userData.dynamic=true;
@@ -69,6 +84,20 @@ export default discovery('aquarium','L’aquarium','Plonge avec les poissons et 
         cylZ(sub,.52,.21,ink,x,0,z,24);cylZ(sub,.41,.25,blue,x,0,z,22);
         oval(sub,cream,x+.12,.14,z+.13*s,.1,.1,.06);
       }
+      ring(sub,ink,2.52,0,0,1.21,.083).rotation.y=Math.PI/2;
+      ring(sub,red,-2.62,0,0,1.1,.115).rotation.y=Math.PI/2;
+      for(const s of sides){
+        rbox(sub,1.79,.16,1.35,.076,red,-2.27,-.21,1.27*s);
+        cylX(sub,.263,.42,ink,2.62,-.69,.93*s);
+        cylX(sub,.214,.45,cream,2.65,-.69,.93*s);
+        for(let i=-2;i<=2;i++)box(sub,.12,.43,.09,ink,-.51+i*.27,1.67,.77*s);
+        for(const x of [-1.57,0,1.57])for(let i=0;i<8;i++){
+          const a=i*Math.PI/4;
+          cylZ(sub,.038,.057,cream,x+.466*Math.sin(a),.466*Math.cos(a),s*(x===0?1.8:1.61));
+        }
+      }
+      cylX(sub,.19,.09,blue,.59,2.95,0);
+      cylY(sub,.31,.16,red,-.55,2.23,0);
       cylX(sub,.15,1,ink,-3.36,0,0);freeze(sub);
       pilot(sub,ctx.onUpdate,-.8,1.99,.52,1);
       const prop=grp(sub,-3.81,0,0);
@@ -95,11 +124,26 @@ export default discovery('aquarium','L’aquarium','Plonge avec les poissons et 
       cylY(hull,.14,4,wood,-1,3,0);
       box(hull,3.13,.13,.15,wood,-1,4.6,0);
       box(hull,2.34,1.68,.09,cream,-1,3.62,0);
+      for(const s of sides){
+        rail(hull,[[-1,4.78,0],[-1+2.42*s,1.64,1.18]],.044,ink);
+        for(let i=0;i<6;i++)box(hull,.14,.62,.14,wood,-3.3+i*1.32,1.83,s*1.53);
+        box(hull,6.83,.14,.17,0x672c21,0,2.15,s*1.53);
+      }
+      for(let i=-2;i<=2;i++)ring(hull,gold,1.36*i,1.11,1.61,.29,.054);
+      for(let i=-1;i<=1;i++)box(hull,.29,1.69,.024,red,-1+i*.78,3.62,.056);
+      freeze(hull);
       const chest=grp(g,2,0,1.8);
       rbox(chest,2.55,1.26,1.62,.16,wood,0,.65,0);
       for(const s of sides)box(chest,.18,1.32,1.7,gold,s*.87,.66,0);
       const lid=grp(chest,0,1.29,-.82);
       rbox(lid,2.64,.52,1.73,.19,red,0,.23,.82);box(lid,.42,.49,.21,gold,0,.16,1.68);
+      for(const s of sides){
+        rbox(lid,.2,.57,1.78,.09,gold,s*.87,.24,.82);
+        for(let i=0;i<3;i++)cylZ(chest,.061,.084,ink,s*.87,.25+i*.39,.86);
+      }
+      box(chest,.46,.54,.11,gold,0,1.01,.85);
+      cylZ(chest,.094,.1,ink,0,1.07,.91);
+      box(chest,.074,.15,.1,ink,0,.97,.91);
       const coins=grp(chest,0,1.15,0);
       for(let i=0;i<22;i++)cylY(coins,.23,.09,gold,.91*Math.sin(i*31),i*.008,.56*Math.cos(i*13),12);
       const little=fish(g,-1,1.69,.06,gold);little.f.scale.setScalar(.49);
