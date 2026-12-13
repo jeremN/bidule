@@ -300,7 +300,7 @@ export function createStage(world, root, opts = {}) {
     } else {
       T = (captionEl.hidden ? topB : captionEl.getBoundingClientRect().bottom) + 6; B = dockT - 6;
       const fw = Math.max(80, R - L), fh = Math.max(80, B - T);
-      if (ov.pins && !userMoved) elT = rad(fh > fw ? 49 : 31);
+      if (ov.pins && !userMoved) elT = rad(fh > fw ? 49 : (ov.elevation ?? 31));
       VT = Math.max((ov.h * SH) / fh, (ov.w * SH) / fw); focusT.set(...ov.focus);
     }
     fxT = (L + R) / 2 / SW; fyT = (T + B) / 2 / SH;

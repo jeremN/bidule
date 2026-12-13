@@ -1,3 +1,4 @@
+import { board } from '../kit/diorama.js';
 import * as kit from '../kit/machinery.js';
 // La Montagne — a ski resort in winter: a little snowy village at the foot of a ski slope.
 // The groomer prepares the slope at night, the snow cannon makes snow, the chairlift and the gondola carry people up,
@@ -144,10 +145,10 @@ export default {
   hint: 'Touche un engin pour le découvrir.', backLabel: 'Toute la montagne',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 27l10-15 5 7 4-5 9 13z"/><path d="M9 16.5l3-1.5 2 2 2-1"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 54, tufts: false, forest: false, outerColor: 0xaebcdc, sky: 0x13203c,
+  radius: 106, tufts: false, forest: false, outerColor: 0x6884ae, sky: 0x6884ae,
   lights: { hemi: [0xb0c4ff, 0x4a4878, 0.92], sun: [0xfff0dc, 1.05] },
-  overview: { w: 92, h: 72, focus: [-6, 6, -6] },
-  ground: { base: ['#9aa4bc', '#8f9ab4', '#7a85a4'], rects: GR, blobs: GB, paths: GP },
+  overview: { w: 160, h: 109, focus: [-13, 16, -13], az: YAW+.14, pins: true, elevation: 24 },
+  ground: { surface: alpineBoard, floorY: -9.05, base: ['#9aa4bc', '#8f9ab4', '#7a85a4'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
     const { scene, makeStation, part, roll, step, throwClod, onUpdate } = ctx;
@@ -1136,23 +1137,73 @@ function rescueHeli(p) {
 
 /* ================= the mountain: terrain, peaks, run markers, the restaurant ================= */
 function at(p, h, d, yaw = YAW, y = 0) { const [x, z] = Q(h, d); const g = grp(p, x, y, z); g.rotation.y = yaw; return g; }
+function alpineBoard(scene,radius) {
+  return board(scene,radius,64,70,8,-18,(base,layer)=>{
+    layer(-.01,1.08,0,0xc0d8f3);
+    layer(-1.09,1.74,-.08,0x699ec8);
+    layer(-2.83,3.54,-.08,0x475776);
+    layer(-6.37,1,-.08,0x2d3d5a);
+    layer(-7.37,.42,.3,0xff8844);
+    layer(-7.79,1.24,.3,0x1b3754);
+    for(const side of [-1,1]) {
+      const wall=grp(base);
+      if(side<0) wall.rotation.y=Math.PI;
+      for(let i=-26;i<=26;i++) {
+        const x=i*2.08;
+        add(wall,ICO,i%3 ? 0x637897 : 0x313e59,x,-4.6+.78*Math.sin(i*17),69.94)
+          .scale.set(1.37,.47+.36*Math.cos(i)**2,.18);
+        const length=1.36+.96*Math.sin(i*1.53);
+        add(wall,new THREE.ConeGeometry(.52,length,5),0xb9e8ff,x,-.89-length/2,69.98).rotation.z=Math.PI;
+      }
+    }
+  });
+}
+
+// Close the snow mesh down to the board. Reuse its exact perimeter so the
+// exposed layers also meet the snow on the steep side and rear faces.
+function cliff(root, pos, nx, nd) {
+  const edge=[];
+  for(let j=nd;j>=0;j--) edge.push(j*(nx+1));
+  for(let i=1;i<=nx;i++) edge.push(i);
+  for(let j=1;j<=nd;j++) edge.push(j*(nx+1)+nx);
+  const bands=[0,.36,.78,.96,1];
+  for(let k=1;k<bands.length;k++) {
+    const vertices=[], indices=[];
+    edge.forEach((v,i)=>{
+      const j=3*v, y=pos[j+1];
+      for(const ratio of [bands[k-1],bands[k]]) {
+        const bend=ratio===1 ? 0 : .045*Math.sin(i*.47)*ratio;
+        vertices.push(pos[j],y*(ratio+bend),pos[j+2]);
+      }
+      const n=2*i;
+      if(i) indices.push(n-2,n-1,n,n,n-1,n+1);
+    });
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    add(root,geo,new THREE.MeshLambertMaterial({color:[0,0x434d67,0x687795,0x8097b5,0xc3ddf8][k],side:THREE.DoubleSide}));
+  }
+}
+
 function buildMountain(root) {
   // terrain: a grid in (h, d) lifted by H, painted with a canvas (snow, the groomed run, rocks, old ski tracks)
-  const h0 = -84, h1 = 84, d0 = -100, d1 = -TOE, NX = 84, ND = 64, pos = [], uv = [], idx = [];
+  const h0 = -61, h1 = 61, d0 = -84, d1 = -TOE, NX = 84, ND = 64, pos = [], uv = [], idx = [];
   for (let j = 0; j <= ND; j++) for (let i = 0; i <= NX; i++) {
     const h = h0 + ((h1 - h0) * i) / NX, d = d0 + ((d1 - d0) * j) / ND, [x, z] = Q(h, d);
     pos.push(x, H(h, d) + 0.02, z); uv.push(i / NX, 1 - j / ND);
   }
   for (let j = 0; j < ND; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + 1, c = a + NX + 1, e = c + 1; idx.push(a, c, b, b, c, e); }
+  cliff(root,pos,NX,ND);
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
   const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const x = cv.getContext('2d');
-  const U = (h) => ((h - h0) / (h1 - h0)) * 1024, V = (d) => (1 - (d - d0) / (d1 - d0)) * 512;
-  const gr = x.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#a6b0c8'); gr.addColorStop(1, '#9aa4bc'); x.fillStyle = gr; x.fillRect(0, 0, 1024, 512);
+  const U = (h) => ((h - h0) / (h1 - h0)) * 1024, V = (d) => ((d - d0) / (d1 - d0)) * 512;
+  const gr = x.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#8c9bbb'); gr.addColorStop(1, '#9aa4bc'); x.fillStyle = gr; x.fillRect(0, 0, 1024, 512);
   for (let i = 0; i < 70; i++) { const h = rnd(-80, 80), d = rnd(-98, -50); if (Math.abs(h - PH) < 14) continue; x.fillStyle = `rgba(${90 + rnd(0, 20)},${96 + rnd(0, 20)},${120 + rnd(0, 20)},${rnd(0.5, 0.85)})`; x.beginPath(); x.ellipse(U(h), V(d), rnd(4, 14), rnd(3, 9), rnd(0, 3), 0, 7); x.fill(); }
   x.strokeStyle = 'rgba(150,165,205,.45)'; x.lineWidth = 1.2;
   for (let i = 0; i < 26; i++) { let h = rnd(-60, 60); if (Math.abs(h - PH) < 13) continue; x.beginPath(); x.moveTo(U(h), V(-60)); for (let d = -60; d < -12; d += 2) { h += Math.sin(d * 0.6 + i) * 0.9; x.lineTo(U(h), V(d)); } x.stroke(); }
-  x.fillStyle = '#a8b2ca'; x.fillRect(U(PH - 10.5), V(-64), U(PH + 10.5) - U(PH - 10.5), V(d1) - V(-64));
-  x.fillStyle = 'rgba(110,122,160,.45)'; for (let h = PH - 10.3; h < PH + 10.3; h += 0.55) x.fillRect(U(h), V(-64), 1.4, V(d1) - V(-64));
+  x.fillStyle = '#8fa5c7'; x.fillRect(U(PH - 10.5), V(-64), U(PH + 10.5) - U(PH - 10.5), V(d1) - V(-64));
+  x.fillStyle = 'rgba(87,114,156,.65)'; for (let h = PH - 10.3; h < PH + 10.3; h += 0.55) x.fillRect(U(h), V(-64), 1.4, V(d1) - V(-64));
   for (let i = 0; i < 9000; i++) { x.fillStyle = Math.random() < 0.5 ? 'rgba(80,90,140,.07)' : 'rgba(255,255,255,.12)'; x.fillRect(Math.random() * 1024, Math.random() * 512, 2, 2); }
   const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
   const terr = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: tex })); terr.receiveShadow = true; terr.userData.dynamic = true; terr.userData.terrain = true; root.add(terr);
@@ -1168,7 +1219,7 @@ function buildMountain(root) {
     for (let k = 0; k < 3; k++) { const g = at(root, h + 5.5, d - 1.5 + k * 2.2, YAW, H(h + 5.5, d - 1.5 + k * 2.2)); cylY(g, 0.5, 0.06, SC.woodL, 0, 0.75, 0, 12); cylY(g, 0.06, 0.75, SC.woodD, 0, 0.37, 0, 6); cylY(g, 0.04, 2.2, SC.dark, 0, 1.1, 0, 6); add(g, new THREE.ConeGeometry(1.2, 0.5, 8), k % 2 ? SC.red : SC.white, 0, 2.2, 0); [0.8, -0.8].forEach((z) => rbox(g, 0.4, 0.45, 0.4, 0.05, SC.woodL, 0, 0.22, z, 0.02)); } }
   // rocks poking out of the snow, with a snow cap
   const rocks = [];
-  for (let i = 0; i < 140 && rocks.length < 46; i++) { const h = rnd(-62, 62), d = rnd(-64, -14); if (blocked(h, d)) continue; const [px, pz] = Q(h, d); rocks.push([px, H(h, d), pz, rnd(0.5, 1.4)]); }
+  for (let i = 0; i < 140 && rocks.length < 46; i++) { const h = rnd(-58, 58), d = rnd(-64, -14); if (blocked(h, d)) continue; const [px, pz] = Q(h, d); rocks.push([px, H(h, d), pz, rnd(0.5, 1.4)]); }
   instanced(root, ICO, rocks.length, (i, dm) => { const [px, py, pz, s] = rocks[i]; dm.position.set(px, py + s * 0.2, pz); dm.rotation.set(rnd(0, 3), rnd(0, 3), 0); dm.scale.set(s * 1.3, s * 0.8, s); return pick([0x6e7288, 0x5e6278, 0x7a7e94]); });
   instanced(root, ICO, rocks.length, (i, dm) => { const [px, py, pz, s] = rocks[i]; dm.position.set(px, py + s * 0.62, pz); dm.rotation.set(0, rnd(0, 3), 0); dm.scale.set(s * 1.05, s * 0.32, s * 0.8); return 0xa8b2ca; });
   return root;
@@ -1176,9 +1227,10 @@ function buildMountain(root) {
 
 /** [h, d, height, radius along h, radius along d, phase]: the summits around the resort */
 const PEAKS = [
-  [-60, -24, 30, 15, 15, 0.4], [-63, -47, 42, 17, 16, 2.1], [-78, -58, 36, 15, 17, 4.0], [-44, -70, 30, 15, 12, 1.2], // the left flank
-  [76, -30, 30, 13, 15, 3.3], [70, -56, 40, 16, 17, 5.1], // the right flank, kept far out so it never hides the chairlift
-  [-22, -84, 44, 22, 14, 0.9], [8, -88, 52, 22, 15, 2.7], [38, -84, 44, 20, 14, 4.4], [-60, -86, 38, 18, 14, 3.0], [60, -78, 34, 16, 13, 1.7] // the big ones behind
+  [-48,-32,15,10,14,.4], [-45,-54,19,12,12,2.1],
+  [46,-42,16,11,14,3.3], [41,-60,19,14,14,5.1],
+  [-43,-71,21,14,10,1.2], [-23,-70,24,16,11,.9],
+  [1,-71,30,18,10,2.7], [24,-69,21,14,12,4.4]
 ];
 const massifIn = (h, d, m = 1) => PEAKS.some(([ph, pd, , rh, rd]) => ((h - ph) / (rh * m)) ** 2 + ((d - pd) / (rd * m)) ** 2 < 1);
 /** One faceted mesh for all the peaks: grey rock on the steep faces, snow on the summits and on the gentle slopes. */
@@ -1240,14 +1292,14 @@ function firGeo(snow) {
 function buildTrees(scene) {
   const T = [];
   for (let i = 0; i < 900 && T.length < 230; i++) {
-    const h = rnd(-66, 66), d = rnd(-66, -10); if (blocked(h, d)) continue;
+    const h = rnd(-59, 59), d = rnd(-66, -10); if (blocked(h, d)) continue;
     if (Math.sin(h * 0.21) * Math.cos(d * 0.17) + Math.sin(h * 0.07 + d * 0.11) < -0.35) continue; // leave clearings between the groves
     const [x, z] = Q(h, d); T.push([x, H(h, d), z, rnd(0.8, 1.5)]);
   }
   // a ring of forest around the village, keeping the roads open
   for (let i = 0; i < 900 && T.length < 380; i++) {
     const a = rnd(0, Math.PI * 2), r = rnd(47, 66), h = Math.cos(a) * r, d = Math.sin(a) * r;
-    if (d < -9 || Math.abs(d - 22) < 4.5 || (Math.abs(d - 38) < 6.5 && h < 6) || (h > 3 && h < 37 && d > 26 && d < 46) || Math.hypot(h + 47, d - 5) < 6.5 || Math.hypot(h - 44, d - 15.5) < 5.5) continue;
+    if (Math.abs(h)>60 || d>48 || Math.hypot((h-48)*.76,d-34)<8.6 || d < -9 || Math.abs(d - 22) < 4.5 || (Math.abs(d - 38) < 6.5 && h < 6) || (h > 3 && h < 37 && d > 26 && d < 46) || Math.hypot(h + 47, d - 5) < 6.5 || Math.hypot(h - 44, d - 15.5) < 5.5) continue;
     const [x, z] = Q(h, d); T.push([x, 0, z, rnd(0.9, 1.6)]);
   }
   [[-48, 10], [-40, 12], [44, 3], [48, 9], [6, 10.5], [-12, 10], [26, 10], [50, 26], [-50, 30], [40, 44]].forEach(([h, d]) => { const [x, z] = Q(h, d); T.push([x, 0, z, rnd(0.8, 1.2)]); });
@@ -1364,9 +1416,26 @@ function buildLife(scene, onUpdate, fx, CHIM) {
   const run = R(LANES[0][0].map(([h, d]) => [h, d, H(h, d) + 0.04]), false, 0.35);
   const sk = Array.from({ length: 7 }, (_, i) => ({ o: skier(scene, 0, 0, { kid: i % 3 === 2 }), s: (run.len / 7) * i, v: rnd(2.8, 4.2) }));
   sk.forEach(({ o }) => { o.scale.setScalar(o.scale.x); o.userData.base = o.scale.x; });
+  // A pair of skaters circling the ice beside the village.
+  const pond=at(scene,48,34);
+  cylY(pond,7.6,.21,0xc4d8ea,0,.03,0,36).scale.x*=1.25;
+  cylY(pond,7.14,.24,0x338cbe,0,.05,0,36).scale.x*=1.25;
+  for(const r of [3.7,5.6]) {
+    const line=add(pond,new THREE.RingGeometry(r,r+.09,48),0x92d6ef,0,.18,0);
+    line.rotation.x=-Math.PI/2;
+    line.scale.x=1.25;
+  }
+  freeze(pond);
+  const skaters=[0xff482e,0x234bb9].map(top=>walker(pond,0,0,{top,hat:SC.red}));
+  onUpdate((dt,time)=>skaters.forEach((skater,i)=>{
+    const angle=time*(.6-i*.15)+i*3, r=i ? 5.6 : 3.7;
+    skater.position.set(1.25*r*Math.cos(angle),.19,r*Math.sin(angle));
+    skater.rotation.y=Math.atan2(-Math.cos(angle),-1.25*Math.sin(angle));
+    skater.userData.walk(time*3);
+  }));
   // falling snow
   const NF = 800, fp = new Float32Array(NF * 3), fv = new Float32Array(NF);
-  for (let i = 0; i < NF; i++) { fp[i * 3] = rnd(-62, 62); fp[i * 3 + 1] = rnd(0, 36); fp[i * 3 + 2] = rnd(-62, 62); fv[i] = rnd(0.9, 1.7); }
+  for (let i = 0; i < NF; i++) { const [x,z]=Q(rnd(-58,58),rnd(-80,48)); fp.set([x,rnd(0,44),z],i*3); fv[i] = rnd(0.9, 1.7); }
   const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(fp, 3));
   const flakes = new THREE.Points(fg, new THREE.PointsMaterial({ color: 0xffffff, size: 2.4, sizeAttenuation: false, transparent: true, opacity: 0.9, depthWrite: false })); flakes.frustumCulled = false; scene.add(flakes);
   const chim = CHIM.map((a) => a.getWorldPosition(new V3())); let cT = 0;
@@ -1377,7 +1446,7 @@ function buildLife(scene, onUpdate, fx, CHIM) {
       placeOn(k.o, run, k.s); k.o.rotation.z = -0.14; k.o.rotation.x = Math.sin(t * 2.4 + k.v) * 0.12;
       k.o.scale.setScalar(k.o.userData.base * clamp(Math.min(k.s, run.len - k.s) / 1.5, 0.01, 1));
     });
-    for (let i = 0; i < NF; i++) { const j = i * 3; fp[j + 1] -= fv[i] * dt; fp[j] += Math.sin(t * 0.8 + i) * dt * 0.35; if (fp[j + 1] < 0) fp[j + 1] += 36; }
+    for (let i = 0; i < NF; i++) { const j = i * 3; fp[j + 1] -= fv[i] * dt; fp[j] += Math.sin(t * 0.8 + i) * dt * 0.35; if (fp[j + 1] < 0) fp[j + 1] += 44; }
     fg.attributes.position.needsUpdate = true;
     cT -= dt; if (cT < 0 && chim.length) { cT = 0.3; fx.smoke(pick(chim), new V3(rnd(0.1, 0.4), rnd(0.5, 0.8), rnd(-0.2, 0.2)), 0.35, 0xdfe3ee, 3); }
   });
