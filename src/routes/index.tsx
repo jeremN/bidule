@@ -13,6 +13,7 @@ function Home() {
       <header>
         <h1><Flight /><span>Bi</span>dule</h1>
         <p className="lead">Choisis un monde et fais marcher les machines en 3D !</p>
+        <Link className="engins-link" to="/engins">Piloter les engins →</Link>
       </header>
       <section className="worlds" aria-label="Les mondes">
         {worlds.map((w) => (

@@ -14,6 +14,7 @@ import { Route as AeroportRouteImport } from './routes/aeroport'
 import { Route as CarriereRouteImport } from './routes/carriere'
 import { Route as ChantierRouteImport } from './routes/chantier'
 import { Route as EnergieRouteImport } from './routes/energie'
+import { Route as EnginsRouteImport } from './routes/engins'
 import { Route as EspaceRouteImport } from './routes/espace'
 import { Route as FermeRouteImport } from './routes/ferme'
 import { Route as FeteRouteImport } from './routes/fete'
@@ -56,6 +57,11 @@ const ChantierRoute = ChantierRouteImport.update({
 const EnergieRoute = EnergieRouteImport.update({
   id: '/energie',
   path: '/energie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnginsRoute = EnginsRouteImport.update({
+  id: '/engins',
+  path: '/engins',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EspaceRoute = EspaceRouteImport.update({
@@ -155,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
   '/energie': typeof EnergieRoute
+  '/engins': typeof EnginsRoute
   '/espace': typeof EspaceRoute
   '/ferme': typeof FermeRoute
   '/fete': typeof FeteRoute
@@ -180,6 +187,7 @@ export interface FileRoutesByTo {
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
   '/energie': typeof EnergieRoute
+  '/engins': typeof EnginsRoute
   '/espace': typeof EspaceRoute
   '/ferme': typeof FermeRoute
   '/fete': typeof FeteRoute
@@ -206,6 +214,7 @@ export interface FileRoutesById {
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
   '/energie': typeof EnergieRoute
+  '/engins': typeof EnginsRoute
   '/espace': typeof EspaceRoute
   '/ferme': typeof FermeRoute
   '/fete': typeof FeteRoute
@@ -233,6 +242,7 @@ export interface FileRouteTypes {
     | '/carriere'
     | '/chantier'
     | '/energie'
+    | '/engins'
     | '/espace'
     | '/ferme'
     | '/fete'
@@ -258,6 +268,7 @@ export interface FileRouteTypes {
     | '/carriere'
     | '/chantier'
     | '/energie'
+    | '/engins'
     | '/espace'
     | '/ferme'
     | '/fete'
@@ -283,6 +294,7 @@ export interface FileRouteTypes {
     | '/carriere'
     | '/chantier'
     | '/energie'
+    | '/engins'
     | '/espace'
     | '/ferme'
     | '/fete'
@@ -309,6 +321,7 @@ export interface RootRouteChildren {
   CarriereRoute: typeof CarriereRoute
   ChantierRoute: typeof ChantierRoute
   EnergieRoute: typeof EnergieRoute
+  EnginsRoute: typeof EnginsRoute
   EspaceRoute: typeof EspaceRoute
   FermeRoute: typeof FermeRoute
   FeteRoute: typeof FeteRoute
@@ -364,6 +377,13 @@ declare module '@tanstack/react-router' {
       path: '/energie'
       fullPath: '/energie'
       preLoaderRoute: typeof EnergieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/engins': {
+      id: '/engins'
+      path: '/engins'
+      fullPath: '/engins'
+      preLoaderRoute: typeof EnginsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/espace': {
@@ -501,6 +521,7 @@ const rootRouteChildren: RootRouteChildren = {
   CarriereRoute: CarriereRoute,
   ChantierRoute: ChantierRoute,
   EnergieRoute: EnergieRoute,
+  EnginsRoute: EnginsRoute,
   EspaceRoute: EspaceRoute,
   FermeRoute: FermeRoute,
   FeteRoute: FeteRoute,

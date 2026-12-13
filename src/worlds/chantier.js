@@ -162,11 +162,18 @@ export default {
   ground:{surface:siteBoard, floorY:-6.49, base:['#91ba57','#88b95b','#639a4e'], paths:GP, rects:GR, blobs:GB },
   build(ctx){
     const { scene, makeStation, part, roll, step, throwClod, onUpdate } = ctx;
-    const fx=createFx(scene,140);onUpdate(dt=>fx.update(dt));
-    freeze(buildScenery(grp(scene),onUpdate));
+    const fx = ctx.only ? null : createFx(scene,140);
+    if (!ctx.only) {
+      onUpdate(dt=>fx.update(dt));
+      freeze(buildScenery(grp(scene),onUpdate));
+    }
+    // The standalone controls build just one machine, with the same joints as the scene.
+    function machine(id, build) {
+      if (!ctx.only || ctx.only === id) build(makeStation(id));
+    }
 /* ---- pelleteuse ---- */
-(function(){
-  const st=makeStation('pelleteuse'),S=st.g,m=grp(S);st.m=m;
+machine('pelleteuse', st=>{
+  const S=st.g,m=grp(S);st.m=m;
   st.tracks=[trackUnit(m,{len:4.1,r:.42,w:.62,z:1.18,guard:true}),trackUnit(m,{len:4.1,r:.42,w:.62,z:-1.18,guard:true})];
   rbox(m,1.9,.42,1.7,.08,MT.dark,0,.64,0);cylY(m,.55,.3,MT.dark,0,.9,0,20);
   const tur=grp(m,0,1.04,0);st.tur=tur;
@@ -268,6 +275,7 @@ export default {
   part(st,'chenilles','les chenilles',anchor(st.tracks[0].g,0,.5,.5),true);
   st.az=S.rotation.y+.37;st.el=rad(24);st.focus=new V3(1.65,2,-.55);st.size={w:10.4,h:6.8};st.tagAt=anchor(S,0,5,0);
   st.update=dt=>roll(st,dt);
+  if (ctx.only) st.control = k => { setPose({boom:14+29*k,stick:-75-28*k,bucket:-28-62*k}); };
   st.action=async function(){
     engineOn(52);
     await Promise.all([step('Les vérins font descendre le bras.','verins'),poseTo({boom:-5,stick:-55,bucket:-20},1.7)]);
@@ -283,11 +291,11 @@ export default {
       const s0=pl.scale.x,s1=Math.min(1.35,s0+.14);return tw(.9,k=>pl.scale.setScalar(s0+(s1-s0)*k));})]);
     await Promise.all([poseTo(REST,1.5),to(tur.rotation,'y',0,2.1)]);
   };
-})();
+});
 
 /* ---- camion-benne ---- */
-(function(){
-  const st=makeStation('camion'),S=st.g,m=grp(S);st.m=m;
+machine('camion', st=>{
+  const S=st.g,m=grp(S);st.m=m;
   [.42,-.42].forEach(z=>rbox(m,5.85,.3,.16,.03,MT.black,0,.97,z));
   for(let x=-2.4;x<2.6;x+=1.2)box(m,.12,.2,.8,MT.black,x,.97,0);
   const cab=truckCab(m,MT.blue,1.45);
@@ -347,6 +355,7 @@ export default {
   st.focus=new V3(-1.6,1.7,0);st.size={w:12,h:7.2};st.tagAt=anchor(S,0,4.5,0);
   const rear=anchor(bed,.1,.5,0);
   st.update=dt=>{roll(st,dt);gate.rotation.z=-bed.rotation.z*.92;st.A.verin.position.y=1.5+bed.rotation.z*1.6;};
+  if (ctx.only) st.control = k => { dirt.visible=false; bed.rotation.z=.95*k; };
   st.action=async function(){
     engineOn(60);
     st.reversing=true;st.beepT=0;
@@ -362,11 +371,11 @@ export default {
     await to(m.position,'x',0,2.0);
     dirt.position.x=0;pop(dirt,.5);
   };
-})();
+});
 
 /* ---- bulldozer ---- */
-(function(){
-  const st=makeStation('bulldozer'),S=st.g,m=grp(S);st.m=m;
+machine('bulldozer', st=>{
+  const S=st.g,m=grp(S);st.m=m;
   st.tracks=[trackUnit(m,{len:3.7,r:.4,w:.6,z:1.06}),trackUnit(m,{len:3.7,r:.4,w:.6,z:-1.06})];
   rbox(m,3.2,.5,1.45,.06,MT.dark,0,.78,0);
   ext(m,[[-.5,.98],[1.5,.98],[1.6,1.55],[1.42,1.86],[-.5,1.92]],[.05,.05,.12,.12,.05],1.46,MT.yel,0,0,0,.03);
@@ -472,6 +481,7 @@ export default {
   st.update=dt=>{roll(st,dt);
     if(st.pushing){const front=m.position.x+2.5;strip.scale.x=Math.max(.001,front-2.45);
       chunks.forEach(c=>{const p=c.m.position,r=c.b.s;if(p.x<front+r*.7){p.x=front+r*.7+Math.random()*.02;p.y+=(r*.45-p.y)*Math.min(1,dt*4);p.z=clamp(p.z*(1-dt*.25),-1.6,1.6);c.m.rotation.z-=dt*3;}});}};
+  if (ctx.only) st.control = k => { blade.position.y=-.05+.68*k; ripper.rotation.z=-.38*(1-k); };
   st.action=async function(){
     engineOn(48);
     await Promise.all([step('Les vérins baissent la grande lame.','verins'),to(blade.position,'y',-.056,.9),to(ripper.rotation,'z',-.38,.9,easeSine)]);
@@ -484,11 +494,11 @@ export default {
     chunks.forEach(c=>c.m.position.set(c.b.x,c.b.y,c.b.z));
     await Promise.all([tw(.5,k=>strip.scale.x=Math.max(.001,strip.scale.x*(1-k))),tw(.7,k=>chunks.forEach(c=>c.m.scale.setScalar(Math.max(.01,c.b.s*k))),easeBack)]);
   };
-})();
+});
 
 /* ---- grue ---- */
-(function(){
-  const st=makeStation('grue'),S=st.g,m=grp(S);st.m=m;
+machine('grue', st=>{
+  const S=st.g,m=grp(S);st.m=m;
   const H=12,w=.45,RED=MT.red;
   rbox(m,3.2,.25,.6,.04,MT.dark,0,.12,0);rbox(m,.6,.25,3.2,.04,MT.dark,0,.12,0);
   [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>{rbox(m,.9,.5,.9,.06,MT.concrete,a*1.05,.45,b*1.05);rbox(m,.9,.4,.9,.06,MT.concrete,a*1.05,.9,b*1.05);});
@@ -571,6 +581,7 @@ export default {
   st.focus=new V3(0,5.8,0);st.size={w:17,h:16.5};st.tagAt=anchor(S,0,16,0);
   st.update=dt=>{const L=st.L;cables.forEach((c,i)=>{c.scale.set(.018,L+.2,.018);c.position.set(i<2?-.1:.1,-(L+.2)/2-.05,i%2?.05:-.05);});hook.position.y=-L-.2;};
   function slewTo(a,dur){const from=slew.rotation.y;let d=((a-from)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;return tw(dur,k=>slew.rotation.y=from+d*k);}
+  if (ctx.only) st.control = k => { slew.rotation.y=0; st.L=10-8*k; trolley.position.x=5.6; };
   st.action=async function(){
     if(st.floors.length>=5){
       await Promise.all([step("L'immeuble est fini ! On en commence un nouveau.",'maison'),
@@ -591,11 +602,11 @@ export default {
     await Promise.all([step("On pose les briques. L'immeuble grandit !",'maison'),addFloor(false),to(st,'L',3,1.8)]);
     load.position.set(P1.x,0,P1.z);load.rotation.set(0,0,0);pop(load,.6);
   };
-})();
+});
 
 /* ---- toupie ---- */
-(function(){
-  const st=makeStation('toupie'),S=st.g,m=grp(S);st.m=m;
+machine('toupie', st=>{
+  const S=st.g,m=grp(S);st.m=m;
   [.42,-.42].forEach(z=>rbox(m,6.0,.3,.16,.03,MT.black,-.1,.97,z));
   const cab=truckCab(m,MT.white,1.45);
   [1.11,-1.11].forEach(z=>rbox(cab,1.62,.14,.02,.01,MT.orange,.8,.75,z,.005));
@@ -686,6 +697,7 @@ export default {
   st.focus=new V3(-1.4,1.7,0);st.size={w:13,h:7.2};st.tagAt=anchor(S,0,4.8,0);
   st.update=dt=>{roll(st,dt);drum.rotation.x+=st.spin*dt;fill.scale.y=Math.max(.01,st.fill);
     stream.visible=st.flow>.01;if(stream.visible)stream.scale.y=Math.max(.01,(.98-st.fill)*st.flow);};
+  if (ctx.only) st.control = k => { st.spin=0; drum.rotation.x=k*12; chute.rotation.z=-1.1+1.55*k; };
   st.action=async function(){
     if(st.fill>=.5){await Promise.all([step('Le moule est plein. On en prend un nouveau !','moule'),to(st,'fill',0,1.2)]);fillMat.color.setHex(C.wet);}
     engineOn(58);
@@ -696,11 +708,11 @@ export default {
     const c0=new THREE.Color(C.wet),c1=new THREE.Color(0xc4c6cf);
     await Promise.all([step('Il va sécher, et devenir dur comme un caillou.','moule'),to(chute.rotation,'z',-1.1,1.2),to(st,'spin',1.2,1.8),tw(2.4,k=>fillMat.color.copy(c0).lerp(c1,k))]);
   };
-})();
+});
 
 /* ---- rouleau ---- */
-(function(){
-  const st=makeStation('rouleau'),S=st.g;
+machine('rouleau', st=>{
+  const S=st.g;
   const X0=-6.5,X1=6.8,RW=2.8,START=-6.6,END=5.4;
   box(S,X1-X0,.06,RW,0x8a7765,(X0+X1)/2,.03,0);
   const AG=new THREE.BoxGeometry(1,.07,RW);AG.translate(.5,0,0);
@@ -728,6 +740,7 @@ export default {
     if(st.rolling){let dirty=false;stones.forEach(s=>{if(!s.flat&&s.x<front){s.flat=true;dirty=true;}});if(dirty)writeStones(1);
       const len=clamp(front-X0,.001,X1-X0);asphalt.scale.x=len;dashes.forEach(d=>d.visible=false);
       drum.position.y=.82+Math.sin(T*70)*.025;}else drum.position.y=.82;};
+  if (ctx.only) st.control = k => { m.position.x=5*k-2.5; };
   st.action=async function(){
     if(st.done){
       engineOn(52);st.reversing=true;st.beepT=0;
@@ -741,11 +754,11 @@ export default {
     await step('Les cailloux sont bien tassés : la route sera solide !','route');
     st.done=true;
   };
-})();
+});
 
 /* ---- dumper ---- */
-(function(){
-  const st=makeStation('dumper'),S=st.g,m=grp(S);st.m=m;
+machine('dumper', st=>{
+  const S=st.g,m=grp(S);st.m=m;
   const GRAV=0x9a8e80;
   const front=grp(m);
   rbox(m,1.64,.32,.9,.06,MT.dark,-.82,.82,0);
@@ -833,6 +846,7 @@ export default {
     m.position.z=.29*Math.sin(Math.PI*t)**2;
     roll(st,dt);
   };
+  if (ctx.only) st.control = k => { load.visible=false; skip.rotation.z=-1.5*k; };
   st.action=async function(){
     engineOn(70);
     await Promise.all([step('Le dumper roule avec sa benne pleine de cailloux.','roues'),to(m.position,'x',4.6,3.2,easeSine)]);
@@ -847,11 +861,11 @@ export default {
     load.position.x=0;load.visible=true;pop(load,.5);
     if(pl.scale.x>=1.05)tw(1,k=>pl.scale.setScalar(Math.max(.45,1.1-k*.65)));
   };
-})();
+});
 
 /* ---- chargeuse ---- */
-(function(){
-  const st=makeStation('chargeuse'),S=st.g,m=grp(S);st.m=m;
+machine('chargeuse', st=>{
+  const S=st.g,m=grp(S);st.m=m;
   const GRAV=0x9a8e80,R=.82;
   rbox(m,4.3,.5,1.0,.08,MT.dark,-.2,.95,0);
   // rear frame: engine and counterweight
@@ -923,6 +937,7 @@ export default {
     if(st.reversing){st.beepT-=dt;}
   };
   st.loads=0;
+  if (ctx.only) st.control = k => { setPose(1.05*k,-.66*k); };
   st.action=async function(){
     engineOn(60);
     if(st.loads>=3){await Promise.all([step('Le camion est plein ! On le vide pour recommencer.','camion'),tw(1,k=>tload.scale.setScalar(Math.max(.01,1-k)))]);tload.visible=false;st.loads=0;}
@@ -947,11 +962,11 @@ export default {
     m.rotation.y=0;m.position.set(0,0,0);prev.copy(m.position);
     pl.scale.setScalar(1.55);
   };
-})();
+});
 
 /* ---- nacelle ---- */
-(function(){
-  const st=makeStation('nacelle'),S=st.g,m=grp(S);st.m=m;
+machine('nacelle', st=>{
+  const S=st.g,m=grp(S);st.m=m;
   const WALL=-1.25,FH=2.4,FLOORS=4,BW=10,BD=6;
   // the block of flats the nacelle works on
   const bld=grp(S,0,0,WALL-BD/2);
@@ -1023,6 +1038,7 @@ export default {
   st.focus=new V3(0,4.8,0);st.size={w:13,h:12};st.tagAt=anchor(S,0,11.6,1);
   st.n=0;
   const liftTo=(y,d)=>{const th=Math.asin(Math.min(.98,(y-Y0-.07)/(N*Lb)));const t0=theta;return tw(d,k=>setLift(t0+(th-t0)*k));};
+  if (ctx.only) st.control = k => { setLift(.1+k*.97); };
   st.action=async function(){
     if(st.n>=wins.length){await Promise.all([step('Toutes les fenêtres sont posées ! On recommence.','immeuble'),tw(.6,k=>wins.forEach(w=>w.scale.setScalar(Math.max(.01,1-k))))]);wins.forEach(w=>{w.visible=false;w.scale.setScalar(1);});st.n=0;}
     const w=wins[st.n];winA.position.set(.6,w.position.y,WALL+.2);
@@ -1035,11 +1051,11 @@ export default {
     await Promise.all([step('Et la nacelle redescend doucement.','plateforme'),liftTo(Y0+.07+N*Lb*Math.sin(.1),3.0)]);
     st.n++;
   };
-})();
+});
 
 /* ---- niveleuse ---- */
-(function(){
-  const st=makeStation('niveleuse'),S=st.g,X0=-6.5,X1=6.5,RW=3.4,START=-3,END=3,GRAV=0x9a8e80;
+machine('niveleuse', st=>{
+  const S=st.g,X0=-6.5,X1=6.5,RW=3.4,START=-3,END=3,GRAV=0x9a8e80;
   box(S,X1-X0,.05,RW,0x8a6a52,0,.025,0);
   const flat=add(S,(()=>{const g=new THREE.BoxGeometry(1,.1,RW);g.translate(.5,0,0);return g;})(),mat(0xa89a88),X0,.06,0);flat.scale.x=.001;
   const heaps=[];[-4.5,-1.5,1.5,4.5].forEach(cx=>{for(let i=0;i<34;i++){const a=rnd(0,6.28),r=Math.sqrt(Math.random())*1.1;heaps.push({x:cx+Math.cos(a)*r,y:.1+(1.1-r)*.35,z:Math.sin(a)*r*1.2,s:rnd(.16,.28),k:1});}});
@@ -1118,6 +1134,7 @@ export default {
     steering.forEach(k=>k.rotation.y=.144*turn);
     bladeG.rotation.y=.42*clamp((.62-bladeG.position.y)/.12,0,1);
     roll(st,dt);if(st.grading){const bx=m.position.x+.9+.75;let d=false;heaps.forEach(h=>{if(h.k>0&&h.x<bx){h.k=Math.max(0,h.k-dt*6);d=true;}});if(d)writeH();flat.scale.x=clamp(bx-X0,.001,X1-X0);}};
+  if (ctx.only) st.control = k => { bladeG.position.y=.5+.36*k; };
   st.action=async function(){
     if(st.done){engineOn(52);st.reversing=true;st.beepT=0;
       await Promise.all([step('Un camion a vidé de nouveaux tas de cailloux.','cailloux'),to(m.position,'x',START,2.6),tw(1,k=>{heaps.forEach(h=>h.k=k);writeH();flat.scale.x=Math.max(.001,flat.scale.x*(1-k));})]);
@@ -1131,11 +1148,11 @@ export default {
     await Promise.all([step('La lame remonte. Maintenant, on peut tasser !','lame'),to(bladeG.position,'y',.62,.8)]);
     st.done=true;
   };
-})();
+});
 
 /* ---- finisseur + rouleau tandem ---- */
-(function(){
-  const st=makeStation('finisseur'),S=st.g,X0=-7,X1=6.5,RW=3.4,START=-3.2,END=5.2,BEHIND=4.9;
+machine('finisseur', st=>{
+  const S=st.g,X0=-7,X1=6.5,RW=3.4,START=-3.2,END=5.2,BEHIND=4.9;
   box(S,X1-X0,.05,RW,0x8a8478,(X0+X1)/2,.025,0);
   const AG=new THREE.BoxGeometry(1,.08,RW);AG.translate(.5,0,0);
   const fresh=add(S,AG,mat(0x3a3a46),X0,.07,0);fresh.scale.x=.001;
@@ -1228,6 +1245,7 @@ export default {
     const sx=clamp(r.position.x+1.5-X0,.001,X1-X0);if(st.rolling){smooth.scale.x=Math.max(smooth.scale.x,sx);drums.forEach(d=>d.position.y=RR+Math.sin(T*60)*.015);}
   };
   const W=(o,x,y,z)=>o.localToWorld(new V3(x,y,z));
+  if (ctx.only) st.control = k => { bin.fill(1-k); load.scale.setScalar(Math.max(.01,1-k)); };
   st.action=async function(){
     if(st.done){engineOn(48);st.reversing=true;st.beepT=0;
       await Promise.all([step('On prépare un nouveau bout de route.','enrobe'),to(m.position,'x',START,2.6),to(r.position,'x',START-BEHIND,2.6),tw(1.5,k=>bin.fill(k),easeSine),tw(1,k=>{fresh.scale.x=Math.max(.001,fresh.scale.x*(1-k));smooth.scale.x=Math.max(.001,smooth.scale.x*(1-k));})]);
@@ -1243,11 +1261,11 @@ export default {
     await Promise.all([step('Il reste à peindre les lignes. Voilà la nouvelle route !','enrobe'),tw(1,k=>dashes.forEach((d,i)=>d.visible=d.position.x<X0+smooth.scale.x-.4&&k*dashes.length>i))]);
     st.done=true;
   };
-})();
+});
 
 /* ---- tractopelle ---- */
-(function(){
-  const st=makeStation('tractopelle'),S=st.g,TZ=-2.1;
+machine('tractopelle', st=>{
+  const S=st.g,TZ=-2.1;
   const m=grp(S,0,0,0);st.m=m;
   rbox(m,3.6,.5,1.2,.08,MT.dark,0,.95,0);
   const cab=grp(m,-.75,1.2,0);rbox(cab,1.4,.1,1.45,.03,MT.dark,0,.05,0);[[.62,.65],[.62,-.65],[-.62,.65],[-.62,-.65]].forEach(([x,z])=>rbox(cab,.08,1.6,.08,.03,MT.yel,x,.82,z,.01));
@@ -1320,6 +1338,7 @@ export default {
   st.update=()=>{st.links.forEach(l=>l.update());};
   const swTo=(a,d)=>to(sw.rotation,'y',a,d);
   const pose=(p,d)=>{const f=[boom.rotation.z,stick.rotation.z,bk.rotation.z];return tw(d,k=>setArm(f[0]+(p[0]-f[0])*k,f[1]+(p[1]-f[1])*k,f[2]+(p[2]-f[2])*k));};
+  if (ctx.only) st.control = k => { setArm(.22+.88*k,-1.3-k,-.4-1.1*k); };
   st.action=async function(){
     if(st.done){await Promise.all([step('On creuse une nouvelle tranchée.','tranchee'),tw(.8,k=>{trench.scale.x=Math.max(.001,trench.scale.x*(1-k));lip.scale.x=trench.scale.x;pl.scale.setScalar(Math.max(.01,pl.scale.x*(1-k)));})]);pipe.visible=false;st.done=false;}
     engineOn(60);
@@ -1338,11 +1357,11 @@ export default {
     await Promise.all([step('La tranchée est prête. On relève les béquilles.','bequilles'),...legs.map(l=>to(l.position,'y',.95,.8)),to(fb.rotation,'z',0,.8)]);
     st.done=true;
   };
-})();
+});
 
 /* ---- pompe à béton ---- */
-(function(){
-  const st=makeStation('pompe'),S=st.g,m=grp(S);st.m=m;
+machine('pompe', st=>{
+  const S=st.g,m=grp(S);st.m=m;
   [.42,-.42].forEach(z=>rbox(m,6.6,.3,.16,.03,MT.black,-.4,.97,z));
   const cab=truckCab(m,MT.white,1.45);[1.11,-1.11].forEach(z=>rbox(cab,1.62,.14,.02,.01,MT.red,.8,.75,z,.005));
   st.wheels=[];[1,-1].forEach(s=>{st.wheels.push(tire(m,.55,.4,2.3,.55,s*.9,MT.grey));[-1.0,-2.1,-3.2].forEach(x=>st.wheels.push(tire(m,.55,.3,x,.55,s*.95,MT.grey,s)));fender(m,.66,.48,2.3,.55,s*.92,MT.black);});
@@ -1412,6 +1431,8 @@ export default {
     const c3=(D*D-L2*L2-L3*L3)/(2*L2*L3),q3=-Math.acos(clamp(c3,-1,1)),q2=Math.atan2(ty,tx)-Math.atan2(L3*Math.sin(q3),L2+L3*Math.cos(q3));
     return [yaw,a1,q2-a1,q3];
   }
+  if (ctx.only) st.control = k => { setBoom([0,.06+1.08*k,Math.PI-.08-3.34*k,-Math.PI+.12+2.25*k]);
+    hose.rotation.z=-(b1.rotation.z+b2.rotation.z+b3.rotation.z); };
   st.action=async function(){
     if(st.fill>=1){await Promise.all([step('Le plancher est sec. On en coule un autre !','dalle'),to(st,'fill',0,1)]);}
     engineOn(70);
@@ -1425,10 +1446,10 @@ export default {
     await Promise.all([step('On replie le bras pour repartir.','bras'),tw(3.2,k=>{setBoom(P.map((v,i)=>v+(P0[i]-v)*k));hose.rotation.z=-(b1.rotation.z+b2.rotation.z+b3.rotation.z);},easeSine)]);
     await Promise.all(legs.map(l=>Promise.all([to(l.arm.scale,'z',.3,1),to(l.foot.position,'y',.5,1)])));
   };
-})();
+});
 
     // Route coordinates are local to the same grid as the painted streets.
-    buildLife(at(scene,0,0),onUpdate);
+    if (!ctx.only) buildLife(at(scene,0,0),onUpdate);
   }
 };
 
