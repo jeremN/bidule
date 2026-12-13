@@ -1,3 +1,4 @@
+import * as kit from './machinery.js';
 // Rail vehicles built in code for the railway world. Every vehicle faces +x, y = 0 is the top of the rails,
 // the wheels run on z = ±GA. Still details are baked into a few meshes; moving parts stay separate.
 import { extractor, flange, locker, markers, steps } from './workshop.js';
@@ -147,6 +148,7 @@ export function tgvPower(p, x, flip) {
   // rear end: a dark gangway frame
   rbox(d, 0.12, 2.7, 2.2, 0.1, RM.anth, -6.1, 2.4, 0, 0.02);
   for(const s of [-1,1]) {
+    for (const x of [-4.8,-3.2,-1.6]) kit.radiator(d,x,2.85,s*1.473,1.328,.894,RM.grey);
     for(const x of [-1.97,-.93,.11]) locker(d,x,.567,s*1.338,.898,.257,RM.anth);
     rail(d,[[.64,.99,s*1.46],[.64,1.22,s*1.54],[.64,2.19,s*1.54],[.64,2.27,s*1.46]],.022,MT.steel);
   }
@@ -210,6 +212,8 @@ export function terCar(p, x, flip) {
   rbox(d, 2.6, 0.32, 1.7, 0.08, RM.grey, -2.2, 3.95, 0, 0.02); rbox(d, 1.6, 0.25, 1.4, 0.08, RM.greyD, 1.3, 3.92, 0, 0.02);
   rbox(d, 0.12, 2.4, 2.2, 0.1, RM.anth, -5.0, 2.3, 0, 0.02);
   for(const s of [-1,1]) {
+    kit.radiator(d, -2.18, 3.954, s*.853, 2.242, .231);
+    kit.radiator(d, 1.3, 3.911, s*.701, 1.342, .17);
     for(const x of [-3.35,-1.45,.45]) locker(d,x,1.291,s*1.474,1.64,.398,RM.white);
     box(d,6.98,.046,.09,MT.steel,-1,3.022,s*1.431);
   }
@@ -263,6 +267,7 @@ export function fretLoco(p) {
   // under-frame: fuel tank, air reservoirs
   rbox(d, 2.3, 0.75, 2.4, 0.1, RM.frame, 0, 0.72, 0, 0.02); [0.9, -0.9].forEach((z) => cylX(d, 0.18, 2.0, RM.greyD, 0, 0.62, z * 1.25, 10));
   for(const s of [-1,1]) {
+    for (const x of [-3.23,3.23]) kit.radiator(d,x,2.83,s*1.467,1.522,.828,RM.greyD);
     for(const x of [-2.85,-.95,.95,2.85]) locker(d,x,1.934,s*1.468,1.54,.639,RM.greyD);
     markers(d,0,1.19,s*1.465,6.44,16);
   }
@@ -369,6 +374,7 @@ export function shunter(p) {
   });
   extractor(d,-2.48,2.978,0,.629);
   for(const s of [-1,1]) {
+    for (const x of [-2.85,-1.8,-.75]) kit.radiator(d,x,2.2,s*.932,.842,.933,RM.orange);
     markers(d,-1.61,1.41,s*1.417,3.25,8);
     for(const x of [-1.79,-.76]) box(d,.26,.067,.066,MT.steel,x,2.45,s*.951);
   }
@@ -424,6 +430,11 @@ export function steamLoco(p) {
   for(const s of [-1,1]) {
     rail(d,[[-.76,2.18,s*.747],[-.38,2.44,s*.744],[2.43,2.44,s*.744],[2.85,2.25,s*.713]],.045,RM.brass);
     for(const x of [.18,1.43,2.37]) cylX(d,.066,.094,MT.dark,x,2.44,s*.747,8);
+    kit.ladder(d, -.427, 1.396, s*1.367, .469, 1.215);
+    for (const x of [.264,1.736]) {
+      box(d,.071,.925,.061,RM.brass,x,2.137,s*1.364);
+      for (const y of [1.73,2.55]) cylZ(d,.05,.077,MT.steel,x,y,s*1.382,6);
+    }
     flange(d,.27,2.05,s*.734,.216,RM.brass);
   }
   bake(d);
@@ -501,6 +512,8 @@ export function tamper(p) {
   // ends: stripes, buffers, steps
   [1, -1].forEach((e) => { rbox(d, 0.18, 0.5, 2.8, 0.03, MT.stripes, e * 8.4, 1.05, 0, 0.01); buffers(d, 8.5, e); [1, -1].forEach((s) => [0.45, 0.8].forEach((yy) => rbox(d, 0.45, 0.05, 0.3, 0.02, RM.frame, e * 7.6, yy, s * 1.25, 0.01))); });
   for(const s of [-1,1]) {
+    kit.truss(d, -6.507, 1.526, s*1.416, 3.493, .376, Y, 6);
+    kit.radiator(d, 1.6, 2.248, s*1.183, 1.419, .882, Y);
     steps(d,5.86,.579,s*1.405,.68,4);
     markers(d,-6.49,1.83,s*1.424,3.08,8);
     locker(d,6.93,2.085,s*1.42,1.52,.46,Y);
@@ -543,6 +556,8 @@ export function catenaryCar(p) {
   rbox(d, 3.2, 0.2, 1.9, 0.04, RM.frame, -1.9, 1.55, 0, 0.01);
   extractor(d,4.12,3.979,0,.678);
   for(const s of [-1,1]) {
+    kit.ladder(d, 2.37, 2.508, s*1.329, .477, 2.107);
+    kit.truss(d, -3.715, 1.379, s*1.357, 2.876, .346, Y, 6);
     steps(d,3.19,.527,s*1.414,.616);
     locker(d,4.38,1.921,s*1.427,1.24,.51,Y);
   }

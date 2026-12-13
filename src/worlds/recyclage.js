@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 // Le Recyclage — from the street to the factory: the bins are collected, the glass banks emptied, everything is sorted,
 // the metal cans pulled out by a giant magnet, the plastic pressed into bales and loaded on a truck for the factory.
 // Around it: the scrap yard and its grab crane, and the garden-waste shredder that makes compost.
@@ -250,6 +251,8 @@ function bomTruck(st, p) {
   // bin lifter guides
   [0.55, -0.55].forEach((z) => box(d, 0.08, 1.05, 0.08, RM.dark, -4.74, 1.0, z)); box(d, 0.1, 0.1, 1.25, RM.dark, -4.74, 0.5, 0);
   for(const s of [-1,1]) {
+    kit.ladder(d, -2.856, 2.343, s*1.29, .519, 2.394);
+    kit.truss(d,-.468,3.186,s*1.266,4.237,.364,RM.whiteD,8);
     locker(d,1.177,.874,s*1.187,.938,.348,RM.greyL);
     handrail(d,-.458,.887,s*1.119,1.726,.335,MT.steel);
   }
@@ -286,6 +289,7 @@ function craneTruck(st, p) {
   [1, -1].forEach((s) => { const D = grp(SK); if (s < 0) D.rotation.y = PI; decal(D, 'VERRE', 1.6, 0.4, '#ffffff', 0.6, 1.05, SW / 2 + 0.09, null); });
   fittings(SK,d=>{
     for(const s of [-1,1]) {
+      kit.truss(d,0,SH*.493,s*(SW/2+.088),SL-.24,SH*.548,SM,6);
       markers(d,0,.201,s*(SW/2+.099),SL-.28,12);
       for(const x of [-SL/2+.198,SL/2-.198]) flange(d,x,SH-.187,s*(SW/2+.071),.129);
     }
@@ -335,6 +339,8 @@ function forklift(st, p) {
   cylY(d, 0.06, 1.8, MT.chrome, 1.12, 1.15, 0, 8);
   rbox(d, 0.06, 0.12, 0.2, 0.02, MT.tail, -1.43, 1.0, 0.45, 0.01); rbox(d, 0.06, 0.12, 0.2, 0.02, MT.tail, -1.43, 1.0, -0.45, 0.01);
   for(const s of [-1,1]) {
+    kit.truss(d,-.071,2.257,s*.543,1.456,.175,MT.steel);
+    kit.hatch(d,-.187,.654,s*.548,.548,.241,MT.yel);
     grille(d,-1.16,1.014,s*.594,.401,.278);
     box(d,.123,.116,.091,MT.tail,-1.367,1.155,s*.516);
   }
@@ -398,6 +404,8 @@ function handler(p) {
   [1, -1].forEach((s) => rbox(U, 0.08, 0.12, 0.25, 0.02, MT.lamp, 1.28, 0.9, s * 0.7, 0.01));
   cylY(U, 0.18, 1.3, RM.dark, 0.5, 0.9, 0.62, 12);
   for(const s of [-1,1]) {
+    kit.hatch(U,-.896,.673,s*1.012,.89,.642,M);
+    kit.radiator(U,.178,.666,s*1.011,.776,.552);
     grille(U,-2.26,.591,s*1.071,.49,.59);
     markers(U,-2.27,.214,s*1.075,.59,3);
   }
@@ -444,6 +452,7 @@ function shredder(p) {
   decal(d, 'ATTENTION', 0.9, 0.2, '#2a2f40', -0.55, 1.95, 0.76, '#f4c21c');
   extractor(d,.874,2.077,0,.539);
   for(const s of [-1,1]) {
+    kit.radiator(d,.613,1.499,s*.817,.781,.692,O);
     locker(d,1.415,1.458,s*.819,.53,.754,O);
     markers(d,.721,1.027,s*.829,1.19);
   }
@@ -690,6 +699,7 @@ export default {
       const C2 = conveyor(B, [3.2, 3.55], [10.9, 3.55], { w: 1.0, legs: false, frame: RM.greyL });
       rbox(B, 0.8, 0.06, 1.0, 0.02, MT.steel, 11.3, 3.3, 0, 0.01).rotation.z = -0.5;
       for(const s of [-1,1]) {
+        kit.truss(B,CX,CY-.306,s*1.696,CL-.338,.498,MT.steel,12);
         markers(B,CX,CY,s*1.716,CL-.27,16);
         steps(B,3.22,.19,s*1.776,.537,9,.315);
         rail(B,[[3.5,2.141,s*1.76],[3.5,3.62,s*1.76],[3.33,3.86,s*1.66]],.034,MT.yel);
@@ -778,6 +788,8 @@ export default {
         if(s>0) for (const z of [-.75,2.65]) cylX(B,.214,1.69,MT.steel,0,3.569,z,12);
         for (const z of [-.75,2.65]) cylX(B,.112,.12,MT.dark,s*.863,3.569,z,6);
       }
+      kit.truss(B,0,4.485,4.013,2.184,.412,MT.yel);
+      kit.reel(B,0,3.567,3.512,.343,.656,MT.yel);
       markers(B,0,4.8,4.018,2.28);
       bake(B);
       const canHeap = add(S, new THREE.SphereGeometry(1, 14, 7, 0, PI * 2, 0, PI / 2), BM.can, 0, 0.1, 3.4); canHeap.scale.set(1.0, 0.1, 0.7);
@@ -858,7 +870,9 @@ export default {
       rbox(B, 1.8, 0.9, 0.9, 0.06, RM.blueD, -3.6, 0.45, -1.7, 0.02); cylX(B, 0.25, 0.8, RM.dark, -3.4, 1.1, -1.7, 12); cylY(B, 0.1, 0.06, RM.red, -4.2, 0.93, -1.7, 10);
       [0.3, 0.6].forEach((dx) => { const tb = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new V3(-4.2 + dx, 0.9, -1.4), new V3(-4.4 + dx, 1.8, -1.3), new V3(-4.6 + dx, 1.4, -0.85)), 10, 0.04, 6); add(B, tb, MT.black); });
       { const cb = grp(B, 3.2, 0, 1.7); box(cb, 0.1, 1.1, 0.1, RM.greyD, 0, 0.55, 0); rbox(cb, 0.5, 0.6, 0.25, 0.05, RM.greyL, 0, 1.35, 0, 0.02); [[-0.12, RM.green], [0.12, RM.red]].forEach(([x, m]) => cylZ(cb, 0.06, 0.06, m, x, 1.4, 0.14, 10)); cylZ(cb, 0.07, 0.04, MT.amber, 0, 1.2, 0.14, 10); }
+      kit.hatch(B,-3.607,.452,-2.16,1.463,.71,RM.blueD);
       for(const s of [-1,1]){
+        kit.truss(B,0,1.03,s*.889,3.392,.34,MT.steel,6);
         for(const x of [-5.1,-4.5,-3.9,-3.3,-2.7]) flange(B,x,1.386,s*.871,.163);
         rail(B,[[-5.71,.748,s*.899],[-5.6,.59,s*.94],[-1.85,.59,s*.94],[-1.74,.888,s*.891]],.047,MT.dark);
       }

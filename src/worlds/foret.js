@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 // La Forêt — a working forest: the harvester fells and cuts a tree, the forwarder carries the logs to the track,
 // the log truck takes them to the sawmill, the chipper turns branches into chips for heating, and the forest is replanted.
 // Gentle message: wood is useful, and we plant new trees so that the forest grows back.
@@ -674,6 +675,8 @@ function harvester(st, S) {
   forestCab(d, 3.0, 1.62, 0.05, { L: 1.75, W: 1.7, H: 1.65, M: Y });
   decalOn(d, 'FOREST', 1.0, 0.22, '#2a2f40', -2.0, 1.95, 0.74);
   for(const s of [-1,1]) {
+    kit.radiator(d, -2.081, 1.979, s*.735, 1.82, .521, Y);
+    kit.hatch(d, -.681, 1.778, s*.731, .623, .563, Y);
     markers(d,2.4,1.395,s*1.491,2.36,6);
     locker(d,3.54,1.099,s*.721,.681,.374,Y);
     rail(d,[[3.47,1.43,s*1.03],[3.47,1.71,s*1.03],[3.95,1.71,s*.92],[3.95,1.42,s*.92]],.033,MT.dark);
@@ -711,6 +714,8 @@ function forwarder(st, S) {
   [0.95, 1.25].forEach((y, i) => rbox(d, 0.35, 0.04, 0.22, 0.01, MT.black, 1.7 + i * 0.1, y, 0.98, 0.01));
   decalOn(d, 'FORWARDER', 1.3, 0.22, '#f2e85a', 4.3, 1.95, 0.76);
   for (const s of [-1,1]) {
+    kit.truss(d, -2.344, 1.016, s*.498, 4.574, .348, MT.dark, 8);
+    kit.ladder(d, 1.831, 1.612, s*.872+.05, .352, 1.332);
     grille(d,4.49,1.92,s*.782,.634,.39,MT.dark);
     markers(d,-2.14,1.092,s*.478,4.72,12);
   }
@@ -738,6 +743,7 @@ function logTruck(st, S) {
   decalOn(d, 'BOIS', 1.0, 0.36, '#ffffff', 3.5, 2.55, 1.12);
   for (const s of [-1,1]) {
     box(d,4.26,.105,.094,MT.steel,-2.12,1.16,s*.93);
+    kit.truss(d, -2.132, .971, s*.93, 4.209, .289, MT.dark, 7);
     for(const x of [-3.88,-2.1,-.28]) {
       box(d,.12,.086,.89,MT.steel,x,1.16,s*.57);
       flange(d,x,1.16,s*.989,.11);
@@ -800,6 +806,8 @@ function sawmill(st, S) {
   // sawyer's booth on stilts
   const bo = grp(d, 2.6, 0, -2.4); [[0.6, 0.6], [0.6, -0.6], [-0.6, 0.6], [-0.6, -0.6]].forEach(([a, b]) => box(bo, 0.1, 1.3, 0.1, K, a, 0.65, b));
   rbox(bo, 1.5, 0.1, 1.5, 0.03, K, 0, 1.3, 0, 0.01); rbox(bo, 1.5, 0.6, 1.5, 0.04, FM.blue, 0, 1.6, 0, 0.02); box(bo, 1.42, 0.8, 1.42, MT.glass, 0, 2.3, 0); rbox(bo, 1.7, 0.12, 1.7, 0.04, FM.roof, 0, 2.76, 0, 0.02);
+  kit.hatch(bo,.056,1.614,.758,1.134,.453,FM.blue);
+  kit.ladder(bo,-.49,.812,-.765,.43,1.588);
   const op = operator(bo, 0, 1.36, 0); op.rotation.y = Math.PI * 0.85; rail(bo, [[0.8, 0, 0.75], [0.8, 1.3, 0.75]], 0.03, K);
   for (let i = 0; i < 5; i++) rbox(bo, 0.4, 0.04, 0.25, 0.01, K, 1.0 + i * 0.12, 0.25 + i * 0.25, 0.6, 0.01);
   // the roof on wooden posts, high enough to see under it, with its sign
@@ -881,6 +889,8 @@ function chipper(st, S) {
   decalOn(d, 'BROYEUR', 1.4, 0.3, '#ffffff', -2.2, 1.55, 0.97);
   extractor(d,-2.91,2.32,0,.546);
   for(const s of [-1,1]){
+    kit.radiator(d,-2.631,1.815,s*.964,1.165,.672,O);
+    kit.ladder(d,-3.521,1.586,s*.966,.433,1.573);
     locker(d,-1.23,1.524,s*.97,.938,.63,O);
     markers(d,-2.26,1.12,s*.98,2.68);
   }
@@ -904,6 +914,8 @@ function planter(st, S) {
   [1, -1].forEach((s) => {
     // seedling trays in front of each planter
     const rk = grp(d, -1.8, 0.85, s * 0.55); rbox(rk, 0.5, 0.06, 0.6, 0.02, FM.red, 0, 0.7, 0, 0.01); rbox(rk, 0.5, 0.06, 0.6, 0.02, FM.red, 0, 0.35, 0, 0.01); [[0.22, 0.27], [0.22, -0.27], [-0.22, 0.27], [-0.22, -0.27]].forEach(([a, b]) => box(rk, 0.04, 0.8, 0.04, K, a, 0.4, b));
+    kit.truss(rk,0,.345,s*.289,.467,.627,FM.red,2);
+    for (const x of [-.203,.203]) box(rk,.033,.698,.04,MT.dark,x,.369,-s*.275);
     [0.38, 0.73].forEach((y) => { rbox(rk, 0.46, 0.08, 0.56, 0.02, FM.earth, 0, y + 0.06, 0, 0.01); for (let i = 0; i < 6; i++) { const c = add(rk, CONE, FM.needleL, -0.15 + (i % 3) * 0.15, y + 0.1, i < 3 ? 0.12 : -0.12); c.scale.set(0.07, 0.18, 0.07); } });
     const sg = grp(d, -2.75, 0.84, s * 0.55); rbox(sg, 0.45, 0.08, 0.45, 0.03, K, 0, 0.2, 0, 0.01); cylY(sg, 0.05, 0.2, K, 0, 0.1, 0, 6); const op = operator(sg, 0, 0.24, 0, FM.shutter); op.rotation.y = Math.PI;
     cylZ(d, 0.32, 0.03, MT.steel, -3.3, 0.32, s * 0.55, 20); rbox(d, 0.12, 0.5, 0.08, 0.02, K, -3.3, 0.6, s * 0.55, 0.01); // coulter disc
@@ -993,6 +1005,8 @@ function fireTruck(st, S) {
   [FX, RX].forEach((x) => [1, -1].forEach((s) => rbox(d, 0.04, 0.5, 0.5, 0.02, MT.black, x - 0.78, 0.62, s * 1.0, 0.01)));
   decalOn(d, 'POMPIERS', 2.2, 0.24, '#ffffff', -0.5, 3.02, 1.17);
   for(const s of [-1,1]){
+    kit.ladder(d,-2.946,2.218,s*1.164,.402,1.941);
+    kit.workLights(d,-2.794,3.163,s*.566,.646,true);
     flange(d,-2.674,2.27,s*1.168,.288,MT.red);
     for(const x of [-1.62,-.47,.68]) box(d,.396,.089,.073,MT.lamp,x,2.968,s*1.12);
     handrail(d,-.98,3.157,s*.837,3.88,.275,MT.steel);
