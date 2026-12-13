@@ -350,6 +350,51 @@ export function tankWagon(p, x) {
 
 /* ---------------- shunting locomotive ---------------- */
 /** Small orange shunting loco with an off-centre cab and a walkway all around, 7.2 long. Returns { g, axles, exhaust }. */
+function drivingDesk(p, x, floor, z) {
+  const d = grp(p,x,floor,z);
+  rbox(d,.42,.71,.83,.057,RM.frame,0,.353,0);
+  rbox(d,.62,.135,.934,.04,RM.greyD,-.05,.764,0).rotation.z=.15;
+  box(d,.049,.277,.483,MT.glassD,.116,.917,0).rotation.z=-.242;
+  for (const side of [-1,1]) {
+    rail(d,[[-.219,.774,side*.318],[-.278,1.005,side*.318]],.029,RM.black);
+    sph(d,.063,side>0?RM.redW:RM.yel,-.278,1.005,side*.318);
+  }
+}
+
+// Local +X is the windscreen. The work cab faces the other end of the chassis.
+function trackCab(p, nose, length, roof, reverse=false) {
+  const c = grp(p,nose,0,0), Y=RM.yel;
+  if (reverse) c.rotation.y = Math.PI;
+  const mid = -length/2;
+  ext(c,[[-length,1.376],[-.126,1.376],[0,2.4],[-length,2.4]],.055,2.8,Y,0,0,0,.035);
+  rbox(c,length+.12,.167,3,.064,RM.frame,mid,roof,0);
+  rbox(c,length-.241,.101,2.774,.041,Y,mid-.073,roof-.117,0);
+  box(c,.053,1.523,2.614,MT.glass,-.133,3.126,0).rotation.z=.18;
+  box(c,.095,1.492,2.748,MT.glass,-length+.048,3.127,0);
+  box(c,.086,1.524,.083,RM.frame,-.123,3.129,0).rotation.z=.18;
+  drivingDesk(c,-.516,1.995,.51);
+  operator(c,-1.272,2.068,.51,RM.yel).scale.setScalar(1.38);
+  rbox(c,.673,.694,.703,.046,RM.frame,-1.272,1.727,.51);
+  for (const side of [-1,1]) {
+    const z=side*1.356;
+    ext(c,[[-length,2.361],[0,2.361],[-.277,roof-.1],[-length,roof-.1]],.03,.034,MT.glass,0,0,z,.006);
+    box(c,.123,1.562,.127,Y,-.137,3.126,z).rotation.z=.18;
+    for(const x of [-length+.052,-length+.797]) box(c,.113,1.528,.116,Y,x,3.132,z);
+    box(c,length,.059,.074,RM.frame,mid,2.405,z);
+    box(c,.671,.804,.048,RM.yelD,-length+.421,1.943,side*1.41);
+    box(c,.202,.063,.078,RM.frame,-length+.532,2.212,side*1.449);
+    rail(c,[[-length+.12,1.745,z],[-length+.12,1.745,side*1.506],[-length+.12,2.99,side*1.506],[-length+.12,2.99,z]],.035,MT.steel);
+    rail(c,[[-.22,3.547,z],[-.115,3.655,side*1.642],[-.056,3.21,side*1.642]],.037,RM.frame);
+    rbox(c,.116,.472,.266,.048,RM.frame,-.056,3.218,side*1.642);
+    box(c,.027,.392,.201,MT.chrome,-.12,3.216,side*1.642);
+    rail(c,[[.064,2.483,.236*side],[-.082,3.173,.798*side]],.027,RM.black);
+    rail(c,[[.004,2.824,.438*side],[-.124,3.441,1.066*side]],.03,RM.black);
+    box(c,.163,.286,.752,RM.frame,-.013,1.775,side*1.016);
+  }
+  kit.workLights(c,-.171,roof+.081,0,1.983);
+  box(c,.047,.208,1.074,MT.stripes,-.016,2.052,0);
+}
+
 export function shunter(p) {
   const g = grp(p), d = grp(g), O = RM.orange, L = 7.2;
   rbox(d, L, 0.32, 2.8, 0.04, O, 0, 1.38, 0, 0.02);
@@ -358,10 +403,26 @@ export function shunter(p) {
   ext(d, [[-3.45, 1.52], [0.15, 1.52], [0.15, 2.95], [-3.25, 2.95], [-3.45, 2.7]], [0.03, 0.03, 0.1, 0.15, 0.1], 1.8, O, 0, 0, 0, 0.05);
   [1, -1].forEach((s) => { for (let i = 0; i < 3; i++) { rbox(d, 0.95, 1.1, 0.025, 0.04, RM.orange, -2.85 + i * 1.05, 2.2, s * 0.91, 0.01); box(d, 0.95, 0.02, 0.03, RM.frame, -2.85 + i * 1.05, 2.78, s * 0.915); } for (let k = 0; k < 5; k++) box(d, 0.8, 0.035, 0.03, RM.frame, -2.85, 1.85 + k * 0.12, s * 0.92); });
   cylY(d, 0.12, 0.6, RM.frame, -2.2, 3.2, 0, 10);
-  // cab: big windows on every side, overhanging roof
-  rbox(d, 2.1, 2.3, 2.7, 0.1, O, 1.25, 2.67, 0, 0.03);
-  [1, -1].forEach((s) => { rbox(d, 1.6, 0.85, 0.03, 0.08, MT.glassD, 1.25, 3.1, s * 1.36, 0.01); rbox(d, 0.55, 1.6, 0.03, 0.04, RM.orange, 1.85, 2.35, s * 1.365, 0.01); rbox(d, 0.32, 0.4, 0.035, 0.04, MT.glassD, 1.85, 2.85, s * 1.37, 0.01); });
-  [1, -1].forEach((e) => [0.6, -0.6].forEach((z) => rbox(d, 0.03, 0.85, 1.0, 0.08, MT.glassD, 1.25 + e * 1.06, 3.1, z, 0.01)));
+  rbox(d,2.1,1.012,2.7,.059,O,1.25,2.025,0);
+  rbox(d,.683,.477,.652,.061,RM.frame,1,1.766,.419);
+  drivingDesk(d,1.83,1.963,.419);
+  for (const side of [-1,1]) {
+    const z = side*1.317;
+    box(d,2.012,1.307,.043,MT.glass,1.25,3.15,z);
+    for(const x of [.254,1.523,2.234]) box(d,.106,1.309,.092,O,x,3.153,z);
+    box(d,.034,1.265,2.617,MT.glass,1.25+side*1.028,3.15,0);
+    box(d,.056,1.307,.092,RM.frame,1.25+side*1.047,3.15,0);
+    box(d,2.044,.088,.058,RM.frame,1.25,2.564,z);
+    kit.hatch(d,1.877,2.033,side*1.355,.611,.912,O);
+    kit.ladder(d,1.867,1.033,side*1.413,.614,.91);
+    rail(d,[[1.494,1.777,z],[1.494,1.777,side*1.46],[1.494,3.185,side*1.46],[1.494,3.185,z]],.034,MT.chrome);
+    for (const x of [-3.35,-1.79,-.242]) box(d,.051,.966,.051,RM.yel,x,2.033,side*1.323);
+    box(d,3.42,.042,.044,RM.yel,-1.67,2.039,side*1.323);
+    kit.hatch(d,2.943,2.029,side*.811,.766,.674,O);
+  }
+  kit.workLights(d,2.273,3.932,0,2.018);
+  cylY(d,.196,.323,RM.greyD,-2.2,3.085,0,14);
+  cylY(d,.152,.073,RM.black,-2.2,3.482,0,14);
   rbox(d, 2.5, 0.12, 3.0, 0.05, RM.frame, 1.25, 3.87, 0, 0.02); cylX(d, 0.06, 0.3, MT.chrome, 1.25, 4.0, 0.4, 8);
   // short hood
   rbox(d, 1.05, 1.0, 1.6, 0.1, O, 2.95, 2.03, 0, 0.02); [0.3, -0.3].forEach((z) => box(d, 0.9, 0.03, 0.04, RM.frame, 2.95, 2.3, z * 2.7));
@@ -380,7 +441,7 @@ export function shunter(p) {
   }
   bake(d);
   const axles = [1.8, -1.8].map((ax) => axle(g, ax, 0.5));
-  operator(g, 1.0, 1.55, 0.3).scale.setScalar(0.9);
+  operator(g,1,1.986,.419).scale.setScalar(1.43);
   return { g, axles, exhaust: new V3(-2.2, 3.55, 0) };
 }
 
@@ -418,9 +479,37 @@ export function steamLoco(p) {
   // side tanks with lining and a number plate
   [1, -1].forEach((s) => { rbox(d, 3.4, 1.25, 0.6, 0.05, G, 1.0, 2.13, s * 1.05, 0.02); box(d, 3.2, 0.04, 0.02, RM.brass, 1.0, 2.62, s * 1.36); box(d, 3.2, 0.04, 0.02, RM.brass, 1.0, 1.65, s * 1.36);
     const n = decal(d, '030', 0.8, 0.3, '#d6a640', 1.0, 2.15, s * 1.37, '#1c1e24'); if (s < 0) n.rotation.y = Math.PI; });
-  // cab: walls, spectacle windows, side openings, curved roof
-  rbox(d, 2.3, 2.1, 2.7, 0.05, G, -1.85, 2.55, 0, 0.02);
-  [1, -1].forEach((s) => { rbox(d, 0.9, 1.0, 0.04, 0.2, K, -1.65, 2.85, s * 1.36, 0.01); cylX(d, 0.2, 0.05, MT.glassD, -0.7, 3.15, s * 0.75, 14); cylX(d, 0.24, 0.04, RM.brass, -0.69, 3.15, s * 0.75, 14); });
+  // Open footplate, arched window surrounds and a backhead visible through the cab.
+  box(d,.137,2.091,2.672,G,-.767,2.552,0);
+  box(d,.115,1.408,2.655,G,-2.939,2.211,0);
+  rbox(d,.18,1.307,1.552,.081,K,-.898,2.18,0);
+  for (const s of [-1,1]) {
+    const z=s*1.312;
+    box(d,2.307,.728,.089,G,-1.85,1.87,z);
+    for(const x of [-2.939,-.85]) box(d,.16,1.389,.106,G,x,2.91,z);
+    box(d,2.25,.182,.098,G,-1.85,3.497,z);
+    rail(d,[[-2.881,2.217,z],[-2.881,3.126,z],[-2.62,3.413,z],[-1.16,3.413,z],[-.914,3.126,z],[-.914,2.217,z],[-2.881,2.217,z]],.042,RM.brass);
+    cylX(d,.268,.096,RM.brass,-.679,3.174,s*.845,24);
+    cylX(d,.217,.108,MT.glassD,-.667,3.174,s*.845,24);
+    cylX(d,.161,.12,RM.brass,-1.013,2.652,s*.369,16);
+    cylX(d,.122,.125,RM.cream,-1.029,2.652,s*.369,16);
+    box(d,.027,.169,.022,K,-1.101,2.65,s*.369).rotation.x=.64*s;
+    rail(d,[[-.983,1.638,s*.61],[-1.166,2.291,s*.61],[-1.166,2.582,s*.61]],.028,RM.copper);
+    rail(d,[[2.692,2.512,s*1.102],[2.927,2.512,s*1.128],[3.287,2.129,s*1.128],[3.287,.887,s*1.123]],.062,RM.copper);
+    for(const y of [1.71,2.004]) cylY(d,.091,.077,RM.brass,3.287,y,s*1.123,10);
+    for(let i=0;i<11;i++) cylZ(d,.033,.048,RM.brass,-.546+i*.301,1.554,s*1.359,8);
+    cylY(d,.222,.09,K,2.187,2.787,s*1.044,16);
+    cylY(d,.17,.061,RM.brass,2.187,2.857,s*1.044,16);
+    cylX(d,.161,.244,K,3.988,1.631,s*.928,16);
+    cylX(d,.121,.037,MT.lamp,4.117,1.631,s*.928,16);
+  }
+  for (let i=0;i<12;i++) {
+    const t=i*Math.PI/6;
+    cylX(d,.042,.075,RM.brass,4.004,2.25+.583*Math.cos(t),.583*Math.sin(t),6);
+  }
+  add(d,new THREE.TorusGeometry(.238,.03,6,24),RM.brass,4.091,2.25,0).rotation.y=Math.PI/2;
+  for(const a of [0,Math.PI/3,-Math.PI/3]) box(d,.036,.476,.039,RM.brass,4.088,2.25,0).rotation.x=a;
+  rbox(d,.592,.475,.553,.04,K,-1.9,1.734,.791);
   xsec(d, [[-1.5, 0], [1.5, 0], [1.2, 0.28], [0, 0.4], [-1.2, 0.28]], 0.2, 2.6, K, -1.85, 3.58, 0, 0.02);
   cylX(d, 0.05, 0.3, RM.brass, -0.8, 3.9, 0, 8);
   // coal bunker with coal, the firebox glow inside the cab
@@ -460,7 +549,7 @@ export function steamLoco(p) {
     });
   }
   setRun(0);
-  operator(g, -1.9, 1.5, -0.4, RM.black).scale.setScalar(0.95);
+  operator(g,-1.9,1.965,.791,RM.black).scale.setScalar(1.424);
   return { g, setRun, chimney: new V3(3.35, 3.75, 0), fire: RM.fire };
 }
 /** The red-and-cream railcar with its little cab perched on the roof (static, museum piece). */
@@ -486,18 +575,9 @@ export function picasso(p) {
 export function tamper(p) {
   const g = grp(p), d = grp(g), Y = RM.yel, L = 17;
   rbox(d, L - 0.4, 0.46, 2.7, 0.05, Y, 0, 1.15, 0, 0.02); rbox(d, L - 1.2, 0.1, 2.75, 0.02, RM.frame, 0, 0.9, 0, 0.01);
-  // front cab (+x): raised, sloped windscreen
-  ext(d, [[5.6, 1.38], [8.35, 1.38], [8.5, 2.4], [8.2, 4.0], [5.6, 4.0]], [0.03, 0.05, 0.15, 0.2, 0.1], 2.8, Y, 0, 0, 0, 0.06);
-  slab(d, 8.55, 2.45, 8.25, 3.95, 0.07, 2.4, 0.03, MT.glassD, 0.08);
-  [1, -1].forEach((s) => { rbox(d, 2.0, 1.0, 0.03, 0.08, MT.glassD, 6.9, 3.2, s * 1.405, 0.01); rbox(d, 0.6, 2.2, 0.025, 0.05, Y, 6.0, 2.5, s * 1.405, 0.01); });
-  rbox(d, 3.0, 0.12, 3.0, 0.04, RM.frame, 7.0, 4.05, 0, 0.02);
+  trackCab(d,8.5,2.9,4.05);
   lampPair(d, 8.62, 1.75, 0.9, MT.lamp, 0.15); lampPair(d, 8.62, 1.75, 1.15, MT.tail, 0.08); rbox(d, 0.05, 0.16, 0.3, 0.03, MT.lamp, 8.33, 3.9, 0, 0.01);
-  // rear work cab (−x): big windows that look down at the tamping units
-  ext(d, [[-8.4, 1.38], [-4.7, 1.38], [-4.7, 4.0], [-8.2, 4.0], [-8.5, 2.4]], [0.05, 0.03, 0.1, 0.2, 0.15], 2.8, Y, 0, 0, 0, 0.06);
-  slab(d, -8.25, 3.95, -8.55, 2.45, 0.07, 2.4, 0.03, MT.glassD, 0.08);
-  [1, -1].forEach((s) => { rbox(d, 2.6, 1.0, 0.03, 0.08, MT.glassD, -6.5, 3.2, s * 1.405, 0.01); rbox(d, 1.2, 0.6, 0.03, 0.08, MT.glassD, -5.4, 2.1, s * 1.405, 0.01); });
-  rbox(d, 0.03, 1.0, 2.2, 0.08, MT.glassD, -4.68, 3.0, 0, 0.01);
-  rbox(d, 4.0, 0.12, 3.0, 0.04, RM.frame, -6.5, 4.05, 0, 0.02);
+  trackCab(d,-8.5,3.8,4.05,true);
   lampPair(d, -8.62, 1.75, 0.9, MT.tail, 0.1); lampPair(d, -8.62, 1.75, 1.15, MT.lamp, 0.14);
   // engine hood with louvres, exhaust, walkway railings
   rbox(d, 7.2, 1.7, 2.3, 0.15, Y, 1.7, 2.2, 0, 0.03);
@@ -531,7 +611,7 @@ export function tamper(p) {
       rbox(t, 0.1, 1.1, 0.08, 0.03, RM.frame, 0, -0.55, 0, 0.01); rbox(t, 0.18, 0.12, 0.1, 0.03, RM.greyD, -Math.sign(xo) * 0.02, -1.12, 0, 0.01);
     }));
   });
-  operator(g, -6.8, 1.45, 0.35).scale.setScalar(0.95);
+
   return { g, axles: [...b1.axles, ...b2.axles], banks, tines, beacons: [new V3(7.0, 4.1, 0.9), new V3(-6.5, 4.1, 0.9)] };
 }
 
@@ -541,15 +621,16 @@ export function catenaryCar(p) {
   const g = grp(p), d = grp(g), Y = RM.yel, L = 11;
   rbox(d, L, 0.5, 2.8, 0.05, Y, 0, 1.2, 0, 0.02);
   [1, -1].forEach((s) => { rbox(d, L - 1.4, 0.5, 0.14, 0.04, RM.frame, 0, 0.8, s * 1.08, 0.02); [3.3, -3.3].forEach((ax) => { rbox(d, 0.45, 0.4, 0.2, 0.05, RM.frame, ax, 0.5, s * 1.1, 0.02); for (let k = 0; k < 3; k++) cylY(d, 0.12, 0.05, RM.spring, ax, 0.82 + k * 0.07, s * 1.1, 10); }); });
-  // cab at +x
-  ext(d, [[2.8, 1.45], [5.4, 1.45], [5.55, 2.4], [5.3, 3.95], [2.8, 3.95]], [0.03, 0.05, 0.15, 0.2, 0.1], 2.8, Y, 0, 0, 0, 0.06);
-  slab(d, 5.6, 2.45, 5.33, 3.9, 0.07, 2.4, 0.03, MT.glassD, 0.08);
-  [1, -1].forEach((s) => { rbox(d, 1.5, 0.95, 0.03, 0.08, MT.glassD, 4.2, 3.15, s * 1.405, 0.01); rbox(d, 0.6, 2.1, 0.025, 0.05, Y, 3.2, 2.5, s * 1.405, 0.01); rbox(d, 0.3, 0.35, 0.03, 0.04, MT.glassD, 3.2, 3.1, s * 1.41, 0.01); });
-  rbox(d, 2.9, 0.12, 3.0, 0.04, RM.frame, 4.1, 4.0, 0, 0.02);
+  trackCab(d,5.55,2.75,4);
   lampPair(d, 5.65, 1.8, 0.9, MT.lamp, 0.15); lampPair(d, 5.65, 1.8, 1.15, MT.tail, 0.08);
   // workshop box behind the cab, toolboxes, cable drum
   rbox(d, 2.2, 2.0, 2.6, 0.08, RM.grey, 1.5, 2.45, 0, 0.02); [1, -1].forEach((s) => { rbox(d, 0.8, 1.7, 0.03, 0.04, RM.greyD, 1.6, 2.35, s * 1.31, 0.01); rbox(d, 0.5, 0.35, 0.03, 0.04, MT.glassD, 0.85, 2.9, s * 1.31, 0.01); });
-  cylZ(d, 0.55, 0.9, RM.wood, -4.5, 2.05, 0, 16); cylZ(d, 0.42, 0.92, RM.copper, -4.5, 2.05, 0, 16);
+  for (const side of [-1,1]) {
+    cylZ(d,.581,.075,RM.wood,-4.5,2.099,side*.514,24);
+    cylZ(d,.137,.148,MT.steel,-4.5,2.099,side*.566,12);
+    rail(d,[[-4.974,1.46,side*.612],[-4.5,2.099,side*.612],[-4.026,1.46,side*.612]],.057,RM.frame);
+  }
+  for (let i=0;i<12;i++) cylZ(d,.441,.075,RM.copper,-4.5,2.099,-.44+i*.08,24);
   [1, -1].forEach((s) => rbox(d, 1.2, 0.45, 0.4, 0.04, RM.orange, -4.4, 1.68, s * 1.05, 0.01));
   [1, -1].forEach((e) => { rbox(d, 0.18, 0.45, 2.8, 0.03, MT.stripes, e * 5.55, 1.08, 0, 0.01); buffers(d, 5.62, e); });
   [1, -1].forEach((s) => [0.55, 0.9].forEach((yy) => rbox(d, 0.45, 0.05, 0.3, 0.02, RM.frame, 2.6, yy, s * 1.25, 0.01)));
@@ -578,6 +659,6 @@ export function catenaryCar(p) {
     platform.position.y = BY + h;
   }
   setLift(0.3);
-  operator(g, 4.0, 1.5, 0.4).scale.setScalar(0.9);
+
   return { g, axles, setLift, workers, platform, floor: BY + 0.14 };
 }
