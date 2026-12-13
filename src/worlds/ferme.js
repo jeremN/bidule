@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 // La Ferme — a big farm: the yard with its animals, and fields at every stage, each with the machine that works it.
 import { fittings, flange, grille, steps } from '../kit/workshop.js';
 import { tractorDetails } from '../kit/details.js';
@@ -152,6 +153,14 @@ function tractor(st, parent, bodyM, rimM) {
   rbox(g, 0.45, 0.28, 0.62, 0.04, MT.dark, 3.05, 0.8, 0); for (let i = 0; i < 4; i++) rbox(g, 0.09, 0.46, 0.82, 0.02, MT.dark, 3.2 + i * 0.1, 0.92, 0, 0.01);
   cylY(g, 0.065, 1.25, MT.black, 0.8, 2.3, -0.34, 10); const cp = cylY(g, 0.075, 0.03, MT.black, 0.82, 2.94, -0.34, 10); cp.rotation.z = 0.4;
   cylY(g, 0.08, 0.75, MT.dark, 0.8, 2.05, 0.34, 12); sph(g, 0.1, MT.black, 0.8, 2.45, 0.34);
+  fittings(g, d => {
+    for (const s of [-1,1]) {
+      kit.radiator(d, 1.77, 1.335, s*.462, 1.032, .427, bodyM);
+      kit.hatch(d, 2.533, 1.336, s*.45, .346, .395, bodyM);
+      rail(d, [[.94,1.12,s*.48],[1.22,.753,s*.55],[1.72,.753,s*.55],[2.12,.91,s*.32]], .035, MT.steel);
+    }
+    kit.workLights(d, 2.712, 1.642, 0, .833);
+  });
   tractorDetails(g, bodyM);
   const cab = glassCab(g, -0.12, 1.25, 0, { len: 1.4, wid: 1.32, h: 1.55, mat: MT.black, roof: bodyM, hat: FM.cap });
   roof(cab,0,1.63,1.52,1.46,bodyM);
@@ -221,6 +230,12 @@ export default {
       const bodies = [];
       for (let i = 0; i < 4; i++) {
         const q = A.clone().lerp(B, (i + 0.7) / 4.3);
+        for (const s of [-1,1]) {
+          const plate = grp(p, q.x, .331, q.z+s*.073);
+          plate.rotation.z = .18;
+          box(plate, .212, .415, .056, MT.dark, 0, 0, 0);
+          for (const y of [-.136,.136]) cylZ(plate,.047,.09,MT.chrome,0,y,0,6);
+        }
         rbox(p, 0.12, 1.1, 0.1, 0.02, colP, q.x, 0.06, q.z);
         // A mouldboard curls the soil up and to the side. The share and
         // the mounting shoe meet at the base of each shank.
@@ -315,6 +330,7 @@ export default {
       [1, -1].forEach((s) => rail(p, [[-0.7, 0.15, s * 1.5], [-0.7, 1.3, s * 1.6], [-1.0, 1.35, s * 1.6]], 0.03, colD));
       T.imp.position.y = 0.85; T.imp.rotation.z = -0.1;
       fittings(p, d => {
+        for (const s of [-1,1]) kit.ladder(d, -1.24, .611, s*1.467, .371, .911);
         rbox(d,1.34,.075,2.77,.035,colD,-.75,1.14,0);
         for(const z of ROWS) {
           rail(d,[[-1.21,.35,z],[-1.23,.08,z],[-.69,-.19,z]],.038,MT.dark);
@@ -387,6 +403,8 @@ export default {
       rail(m, [[0.8, 0.4, 0.62], [0.8, 1.9, 0.62]], 0.025, MT.grey); for (let y = 0.6; y < 1.9; y += 0.3) rod(m, new V3(0.8, y, 0.62), new V3(1.05, y, 0.62), 0.02, MT.grey);
       roof(cab,0,1.49,1.22,1.39,FM.orange);
       fittings(m,d => {
+        for (const s of [-1,1]) kit.radiator(d, .532, 2.201, s*.683, .97, .414);
+        kit.workLights(d, .819, 2.571, 0, .978);
         for (const s of [-1,1]) {
           rail(d,[[-1.94,1.9,s*.6],[-1.94,2.44,s*.76],[-.51,2.44,s*.76],[-.12,2.03,s*.66],[.5,2.03,s*.66]],.043,FM.blue);
           box(d,1.17,.085,.12,MT.steel,-.95,2.5,s*.73);
@@ -522,6 +540,10 @@ export default {
       st.grain = 0; st.reel = 0.6; st.load = 0;
       roof(cab,0,1.65,1.43,1.67,G);
       fittings(m,d => {
+        for (const s of [-1,1]) {
+          kit.hatch(d, -1.731, 1.803, s*1.155, 1.059, .672, G);
+          kit.truss(d, -.314, 3.552, s*1.105, 2.67, .553, GD);
+        }
         for(const s of [-1,1]) {
           rbox(d,2.71,1.14,.11,.14,GD,-.63,2.12,s*1.15);
           rbox(d,2.59,1.04,.095,.12,G,-.63,2.12,s*1.215);
@@ -622,6 +644,10 @@ export default {
         }
       });
       fittings(bal,d => {
+        for (const s of [-1,1]) {
+          kit.radiator(d, .75, .767, s*.807, .523, .328, RB);
+          kit.hatch(d, .75, .446, s*.804, .498, .218, RB);
+        }
         badge(d,'RB 120',.26,1.21,.855,.67,.23);
         for (const s of [-1,1]) grille(d,.81,.78,s*.818,.44,.28);
         box(d,.115,.115,1.94,RB,1.36,.54,0);
@@ -672,7 +698,7 @@ export default {
       const R = FM.amber;
       [[1.3, 1], [1.3, -1], [-1.3, 1], [-1.3, -1]].forEach(([x, s]) => { st.wheels.push(agriTire(m, 0.62, 0.42, x, 0.62, s * 1.0, MT.grey, s)); fender(m, 0.72, 0.46, x, 0.62, s * 1.0, R, Math.PI * 0.6); });
       rbox(m, 3.3, 0.5, 1.3, 0.08, MT.dark, 0, 0.85, 0);
-      rbox(m, 2.5, 0.75, 0.62, 0.14, R, -0.25, 1.35, -0.75); for (let k = 0; k < 6; k++) box(m, 0.05, 0.35, 0.02, MT.black, -1.2 + k * 0.17, 1.35, -1.07);
+      fittings(m, d => kit.bonnet(d, -.25, 1.35, -.75, 2.5, .75, .62, R, true));
       cylY(m, 0.06, 0.9, MT.black, -1.1, 2.1, -0.85, 10);
       rbox(m, 0.5, 0.35, 1.4, 0.06, R, 1.75, 0.95, 0); rbox(m, 0.5, 0.45, 1.3, 0.06, MT.dark, -1.75, 1.0, 0);
       const cab = glassCab(m, 0.2, 1.08, 0.72, { len: 1.5, wid: 0.88, h: 1.5, mat: MT.black, roof: R, hat: FM.cap });
@@ -755,6 +781,10 @@ export default {
       const discs = []; for (let z = 0.75; z <= 3.3; z += 0.5) { const d = grp(bar, 0.05, -0.02, z); cylY(d, 0.2, 0.06, MT.steel, 0, 0, 0, 14); [0, 1].forEach((k) => box(d, 0.48, 0.02, 0.06, MT.dark, 0, 0, 0).rotation.y = k * Math.PI / 2); discs.push(d); }
       st.links.push(hydraulic(m, anchor(m, -0.9, 1.45, 0.45), anchor(arm, 0, 0.1, 0.5), { barrel: 0.45, rb: 0.055, mat: MT.dark }));
       fittings(bar,d => {
+        for (const z of [.71,1.23,1.75,2.27,2.79,3.31]) {
+          box(d, .61, .082, .084, FM.red, 0, .479, z);
+          for (const x of [-.21,.21]) cylY(d,.044,.072,MT.steel,x,.53,z,6);
+        }
         box(d,.105,.17,2.84,MT.yel,-.324,.16,1.95);
         box(d,.11,.105,2.84,MT.black,-.318,.05,1.95);
         for(let i=0;i<6;i++) {
@@ -817,6 +847,11 @@ export default {
       const curtain = grp(rk, 0, 0, 0); rbox(curtain, 0.06, 0.6, 2.2, 0.02, std(0x3a7a3a, 0.8, 0), -0.6, 0.55, 0, 0.01); curtain.visible = true;
       rotor.position.y = 1.65;
       fittings(rotor,d => {
+        cylY(d, .323, .116, MT.dark, 0, .189, 0, 20);
+        for (let i=0; i<10; i++) {
+          const a = i*Math.PI/5;
+          cylY(d,.031,.071,MT.chrome,.265*Math.cos(a),.267,.265*Math.sin(a),6);
+        }
         cylY(d,.39,.115,MT.dark,0,.088,0,20);
         cylY(d,.3,.087,FM.amber,0,.19,0,20);
         for(let i=0;i<10;i++) {
@@ -897,6 +932,7 @@ export default {
         cylY(d,.14,.19,MT.dark,0,2.9,0,12);
       });
       fittings(wr,d => {
+        for (const s of [-1,1]) kit.truss(d, 0, .61, s*.815, 1.937, .21, MT.steel, 6);
         for(const s of [-1,1]) {
           rbox(d,1.97,.23,.11,.05,FM.amber,0,.68,s*.81);
           box(d,.56,.14,.04,MT.stripes,-.61,.69,s*.877);
@@ -952,6 +988,10 @@ export default {
       const beaters = [1.0, 1.9].map((y) => { const b = grp(sp, -2.0, y, 0); cylZ(b, 0.18, 1.9, MT.dark, 0, 0, 0, 12); for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2; for (let z = -0.8; z <= 0.81; z += 0.4) rod(b, new V3(0, 0, z), new V3(Math.cos(a) * 0.42, Math.sin(a) * 0.42, z + 0.1), 0.03, MT.steel, 4); } return b; });
       [0.98, -0.98].forEach((z) => rbox(sp, 0.5, 1.6, 0.08, 0.03, FM.green, -1.95, 1.5, z));
       fittings(sp,d => {
+        for (const s of [-1,1]) {
+          kit.ladder(d, 1.556, 1.34, s*1.047, .494, 1.178);
+          kit.truss(d, -.24, 1.223, s*1.042, 3.012, .303, FM.green, 7);
+        }
         for(const s of [-1,1]) {
           box(d,3.85,.114,.146,MT.dark,0,1.95,s*.99);
           for(const x of [-1.76,-1.1,.42,1.09,1.77]) {

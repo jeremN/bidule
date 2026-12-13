@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 // Les Secours — a small French town with its fire station, police station and hospital.
 // Everybody here helps: the big ladder saves a cat, the pump truck puts out a bin fire, the ambulances take care of people,
 // the police help children cross and guide the traffic, the helicopter lands at the hospital and the boat fishes a ball out of the river.
@@ -186,6 +187,10 @@ function epa(S) {
       box(d,.28,.039,.079,SM.alu,x,1.37,s*1.29);
     }
   }
+  for (const s of [-1,1]) {
+    kit.ladder(d, -3.775, 1.617, s*1.252, .377, 1.213);
+    kit.workLights(d, -3.815, 1.993, s*.883, .513, true);
+  }
   bake(d);
   const wheels = []; axles(m, [[2.3, 0.5, 0.36, 0.98, false], [-2.4, 0.5, 0.48, 0.92, true]], wheels);
   // four stabiliser legs
@@ -276,6 +281,8 @@ function fpt(S) {
     cylX(d,.086,.035,SM.white,-3.83,2.79,z,12);
     box(d,.025,.113,.017,SM.black,-3.855,2.79,z).rotation.x=.64;
   }
+  kit.ladder(d, -3.676, 2.162, -1.244, .426, 2.384);
+  for (const s of [-1,1]) kit.truss(d, -1.294, 3.28, s*1.093, 4.397, .24, SM.alu, 8);
   bake(d);
   const reel = grp(m, -4.15, 1.75, 0); { cylZ(reel, 0.62, 0.06, SM.red, 0, 0, 0.8, 20); cylZ(reel, 0.62, 0.06, SM.red, 0, 0, -0.8, 20); cylZ(reel, 0.48, 1.55, std(0xd8d4c8, 0.8, 0), 0, 0, 0, 18); cylZ(reel, 0.12, 1.75, SM.dark, 0, 0, 0, 10); for (let k = 0; k < 6; k++) { const s = grp(reel); s.rotation.z = (k / 6) * Math.PI * 2; box(s, 0.05, 0.62, 0.05, SM.redD, 0, 0.31, 0.8); box(s, 0.05, 0.62, 0.05, SM.redD, 0, 0.31, -0.8); } }
   fittings(reel, trim => {
@@ -343,6 +350,15 @@ function van(S, o) {
     box(d,.36,.065,1.67,SM.alu,-2.99,.47,0);
     for(let i=-6;i<=6;i++) box(d,.26,.018,.046,SM.black,-3,.51,i*.12);
   }
+  for (const s of [-1,1]) {
+    kit.hatch(d, -2.332, 2.094, s*1.031, .594, .489, B);
+    box(d, 1.433, .045, .046, MT.steel, -.052, 2.392, s*1.055);
+    for (const x of [-.61,.798]) box(d, .059, .621, .046, MT.dark, x, 2.084, s*1.048);
+    for (const y of [1.32,2.338]) cylY(d,.041,.163,MT.chrome,-1.899,y,s*1.051,8);
+    kit.radiator(d, -.537, .589, s*1.034, .67, .206);
+    box(d, 1.433, .077, .212, SM.alu, .117, .402, s*1.065);
+    for (let i=0; i<10; i++) box(d, .067, .018, .168, MT.dark, -.52+i*.14, .449, s*1.075);
+  }
   bake(d);
   const doors = [1, -1].map((s) => { const h = grp(m, -2.86, 1.58, s * 1.0); const p = rbox(h, 0.05, 2.12, 0.98, 0.04, B, 0, 0, -s * 0.49, 0.01); void p;
     for (const y of [-.66,.68]) cylY(h,.048,.22,SM.alu,-.048,y,-s*.035,8);
@@ -389,6 +405,14 @@ function policeCar(S) {
     box(d,.028,.077,.21,L[s>0?0:1],2.352,.68,s*.26);
   }
   box(d,.04,.128,.56,W,2.39,.446,0);
+  const nose = grp(d, 2.31, .694, 0);
+  nose.rotation.y = Math.PI/2;
+  kit.radiator(nose, 0, 0, 0, 1.013, .268);
+  for (const s of [-1,1]) {
+    box(d, 2.277, .093, .079, MT.dark, -.204, .388, s*.931);
+    box(d, .277, .037, .059, MT.chrome, -.052, 1.024, s*.941);
+    for (const x of [-.98,.576]) box(d,.232,.057,.032,MT.amber,x,.414,s*.976);
+  }
   bake(d);
   const wheels = []; axles(m, [[1.42, 0.36, 0.24, 0.8, true], [-1.42, 0.36, 0.24, 0.8, true]], wheels, SM.alu);
   shadows(m);
@@ -423,6 +447,10 @@ function policeMoto(S) {
   }
   cylX(d,.086,.51,SM.alu,-.74,.417,.235,12);
   cylX(d,.05,.032,SM.black,-1.006,.417,.235,10);
+  for (const s of [-1,1]) {
+    kit.hatch(d, -.722, .723, s*.511, .432, .298, W);
+    rail(d,[[-1,.52,s*.48],[-.948,.435,s*.52],[-.421,.435,s*.52],[-.334,.628,s*.481]],.024,MT.steel);
+  }
   bake(d);
   const wheels = [tire(m, 0.32, 0.14, 0.78, 0.32, 0, SM.dark, 1, MT.rubber), tire(m, 0.32, 0.16, -0.72, 0.32, 0, SM.dark, 1, MT.rubber)];
   const rider = sit(walker(m, -0.32, 0, { top: 0x2a3f7a, bottom: 0x1c2440, hat: SM.white }), 1.3, 1.25); rider.position.y = 0.6; rider.scale.setScalar(0.9);
@@ -460,6 +488,11 @@ function fireBoat(S) {
   box(d,.16,.13,.39,SM.dark,-1.55,2.4,0);
   cylX(d,.167,.26,SM.white,-1.55,2.55,0,14);
   cylX(d,.122,.034,MT.lamp,-1.417,2.55,0,14);
+  kit.reel(d, -1.092, 1.088, 0, .293, .592, SM.red, SM.alu);
+  for (const s of [-1,1]) {
+    kit.hatch(d, -1.11, .667, s*.71, .379, .286, SM.white);
+    box(d, .11, .321, .089, SM.alu, -1.094, .974, s*.324);
+  }
   bake(d);
   const crew = pompier(m, 1.35, 0.25, { vest: true }); crew.position.y = 0.45; crew.scale.setScalar(0.9);
   const net = grp(crew, 0.18, 0.85, 0.22); rod(net, new V3(0, 0, 0), new V3(2.2, 0, 0), 0.025, SM.alu, 6);
@@ -499,6 +532,9 @@ function dragon(S) {
   fittings(g,d => {
     for (const s of [-1,1]) {
       // Engine fairings and cooling slots, high above the side doors.
+      kit.workLights(d, .591, Y+.913, s*.654, .352);
+      rail(d,[[.529,Y+.812,s*.415],[.577,Y+.922,s*.654]],.069,MT.dark);
+      kit.radiator(d, -.827, Y+1.034, s*.661, .882, .284);
       rbox(d,1.49,.47,.52,.18,R,-.79,Y+1.01,s*.381);
       grille(d,-.82,Y+1.055,s*.64,.91,.26,SM.dark);
       cylX(d,.17,.48,SM.alu,-1.625,Y+1.029,s*.38,14);

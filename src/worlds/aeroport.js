@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 // L'Aéroport — a whole airport: planes taking off and landing, and all the little vehicles that look after them.
 import { fittings, flange, grille } from '../kit/workshop.js';
 import { badge } from '../kit/finish.js';
@@ -108,6 +109,14 @@ export default {
       fittings(P,d => {
         const y=P.userData.Y;
         for (const s of [-1,1]) {
+          for (const x of [.224,1.479]) {
+            add(d, new THREE.TorusGeometry(.605,.027,6,36), MT.steel, x,y-1.25,s*3.3).rotation.y=Math.PI/2;
+          }
+          for (const z of [2.6,4.8,6.6]) {
+            const x = -2.4-(z-.9)/7.7;
+            box(d,.467,.122,.113,MT.dark,x,y-.708,z*s);
+            cylZ(d,.075,.233,MT.steel,x-.173,y-.701,z*s,10);
+          }
           // Separate spoiler panels and chordwise joints on the wing.
           for(let i=0;i<5;i++){
             const z=1.96+i*1.12;
@@ -163,6 +172,11 @@ export default {
         const y=P.userData.Y;
         for(const s of [-1,1]) {
           grille(d,2.38,y,s*.549,.45,.217,MT.steel);
+          for (const z of [1.435,2.486,3.396]) {
+            box(d,.24,.065,.096,MT.steel,.292,y+.55,z*s);
+            cylZ(d,.068,.142,MT.dark,.201,y+.53,z*s,10);
+          }
+          box(d,.078,.075,2.841,MT.chrome,1.249,y+.604,2.49*s);
           rail(d,[[.93,y-.21,s*.52],[.98,y+.58,s*2.12]],.027,MT.white);
           box(d,.18,.025,3.54,MT.red,1.065,y+.685,s*2.38);
           for(const z of [1.32,2.83,3.83]) box(d,.93,.018,.026,MT.steel,.74,y+.686,z*s);
@@ -216,6 +230,9 @@ export default {
       cylY(tug, 0.05, 0.9, MT.steel, -1.15, 1.5, 0.75, 8); cylY(tug, 0.07, 0.06, MT.black, -1.15, 1.96, 0.75, 8); // exhaust
       [1, -1].forEach((s) => { box(tug, 2.6, 0.04, 0.04, MT.steel, 0, 1.0, s * 1.07); rbox(tug, 0.5, 0.06, 0.25, 0.02, MT.black, -1.3, 0.35, s * 1.1, 0.01); }); // grab rails, step
       fittings(tug,d => {
+        kit.workLights(d, -.172, 2.057, -.364, .966);
+        kit.radiator(d, -.17, 1.185, .941, 1.213, .309);
+        kit.hatch(d, .953, .678, -1.05, .672, .379, XM.yel);
         for(const s of [-1,1]) {
           grille(d,.024,.715,s*1.057,.84,.325);
           for (const x of [-1.46,1.42]) box(d,.25,.13,.048,MT.amber,x,.81,s*1.066);
@@ -278,6 +295,9 @@ export default {
       const wheelsG = grp(cab, 0, -2.58, 0); rod(wheelsG, new V3(0, 0.2, 0), new V3(0, 1.9, 0), 0.12, XM.grey, 8); rbox(wheelsG, 1.4, 0.3, 0.4, 0.05, XM.dark, 0, 0.25, 0, 0.02);
       const bw = [0.5, -0.5].map((x) => tire(wheelsG, 0.32, 0.26, x, 0, 0, XM.grey));
       for(const [tunnel,r] of [[t1,.71],[t2,.636]]) fittings(tunnel,d => {
+        const frame = grp(d,0,-.355,-3);
+        frame.rotation.y = Math.PI/2;
+        for (const s of [-1,1]) kit.truss(frame,0,0,s*r,5.83,.409,XM.grey,8);
         for(const s of [-1,1]){
           for(let i=1;i<8;i++) box(d,.052,.639,.081,XM.grey,s*r,.2,-.75*i);
           box(d,.053,.119,5.84,XM.blue,s*r,-.29,-3);
@@ -347,6 +367,7 @@ export default {
         box(d,.73,.11,.041,MT.stripes,1.07,.756,.759);
       });
       fittings(beltB,d=>{
+        for (const s of [-1,1]) kit.truss(d, 2.242, -.098, s*.41, 4.052, .265, XM.yel, 9);
         for(const s of [-1,1]) {
           for(const x of [.16,4.44]) flange(d,x,.059,s*.449,.114);
           if(s>0) for(let i=1;i<7;i++) cylZ(d,.053,.93,MT.steel,i*.65,-.04,0,8);
@@ -416,6 +437,9 @@ export default {
       // side lockers between the axles, under-run guards
       [1, -1].forEach((s) => { rbox(truck, 1.2, 0.55, 0.06, 0.03, XM.grey, 0.5, 1.15, s * 1.05, 0.01); box(truck, 1.0, 0.03, 0.07, XM.dark, 0.5, 1.15, s * 1.07); [0.7, 0.4].forEach((y) => box(truck, 1.0, 0.06, 0.05, MT.steel, 0.5 - 0.0, y, s * 1.02)); });
       fittings(truck,d=>{
+        kit.ladder(d, -2.896, 2.098, 1.052, .428, 1.97);
+        kit.reel(d, -3.74, 1.68, -1.19, .37, .321, XM.red, MT.dark);
+        for (const s of [-1,1]) kit.hatch(d, -.385, 1.24, s*1.041, .992, .439, XM.white);
         for(const s of [-1,1]) {
           for(const x of [-2.4,-1.03,.31]) cylY(d,.025,.55,XM.yel,x,3.33,s*.32,6);
           box(d,.78,1.12,.05,XM.dark,-3.75,1.8,s*1.104);
@@ -482,6 +506,10 @@ export default {
       [0.52, -0.52].forEach((z) => rail(front, [[-0.08, 0.03, z], [-0.08, 0.6, z], [-0.85, 0.6, z], [-0.85, 0.03, z]], 0.022, XM.yel));
       const trolley = rbox(boxG, 0.5, 0.9, 0.4, 0.04, XM.grey, -1.2, 0.55, 0, 0.02);
       fittings(boxG,d=>{
+        for (const s of [-1,1]) {
+          kit.truss(d, 0, .182, s*1.068, 3.316, .241, MT.steel, 7);
+          kit.hatch(d, -1.179, .582, s*1.055, .628, .467, XM.white);
+        }
         for (const s of [-1,1]) {
           for(const x of [-1.68,1.68]) box(d,.097,2.07,.078,MT.steel,x,1.11,s*1.052);
           box(d,3.49,.086,.084,MT.steel,0,2.14,s*1.049);
@@ -553,6 +581,9 @@ export default {
       rail(truck, [[-4.12, 0.9, 0.6], [-4.12, 3.45, 0.6]], 0.03, MT.steel); rail(truck, [[-4.12, 0.9, 0.2], [-4.12, 3.45, 0.2]], 0.03, MT.steel); for (let y = 1.1; y < 3.4; y += 0.3) rod(truck, new V3(-4.12, y, 0.6), new V3(-4.12, y, 0.2), 0.02, MT.steel);
       [0.95, -0.95].forEach((z) => rbox(truck, 0.06, 0.2, 0.25, 0.03, MT.tail, -4.12, 1.35, z, 0.01)); rbox(truck, 5.2, 0.05, 2.0, 0.02, XM.dark, -1.5, 3.44, 0, 0.01);
       fittings(truck,d=>{
+        kit.ladder(d, -3.536, 2.41, 1.26, .477, 2.303);
+        kit.reel(d, -3.491, 2.074, -1.278, .481, .247, XM.yel, MT.dark);
+        kit.workLights(d, .413, 3.386, 0, 1.663);
         wipers(d,3.55,2.8,2.2,1.1,.32);
         for(const s of [-1,1]) {
           box(d,2.01,.135,.041,XM.yel,2.54,1.93,s*1.268);
