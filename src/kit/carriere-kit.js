@@ -337,6 +337,12 @@ export function wheelLoader(p) {
     kit.radiator(rear, -2.611, 1.992, s*1.041, 1.352, .698, M);
     kit.hatch(rear, -1.462, 1.972, s*1.022, .693, .712, M);
   }
+  for(const side of [-1,1]){
+    rail(rear,[[-2.952,1.228,side*1.062],[-2.952,2.683,side*1.062],[-1.342,2.683,side*1.062],[-1.342,2.313,side*1.062]],.042,MT.dark);
+    cylY(rear,.052,.428,M,-2.108,2.483,side*1.062,10);
+    rbox(rear,.682,.211,.12,.038,MT.dark,-.486,3.575,side*.67);
+    for(const dx of [-.2,0,.2]) cylZ(rear,.075,.131,MT.lamp,dx-.486,3.575,side*.675,10);
+  }
   bake(rear);
   const front = grp(g), fd = grp(front);
   rbox(fd, 2.4, 0.8, 1.3, 0.08, MT.dark, 1.3, 1.1, 0); cylY(fd, 0.28, 0.9, MT.dark, 0.05, 1.1, 0, 14);
@@ -358,6 +364,16 @@ export function wheelLoader(p) {
   const TOOTH = new THREE.ConeGeometry(0.07, 0.28, 4); TOOTH.translate(0, 0.14, 0);
   for (let i = 0; i < 7; i++) { const t = add(bk, TOOTH, MT.steel, 1.6, -0.24, -1.5 + i * 0.5); t.rotation.z = -Math.PI / 2; }
   [0.35, -0.35].forEach((z) => rbox(bk, 0.3, 0.3, 0.18, 0.04, MT.dark, -0.2, 0.95, z, 0.01));
+  // Replaceable corner guards, cutting edge and slotted spill guard.
+  for(const side of [-1,1]) {
+    const z=side*(BW/2+.065);
+    ext(bk,[[.16,-.246],[1.558,-.261],[1.373,.219],[.42,.054]],.058,.083,MT.steel,0,0,z,.016);
+    for(let i=0;i<5;i++) cylZ(bk,.054,.062,MT.dark,.436+i*.219,-.104,z+side*.044,6);
+    rail(bk,[[.016,1.368,side*1.684],[.016,1.773,side*1.684],[.016,1.773,0]],.057,MT.dark);
+    flange(bk,0,0,side*.779,.171);
+  }
+  for(let i=-5;i<=5;i++) box(bk,.075,.353,.094,M,.016,1.592,i*.287);
+  for(let i=-3;i<=3;i++) box(bk,.361,.094,.36,MT.steel,1.412,-.19,i*.5);
   bake(bk);
   const heap = rockHeap(bucket, 0.75, -0.1, 0, 0.85, 0.65, 1.55, QM.stone, 8); heap.visible = false;
   const links = [

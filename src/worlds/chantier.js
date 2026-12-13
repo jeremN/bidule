@@ -5,7 +5,7 @@ import { roadRoller } from '../kit/road-roller.js';
 // Le Chantier — a whole neighbourhood being built: the earthworks, a block of flats going up with the crane,
 // a new street with its houses, and the site base. Each machine works where it would on a real site.
 import { cabKit, consoleBox, fittings, flange, grille, steps } from '../kit/workshop.js';
-import { bucketLinkage, excavatorDetails } from '../kit/details.js';
+import { elbowHoses, bucketLinkage, excavatorDetails } from '../kit/details.js';
 import { badge, roof, tipperDetails } from '../kit/finish.js';
 import * as THREE from 'three';
 import { V3, rad, clamp, rnd, pick } from '../kit/util.js';
@@ -213,6 +213,29 @@ export default {
     for (const s of [-1,1]) {
       rail(d, [[.28,.27,s*.19],[1.68,.74,s*.19],[2.92,.34,s*.19]], .028, MT.black);
       for (const [x,y] of [[.7,.4],[1.69,.73],[2.48,.47]]) box(d,.075,.19,.09,MT.steel,x,y,s*.19);
+    }
+  });
+  // Removable-looking branch guard, access deck and slew bearings.
+  fittings(cab,d=>{
+    for(const z of [-.38,-.19,0,.19,.38]) rail(d,[[.662,.46,z],[.547,1.51,z],[.356,1.677,z],[-.353,1.677,z]],.022,MT.dark);
+    for(const y of [.465,1.47]) box(d,.075,.061,1.026,MT.dark,.717-y*.102,y,0);
+    consoleBox(d,.34,.562,.27,.273);
+  });
+  fittings(tur,d=>{
+    for(let i=0;i<18;i++) {
+      const a=i*Math.PI/9;
+      cylY(d,.047,.155,MT.steel,.93*Math.cos(a),.018,.93*Math.sin(a),6);
+    }
+    for(const z of [-1.12,1.12]) {
+      rail(d,[[-2.08,.61,z],[-2.08,1.283,z],[-1.794,1.713,z],[-1.412,1.713,z],[-1.412,1.351,z]],.032,MT.dark);
+      box(d,.35,.17,.057,MT.stripes,-1.815,.581,z*1.04);
+    }
+  });
+  fittings(stick,d=>{
+    for(const side of [-1,1]) {
+      ext(d,[[.19,-.142],[1.941,-.114],[2.231,.058],[.359,.223]],.041,.045,MT.yelD,0,0,side*.19,.01);
+      rail(d,[[.302,.168,side*.22],[1.823,.112,side*.22],[2.16,-.023,side*.22]],.028,MT.steel);
+      for(const x of [.503,1.114,1.73]) box(d,.063,.133,.067,MT.dark,x,.17-.031*x,side*.222);
     }
   });
   st.links.push(excavatorDetails(tur, cab, boom, stick, bucket));
@@ -607,6 +630,27 @@ export default {
       flange(d,-.1,.03,s*.25,.105);
     }
   });
+  fittings(drum,d=>{
+    for(const [x,r] of [[-2.25,.443],[1.066,1.144]]) {
+      add(d,new THREE.TorusGeometry(r,.039,6,36),MT.chrome,x,0,0).rotation.y=Math.PI/2;
+    }
+    for(let i=0;i<12;i++){
+      const lug=grp(d,-1.2,0,0);
+      lug.rotation.x=i*Math.PI/6;
+      box(lug,.122,.069,.083,MT.dark,0,1.048,0);
+    }
+  });
+  fittings(m,d=>{
+    for(const side of [-1,1]){
+      const z=side*1.25;
+      box(d,2.139,.093,.422,MT.steel,-1.52,1.321,z);
+      for(let i=0;i<10;i++) box(d,.114,.019,.34,MT.dark,-2.433+i*.201,1.377,z);
+      rail(d,[[-2.462,1.343,z],[-2.462,1.746,z],[-.561,1.746,z],[-.561,1.343,z]],.029,MT.orange);
+      rail(d,[[-3.29,1.773,side*.278],[-2.95,2.343,side*.352],[-2.94,2.816,side*.352]],.07,MT.steel);
+    }
+    for(const z of [-.433,.433]) box(d,.15,.389,.136,MT.orange,-3.228,1.892,z);
+  });
+  st.links.push(hydraulic(m,anchor(m,-3.017,1.073,.28),anchor(chute,-.929,0,.28),{barrel:.565,rb:.068,mat:MT.orange}));
   chute.rotation.z=-1.1;
   st.wheels=[];
   [1,-1].forEach(s=>{st.wheels.push(tire(m,.55,.4,2.3,.55,s*.9,MT.grey));
@@ -1014,7 +1058,7 @@ export default {
   const bladeG=grp(m,.9,.62,0);bladeG.rotation.y=.42;
   const bo=arc(.0,.3,.79,139,222,16),bi=arc(.0,.3,.71,222,139,16);ext(bladeG,bo.concat(bi),0,3.5,MT.yelD,0,-.2,0,.02);rbox(bladeG,.08,.06,3.5,.02,MT.steel,-.548,-.412,0,.01);
   rod(m,new V3(3.1,.85,0),new V3(.9,.85,0),.07,MT.dark,8);cylY(m,.55,.06,MT.dark,.9,.85,0,20);
-  st.links=[hydraulic(m,anchor(m,1.4,1.85,.45),anchor(bladeG,-.3,.25,.9),{barrel:.55,rb:.07}),hydraulic(m,anchor(m,1.4,1.85,-.45),anchor(bladeG,-.3,.25,-.9),{barrel:.55,rb:.07})];
+  st.links.push(hydraulic(m,anchor(m,1.4,1.85,.45),anchor(bladeG,-.3,.25,.9),{barrel:.55,rb:.07}),hydraulic(m,anchor(m,1.4,1.85,-.45),anchor(bladeG,-.3,.25,-.9),{barrel:.55,rb:.07}));
   cabKit(cab,1.62,.62,.6);
   fittings(m, d => {
     kit.bonnet(d, -2.2, 1.25, 0, 2.4, .85, 1.5, MT.yel, true);
@@ -1230,6 +1274,25 @@ export default {
   });
   fittings(fb,d => {
     for(let i=-3;i<=3;i++) box(d,.23,.076,.124,MT.steel,.69,-.32,i*.3);
+  });
+  st.links.push(elbowHoses(boom,stick,.327,.153,.085),
+    hydraulic(stick,anchor(stick,.41,.141,0),anchor(bk,-.069,.186,0),{barrel:.693,rb:.058}));
+  fittings(bk,d=>{
+    for(const side of [-1,1]){
+      ext(d,ob.concat([[.29,-.21]]),.009,.041,MT.yelD,0,0,side*.305,.006);
+      ext(d,[[-.137,.22],[-.095,-.024],[.288,.081],[.177,.243]],.027,.049,MT.dark,0,0,side*.086);
+      flange(d,0,0,side*.323,.079);
+    }
+    cylZ(d,.049,.248,MT.steel,-.069,.186,0,10);
+    for(let i=-2;i<=2;i++) box(d,.175,.064,.071,MT.steel,.488,-.571,i*.123).rotation.z=-.49;
+  });
+  fittings(fb,d=>{
+    for(const side of [-1,1]){
+      box(d,.163,.7,.089,MT.yel,-.046,.009,side*.618);
+      flange(d,0,0,side*.692,.107);
+      rail(d,[[.07,.309,side*1.062],[.057,.51,side*1.062],[.057,.51,side*.06]],.03,MT.dark);
+    }
+    for(let i=-4;i<=4;i++) box(d,.042,.203,.052,MT.yelD,.059,.415,i*.217);
   });
   // the trench along the sidewalk, the pipe, the dirt pile
   const tr=grp(S,0,0,TZ);const TG=new THREE.BoxGeometry(1,.06,.9);TG.translate(-.5,0,0);const trench=add(tr,TG,0x24160f,-2.6,.03,0);trench.scale.x=.001;

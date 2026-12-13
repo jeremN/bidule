@@ -1,3 +1,4 @@
+import { elbowHoses } from '../kit/details.js';
 import * as kit from '../kit/machinery.js';
 // La Forêt — a working forest: the harvester fells and cuts a tree, the forwarder carries the logs to the track,
 // the log truck takes them to the sawmill, the chipper turns branches into chips for heating, and the forest is replanted.
@@ -575,9 +576,18 @@ function makeCrane(m, x, y, z, o) {
   rbox(kS, B * 0.42, 0.15, 0.18, 0.02, o.inner || MT.steel, B * 0.78, 0, 0, 0.01); rbox(kS, 0.2, 0.22, 0.22, 0.03, M, B - 0.04, 0, 0, 0.01); cylZ(kS, 0.08, 0.3, MT.dark, B, -0.02, 0, 10);
   [0.06, -0.06].forEach((zz) => rod(kS, new V3(0, 0.17, zz), new V3(B * 0.6, 0.13, zz), 0.022, MT.black, 6));
   const hang = grp(stick, B, 0, 0);
+  for(const side of [-1,1]){
+    flange(bS,0,0,side*.3,.172,MT.dark);
+    flange(kS,0,0,side*.214,.144,MT.steel);
+    box(kS,.164,.292,.061,MT.dark,B*.599,0,side*.137);
+    rail(kS,[[.32,.132,side*.136],[B*.559,.141,side*.136],[B*.668,.079,side*.115],[B-.107,.081,side*.115]],.022,MT.steel);
+    for(let i=0;i<4;i++) box(bS,.074,.144,.082,MT.steel,.45+i*(A-.78)/3,.202-.022*i,side*.099);
+    rail(sS,[[-.179,.483,side*.235],[-.367,.614,side*.235],[-.367,H-.11,side*.235],[-.179,H+.097,side*.235]],.027,MT.dark);
+  }
   if (o.seat) o.seat(sS);
   [sS, bS, kS, base].forEach(bake);
   const links = [
+    elbowHoses(boom,stick,.178,.148,.085),
     hydraulic(sl, anchor(sl, 0.4, 0.58, 0), anchor(boom, 1.2, -0.26, 0), { barrel: o.lift || 1.0, rb: 0.11, mat: M }),
     hydraulic(boom, anchor(boom, 0.75, 0.26, 0), anchor(stick, -0.42, 0.26, 0), { barrel: o.fold || 1.5, rb: 0.09, mat: M })
   ];
@@ -645,6 +655,16 @@ function harvHead(hang, M) {
 const KNIFE = new THREE.TorusGeometry(0.27, 0.035, 5, 10, 1.9);
 
 /** Ponsse/John Deere style 6-wheel harvester: front frame with bogie, cab and crane, articulated engine frame behind. */
+function tandemAxle(d,x,paint) {
+  for(const side of [-1,1]){
+    const z=1.462*side;
+    ext(d,[[-.763,.521],[-.57,.428],[.572,.428],[.778,.527],[.74,.676],[0,.867],[-.727,.676]],.076,.103,paint,x,0,z,.017);
+    flange(d,x,.641,side*1.523,.173,MT.dark);
+    for(const dx of [-.65,.65]) flange(d,x+dx,.602,side*1.529,.103);
+    box(d,1.466,.072,.126,MT.dark,x,.91,z);
+  }
+}
+
 function harvester(st, S) {
   const g = grp(S), d = grp(g), Y = FM.yel, K = MT.dark;
   // front frame with its bogie platform
@@ -681,6 +701,7 @@ function harvester(st, S) {
     locker(d,3.54,1.099,s*.721,.681,.374,Y);
     rail(d,[[3.47,1.43,s*1.03],[3.47,1.71,s*1.03],[3.95,1.71,s*.92],[3.95,1.42,s*.92]],.033,MT.dark);
   }
+  tandemAxle(d,2.25,Y);
   bake(d);
   const wheels = [];
   [1, -1].forEach((s) => { [1.55, 2.95].forEach((x) => wheels.push(agriTire(g, 0.62, 0.62, x, 0.62, s * 1.12, MT.dark, s))); wheels.push(agriTire(g, 0.76, 0.74, -2.15, 0.76, s * 1.12, MT.dark, s)); });
@@ -721,6 +742,13 @@ function forwarder(st, S) {
   }
   cylY(d,.116,.52,MT.dark,4.2,2.58,-.5,12);
   for(const y of [2.41,2.53,2.65,2.77]) cylY(d,.128,.045,MT.steel,4.2,y,-.5,12);
+  tandemAxle(d,3.4,M);
+  tandemAxle(d,-2.5,M);
+  for(const x of [-.85,-2.3,-3.75]) for(const side of [-1,1]){
+    ext(d,[[-.236,1.356],[.236,1.356],[.075,1.879],[-.075,1.879]],.031,.137,MD,x,0,side*1.204);
+    flange(d,x,1.53,side*1.295,.104);
+    box(d,.182,.123,.172,MT.yel,x,2.03,side*1.237);
+  }
   bake(d);
   const wheels = [];
   [1, -1].forEach((s) => [2.75, 4.05, -1.85, -3.15].forEach((x) => wheels.push(agriTire(g, 0.6, 0.6, x, 0.6, s * 1.12, MT.dark, s))));
