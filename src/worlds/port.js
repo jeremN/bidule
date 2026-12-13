@@ -129,6 +129,22 @@ function containerShip(p, o = {}) {
   [1, -1].forEach((s) => { const st = grp(d, -21.1, 13.35, s * 1.44); st.rotation.x = s * PI / 2; cylY(st, 0.42, 0.04, F, 0, 0, 0, 5); });
   rod(d, new V3(-18.6, 14.4, 0), new V3(-18.6, 18.2, 0), 0.09, PM.white, 8); rod(d, new V3(-18.6, 17.0, -1.6), new V3(-18.6, 17.0, 1.6), 0.05, PM.white, 6);
   sph(d, 0.14, PM.lamp, -18.6, 18.3, 0); sph(d, 0.1, PM.redLamp, -18.6, 17.0, -1.6); sph(d, 0.1, PM.greenLamp, -18.6, 17.0, 1.6);
+  // Bridge wings, staggered decks and the radar platform.
+  for(const side of [-1,1]) {
+    for (const y of [5.98,7.38,8.78,10.18]) {
+      box(d,5.86,.107,.639,PM.greyL,-19.192,y,side*4.566);
+      handrail(d,-19.192,y,side*4.841,5.77,.582,PM.white);
+    }
+    for(let i=0;i<5;i++) box(d,.151,5.988,.099,PM.white,-21.286+i*1.037,8.024,side*4.35);
+    for(const x of [-19.52,-18.677,-17.832,-16.989]) box(d,.097,.754,.103,PM.white,x,12.35,side*5.963);
+    for (let i=0;i<5;i++) box(d,.162,.879,.137,PM.white,-16.114,12.35,side*(.557+i*1.126)).rotation.z=-.12;
+    cylY(d,.283,.475,PM.greyL,-17.379,13.43,side*3.861,12);
+    sph(d,.484,PM.white,-17.379,13.987,side*3.861);
+    rail(d,[[-18.843,13.229,side*2.517],[-18.6,16.524,0]],.063,PM.greyL);
+  }
+  box(d,.914,.127,3.843,PM.white,-18.6,15.592,0);
+  cylY(d,.262,.312,PM.grey,-18.6,15.813,0,12);
+  box(d,.281,.211,3.262,PM.greyL,-18.6,16.065,0).rotation.y=.62;
   // free-fall lifeboat on its ramp at the stern
   { const lb = grp(d, -22.7, 8.4, 0); lb.rotation.z = 0.5; rbox(lb, 3.2, 0.12, 1.3, 0.04, PM.grey, 0, -0.75, 0, 0.02); cylX(lb, 0.6, 2.4, PM.orange, 0, 0, 0, 14); sph(lb, 0.6, PM.orange, 1.2, 0, 0).scale.set(0.7, 0.6, 0.6); sph(lb, 0.6, PM.orange, -1.2, 0, 0).scale.set(0.3, 0.6, 0.6); rbox(lb, 1.0, 0.45, 0.8, 0.12, PM.orange, 0.2, 0.55, 0, 0.02); box(lb, 0.5, 0.15, 0.82, PM.glass, 0.4, 0.6, 0); }
   // pilot ladder on the side, rolled down to the water (only used by the waiting ship)
@@ -150,6 +166,38 @@ function containerShip(p, o = {}) {
 }
 
 /** Harbour tug facing +x: rubber fenders all round, a fat bow fender, aft towing winch. Waterline y = 0. */
+// A glazed bridge, with a forward or backward rake depending on the hull.
+function wheelhouse(p, rear, front, rake, sill, height, width, paint) {
+  const x = (rear+front)/2, z = width/2, mid = sill+height/2;
+  const angle = -Math.atan2(rake,height), length = Math.hypot(height,rake);
+  rbox(p,front-rear,.164,width,.054,paint,x,sill-.067,0);
+  box(p,.045,length,width-.094,MT.glass,front+rake/2,mid,0).rotation.z=angle;
+  box(p,.046,height,width-.076,MT.glass,rear,mid,0);
+  const helm = front + Math.min(0,rake) - .383;
+  rbox(p,.273,.392,width-.23,.036,PM.dark,helm,sill-.068,0);
+  operator(p,helm-.464,sill-.342,.322,PM.white).scale.setScalar(1.038);
+  add(p,new THREE.TorusGeometry(.141,.022,6,16),PM.black,helm-.211,sill+.164,.322).rotation.y=1.16;
+  for (const side of [-1,1]) {
+    const edge=side*z;
+    ext(p,[[rear,sill],[front,sill],[front+rake,sill+height],[rear,sill+height]],.021,.028,MT.glass,0,0,edge,.006);
+    for(const f of [0,.333,.666]) box(p,.083,height,.076,paint,rear+(front-rear+Math.min(rake,0))*f,mid,edge);
+    for(const f of [.333,1]) box(p,.077,length,.085,paint,front+rake/2,mid,edge*f).rotation.z=angle;
+    box(p,.083,height,.091,paint,rear,mid,edge*.37);
+    rail(p,[[front+.043,sill,edge*.433],[front+.062+rake*.68,sill+height*.68,edge*.789]],.021,MT.black);
+    box(p,.043,.694*length,.038,MT.black,front+.075+rake*.53,sill+.53*height,edge*.789).rotation.z=angle;
+    rbox(p,.194,.158,.39,.033,PM.dark,helm,sill+.141,side*.569);
+    box(p,.045,.099,.302,PM.blue,helm-.1,sill+.142,side*.569);
+  }
+  box(p,front-rear+rake,.104,width+.051,paint,x+rake/2,sill+height,0);
+}
+
+function lifeRing(p,x,y,z) {
+  add(p,new THREE.TorusGeometry(.223,.063,8,24),PM.orange,x,y,z);
+  for (const angle of [0,PI/2,PI,1.5*PI]) {
+    add(p,new THREE.TorusGeometry(.223,.067,6,4,.316),PM.white,x,y,z).rotation.z=angle;
+  }
+}
+
 function tugBoat(p, col = PM.red, name = 'HERCULE') {
   const g = grp(p), d = grp(g);
   const plan = [[-4.4, -2.0], [2.2, -2.0], [3.8, -1.3], [4.6, 0], [3.8, 1.3], [2.2, 2.0], [-4.4, 2.0]], rr = [1.2, 1, 0.8, 0.5, 0.8, 1, 1.2];
@@ -164,31 +212,59 @@ function tugBoat(p, col = PM.red, name = 'HERCULE') {
   rail(d, [[-3.9, 1.75, 1.7], [-3.9, 2.25, 1.7], [-1.6, 2.25, 1.8]], 0.03, PM.white); rail(d, [[-3.9, 1.75, -1.7], [-3.9, 2.25, -1.7], [-1.6, 2.25, -1.8]], 0.03, PM.white);
   // deckhouse, the wheelhouse with windows all round, its roof, mast and lights
   rbox(d, 3.4, 1.1, 3.0, 0.1, PM.white, 0.4, 2.3, 0, 0.02); for (let i = 0; i < 3; i++) [1.51, -1.51].forEach((z) => cylZ(d, 0.16, 0.04, PM.glass, -0.6 + i * 0.9, 2.4, z, 12));
-  rbox(d, 2.2, 1.25, 2.6, 0.08, PM.white, 0.9, 3.45, 0, 0.02); box(d, 2.26, 0.6, 2.66, PM.glass, 0.9, 3.55, 0);
+  rbox(d,2.218,.327,2.592,.048,PM.white,.9,2.995,0);
+  wheelhouse(d,-.206,1.998,.146,3.126,.921,2.592,PM.white);
+  for (const side of [-1,1]) {
+    for(const x of [-3,-1.5,0,1.4]) {
+      rail(d,[[x-.217,1.664,side*1.961],[x,1.239,side*2.176],[x+.217,1.664,side*1.961]],.033,MT.steel);
+    }
+    for (const x of [-.6,.3,1.2]) add(d,new THREE.TorusGeometry(.183,.032,6,16),PM.chrome,x,2.4,side*1.528);
+    rail(d,[[2.173,1.753,side*1.598],[2.173,2.279,side*1.598],[3.47,2.279,side*.977],[3.47,1.742,side*.977]],.038,PM.white);
+    for (const x of [-3.386,-2.36,-1.641]) cylY(d,.032,.529,PM.white,x,1.999,side*1.769,6);
+    kit.radiator(d,-.895,3.553,side*1.163,.463,.526,PM.yel);
+    cylY(d,.153,.288,PM.dark,-.9,4.269,side*.898,12);
+    cylY(d,.105,.038,PM.black,-.9,4.421,side*.898,12);
+    lifeRing(d,1.683,2.439,side*1.591);
+    box(d,.232,.096,.114,PM.dark,1,3.978,side*1.347);
+  }
   rbox(d, 2.7, 0.14, 3.1, 0.04, col, 0.95, 4.15, 0, 0.01);
   rod(d, new V3(0.4, 4.2, 0), new V3(0.4, 6.0, 0), 0.06, PM.white, 6); rod(d, new V3(0.4, 5.4, -0.6), new V3(0.4, 5.4, 0.6), 0.04, PM.white, 6);
-  sph(d, 0.1, PM.lamp, 0.4, 6.1, 0); sph(d, 0.08, PM.lamp, 0.4, 5.6, 0); sph(d, 0.08, PM.redLamp, 1.0, 3.6, -1.38); sph(d, 0.08, PM.greenLamp, 1.0, 3.6, 1.38);
+  sph(d, 0.1, PM.lamp, 0.4, 6.1, 0); sph(d, 0.08, PM.lamp, 0.4, 5.6, 0); sph(d, 0.08, PM.redLamp, 1.0, 4.046, -1.38); sph(d, 0.08, PM.greenLamp, 1.0, 4.046, 1.38);
   rbox(d, 0.25, 0.1, 1.2, 0.03, PM.white, 0.4, 4.4, 0, 0.01);
   // twin funnels, fire-fighting water cannons
   [0.9, -0.9].forEach((z) => { rbox(d, 0.6, 1.6, 0.5, 0.08, PM.yel, -0.9, 3.3, z, 0.02); rbox(d, 0.62, 0.25, 0.52, 0.04, PM.black, -0.9, 4.05, z, 0.01); });
   [0.7, -0.7].forEach((z) => { cylY(d, 0.12, 0.25, PM.red, 1.6, 4.32, z, 8); cylX(d, 0.06, 0.6, PM.red, 1.9, 4.45, z, 8); });
   // aft deck: the towing winch, the towing staple over the stern; fore deck: bitts
-  kit.reel(d,-2.2,2.15,0,.55,1.24,PM.red,MT.shoe);
-  rbox(d, 0.8, 0.4, 1.6, 0.04, PM.dark, -2.2, 1.85, 0, 0.02);
+  // The rope grows radially while both cheek plates turn about the same axle.
+  const drum = grp(g,-2.2,2.26,0), winding = grp(drum);
+  cylZ(winding,.342,1.153,PM.rope,0,0,0,24);
+  for(let i=0;i<14;i++) cylZ(winding,.363,.061,PM.rope,0,0,-.52+i*.08,24);
+  for(const s of [-1,1]) {
+    cylZ(drum,.543,.089,col,0,0,s*.608,24);
+    for(let i=0;i<6;i++) {
+      const t=i*PI/3;
+      cylZ(drum,.057,.032,PM.chrome,.395*Math.cos(t),.395*Math.sin(t),s*.662,8);
+    }
+    box(drum,.202,.064,.043,PM.white,.36,0,s*.664);
+    ext(d,[[-.36,0],[.36,0],[.135,.646],[-.135,.646]],.045,.097,PM.dark,-2.2,1.755,s*.732,.012);
+    cylZ(d,.148,.299,PM.steel,-2.2,2.26,s*.729,12);
+  }
+  freeze(winding);
+  rbox(d, 0.8, 0.11, 1.6, 0.04, PM.dark, -2.2, 1.768, 0, 0.02);
   rail(d, [[-3.8, 1.75, -1.3], [-3.8, 3.0, -1.0], [-3.8, 3.0, 1.0], [-3.8, 1.75, 1.3]], 0.08, PM.yel);
   [-3.4, 3.0].forEach((x) => [0.35, -0.35].forEach((z) => cylY(d, 0.12, 0.45, PM.black, x, 1.95, z, 10)));
   [1, -1].forEach((s) => add(d, new THREE.TorusGeometry(0.22, 0.06, 6, 14), PM.orange, 0.4, 2.5, s * 1.52));
   decal2(d, name, 1.8, 0.4, '#ffffff', -2.6, 1.15, 2.04, null);
   for(const s of [-1,1]) {
-    for(const x of [.24,.92,1.58]) box(d,.085,.67,.064,PM.white,x,3.55,s*1.338);
+
     kit.ladder(d, -.218, 2.998, s*1.526, .498, 2.052);
     grille(d,.47,1.98,s*1.515,1.38,.309);
   }
   extractor(d,.29,4.122,0,.39);
   bake(d);
-  const drum = cylZ(g, 0.38, 1.04, PM.rope, -2.2, 2.15, 0, 10); // the cable wound on the winch
+
   const towPt = anchor(g, -3.8, 2.9, 0), bowPt = anchor(g, 4.7, 1.1, 0);
-  shadows(g); return { g, drum, towPt, bowPt };
+  shadows(g); return { g, drum, winding, towPt, bowPt };
 }
 
 /** Pilot boat facing +x: dark hull, grey foam collar, orange wheelhouse marked PILOTE. Waterline y = 0. */
@@ -198,9 +274,32 @@ function pilotBoat(p) {
   extY(d, plan, rr, 1.1, PM.navy, 0, 0.7, 0, 0.04); extY(d, plan.map(([x, z]) => [x * 0.99, z * 0.96]), rr, 0.6, PM.antif, 0, -0.15, 0, 0.03);
   extY(d, plan.map(([x, z]) => [x * 0.94, z * 0.86]), 0.5, 0.05, PM.dark, 0, 1.26, 0, 0.01);
   tube(d, [[-3.6, 1.0, 1.55], [1.4, 1.0, 1.58], [3.0, 1.0, 1.02], [4.0, 1.0, 0], [3.0, 1.0, -1.02], [1.4, 1.0, -1.58], [-3.6, 1.0, -1.55], [-3.75, 1.0, 0]], 0.2, PM.greyL, true);
-  ext(d, [[-1.9, 0], [1.2, 0], [1.6, 0.3], [1.0, 1.35], [-1.9, 1.35]], [0.05, 0.1, 0.2, 0.15, 0.1], 2.3, PM.orange, -0.2, 1.28, 0, 0.04);
-  { const ws = box(d, 0.05, 0.8, 2.1, PM.glass, 1.08, 2.08, 0); ws.rotation.z = 0.55; }
-  [1.16, -1.16].forEach((z) => { box(d, 1.6, 0.5, 0.04, PM.glass, -0.3, 2.25, z); });
+  ext(d,[[-2.1,1.28],[1,1.28],[1.421,1.58],[1.232,1.889],[-2.1,1.889]],.063,2.3,PM.orange,0,0,0,.026);
+  wheelhouse(d,-2.055,1.239,-.414,1.912,.713,2.258,PM.orange);
+  for(const side of [-1,1]) {
+    const z=side*1.234;
+    lifeRing(d,-1.751,1.718,z);
+    for(const x of [-3.16,2.565]) {
+      const edge=side*(x>0?.754:1.021);
+      box(d,.503,.047,.236,MT.steel,x,1.316,edge);
+      for(const dx of [-.115,.115]) cylY(d,.053,.18,PM.black,x+dx,1.413,edge,10);
+      cylX(d,.052,.452,PM.black,x,1.504,edge,10);
+    }
+    for(const x of [-2.808,-1.665,-.521,.623]) {
+      rbox(d,.144,.423,.127,.056,PM.dark,x,1.017,side*1.713);
+      cylZ(d,.04,.063,PM.chrome,x,1.094,side*1.771,8);
+    }
+    rail(d,[[1.599,1.581,side*1.2],[3,1.581,side*.75],[3.6,1.581,0]],.023,MT.steel);
+    for(const [x,edge] of [[2.3,.975],[3,.75]]) cylY(d,.026,.562,MT.steel,x,1.571,side*edge,8);
+    rail(d,[[-1.764,2.723,side*.554],[-1,3.746,0],[-.458,2.715,side*.551]],.034,PM.white);
+    cylY(d,.078,.147,side>0?PM.greenLamp:PM.redLamp,-1.751,2.797,side*1.002,12);
+    kit.radiator(d,-2.664,.648,side*1.514,.708,.239,PM.navy);
+  }
+  cylY(d,.031,.552,PM.chrome,3.6,1.574,0,8);
+  kit.hatch(d,.862,1.622,1.164,.432,.354,PM.orange);
+  box(d,.064,.102,1.528,PM.white,-1,3.778,0);
+  cylY(d,.063,.17,MT.steel,-1,3.9,.626,8);
+  box(d,.124,.076,.673,PM.white,-1,3.996,.626);
   decal2(d, 'PILOTE', 1.9, 0.38, '#1d1f26', -0.6, 1.7, 1.17, null);
   rbox(d, 2.8, 0.1, 2.3, 0.04, PM.white, -0.6, 2.67, 0, 0.01);
   rail(d, [[-1.9, 2.75, 1.0], [-1.9, 3.0, 1.0], [0.5, 3.0, 1.0]], 0.025, PM.chrome); rail(d, [[-1.9, 2.75, -1.0], [-1.9, 3.0, -1.0], [0.5, 3.0, -1.0]], 0.025, PM.chrome);
@@ -212,7 +311,7 @@ function pilotBoat(p) {
   kit.workLights(d,.619,2.719,0,1.429);
   kit.reel(d,-2.846,1.571,0,.292,.822,PM.orange);
   for(const s of [-1,1]) {
-    for(const x of [-.62,.02]) box(d,.054,.54,.07,PM.white,x,2.25,s*1.063);
+
     rail(d,[[-1.71,2.72,s*.91],[-1.71,2.85,s*.91],[.53,2.85,s*.91],[.53,2.72,s*.91]],.03,MT.steel);
   }
   bake(d); shadows(g); return { g };
@@ -682,12 +781,12 @@ export default {
         if (st.moving) { boatWake(tug, 4.4, 1.8); boatWake(barge, 7, 2.4); }
       };
       st.action = async function () {
-        engineOn(70); st.moving = true; cable.visible = true; TG.drum.scale.set(1.15, 1, 1.15);
+        engineOn(70); st.moving = true; cable.visible = true; TG.winding.scale.set(1.15,1.15,1);
         placeOn(barge, IN, 0); placeOn(tug, IN, GAP);
         await Promise.all([step('Le remorqueur tire une grosse barge pleine de conteneurs, avec un câble très solide.', 'cable'),
           tw(10, (k) => { const s = sB * k; placeOn(barge, IN, s); placeOn(tug, IN, s + GAP); }, (k) => 1 - (1 - k) * (1 - k))]);
         const b0 = barge.position.clone(), dir = new V3(Math.cos(barge.rotation.y), 0, -Math.sin(barge.rotation.y));
-        await Promise.all([step('Son treuil enroule le câble. Il tourne, il tourne...', 'treuil'), tw(2.4, (k) => { TG.drum.rotation.z = -k * 14; barge.position.x = b0.x + dir.x * k; barge.position.z = b0.z + dir.z * k; TG.drum.scale.set(1.15 + 0.25 * k, 1, 1.15 + 0.25 * k); }, easeSine)]);
+        await Promise.all([step('Son treuil enroule le câble. Il tourne, il tourne...', 'treuil'), tw(2.4, (k) => { TG.drum.rotation.z = -k * 14; barge.position.x = b0.x + dir.x * k; barge.position.z = b0.z + dir.z * k; TG.winding.scale.set(1.15+.25*k,1.15+.25*k,1); }, easeSine)]);
         cable.visible = false;
         // round the front of the barge, out on the sea side, then nose against its middle
         const p = tug.position.clone(), PB = barge.position.clone(); const AR = route([[p.x, p.z], [p.x - 3.5, p.z - 2], [p.x - 4, p.z - 7], [PB.x - 8, PB.z - 10.5], [PB.x - 1, PB.z - 10.2], [PB.x, PB.z - 7.3]], false, 0.35);
