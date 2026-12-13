@@ -145,6 +145,34 @@ function containerShip(p, o = {}) {
   box(d,.914,.127,3.843,PM.white,-18.6,15.592,0);
   cylY(d,.262,.312,PM.grey,-18.6,15.813,0,12);
   box(d,.281,.211,3.262,PM.greyL,-18.6,16.065,0).rotation.y=.62;
+  // Lashing bridges between bays, davits and enclosed rescue boats.
+  for(const side of [-1,1]) {
+    for(const x of [6.8,1.2,-4.4,-10]) {
+      const z=side*4.932;
+      box(d,.268,.14,.898,PM.greyL,x,9.21,z);
+      for(const dir of [-1,1]) {
+        rail(d,[[x,9.17,z],[x+dir*1.53,5.044,z]],.049,PM.greyL);
+        box(d,.229,.183,.137,PM.yel,x+dir*1.53,5.05,z);
+      }
+    }
+    const boat=grp(d,-19.3,7.28,side*5.29);
+    for(const x of [-1.36,1.36]) {
+      rail(boat,[[x,-1.222,-side*.67],[x,1.22,-side*.67],[x,1.22,0],[x,.342,0]],.074,PM.greyL);
+      cylZ(boat,.167,.16,PM.black,x,1.202,0,10);
+    }
+    ext(boat,[[-1.97,.11],[-1.57,-.455],[1.29,-.455],[1.96,.14],[.99,.404],[-1.04,.404]],.141,.879,PM.orange,0,0,0);
+    rbox(boat,1.92,.47,.77,.174,PM.orange,-.133,.399,0);
+    for(const x of [-.69,-.198,.294]) box(boat,.312,.194,.053,PM.glass,x,.473,side*.385);
+    box(boat,3.46,.086,.055,PM.white,0,.038,side*.448);
+    for(const x of [-21.88,-21.24,-20.6]) {
+      cylY(d,.231,.628,PM.dark,x,15.38,side*.875,12);
+      cylY(d,.26,.136,PM.black,x,15.7,side*.875,12);
+    }
+    for(let i=0;i<7;i++) {
+      const link=add(d,new THREE.TorusGeometry(.136,.032,5,10),PM.black,18.792+i*.229,5.799,side*1.71);
+      link.rotation.x=i%2?PI/2:0;
+    }
+  }
   // free-fall lifeboat on its ramp at the stern
   { const lb = grp(d, -22.7, 8.4, 0); lb.rotation.z = 0.5; rbox(lb, 3.2, 0.12, 1.3, 0.04, PM.grey, 0, -0.75, 0, 0.02); cylX(lb, 0.6, 2.4, PM.orange, 0, 0, 0, 14); sph(lb, 0.6, PM.orange, 1.2, 0, 0).scale.set(0.7, 0.6, 0.6); sph(lb, 0.6, PM.orange, -1.2, 0, 0).scale.set(0.3, 0.6, 0.6); rbox(lb, 1.0, 0.45, 0.8, 0.12, PM.orange, 0.2, 0.55, 0, 0.02); box(lb, 0.5, 0.15, 0.82, PM.glass, 0.4, 0.6, 0); }
   // pilot ladder on the side, rolled down to the water (only used by the waiting ship)
