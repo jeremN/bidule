@@ -2,6 +2,7 @@
 // The groomer prepares the slope at night, the snow cannon makes snow, the chairlift and the gondola carry people up,
 // the snowplough and the snow blower clear the road and the car park, the snowmobile brings food to the mountain
 // restaurant and the rescue helicopter helps a skier with a small bobo.
+import { fittings, grille, handrail, locker, markers } from '../kit/workshop.js';
 import * as THREE from 'three';
 import { BufferGeometryUtils } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
@@ -604,6 +605,10 @@ function groomer(st, p) {
   [0.55, -0.55].forEach((z) => rbox(c, 0.08, 0.14, 0.2, 0.03, lampM, -0.98, 1.92, z, 0.01));
   [0.6, -0.6].forEach((z) => rbox(c, 0.06, 0.14, 0.3, 0.03, lampM, 0.97, 0.3, z, 0.01));
   beacon(st, c, -0.4, 1.85, 0.75); beacon(st, c, -0.4, 1.85, -0.75);
+  for (const s of [-1, 1]) {
+    handrail(d, -1.13, 1.29, s*1.74, 1.86, .71, PM.chrome);
+    box(c, .29, .055, .055, PM.dark, -.52, .38, s*1.13);
+  }
   bake(d); bake(c);
   // light beams (only at night)
   const beamM = new THREE.MeshBasicMaterial({ color: 0xfff0c0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
@@ -765,6 +770,10 @@ function chairTpl() {
   [1.14, -1.14].forEach((z) => rail(t, [[-0.44, -1.98, z], [0.2, -2.1, z], [0.2, -2.6, z]], 0.03, C));
   rail(t, [[-0.35, -1.95, 1.12], [0.42, -2.12, 1.12], [0.42, -2.12, -1.12], [-0.35, -1.95, -1.12]], 0.03, C);
   [0.5, -0.5].forEach((z) => rod(t, new V3(0.42, -2.12, z), new V3(0.62, -3.0, z), 0.03, C, 6)); rod(t, new V3(0.62, -3.0, -0.7), new V3(0.62, -3.0, 0.7), 0.035, C, 6);
+  for (const z of [-.825, -.275, .275, .825]) {
+    rbox(t, .54, .06, .5, .03, PM.dark, -.06, -2.54, z, .01);
+    rbox(t, .065, .47, .5, .03, PM.dark, -.37, -2.23, z, .01).rotation.z = -.1;
+  }
   freeze(t); return t;
 }
 /** gondola cabin: grip, hanger, rounded body with a glass band all around. Origin on the rope. */
@@ -780,6 +789,10 @@ function cabinTpl(col) {
   box(t, 0.04, 0.75, 1.36, PM.glassT, 0.84, -2.35, 0); box(t, 0.04, 0.75, 1.36, PM.glassT, -0.84, -2.35, 0);
   [1, -1].forEach((s) => { box(t, 1.5, 0.75, 0.04, PM.glassT, 0, -2.35, s * 0.76); box(t, 0.02, 1.6, 0.02, PM.dark, 0, -2.8, s * 0.79); });
   [1, -1].forEach((s) => rbox(t, 0.06, 0.6, 0.5, 0.02, PM.dark, s * 0.88, -3.05, 0, 0.01)); // ski holders
+  for (const s of [-1, 1]) {
+    for (const x of [-.12, .12]) box(t, .04, .29, .06, PM.chrome, x, -2.94, s*.796);
+    grille(t, 0, -1.83, s*.78, .65, .18);
+  }
   freeze(t); return t;
 }
 
@@ -807,6 +820,10 @@ function snowGun(p) {
   add(bb, new THREE.TorusGeometry(0.4, 0.025, 4, 24), PM.dark, -0.82, 0, 0).rotation.y = Math.PI / 2; // rear grille
   for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; rod(bb, new V3(-0.82, 0, 0), new V3(-0.82, Math.cos(a) * 0.72, Math.sin(a) * 0.72), 0.018, PM.dark, 4); }
   rbox(bb, 0.7, 0.3, 0.4, 0.05, PM.grey, -0.2, 0.82, 0, 0.02); // compressor box on top
+  for (const s of [-1, 1]) {
+    grille(bb, -.2, .82, s*.2, .5, .22);
+    rail(bb, [[.11,.8,s*.14],[.46,.86,s*.24],[.94,.76,s*.24],[1.13,.69,s*.24]], .033, PM.dark);
+  }
   bake(bb);
   const fan = grp(barrel, -0.45, 0, 0); sph(fan, 0.16, PM.dark, 0, 0, 0); for (let k = 0; k < 7; k++) { const b = grp(fan); b.rotation.x = (k / 7) * Math.PI * 2; const bl = box(b, 0.06, 0.55, 0.22, PM.greyD, 0, 0.36, 0); bl.rotation.y = 0.45; }
   const nozzle = anchor(barrel, 1.25, 0, 0);
@@ -829,6 +846,10 @@ function plough(st, p) {
   rbox(d, 0.14, 0.22, 2.1, 0.03, MT.stripes, -3.05, 0.72, 0, 0.01); [0.85, -0.85].forEach((z) => rbox(d, 0.06, 0.14, 0.22, 0.02, PM.tail, -3.1, 0.98, z, 0.01));
   cylY(d, 0.07, 1.2, PM.chrome, 1.25, 2.6, -0.9, 8);
   rbox(d, 0.28, 0.14, 1.6, 0.04, PM.dark, 2.6, 3.0, 0, 0.02); [0.4, -0.4].forEach((z) => rbox(d, 0.08, 0.12, 0.3, 0.02, PM.lamp, 2.75, 3.0, z, 0.01));
+  for (const s of [-1, 1]) {
+    markers(d, -1, 2.1, s*1.17, 3.43, 7);
+    for (const x of [-2.48,-1.73,-.98,-.23,.52]) box(d, .075, .47, .06, PM.yelD, x, 2.36, s*1.11);
+  }
   bake(d);
   beacon(st, g, 2.45, 3.0, 0.65); beacon(st, g, 2.45, 3.0, -0.65); beacon(st, g, -2.9, 2.7, 0.0);
   const spinner = grp(g, -3.05, 0.6, 0); cylY(spinner, 0.38, 0.04, PM.dark, 0, 0, 0, 16); for (let k = 0; k < 4; k++) { const v = box(spinner, 0.7, 0.1, 0.03, PM.steel, 0, 0.06, 0); v.rotation.y = (k / 4) * Math.PI; }
@@ -864,6 +885,8 @@ function blower(st, p) {
   [0.8, -0.8].forEach((z) => rbox(d, 0.06, 0.14, 0.22, 0.02, PM.tail, -2.02, 1.4, z, 0.01));
   cylY(d, 0.06, 1.0, PM.chrome, 1.5, 2.3, -0.85, 8);
   rbox(d, 0.18, 1.0, 1.6, 0.04, PM.dark, 3.2, 1.0, 0, 0.02);
+  locker(d, -1.3, 1.9, .8, .83, .4);
+  for (const s of [-1, 1]) grille(d, -1.16, 1.4, s, 1.14, .36);
   bake(d);
   const wheels = [];
   [1, -1].forEach((s) => [2.4, -0.5].forEach((x) => { wheels.push(tire(g, 0.64, 0.42, x, 0.64, s * 0.98, PM.grey, s)); fender(g, 0.76, 0.48, x, 0.64, s * 0.98, PM.yelD, Math.PI * 0.6); }));
@@ -903,6 +926,8 @@ function snowmobile(p) {
     rod(d, new V3(1.1, 0.08, s * 0.5), new V3(1.05, 0.45, s * 0.42), 0.035, PM.dark, 6); rod(d, new V3(1.05, 0.35, s * 0.44), new V3(0.65, 0.42, s * 0.25), 0.025, PM.dark, 5); rod(d, new V3(1.05, 0.25, s * 0.45), new V3(0.65, 0.3, s * 0.25), 0.025, PM.dark, 5);
     cylY(d, 0.045, 0.3, PM.yel, 1.0, 0.42, s * 0.4, 8);
   });
+  for (const s of [-1, 1]) for (let i=0; i<9; i++)
+    box(d, .073, .03, .17, PM.chrome, -1.32+.17*i, .613, s*.305);
   bake(d);
   const rider = operator(g, -0.3, 0.82, 0, std(0xd62a2a, 0.3, 0.2));
   rider.children[0].visible = false; rider.children[1].visible = false; // no backrest on a snowmobile
@@ -942,6 +967,9 @@ function rescueHeli(p) {
   const door = grp(f); skin(door, P, 0.72, -0.62, 0.05, 1.06, YL, 0, 1.02, 3); skin(door, P, 0.45, -0.25, -0.25, 0.4, AM.win, 0, 1.026, 2);
   // engine cowling, exhausts, mast
   rbox(g, 2.9, 0.5, 1.15, 0.22, YL, -0.75, Y + 1.32, 0, 0.03); [1, -1].forEach((s) => { cylX(g, 0.14, 0.4, D, -2.15, Y + 1.38, s * 0.42, 10); rbox(g, 0.6, 0.22, 0.04, 0.03, D, 0.2, Y + 1.36, s * 0.58, 0.01); });
+  fittings(g, d => {
+    for (const s of [-1, 1]) grille(d, -1.18, Y+1.32, s*.575, 1.07, .32);
+  });
   cylY(g, 0.12, 0.45, AM.metal, -0.25, Y + 1.75, 0, 10);
   // tail: stabiliser with end plates, the shrouded fan (fenestron) and its fin
   plate(g, [[-4.55, -1.15], [-4.45, 1.15], [-5.0, 1.15], [-5.1, -1.15]], 0.08, YL, Y + 0.05);

@@ -1,6 +1,7 @@
 // Sous la mer — a cut-away ocean: ships float on a see-through surface high above, and below it
 // the sea floor lives (sand, rocks, coral, a wreck, fish, a turtle, a whale). Each machine shows how it
 // floats, dives, lights up the dark or works on the bottom.
+import { bollard, flange, grille, handrail } from '../kit/workshop.js';
 import * as THREE from 'three';
 import { BufferGeometryUtils } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { V3, rnd, pick } from '../kit/util.js';
@@ -303,6 +304,10 @@ export default {
       const dome = sph(d, 0.4, SM.black, 3.0, 0.02, 0); dome.scale.multiply(new V3(1.6, 0.6, 0.9));
       [1, -1].forEach((s) => { const n = decal(d, 'OCÉANIA', 2.4, 0.42, '#ffffff', 5.6, 1.6, s * 1.47); if (s < 0) n.rotation.y = PI; });
       cylY(d, 0.05, 1.6, SM.white, 7.3, 3.2, 0, 6); sph(d, 0.06, AM.navW, 7.3, 4.05, 0);
+      for (const s of [-1, 1]) {
+        bollard(d, 6.44, 2.35, s*.78);
+        handrail(d, 6.24, 2.35, s*1.03, 1.08, .45, SM.white);
+      }
       bake(d);
       const rad = radar(m, 4.15, 6.95);
       // the A-frame on the stern, on two hydraulic rams
@@ -382,6 +387,10 @@ export default {
       rbox(d, 0.65, 0.06, 0.95, 0.02, SM.steel, 2.85, -1.22, 0, 0.01); [0.47, -0.47].forEach((z) => rbox(d, 0.65, 0.22, 0.03, 0.01, SM.steel, 2.85, -1.1, z, 0.005)); rbox(d, 0.03, 0.22, 0.95, 0.01, SM.steel, 3.17, -1.1, 0, 0.005);
       rod(d, new V3(2.55, -1.2, 0.47), new V3(2.4, -0.9, 0.4), 0.025, SM.steel, 4); rod(d, new V3(2.55, -1.2, -0.47), new V3(2.4, -0.9, -0.4), 0.025, SM.steel, 4);
       rod(d, new V3(2.45, 0.35, 0.75), new V3(2.45, 0.35, -0.75), 0.04, SM.steel, 6);
+      for (const s of [-1, 1]) {
+        for (let i=0; i<5; i++) box(d, .036, .24, .04, SM.orange, 2.59+i*.13, -1.09, s*.49);
+        for (const x of [-1.2, 1.4]) flange(d, x, -1.28, s*.68, .087);
+      }
       bake(d);
       const lampM = toonMat({ color: 0xfff3c8, emissive: 0xffe6a0, emissiveIntensity: 0.05 }), beams = [], BEAMO = 0.42;
       [[2.5, 0.35, 0.55], [2.5, 0.35, -0.55], [2.6, -1.0, 0.25], [2.6, -1.0, -0.25]].forEach(([x, y, z]) => { cylX(m, 0.09, 0.14, MT.dark, x, y, z, 10); cylX(m, 0.075, 0.03, lampM, x + 0.08, y, z, 10); });
@@ -471,6 +480,10 @@ export default {
       const thr = (x, y, z, ry, vert) => { const t = grp(rv, x, y, z); t.rotation.y = ry; if (vert) t.rotation.z = PI / 2; const duct = add(t, new THREE.TorusGeometry(0.16, 0.045, 6, 16), MT.black); duct.rotation.y = PI / 2; const pp = grp(t); for (let k = 0; k < 3; k++) { const b = grp(pp); b.rotation.x = (k / 3) * PI * 2; box(b, 0.03, 0.14, 0.07, SM.orange, 0, 0.07, 0); } props.push(pp); };
       [[0.85, 0.62], [0.85, -0.62], [-0.85, 0.62], [-0.85, -0.62]].forEach(([x, z]) => thr(x * 1.05, 0.5, z * 1.08, Math.sign(x) * Math.sign(z) * -0.78, false));
       [0.5, -0.5].forEach((x) => thr(x, 1.55, 0, 0, true));
+      for (const s of [-1, 1]) {
+        for (const x of [-.85, .85]) flange(rd, x, .45, s*.644, .094, SM.yel);
+        handrail(rd, 0, .04, s*.61, 1.47, .38, SM.yel);
+      }
       bake(rd);
       const A = arm(rv, 0.85, 0.45, -0.35, 0.95, SM.steel);
       const cab = rope(S, 1, 0.035, SM.ycable), wcab = rope(S, 1, 0.035, SM.ycable);
@@ -550,6 +563,10 @@ export default {
       // deck: hatches, safety track; flood holes along the lower hull; small vents on top of the tanks
       [4.2, 0.6, -2.4].forEach((x) => cylY(d, 0.3, 0.06, SM.subD, x, rAt(x) - 0.01, 0, 14)); rbox(d, 7.5, 0.02, 0.06, 0.01, SM.subD, 0.4, 1.13, 0, 0.005);
       [1, -1].forEach((s) => { for (let x = -2.9; x <= 3.2; x += 0.5) rbox(d, 0.25, 0.08, 0.04, 0.02, MT.black, x, -0.62, s * 0.93, 0.01); });
+      for (const s of [-1, 1]) {
+        for (let i=0; i<5; i++) box(d, .3, .035, .06, SM.steel, 1.85, 1.46+i*.24, s*.38);
+        grille(d, 2.68, 1.69, s*.36, .72, .29, SM.subD);
+      }
       bake(d);
       const prop = grp(m, -6.62, 0, 0); for (let k = 0; k < 7; k++) { const b = grp(prop); b.rotation.x = (k / 7) * PI * 2; const bl = rbox(b, 0.08, 0.55, 0.22, 0.04, std(0xb08a4a, 0.3, 0.8), 0, 0.3, 0, 0.01); bl.rotation.y = 0.5; }
       add(prop, new THREE.ConeGeometry(0.15, 0.4, 12), SM.subD, -0.15, 0, 0).rotation.z = PI / 2;
@@ -601,6 +618,10 @@ export default {
       const rp = rbox(d, 1.5, 0.06, 1.3, 0.02, SM.dark, -6.1, 1.75, 0, 0.01); rp.rotation.z = 0.35;
       [[-1.2, 0.7, SM.blue], [-1.2, -0.7, SM.red], [-1.9, 0.7, SM.red], [-1.2, 0.7, SM.blue, 0.3]].forEach(([x, z, c, y = 0]) => rbox(d, 0.6, 0.3, 0.5, 0.04, c, x, 2.05 + y, z, 0.02));
       [1, -1].forEach((s) => { const n = decal(d, 'MARIE-JO', 2.0, 0.4, '#ffffff', 4.2, 1.45, s * 1.48); if (s < 0) n.rotation.y = PI; });
+      for (const s of [-1, 1]) {
+        flange(d, -5.6, 5.48, s*1.51, .18);
+        for (let i=0; i<6; i++) box(d, .36, .052, .08, SM.steel, -5.6, 2.33+i*.46, s*1.48);
+      }
       bake(d);
       const rad = radar(m, 3.25, 6.0, 1.1);
       const fisher = worker(m, -1.5, -0.3, 0, MT.hat); fisher.position.y = 1.9;
@@ -683,6 +704,10 @@ export default {
       [1, -1].forEach((s) => { ext(d, [[-0.9, 0], [0.9, 0], [0.25, 1.35], [-0.25, 1.35]], 0.04, 0.16, SM.yel, -3.0, 2.2, s * 1.3, 0.02); });
       rod(d, new V3(-3.1, 4.65, 0), new V3(-5.0, 2.95, 0), 0.07, SM.cable, 6); rod(d, new V3(-5.0, 2.95, 0), new V3(-7.1, 2.95, 0), 0.07, SM.cable, 6); rod(d, new V3(-7.1, 2.95, 0), new V3(-8.6, 3.55, 0), 0.07, SM.cable, 6);
       [1, -1].forEach((s) => { const n = decal(d, 'ATLANTIQUE', 2.8, 0.42, '#1f3f86', 5.6, 1.7, s * 1.57); if (s < 0) n.rotation.y = PI; });
+      for (const s of [-1, 1]) {
+        grille(d, 8.27, 2.98, s*.85, .87, .28);
+        handrail(d, 8.38, 3.17, s*.76, 1.28, .52);
+      }
       bake(d);
       const rad = radar(m, 4.35, 7.6, 1.5);
       const drum = grp(m, -3.0, 3.5, 0); [1.12, -1.12].forEach((z) => cylZ(drum, 1.25, 0.1, SM.yel, 0, 0, z, 24)); cylZ(drum, 1.08, 2.14, SM.cable, 0, 0, 0, 24); for (let i = 0; i < 6; i++) cylZ(drum, 1.1, 0.03, std(0x50545e, 0.6, 0.2), 0, 0, -0.9 + i * 0.36, 24); [0, 1, 2].forEach((i) => { const b = grp(drum); b.rotation.z = (i / 3) * PI * 2; box(b, 0.5, 0.08, 2.3, SM.yel, 0.85, 0, 0); });
@@ -738,6 +763,10 @@ export default {
       rail0(d, TOP + 1.03);
       const cpath = [new V3(0.95, TP - 0.2, 0), new V3(0.95, 0.25, 0), new V3(1.6, 0.1, 0), new V3(15, 0.1, 0)];
       for (let i = 0; i < cpath.length - 1; i++) rod(d, cpath[i], cpath[i + 1], 0.1, SM.cable, 8);
+      for (const z of [-.42, .42]) {
+        for (const y of [SURF+.22, TP-.28]) cylY(d, .147, .16, SM.dark, -2.25, y, z, 12);
+      }
+      box(d, .09, .08, .18, SM.steel, -.66, TP+.61, .095);
       bake(d);
       function rail0(p, y) { for (let i = 0; i < 4; i++) rod(p, new V3(-0.45, y, -1.6 + i * 0.25), new V3(-0.45, y + 0.35, -1.6 + i * 0.25), 0.015, SM.yel, 4); rod(p, new V3(-0.45, y + 0.35, -1.6), new V3(-0.45, y + 0.35, -0.85), 0.018, SM.yel, 4); }
       const rotor = grp(S, 0, TOP + 0.5, 1.35); sph(rotor, 0.55, SM.white, 0, 0, 0.1).scale.multiply(new V3(1, 1, 1.45));
@@ -747,6 +776,10 @@ export default {
       [0.8, -0.8].forEach((z) => { const h = grp(bd, 0, 0, z); shipHull(h, { L: 6.4, B: 0.9, D: 1.1, bow: 0.4, wl: 0.5, sheer: 0.25, bul: 0, top: SM.orange, bottom: SM.black, boot: SM.white, deck: SM.deck }); });
       rbox(bd, 5.6, 0.16, 2.5, 0.05, SM.deck, -0.2, 1.15, 0, 0.02); house(bd, 0.4, 1.23, 2.1, 1.15, 2.1, SM.white, { trim: SM.orange }); mast(bd, 0.2, 2.4, 1.2);
       rbox(bd, 0.4, 0.5, 2.6, 0.16, MT.black, 3.2, 1.05, 0, 0.03); rails(bd, -3.0, -0.8, 1.23, 1.2, 0.5); rails(bd, -3.0, -0.8, 1.23, -1.2, 0.5);
+      for (const s of [-1, 1]) {
+        bollard(bd, -2.37, 1.24, s*.78);
+        grille(bd, .33, 1.54, s*1.05, 1.27, .33);
+      }
       bake(bd);
       const tech = worker(b, 2.3, 0, 0, SM.white); tech.position.y = 1.23; const tHome = tech.position.clone();
       const pulseM = glow(0xffe04a, 0xffc020), pulses = Array.from({ length: 7 }, () => { const p = sph(S, 0.17, pulseM, 0, 0, 0); p.visible = false; return p; });
@@ -792,6 +825,9 @@ export default {
       rbox(bd, 0.5, 0.7, 0.42, 0.12, MT.black, -2.4, 1.0, 0, 0.03); rbox(bd, 0.12, 0.8, 0.12, 0.03, MT.black, -2.45, 0.35, 0, 0.01); rbox(bd, 0.52, 0.06, 0.44, 0.02, SM.white, -2.4, 1.2, 0, 0.01);
       cylY(bd, 0.03, 1.6, SM.white, -1.7, 1.4, -0.6, 6); ext(bd, [[0, 0], [0.35, 0], [0.35, 0.5], [0, 0.5]], 0.0, 0.02, SM.white, -1.7, 1.65, -0.6, 0.005); ext(bd, [[0.35, 0], [0.85, 0], [0.62, 0.25], [0.85, 0.5], [0.35, 0.5]], 0.0, 0.02, SM.blue, -1.7, 1.65, -0.6, 0.005);
       [-1.2, -1.45].forEach((x) => { cylY(bd, 0.11, 0.6, SM.yel, x, 0.85, -0.45, 10); cylY(bd, 0.03, 0.12, SM.steel, x, 1.2, -0.45, 6); });
+      for (const x of [-1.2,-1.45]) for (const y of [.7,1])
+        cylY(bd, .12, .055, SM.dark, x, y, -.45, 12);
+      grille(bd, -2.4, 1.09, .21, .29, .21);
       bake(bd);
       const driver = walker(boat, 0.0, -0.25, { top: 0xe5452c }); driver.position.y = 0.55;
       // the diver, built lying along +x (head in front, tank on the back)

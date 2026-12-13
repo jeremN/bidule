@@ -1,6 +1,7 @@
 // Le Garage — the family car has a flat tyre and won't start. A tow truck brings it in, the garage lifts it, changes the tyre,
 // the oil and the battery, checks the headlights, washes it, and it fills up at the station before going home.
 // The car's insides are shown in "cut-away" moments: the bonnet opens on the engine, the cover lifts on the pistons.
+import { consoleBox, flange, grille } from '../kit/workshop.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
@@ -241,6 +242,10 @@ function towTruck(st, S) {
   rbox(bd, 0.12, 0.8, 2.3, 0.03, O, 3.55, 0.45, 0, 0.01); for (let z = -0.9; z <= 0.9; z += 0.3) box(bd, 0.13, 0.5, 0.05, W, 3.55, 0.5, z);
   rbox(bd, 0.3, 0.3, 0.1, 0.02, GM.greyD, 3.25, 0.3, 0.42, 0.01); rbox(bd, 0.3, 0.3, 0.1, 0.02, GM.greyD, 3.25, 0.3, -0.42, 0.01);
   cylZ(bd, 0.13, 0.75, GM.dark, 3.25, 0.3, 0, 14); cylZ(bd, 0.15, 0.5, MT.black, 3.25, 0.3, 0, 14); cylZ(bd, 0.1, 0.3, GM.red, 3.25, 0.3, 0.6, 12);
+  for (const s of [-1, 1]) {
+    flange(bd, 3.25, .3, s*(s>0 ? .75 : .47), .123);
+    for (let i=0; i<7; i++) box(bd, .22, .074, .022, MT.chrome, -2+i*.85, -.07, s*1.21);
+  }
   bake(bd); bake(d);
   // straps over the four wheels (shown once the car is on)
   const straps = grp(bed); straps.visible = false;
@@ -264,6 +269,11 @@ function postLift(S) {
   rbox(d, 0.32, 0.34, 2 * Z + 0.36, 0.04, M, 0, 4.07, 0, 0.02);
   rbox(d, 0.34, 0.55, 0.3, 0.04, GM.dark, -0.42, 1.0, Z, 0.02); cylY(d, 0.1, 0.3, GM.greyD, -0.42, 1.43, Z, 10);
   rbox(d, 0.08, 0.32, 0.22, 0.02, GM.white, 0.25, 1.25, Z, 0.01); sph(d, 0.035, GM.green, 0.3, 1.32, Z); sph(d, 0.035, GM.red, 0.3, 1.18, Z);
+  for (const s of [-1, 1]) {
+    box(d, .36, .12, .39, MT.steel, 0, 3.89, s*Z);
+    for (let i=0; i<12; i++) box(d, .14, .044, .025, MT.chrome, 0, .32+i*.25, s*(Z+.17));
+  }
+  consoleBox(d, 0, 1.31, Z+.2, .37);
   bake(d);
   const car = grp(g), arms = [];
   [1, -1].forEach((s) => {
@@ -309,6 +319,9 @@ function oilCaddy(p) {
   rbox(d, 0.7, 0.06, 0.7, 0.03, GM.dark, 0, 0.13, 0, 0.01); [[0.28, 0.28], [0.28, -0.28], [-0.28, 0.28], [-0.28, -0.28]].forEach(([x, z]) => cylZ(d, 0.06, 0.05, MT.black, x, 0.06, z, 10));
   cylY(d, 0.3, 0.72, GM.yel, 0, 0.52, 0, 20); cylY(d, 0.31, 0.04, GM.dark, 0, 0.88, 0, 20); cylY(d, 0.31, 0.04, GM.dark, 0, 0.2, 0, 20);
   box(d, 0.03, 0.5, 0.06, GM.glassT, 0, 0.55, 0.3); rod(d, new V3(-0.3, 0.75, 0), new V3(-0.5, 1.15, 0), 0.025, GM.greyD); rod(d, new V3(-0.5, 1.15, 0.2), new V3(-0.5, 1.15, -0.2), 0.03, MT.black);
+  for (const y of [.27, .73]) cylY(d, .313, .04, MT.chrome, 0, y, 0, 22);
+  box(d, .09, .43, .04, MT.dark, 0, .51, .304);
+  box(d, .045, .23, .02, MT.amber, 0, .44, .33);
   bake(d);
   const tube = grp(g, 0, 0.95, 0); cylY(tube, 0.045, 0.7, GM.greyD, 0, -0.35, 0, 10);
   add(tube, new THREE.CylinderGeometry(0.36, 0.06, 0.26, 20, 1, true), std(0xd89a14, 0.45, 0.1, { side: THREE.DoubleSide }), 0, 0.13, 0);
@@ -337,6 +350,8 @@ function tyreChanger(p, x) {
   rbox(d, 0.22, 1.35, 0.22, 0.04, M, -0.55, 1.5, 0, 0.02); rbox(d, 0.9, 0.14, 0.14, 0.03, M, -0.15, 2.14, 0, 0.01);
   rbox(d, 0.1, 0.5, 0.08, 0.02, GM.dark, 0.45, 0.55, 0.42, 0.01); rbox(d, 0.5, 0.06, 0.06, 0.02, GM.dark, 0.25, 0.45, 0.46, 0.01); rbox(d, 0.04, 0.22, 0.2, 0.02, GM.alu, 0.0, 0.45, 0.48, 0.01); // bead breaker
   cylZ(d, 0.09, 0.03, GM.white, 0.3, 1.2, 0.41, 16); cylZ(d, 0.095, 0.02, MT.black, 0.3, 1.2, 0.4, 16); rod(d, new V3(0.3, 1.1, 0.4), new V3(0.4, 0.6, 0.42), 0.015, MT.black); // air gauge
+  grille(d, .18, .46, .4, .43, .34);
+  for (let i=0; i<3; i++) box(d, .112, .055, .22, MT.steel, -.34+.14*i, .1, .49);
   bake(d);
   const tt = grp(g, 0, 0.87, 0); cylY(tt, 0.46, 0.05, GM.dark, 0, 0.02, 0, 24); cylY(tt, 0.12, 0.1, GM.alu, 0, 0.07, 0, 14);
   for (let i = 0; i < 4; i++) { const a = (i / 4) * Math.PI * 2; rbox(tt, 0.12, 0.07, 0.07, 0.02, GM.alu, Math.cos(a) * 0.3, 0.07, Math.sin(a) * 0.3, 0.01); }
@@ -365,6 +380,9 @@ function diagCart(p) {
   rbox(d, 0.5, 0.04, 0.36, 0.02, B, 0.02, 1.02, 0.02, 0.01); rbox(d, 0.38, 0.02, 0.16, 0.01, GM.dark, 0.04, 1.05, 0.08, 0.005);
   rbox(d, 0.6, 0.42, 0.05, 0.02, GM.dark, 0, 1.36, -0.13, 0.01); rod(d, new V3(0.28, 1.0, -0.2), new V3(0.4, 1.0, -0.2), 0.02, GM.grey);
   add(d, new THREE.TorusGeometry(0.1, 0.015, 6, 14), MT.black, -0.24, 0.85, 0.05).rotation.y = Math.PI / 2; // coiled cable
+  grille(d, .02, .67, .15, .29, .14);
+  for (let i=0; i<3; i++) for (let j=0; j<8; j++)
+    box(d, .035, .009, .028, MT.grey, -.13+j*.047, 1.064, .035+i*.043);
   bake(d);
   const sm = new THREE.MeshBasicMaterial({ map: SCR.off }); add(g, new THREE.PlaneGeometry(0.52, 0.33), sm, 0, 1.36, -0.104);
   shadows(g); return { g, sm, plug: anchor(g, -0.24, 0.85, 0.1) };
@@ -395,6 +413,10 @@ function washGantry(S) {
   rail(d, [[0.32, 0.4, Z - 0.2], [0.32, 2.85, Z - 0.2], [0.32, 2.85, -(Z - 0.2)], [0.32, 0.4, -(Z - 0.2)]], 0.03, GM.greyD); // foam arch
   for (let z = -1.4; z <= 1.4; z += 0.35) sph(d, 0.045, GM.dark, 0.32, 2.82, z);
   rbox(d, 0.5, 0.32, 2.6, 0.06, B, -0.42, 2.75, 0, 0.02); for (let z = -1.1; z <= 1.1; z += 0.22) box(d, 0.3, 0.02, 0.1, GM.dark, -0.42, 2.585, z); // dryer
+  for (const s of [-1, 1]) {
+    grille(d, 0, 2.61, s*(Z+.18), .39, .46);
+    for (let i=0; i<6; i++) box(d, .04, .1, .16, MT.chrome, .25, .4+i*.35, s*Z);
+  }
   bake(d);
   const sb = [1, -1].map((s) => {
     const a = grp(g, 0.05, 0, s * 1.5); rod(a, new V3(0, 2.0, 0), new V3(0, 3.05, 0), 0.05, GM.greyD);
@@ -418,6 +440,8 @@ function fuelPump(p, x, z) {
   cylY(d, 0.04, 0.08, GM.dark, 0.3, 1.9, 0.12, 8); cylY(d, 0.04, 0.08, GM.dark, 0.3, 1.9, -0.12, 8);
   const n2 = nozzle(d, GM.yel); n2.position.set(0.44, 1.15, -0.12); rod(d, new V3(0.3, 1.9, -0.12), new V3(0.55, 0.9, -0.2), 0.03, MT.black, 6); rod(d, new V3(0.55, 0.9, -0.2), new V3(0.46, 1.3, -0.12), 0.03, MT.black, 6);
   { const t = decal(d, 'CARBURANT', 0.6, 0.14, '#ffffff', 0, 2.02, 0.255, null); void t; }
+  grille(d, 0, .47, .24, .52, .23);
+  for (const x of [-.26, .26]) box(d, .045, 1.21, .03, MT.chrome, x, 1.12, -.24);
   bake(d);
   const cv = document.createElement('canvas'); cv.width = 128; cv.height = 64; const cx = cv.getContext('2d'); const tex = new THREE.CanvasTexture(cv);
   const draw = (v) => { cx.fillStyle = '#0d1a10'; cx.fillRect(0, 0, 128, 64); cx.fillStyle = '#5aff7a'; cx.font = '900 30px monospace'; cx.textAlign = 'right'; cx.fillText(v.toFixed(1), 104, 32); cx.font = '900 18px monospace'; cx.fillText('L', 124, 32); cx.fillStyle = '#3a8a4a'; cx.fillRect(10, 44, 108 * Math.min(1, v / 40), 10); tex.needsUpdate = true; };

@@ -1,5 +1,6 @@
 // L'Usine — a car factory: a car is built step by step, from a steel coil to the truck that takes it to the garages.
 // Cut-away hall (no roof over the machines), yellow floor markings, robots, workers, and a parking of new cars outside.
+import { flange, grille, markers, steps } from '../kit/workshop.js';
 import { bolts } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
@@ -150,6 +151,8 @@ export default {
       [-RZ, RZ].forEach((z) => { rbox(bd, 2.2, 0.55, 0.55, 0.06, UM.yelD, 0, RY + 0.55, z, 0.02); [0.75, -0.75].forEach((x) => cylZ(bd, 0.18, 0.2, UM.dark, x, RY + 0.4, z, 12)); rbox(bd, 0.4, 0.35, 0.3, 0.04, UM.blue, 0.75, RY + 0.95, z * 0.92, 0.02); });
       rail(bd, [[0.85, RY + 1.35, -RZ], [0.85, RY + 1.35, RZ]], 0.025, UM.yelD); box(bd, 0.35, 0.04, 2 * RZ, UM.grate, 0.85, RY + 1.32 - 0.36, 0);
       rbox(bd, 1.5, 0.6, 0.06, 0.04, UM.yel, 0, RY + 0.85, RZ + 0.33, 0.01); decal(bd, '20 t', 1.3, 0.5, '#2a2440', 0, RY + 0.85, RZ + 0.37);
+      for (const s of [-1, 1]) for (const x of [-.79, .79])
+        flange(bd, x, RY+.55, s*(RZ+.28), .17);
       bake(bd);
       const tr = grp(br, 0, RY + 1.33, -2.4), td = grp(tr);
       rbox(td, 1.5, 0.22, 1.4, 0.05, UM.orange, 0, 0.11, 0, 0.02); cylX(td, 0.34, 1.0, UM.rgrey, 0, 0.55, -0.15, 20); cylX(td, 0.36, 0.06, UM.orange, 0.5, 0.55, -0.15, 20); cylX(td, 0.36, 0.06, UM.orange, -0.5, 0.55, -0.15, 20);
@@ -223,6 +226,8 @@ export default {
       rbox(dec, 0.5, 1.1, 0.5, 0.05, UM.rgrey, -3.2, 0.55, 2.4, 0.02); const desk = rbox(dec, 0.7, 0.08, 0.5, 0.03, UM.yel, -3.2, 1.15, 2.4, 0.01); desk.rotation.z = -0.3;
       sph(dec, 0.07, MT.red, -3.25, 1.24, 2.25); sph(dec, 0.05, UM.green, -3.05, 1.2, 2.5); sph(dec, 0.05, UM.green, -3.05, 1.2, 2.3);
       fenceLine(dec, [[-6.3, -2.2], [-2.4, -2.2]]); fenceLine(dec, [[2.4, -2.2], [6.3, -2.2]]);
+      flange(dec, -1.2, CR+2.95, .93, .38, UM.blueD);
+      for (const x of [-1.53, 1.53]) grille(dec, x, BED*.52, 1.7, 1.09, .41);
       bake(dec);
       const curtain = [-1.3, 1.3].map((x) => { const m = UM.ledG.clone(); for (let y = 0.4; y < 2.1; y += 0.3) box(S, 0.05, 0.12, 0.13, m, x, y, 2.07); return m; });
       const setCurtain = (on) => curtain.forEach((m) => { m.color.setHex(on ? 0xff6a5a : 0x6aff8a); m.emissive.setHex(on ? 0xff2a10 : 0x20d040); });
@@ -423,6 +428,10 @@ export default {
       [0.5, -0.5].forEach((x) => cylZ(hd, 0.1, 0.12, UM.dark, x, RY + 0.42, 0, 10)); rbox(hd, 1.4, 0.3, 0.3, 0.04, UM.orange, 0, RY - 0.25, 0, 0.02); rod(hd, new V3(0, RY - 0.4, 0), new V3(0, 4.55, 0), 0.06, UM.rgrey, 8);
       [1.2, -1.2].forEach((z) => rbox(hd, 5.0, 0.15, 0.15, 0.03, UM.orange, 0, 4.5, z, 0.01)); [2.45, -2.45].forEach((x) => rbox(hd, 0.15, 0.15, 2.55, 0.03, UM.orange, x, 4.5, 0, 0.01));
       [[2.45, 1.2], [2.45, -1.2], [-2.45, 1.2], [-2.45, -1.2]].forEach(([x, z]) => rod(hd, new V3(x, 4.5, z), new V3(x, 0.15, z), 0.05, UM.orange, 8));
+      for (const s of [-1, 1]) {
+        markers(hd, 0, 4.5, s*1.28, 4.85, 9);
+        for (const x of [-2.45, 2.45]) flange(hd, x, 4.5, s*1.28, .14);
+      }
       bake(hd);
       const cg = grp(hg, 0, 1.55, 0), cd = grp(cg);
       [1.2, -1.2].forEach((z) => rbox(cd, 5.0, 0.1, 0.1, 0.02, UM.rgrey, 0, 0, z, 0.01)); [1.0, -1.0].forEach((x) => { rbox(cd, 0.12, 0.08, 2.5, 0.02, UM.rgrey, x, 0, 0, 0.01); [0.55, -0.55].forEach((z) => rbox(cd, 0.2, 0.06, 0.2, 0.02, UM.dark, x, 0.06, z, 0.01)); });
@@ -704,6 +713,7 @@ function weldGun(R) {
   rbox(d, 0.36, 0.07, 0.08, 0.02, MT.steel, 0.42, 0.13, 0, 0.01); rbox(d, 0.07, 0.13, 0.08, 0.02, MT.steel, 0.6, 0.08, 0, 0.01);
   rbox(d, 0.36, 0.07, 0.08, 0.02, MT.steel, 0.42, -0.15, 0, 0.01); rbox(d, 0.07, 0.11, 0.08, 0.02, MT.steel, 0.6, -0.1, 0, 0.01);
   cylY(d, 0.025, 0.05, UM.copper, 0.6, 0.0, 0, 8); cylY(d, 0.025, 0.05, UM.copper, 0.6, -0.05, 0, 8);
+  for (const s of [-1, 1]) flange(d, .15, 0, s*.12, .089, UM.yel);
   bake(d); R.TL = 0.19 + 0.6; R.tip = anchor(R.tool, 0.6, -0.02, 0);
 }
 /** Paint robot rotary bell. */
@@ -712,6 +722,7 @@ function bell(R) {
   cylX(d, 0.08, 0.36, UM.white, 0.18, 0, 0, 14); cylX(d, 0.05, 0.08, MT.steel, 0.4, 0, 0, 12);
   const c = add(d, new THREE.ConeGeometry(0.12, 0.12, 18, 1, true), MT.chrome, 0.48, 0, 0); c.rotation.z = Math.PI / 2;
   rod(d, new V3(0.02, 0.09, 0), new V3(0.3, 0.09, 0), 0.02, MT.black, 4);
+  for (const x of [.08, .14, .2]) cylX(d, .094, .023, MT.steel, x, 0, 0, 12);
   bake(d); R.TL = 0.19 + 0.52; R.tip = anchor(R.tool, 0.55, 0, 0); R.tip2 = anchor(R.tool, 0.2, 0, 0);
 }
 /** Vacuum gripper (frame with four suction cups) — for the roof. */
@@ -719,6 +730,7 @@ function gripper(R) {
   const d = grp(R.tool);
   cylX(d, 0.07, 0.18, UM.rgrey, 0.09, 0, 0, 12); rbox(d, 0.06, 0.08, 1.1, 0.02, UM.rgrey, 0.22, 0, 0, 0.01); rbox(d, 0.06, 1.1, 0.08, 0.02, UM.rgrey, 0.22, 0, 0, 0.01);
   [[0.5, 0], [-0.5, 0], [0, 0.5], [0, -0.5]].forEach(([y, z]) => { cylX(d, 0.02, 0.08, MT.steel, 0.28, y, z, 6); add(d, new THREE.ConeGeometry(0.07, 0.05, 12), MT.black, 0.33, y, z).rotation.z = Math.PI / 2; });
+  for (const z of [-.5, .5]) cylX(d, .076, .038, UM.yel, .221, 0, z, 10);
   bake(d); R.TL = 0.19 + 0.36; R.tip = anchor(R.tool, 0.36, 0, 0);
 }
 
@@ -732,6 +744,10 @@ function agv(p) {
   box(d, 0.02, 0.1, 0.3, MT.glassD, 0.76, 0.24, 0); [0.42, -0.42].forEach((z) => cylZ(d, 0.08, 0.06, MT.black, 0.45, 0.08, z, 10));
   // the rack the bins sit on
   [[0.6, 0.38], [0.6, -0.38], [-0.6, 0.38], [-0.6, -0.38]].forEach(([x, z]) => box(d, 0.04, 0.12, 0.04, MT.steel, x, 0.43, z));
+  for (const s of [-1, 1]) {
+    grille(d, -.44, .232, s*.478, .38, .14);
+    box(d, .23, .052, .03, MT.amber, .43, .23, s*.48);
+  }
   bake(d);
   rbox(g, 1.52, 0.04, 0.97, 0.05, led, 0, 0.2, 0, 0.01);
   return { g, led };
@@ -752,6 +768,8 @@ function forklift(p, st) {
   rod(d, new V3(0.65, 0.75, 0.42), new V3(1.05, 1.0, 0.42), 0.04, MT.chrome, 6); rod(d, new V3(0.65, 0.75, -0.42), new V3(1.05, 1.0, -0.42), 0.04, MT.chrome, 6);
   const spot = add(d, new THREE.CircleGeometry(0.35, 20), new THREE.MeshBasicMaterial({ color: 0x3a8cff, transparent: true, opacity: 0.65, depthWrite: false }), 3.6, 0.03, 0); spot.rotation.x = -Math.PI / 2;
   [0.62, -0.62].forEach((z) => fender(d, 0.42, 0.3, 0.6, 0.35, z, Y, Math.PI * 0.6));
+  for (const x of [-.95, -1.45]) cylX(d, .182, .066, MT.steel, x, 1.4, 0, 16);
+  for (const s of [-1, 1]) steps(d, -.16, .33, s*.63, .53, 2, .22);
   bake(d);
   beacon(st, g, -0.8, 2.22, 0);
   const wheels = [];
@@ -799,6 +817,10 @@ function carrier(p) {
   [1.22, -1.22].forEach((z) => { rbox(ud, 13.1, 0.26, 0.12, 0.03, A, -6.5, 0.02, z, 0.01); for (let x = -12.5; x < 0; x += 1.6) box(ud, 0.06, 0.45, 0.06, A, x, 0.35, z); rbox(ud, 13.1, 0.06, 0.06, 0.02, A, -6.5, 0.58, z, 0.01); });
   [0.78, -0.78].forEach((z) => rbox(ud, 13.0, 0.08, 0.55, 0.02, D, -6.5, 0.0, z, 0.01));
   for (let x = -12.6; x < 0; x += 1.2) box(ud, 0.1, 0.1, 2.4, MT.black, x, -0.08, 0);
+  for (const s of [-1, 1]) {
+    markers(ud, -6.5, .02, s*1.285, 12.75, 15);
+    flange(ud, -.11, 0, s*1.29, .16);
+  }
   bake(ud);
   const links = [1.22, -1.22].map((z) => hydraulic(g, anchor(g, -6.1, 1.0, z * 1.02), anchor(up, -7.6, -0.08, z * 1.02), { barrel: 0.85, rb: 0.09, mat: UM.blue }));
   // folding ramps at the back

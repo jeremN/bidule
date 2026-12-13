@@ -1,4 +1,5 @@
 // La Ville — transports in a Japanese-inspired town: car, bus, tram, metro, shinkansen, cable car.
+import { extractor, fittings, grille, handrail, locker, markers } from '../kit/workshop.js';
 import * as THREE from 'three';
 import { V3, rad, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
@@ -135,6 +136,14 @@ function railcar(p, x, L, o) {
     }
   }
   for (const door of doors) door.userData.dynamic = true;
+  if (o.stripe === VM.tram) {
+    for (const x of [-1.12, 1.12]) extractor(g, x, H, 0, .33);
+  } else if (o.stripe === VM.orange) {
+    for (const s of [-1, 1]) grille(g, 0, H-.19, s*W/2, 1.24, .23);
+  } else if (o.stripe === VM.blue) {
+    rbox(g, 1.48, .105, .87, .05, MT.grey, -.65, H, 0, .02);
+    for (let i=0; i<7; i++) box(g, .054, .035, .65, MT.steel, -1.16+i*.17, H+.061, 0);
+  }
   freeze(g);
   return { g, doors };
 }
@@ -256,6 +265,12 @@ export default {
       const m = grp(S, START, 0, -1.05); st.m = m; st.lastX = START;
       ext(m, [[-1.55, 0.32], [1.55, 0.32], [1.62, 0.72], [1.05, 0.92], [0.55, 1.5], [-1.35, 1.52], [-1.6, 1.15]], [0.06, 0.12, 0.2, 0.15, 0.2, 0.2, 0.15], 1.45, VM.teal, 0, 0, 0, 0.05);
       [1, -1].forEach((s) => { rbox(m, 0.75, 0.42, 0.03, 0.06, MT.glassD, 0.05, 1.18, s * 0.73, 0.01); rbox(m, 0.7, 0.4, 0.03, 0.06, MT.glassD, -0.85, 1.19, s * 0.73, 0.01); box(m, 0.02, 0.6, 0.02, MT.black, -0.35, 0.75, s * 0.735); rbox(m, 0.1, 0.03, 0.02, 0.01, MT.chrome, 0.15, 0.82, s * 0.74, 0.005); });
+      fittings(m, d => {
+        for (const s of [-1, 1]) {
+          for (const x of [-1.07, -.15]) box(d, .18, .04, .045, MT.chrome, x, .882, s*.73);
+          box(d, 1.74, .065, .064, MT.dark, -.11, .38, s*.73);
+        }
+      });
       const ws = rbox(m, 0.03, 0.5, 1.2, 0.06, MT.glassD, 0.82, 1.2, 0, 0.01); ws.rotation.z = -0.95;
       [0.48, -0.48].forEach((z) => { rbox(m, 0.05, 0.14, 0.26, 0.04, MT.lamp, 1.62, 0.66, z, 0.01); rbox(m, 0.05, 0.12, 0.2, 0.03, MT.tail, -1.6, 0.8, z, 0.01); });
       const blink = MT.amber.clone(); [0.62].forEach((z) => { rbox(m, 0.05, 0.08, 0.12, 0.02, blink, 1.62, 0.66, z, 0.01); rbox(m, 0.05, 0.08, 0.12, 0.02, blink, -1.6, 0.66, z, 0.01); });
@@ -293,6 +308,10 @@ export default {
       const bus = railcar(m, 0, 8.4, { body: VM.green, stripe: VM.cream, ends: 'flat', front: true, w: 2.1, h: 2.9, base: 0.4, doors: [2.9, -0.6], doorW: 1.0, doorM: VM.cream, bogies: false });
       rbox(m, 0.06, 0.32, 1.2, 0.04, VM.paper, 4.22, 2.6, 0, 0.01);
       rbox(m, 1.8, 0.3, 1.4, 0.1, std(0xdfe2ea, 0.5, 0.2), -1.5, 3.0, 0, 0.02); // air conditioning on the roof
+      fittings(m, d => {
+        for (const x of [-1.93,-1.07]) extractor(d, x, 3.15, 0, .365);
+        for (const s of [-1, 1]) grille(d, -3.48, .84, s*1.05, 1, .47);
+      });
       rbox(m, 0.05, 0.7, 1.5, 0.08, MT.glassD, -4.22, 2.0, 0, 0.01); // rear window
       [4.25, -4.25].forEach((x) => rbox(m, 0.16, 0.3, 2.15, 0.06, MT.dark, x, 0.55, 0, 0.02)); // bumpers
       [0.3, -0.3].forEach((z) => rod(m, new V3(4.23, 1.45, z), new V3(4.23, 1.95, z - 0.25), 0.02, MT.black)); // wipers
@@ -467,6 +486,12 @@ export default {
       const cab = grp(S, 0, 0, 0);
       const hanger = grp(cab); rbox(hanger, 0.6, 0.18, 0.7, 0.04, MT.dark, 0, 0, 0, 0.02); [0.2, -0.2].forEach((x) => cylZ(hanger, 0.1, 0.62, MT.steel, x, 0.08, 0, 10)); rod(hanger, new V3(0, 0, 0), new V3(0, -1.2, 0), 0.05, MT.dark);
       const box1 = grp(cab, 0, -2.3, 0); rbox(box1, 1.9, 1.4, 1.5, 0.3, VM.cab, 0, 0, 0, 0.04); [1, -1].forEach((s) => rbox(box1, 1.5, 0.55, 0.03, 0.08, MT.glassD, 0, 0.2, s * 0.76, 0.01)); [1, -1].forEach((s) => rbox(box1, 0.03, 0.55, 1.1, 0.08, MT.glassD, s * 0.96, 0.2, 0, 0.01)); rbox(box1, 1.95, 0.12, 1.55, 0.05, VM.white, 0, -0.35, 0, 0.01);
+      fittings(box1, d => {
+        for (const s of [-1, 1]) {
+          for (const x of [-.45,0,.45]) box(d, .046, .6, .05, MT.dark, x, .08, s*.773);
+          box(d, 1.62, .05, .06, MT.chrome, 0, -.41, s*.75);
+        }
+      });
       person(box1, 0.3, 0, 0, { kid: true, hat: MT.hat }).position.y = -0.7;
       const place = (s) => { const p = cablePt(s); cab.position.set(p.x, p.y + 0.15, 0); };
       st.s = 0.06; place(st.s); st.m = cab;
@@ -495,6 +520,12 @@ export default {
       [0.42, -0.42].forEach((z) => rbox(m, 6.2, 0.3, 0.16, 0.03, MT.black, -0.2, 0.97, z));
       truckCab(m, MT.white, 1.45);
       const body = grp(m, -1.2, 1.15, 0); rbox(body, 4.2, 1.9, 2.1, 0.3, G, 0, 0.95, 0, 0.04); rbox(body, 4.25, 0.25, 2.12, 0.04, MT.white, 0, 0.5, 0, 0.01);
+      fittings(body, d => {
+        for (const s of [-1, 1]) {
+          markers(d, 0, .18, s*1.084, 3.84, 8);
+          for (let i=0; i<5; i++) box(d, .072, 1.21, .07, MT.white, -1.52+.76*i, 1, s*1.06);
+        }
+      });
       const rear = grp(m, -3.3, 1.15, 0); rbox(rear, 0.9, 2.0, 2.15, 0.2, GD, -0.35, 1.0, 0, 0.03); rbox(rear, 0.5, 0.6, 1.8, 0.1, MT.dark, -0.7, 0.45, 0, 0.02);
       const blade = grp(rear, -0.35, 1.7, 0); rbox(blade, 0.12, 1.0, 1.7, 0.03, MT.steel, 0, -0.5, 0, 0.01);
       const lifter = grp(m, -4.0, 0.95, 0); rbox(lifter, 0.15, 0.5, 1.2, 0.04, MT.dark, 0, 0.25, 0, 0.01);
@@ -546,6 +577,10 @@ export default {
       rbox(m, 4.4, 0.1, 0.08, 0.02, MT.white, -1.0, 1.3, 1.12, 0.01); rbox(m, 4.4, 0.1, 0.08, 0.02, MT.white, -1.0, 1.3, -1.12, 0.01);
       const lights = []; [0.5, -0.5].forEach((z) => { const L = std(0x3a6aff, 0.3, 0, { emissive: 0x2a4aff, emissiveIntensity: 0.2 }); rbox(m, 0.3, 0.15, 0.3, 0.05, L, 2.7, 3.0, z, 0.02); lights.push(L); });
       st.wheels = []; [1, -1].forEach((s) => { st.wheels.push(tire(m, 0.55, 0.4, 2.3, 0.55, s * 0.9, MT.grey)); [-1.2, -2.3].forEach((x) => st.wheels.push(tire(m, 0.55, 0.3, x, 0.55, s * 0.95, MT.grey, s))); });
+      fittings(m, d => {
+        for (const s of [-1, 1]) for (const x of [-2.32, -1, .32])
+          locker(d, x, 1.86, s*1.11, 1.19, 1.12, MT.steel);
+      });
       const legs = [[0.8, 1], [0.8, -1], [-2.7, 1], [-2.7, -1]].map(([x, s]) => { const g = grp(m, x, 1.0, s * 1.0); const a = grp(g); rbox(a, 0.22, 0.22, 0.8, 0.03, MT.dark, 0, 0, s * 0.4); const f = grp(a, 0, 0, s * 0.8); rbox(f, 0.16, 0.9, 0.16, 0.03, MT.dark, 0, -0.45, 0); rbox(f, 0.4, 0.06, 0.4, 0.02, MT.dark, 0, -0.95, 0); a.scale.z = 0.3; f.position.y = 0.4; return { a, f }; });
       // turntable, ladder in three parts, basket
       const turn = grp(m, -2.4, 2.55, 0); cylY(turn, 0.6, 0.3, MT.dark, 0, 0, 0, 16);
@@ -603,6 +638,12 @@ export default {
       rbox(m, 6.2, 0.12, 1.84, 0.04, VM.blue, -0.05, 0.3, 0, 0.01);
       const cab = grp(m, -0.4, 0.62, 0); rbox(cab, 4.0, 0.1, 1.6, 0.03, VM.white, 0, 0.05, 0, 0.01); [[1.9, 0.75], [1.9, -0.75], [-1.9, 0.75], [-1.9, -0.75], [0, 0.75], [0, -0.75]].forEach(([x, z]) => rbox(cab, 0.07, 1.0, 0.07, 0.02, VM.white, x, 0.55, z, 0.01));
       box(cab, 3.8, 0.7, 1.52, MT.glass, 0, 0.55, 0); rbox(cab, 4.2, 0.14, 1.75, 0.06, VM.blue, 0, 1.1, 0, 0.02);
+      fittings(cab, d => {
+        for (const s of [-1, 1]) {
+          for (let i=0; i<6; i++) box(d, .065, .83, .052, MT.white, -1.8+i*.72, .61, s*.763);
+          handrail(d, 0, 1.17, s*.76, 3.77, .35, MT.chrome);
+        }
+      });
       const flag = grp(m, -3.0, 0.6, 0); rod(flag, new V3(0, 0, 0), new V3(0, 1.4, 0), 0.025, MT.dark); rbox(flag, 0.5, 0.32, 0.02, 0.01, VM.cab, 0.27, 1.22, 0, 0.005);
       const capt = walker(cab, 1.3, 0, { top: 0xffffff, bottom: 0x2a3550 }); capt.position.set(1.3, 0.1, 0); capt.scale.setScalar(0.8);
       const riders = [[1.2, -3.2], [2.0, -3.4], [2.8, -3.1]].map(([x, z], i) => { const p = walker(S, x, z, { kid: i === 1 }); p.position.y = 0.38; p.rotation.y = Math.PI / 2; return p; });

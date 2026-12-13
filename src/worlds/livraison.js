@@ -1,6 +1,7 @@
 // Le Colis — follow a present (a teddy bear!) from the big warehouse to a child's front door:
 // the truck at the loading dock, the pallet truck, the shelf robots, the parcel sorter, the van and its parcel lockers,
 // the electric cargo bike, the delivery drone and the little sidewalk robot.
+import { consoleBox, grille, locker, markers } from '../kit/workshop.js';
 import { wipers } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { V3, rnd, pick } from '../kit/util.js';
@@ -202,6 +203,10 @@ function semiTruck(p, o = {}) {
     rail(d, [[12.15, 2.1, -0.2], [11.4, 1.85, -0.25], [10.6, 1.9, -0.25], [10.5, 1.6, -0.25]], 0.025, LM.yel);
     [1, -1].forEach((s) => fender(d, 0.58, 0.42, 13.0, 0.5, s * 1.0, LM.navy, PI * 0.5));
   }
+  for (const s of [-1, 1]) {
+    markers(d, L/2, Y0-.09, s*(W/2+.025), L-.45, 16);
+    locker(d, L*.58, Y0-.46, s*(W/2-.06), 1.45, .55, LM.navy);
+  }
   bake(d);
   const wheels = [], W0 = (t) => { bake(t); wheels.push(t); };
   [1, -1].forEach((s) => {
@@ -229,6 +234,8 @@ function palletJack(st, p) {
   rod(d, new V3(0.0, 0.98, 0), new V3(-0.25, 1.2, 0), 0.04, K); rbox(d, 0.14, 0.12, 0.52, 0.04, K, -0.28, 1.22, 0, 0.01);
   [1, -1].forEach((s) => cylZ(d, 0.035, 0.12, LM.red, -0.33, 1.24, s * 0.24, 8)); box(d, 0.01, 0.06, 0.14, LM.screen, -0.21, 1.25, 0);
   decal(d, 'BIDULE', 0.5, 0.12, '#1f3a7a', -0.15, 0.62, 0.4, null);
+  for (const s of [-1, 1]) grille(d, -.13, .39, s*.405, .4, .18);
+  for (const z of [-.12, 0, .12]) box(d, .08, .02, .055, MT.amber, -.28, 1.28, z);
   bake(d);
   const forks = grp(g, 0.3, 0, 0);
   rbox(forks, 0.08, 0.25, 0.76, 0.02, K, 0.04, 0.2, 0, 0.01);
@@ -247,6 +254,10 @@ function shelfBot(p) {
   rbox(d, 0.96, 0.28, 0.82, 0.12, LM.orange, 0, 0.2, 0, 0.03); rbox(d, 0.98, 0.08, 0.84, 0.06, LM.dark, 0, 0.07, 0, 0.02);
   [1, -1].forEach((s) => { box(d, 0.01, 0.06, 0.34, MT.glassD, s * 0.485, 0.22, 0); box(d, 0.6, 0.03, 0.01, LM.screen, 0, 0.27, s * 0.415); });
   decal(d, 'BIDULE', 0.4, 0.08, '#ffffff', 0, 0.17, 0.416, null);
+  for (const s of [-1, 1]) {
+    for (const x of [-.29, .29]) box(d, .106, .065, .04, MT.amber, x, .19, s*.41);
+    box(d, .64, .035, .04, MT.chrome, 0, .275, s*.408);
+  }
   bake(d);
   const top = grp(g, 0, 0.34, 0); cylY(top, 0.3, 0.04, LM.greyD, 0, 0.02, 0, 24); cylY(top, 0.22, 0.05, LM.dark, 0, 0.03, 0, 20);
   [0, 1, 2, 3].forEach((i) => box(top, 0.08, 0.06, 0.08, LM.yel, Math.cos(i * PI / 2) * 0.24, 0.05, Math.sin(i * PI / 2) * 0.24)); bake(top);
@@ -313,6 +324,10 @@ function sorter(p) {
     cylY(d, 0.04, 2.4, K, x + 0.55, 1.2, 2.3, 8); rbox(d, 0.55, 0.42, 0.05, 0.05, DEST[i], x + 0.55, 2.2, 2.33, 0.02); cylZ(d, 0.11, 0.06, LM.white, x + 0.55, 2.2, 2.37, 16);
   });
   rbox(d, 1.2, 0.9, 1.2, 0.05, LM.greyD, 13.0, 0.45, 0, 0.02); box(d, 1.05, 0.02, 1.05, LM.dark, 13.0, 0.9, 0);
+  for (const s of [-1, 1]) {
+    markers(d, 0, BY-.12, s*.52, 23, 24);
+    consoleBox(d, -2, BY-.17, s*.54);
+  }
   bake(d);
   const paddles = PX.map((x) => { const pd = grp(g, x, BY + 0.12, -0.5); rbox(pd, 0.7, 0.2, 0.06, 0.02, LM.yel, 0, 0, 0, 0.01); cylZ(pd, 0.03, 0.5, MT.chrome, 0, 0, -0.25, 8); bake(pd); return pd; });
   return { g, paddles };
@@ -348,6 +363,11 @@ function deliveryVan(p) {
   [-0.6, 0.6].forEach((z) => box(d, 3.2, 0.04, 0.05, LM.grey, -0.9, 2.57, z));
   box(d, 0.01, 1.95, 1.86, LM.ply, -2.815, 1.5, 0); [1.1, 1.75].forEach((y) => box(d, 0.03, 0.03, 1.8, LM.greyD, -2.83, y, 0));
   [1, -1].forEach((s) => [1.85, -1.75].forEach((x) => fender(d, 0.45, 0.32, x, 0.38, s * 0.86, LM.dark, PI * 0.62)));
+  for (const s of [-1, 1]) {
+    for (const y of [.89, 1.56, 2.26]) box(d, .13, .085, .06, MT.chrome, -2.72, y, s*W/2);
+    box(d, 1.17, .08, .19, MT.steel, .62, .39, s*W/2);
+  }
+  for (const x of [-2.1, -1.5, -.9, -.3, .3]) box(d, .07, .038, 1.16, LM.grey, x, 2.57, 0);
   bake(d);
   // what we load inside shows against the back wall
   const load = [[-0.45, 0.55], [0.4, 0.55], [0, 1.2]].map(([z, y]) => { const c = colis(m, 0.06, 0.38, 0.5); c.position.set(-2.86, y, z); c.visible = false; return c; });
@@ -404,6 +424,10 @@ function cargoBike(p) {
   [1, -1].forEach((s) => { box(bx, 0.03, 0.52, 0.72, F, s * 0.475, 0.28, 0); box(bx, 0.95, 0.52, 0.03, F, 0, 0.28, s * 0.36); });
   decal(bx, 'BIDULE', 0.7, 0.16, '#ffffff', 0, 0.3, 0.38, null);
   cylX(d, 0.05, 0.06, LM.dark, 1.24, 0.75, 0, 10); cylX(d, 0.04, 0.02, MT.lamp, 1.27, 0.75, 0, 10); box(d, 0.03, 0.05, 0.08, MT.tail, -1.26, 0.72, 0);
+  for (const s of [-1, 1]) {
+    box(bx, .99, .028, .04, LM.dark, 0, .524, s*.366);
+    for (const x of [-.415, .415]) box(bx, .045, .48, .026, MT.chrome, x, .276, s*.381);
+  }
   bake(d);
   const lid = grp(g, 0.245, 0.86, 0); rbox(lid, 0.97, 0.04, 0.74, 0.02, F, 0.485, 0.02, 0, 0.01); box(lid, 0.4, 0.01, 0.2, LM.white, 0.5, 0.045, 0); bake(lid);
   const wheels = [bikeWheel(g, Rr, -0.95, true), bikeWheel(g, Rf, 1.38)];
@@ -431,6 +455,10 @@ function deliveryDrone(p) {
   }
   [1, -1].forEach((s) => { rod(d, new V3(0.25, 0.02, s * 0.18), new V3(0.3, -0.33, s * 0.32), 0.02, K); rod(d, new V3(-0.25, 0.02, s * 0.18), new V3(-0.3, -0.33, s * 0.32), 0.02, K); rod(d, new V3(-0.5, -0.35, s * 0.32), new V3(0.5, -0.35, s * 0.32), 0.022, K); });
   rbox(d, 0.2, 0.1, 0.2, 0.03, K, 0, -0.03, 0, 0.01);
+  for (const s of [-1, 1]) {
+    box(d, .25, .055, .045, MT.amber, -.33, .1, s*.31);
+    for (let i=0; i<5; i++) box(d, .035, .025, .17, MT.dark, .07*i, .14, s*.17);
+  }
   bake(d);
   const cable = add(g, CABLE, LM.dark); cable.visible = false;
   const hook = grp(g, 0, -0.08, 0); rbox(hook, 0.1, 0.06, 0.08, 0.02, LM.yel, 0, -0.02, 0, 0.01);
@@ -448,6 +476,10 @@ function sidewalkBot(p) {
   decal(d, 'BIDULE', 0.36, 0.08, '#1f3a7a', -0.02, 0.33, 0.276, null);
   [1, -1].forEach((s) => box(d, 0.62, 0.05, 0.03, K, 0, 0.14, s * 0.31));
   rod(d, new V3(-0.3, 0.48, 0.2), new V3(-0.3, 1.55, 0.2), 0.01, K); ext(d, [[0, 0], [0.32, 0.09], [0, 0.18]], 0.01, 0.012, LM.orange, -0.3, 1.36, 0.2, 0); sph(d, 0.03, MT.amber, -0.3, 1.57, 0.2);
+  for (const s of [-1, 1]) {
+    box(d, .15, .035, .032, MT.chrome, 0, .46, s*.28);
+    for (const x of [-.245, .245]) box(d, .058, .07, .04, MT.amber, x, .33, s*.265);
+  }
   bake(d);
   const wheels = [];
   [-0.25, 0, 0.25].forEach((x) => [1, -1].forEach((s) => { const w = grp(g, x, 0.11, s * 0.31); cylZ(w, 0.11, 0.08, MT.rubberS, 0, 0, 0, 14); cylZ(w, 0.055, 0.085, LM.orange, 0, 0, 0, 10); box(w, 0.1, 0.02, 0.09, K, 0, 0, 0); w.userData.r = 0.11; bake(w); wheels.push(w); }));
