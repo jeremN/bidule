@@ -61,13 +61,13 @@ export function discovery(id,title,welcome,paint,decorate,activities){
       decorate(decor,ctx);
       shadows(decor);freeze(decor);
       for(const key of order){
-        const {height,width=12,model}=activities[key];
+        const {height,width=12,model,elevation}=activities[key];
         const st=ctx.makeStation(key);
         const g=grp(st.g);st.m=g;
         st.size={w:width,h:Math.max(height+3,width*.73)};
         st.focusAt=anchor(st.g,0,height*.43,0);
         st.tagAt=anchor(st.g,0,height+.5,0);
-        st.az=yaw+.32;
+        st.az=yaw+.32;st.el=elevation;
         const label=(obj,name,x=0,y=0,z=0)=>ctx.part(st,name,name,anchor(obj,x,y,z),true);
         const play=model(g,label,ctx);
         shadows(g);
