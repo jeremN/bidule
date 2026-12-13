@@ -1,7 +1,7 @@
 import { rocketTrim, shuttleTrim, shuttleEquipment, crawlerTrim, roverTrim, stationTrim, landerTrim, crewVanTrim, capsuleTrim } from '../kit/space-details.js';
 import { board } from '../kit/diorama.js';
 import * as kit from '../kit/machinery.js';
-// L'Espace — a floating spaceport island with a Moon corner and a Mars corner.
+import { missions, icons, destinations, workshops, observatory, outposts } from './space-missions.js';
 import { extractor, fittings, grille, locker, markers } from '../kit/workshop.js';
 import { pilot } from '../kit/pilot.js';
 import * as THREE from 'three';
@@ -88,7 +88,9 @@ const Q = (h, d) => [(h + d) * S2, (d - h) * S2];
 const CF = (h, d, yaw = YAW) => { const [x, z] = Q(h, d); return { x, z, yaw }; };
 const CFG = {
   fusee: CF(-6, -28), navette: CF(-30, -20), transporteur: CF(30, -14, YAW + Math.PI), bus: CF(-1, -6, 3 * Math.PI / 4),
-  rover: CF(-22, 18), module: CF(20, 18), station: CF(-36, 2), capsule: CF(0, 19)
+  rover: CF(-22, 18), module: CF(20, 18), atelier: CF(-27,16), integration: CF(26,16),
+  station: CF(-14,-7), satellite: CF(14,-7), telescope: CF(13,17),
+  serre: CF(-22,-7), habitat: CF(22,-7), capsule: CF(0, 19)
 };
 const GB = [], GP = [];
 const blob = (h, d, r, col) => { const [x, z] = Q(h, d); GB.push([x, z, r, col]); };
@@ -98,8 +100,9 @@ road([[-1, -4], [-1, -22]], 3.2);
 road([[5, -8], [16, -8], [16, 6], [5, 6], [5, -8]], 2.6);
 road([[5, -1], [-1, -1]], 2.4);
 road([[-12, 4], [-4, 4], [-4, 9], [-12, 9], [-12, 4]], 1.6, '#d6d2e6', 0.8);
-blob(-22, 18, 13, 'rgba(200,100,58,.95)'); blob(-22, 18, 9, 'rgba(214,118,70,.9)');
-blob(20, 18, 12, 'rgba(225,226,236,.95)'); blob(20, 18, 8.5, 'rgba(235,236,244,.9)');
+road([[-27,16],[-27,0],[-1,0]],4);
+road([[26,16],[26,1],[16,1]],4);
+road([[-27,16],[26,16]],3);
 blob(-6, -28, 7, 'rgba(255,196,140,.35)'); blob(-30, -20, 6, 'rgba(255,196,140,.3)'); blob(22, -14, 7, 'rgba(255,196,140,.3)'); blob(0, 19, 6, 'rgba(255,220,180,.35)');
 
 function buildRocket(p, s = 1) {
@@ -171,18 +174,20 @@ function astronaut(p, x, y, z, s = 1) {
   g.userData.arms = arms; return g;
 }
 
-export default {
+const base = {
   id: 'espace', title: "L'Espace", titleHtml: "L'<span>Espace</span>",
-  subtitle: 'Une vraie base spatiale : des fusées, une navette, le bus des astronautes, une station dans le ciel... Touche-les pour les faire décoller !',
-  welcome: "Bienvenue dans l'espace ! Touche un engin pour le faire décoller.",
+  subtitle: 'Assemble une fusée, pars en orbite et imagine comment vivre sur la Lune ou sur Mars !',
+  welcome: "Bienvenue à la base de lancement ! Construis une fusée ou fais décoller la navette.",
   hint: 'Touche un engin pour le découvrir.', backLabel: 'Toute la base',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3c5 4 6 10 4 17h-8C10 13 11 7 16 3z"/><path d="M12 20l-4 5h5M20 20l4 5h-5M14 24l2 5 2-5"/><circle cx="16" cy="12" r="2"/></svg>',
-  data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
+  zone: 'base', destinations, artOrder: ORDER,
+  data: { ...DATA, ...missions }, icons: { ...ICONS, ...icons }, cfg: CFG,
+  order: ['transporteur','bus','fusee','navette','atelier','integration','capsule'],
   radius: 68, floating: true, forest: false, tufts: false, sky: 0x090d24,
   lights: { hemi: [0xb8c8ff, 0x3a3050, 0.85], sun: [0xfff0d8, 1.15] },
-  overview: { w: 119, h: 79, focus: [0, 6, 0], az: YAW+.10, elevation: 29, pins: true },
+  overview: { w: 114, h: 72, focus: [0, 3, 0], az: YAW+.10, elevation: 29, pins: true },
   ground: {
-    surface: lunarBoard, floorY: -13.66, base: ['#999abb', '#787ca3', '#51587d'],
+    surface: launchBoard, floorY: -13.66, base: ['#92c67e', '#699e78', '#375c67'],
     blobs: GB, paths: GP
   },
 
@@ -196,10 +201,19 @@ export default {
     const countdown = async () => { for (const n of ['Trois...', 'Deux...', 'Un...']) { tone(880, 0, 0.18, 'square', 0.04); await step(n, null); } };
 
     const flights = {};
-    freeze(buildBase(grp(scene), onUpdate));
+    if (this.zone === 'base') {
+      freeze(buildBase(grp(scene), onUpdate));
+      workshops(ctx, buildRocket);
+    } else if (this.zone === 'orbit') {
+      earth(scene,onUpdate);
+      observatory(ctx);
+    } else {
+      terrain(scene);
+      outposts(ctx, moonHabitat, astronaut);
+    }
 
     /* ---- fusée ---- */
-    (function () {
+    if (this.order.includes('fusee')) (function () {
       const st = makeStation('fusee'), S = st.g;
       rbox(S, 7, 0.6, 7, 0.1, SM.concrete, 0, 0.3, 0); box(S, 2.4, 0.04, 5, 0x2a2a33, 0, 0.62, 0);
       const R = buildRocket(S); R.g.position.y = 1.5; st.m = R.g; flights.rocket = R.upper;
@@ -245,7 +259,7 @@ export default {
     })();
 
     /* ---- navette spatiale ---- */
-    (function () {
+    if (this.order.includes('navette')) (function () {
       const st = makeStation('navette'), S = st.g;
       rbox(S, 7, 0.6, 7, 0.1, SM.concrete, 0, 0.3, 0);
       const RW = { x0: 4, x1: 24, z: 9 };
@@ -278,13 +292,14 @@ export default {
       part(st, 'portes', 'les portes de la soute', anchor(ob, 3, 1.6, 0.7), false);
       part(st, 'bras', 'le bras robot', anchor(elbow, 1, 0.3, 0), false);
       part(st, 'parachute', 'le parachute', anchor(chute, -2.4, 0.8, 0), false);
-      const follow = anchor(stack, 0, 7, 0); st.focusAt = follow; st.az = YAW-.72; st.size = { w: 12, h: 16 }; st.tagAt = anchor(S, 0, 15, 0);
+      const follow = anchor(stack, 0, 7, 0); st.focusAt = follow; st.az = YAW-.72; st.size = { w: 12, h: 16 }; const padTag = anchor(S, 0, 15, 0), runwayTag = anchor(orb, 3.5, 2.2, 0);
+      st.tagAt = padTag;
       st.update = () => { if (st.firing) { burn(st.nozz, 1); if (stack.position.y < 5) groundSmoke(S.position, 1); } };
       st.action = async function () {
         if (st.done) {
           await step('On remet la navette sur son pas de tir.', 'navette'); restore(saved);
           doors.forEach((d) => (d.rotation.x = 0)); para.forEach((c) => (c.visible = false)); arm.rotation.set(0, 0, 0); elbow.rotation.set(0, 0, 0); gear.forEach((g) => (g.visible = false)); chute.visible = false;
-          st.size = { w: 12, h: 16 }; st.focusAt = follow; pop(stack, 0.8); st.done = false;
+          st.size = { w: 12, h: 16 }; st.focusAt = follow; st.tagAt = padTag; pop(stack, 0.8); st.done = false;
         }
         await countdown();
         engineOn(32); st.nozz = [...nozz]; st.firing = true;
@@ -321,12 +336,13 @@ export default {
           tw(4.2, (k) => { orb.position.x = RW.x0 - 9 + k * 12; orb.position.y = 1.22 + (9 - 1.22) * Math.pow(1 - k, 1.6); orb.rotation.z = -0.18 * (1 - k) + 0.05 * k; }, lin)]);
         thud(); chute.visible = true; pop(chute, 0.5);
         await Promise.all([step('Un parachute l’aide à freiner.', 'parachute'), to(orb.position, 'x', RW.x1 - 8, 3.0, (k) => 1 - Math.pow(1 - k, 2)), to(orb.rotation, 'z', 0, 0.6)]);
+        st.tagAt = runwayTag;
         chime(); st.done = true;
       };
     })();
 
     /* ---- transporteur à chenilles ---- */
-    (function () {
+    if (this.order.includes('transporteur')) (function () {
       const st = makeStation('transporteur'), S = st.g, START = 0.6, END = 11;
       const vab = grp(S, START - 0.5, 0, 8); // the hangar sits behind the crawler, away from the camera
       rbox(vab, 7, 15, 7.5, 0.1, SM.off, 0, 7.5, 0); for (let z = -3; z <= 3; z += 1) box(vab, 7.05, 14.8, 0.06, 0xc9ccd8, 0, 7.4, z);
@@ -409,7 +425,7 @@ export default {
     })();
 
     /* ---- rover martien ---- */
-    (function () {
+    if (this.order.includes('rover')) (function () {
       const st = makeStation('rover'), S = st.g, START = -4.5, END = 4;
       const m = grp(S, START, 0, 0); st.m = m; st.lastX = START;
       const body = grp(m, 0, 1.0, 0);
@@ -472,7 +488,7 @@ export default {
     })();
 
     /* ---- station spatiale ---- */
-    (function () {
+    if (this.order.includes('station')) (function () {
       const st = makeStation('station'), S = st.g, H = 11;
       const iss = grp(S, 0, H, 0); st.m = iss;
       // long truss along x, with lattice
@@ -569,7 +585,7 @@ export default {
     })();
 
     /* ---- module lunaire ---- */
-    (function () {
+    if (this.order.includes('module')) (function () {
       const st = makeStation('module'), S = st.g, HIGH = 12;
       const m = grp(S, 0, 0.02, 0); st.m = m;
       const desc = grp(m, 0, 1.2, 0);
@@ -634,7 +650,7 @@ export default {
     })();
 
     /* ---- bus des astronautes ---- */
-    (function () {
+    if (this.order.includes('bus')) (function () {
       const st = makeStation('bus'), S = st.g, END = 15;
       // the crew building on the left of the road
       const hq = grp(S, -0.5, 0, -6.2); rbox(hq, 5.2, 3.2, 3.6, 0.1, SM.white, 0, 1.6, 0, 0.02); rbox(hq, 5.4, 0.25, 3.8, 0.05, SM.panel, 0, 3.3, 0, 0.02);
@@ -756,7 +772,7 @@ export default {
     })();
 
     /* ---- capsule ---- */
-    (function () {
+    if (this.order.includes('capsule')) (function () {
       const st = makeStation('capsule'), S = st.g, HIGH = 32;
       const pad = add(S, new THREE.CircleGeometry(3.4, 32), 0xd6d2e6, 0, 0.04, 0); pad.rotation.x = -Math.PI / 2;
       const ring = add(S, new THREE.RingGeometry(2.2, 2.5, 32), 0xf26a2a, 0, 0.05, 0); ring.rotation.x = -Math.PI / 2;
@@ -832,17 +848,63 @@ export default {
       };
     })();
 
-    missionControl(scene, onUpdate, flights);
-    buildLife(scene, onUpdate);
+    if (this.zone === 'explore') {
+      // Toy scales keep the two small vehicles readable beside the habitats.
+      for (const st of ctx.stations) {
+        const scale = { rover: 2, module: 2, habitat: 1.24, serre: 1.4 }[st.id];
+        st.g.scale.setScalar(scale);
+        st.size.w *= scale;
+        st.size.h *= scale;
+      }
+    }
+    if (this.zone === 'base') {
+      missionControl(scene, onUpdate, flights);
+      buildLife(scene, onUpdate);
+    }
   }
 };
+
+export default base;
+export function spaceWorld(zone) {
+  if (zone === 'orbit') return {
+    ...base, zone, order: ['station','satellite','telescope'],
+    welcome: 'Nous voilà en orbite autour de la Terre ! Déplie les panneaux du satellite.',
+    backLabel: 'En orbite', radius: 34,
+    overview: { w: 51, h: 38, focus: [0,2,0], az: YAW, elevation: 25, pins: true },
+    ground: { surface: () => null, floorY: -20 }
+  };
+  if (zone === 'explore') return {
+    ...base, zone, order: ['rover','serre','module','habitat'],
+    welcome: 'À gauche, le sol rouge de Mars. À droite, la Lune. Imagine ta future maison !',
+    backLabel: 'Lune et Mars',
+    overview: { w: 92, h: 48, focus: [0,2,0], az: YAW, elevation: 36, pins: true },
+    ground: { surface: landscapes, floorY: -6 }
+  };
+  return base;
+}
+
+// Two independent cutaways, with a strip of sky between Mars and the Moon.
+function landscapes(scene,radius) {
+  for (const side of [-1,1]) {
+    const group = atQ(scene,22*side,0,0);
+    const colors = side < 0 ? [0xde794a,0xac4930,0xffac59,0x793639] : [0xb4bad3,0x8186a8,0xd3d9ee,0x474970];
+    const surface = board(group,radius,20,29,6,2,(_,layer)=>{
+      layer(0,1.3,0,colors[0]);
+      layer(-1.3,2,0,colors[1]);
+      layer(-3.3,.48,0,colors[2]);
+      layer(-3.78,2,-.4,colors[3]);
+    });
+    surface.dispose();
+  }
+  return null;
+}
 
 /* ================= the base around the machines ================= */
 function atQ(p, h, d, yaw = YAW) { const [x, z] = Q(h, d); const g = grp(p, x, 0, z); g.rotation.y = yaw; return g; }
 const CONTROL_Y = -9.6, FRONT = 34;
-function lunarBoard(scene, radius) {
+function launchBoard(scene, radius) {
   return board(scene, radius, 50, 44, 9, 0, (base, layer) => {
-    layer(-.02,1.08,0,0x8990ae,10);
+    layer(-.02,1.08,0,0x547b62,10);
     layer(-1.1,8.5,0,0x383d61,10);
     layer(CONTROL_Y,1.15,0,0x525b82);
     layer(-10.75,.52,.32,0xff8829);
@@ -950,21 +1012,21 @@ function crater(scene,h,d,r) {
 
 function lunarRidges(scene) {
   const peaks=atQ(scene,0,0);
-  for (const [h,d,n] of [[-36,-36,8],[-18,-40,4],[12,-39,7],[37,-36,6],[-44,9,3],[43,-17,3]]) {
+  for (const [h,d,n] of [[-31,-21,6],[-13,-22,5],[13,-21,7],[32,-21,6],[36,3,3]]) {
     for (let i=0;i<n;i++) {
       const x=h+(i-(n-1)/2)*2.65;
       const height=2.2+3.4*Math.cos(i*1.8+h)**2;
-      const rock=add(peaks,ICO,i%2 ? 0x666d95 : 0x888bad,x,0,d+Math.sin(i*7));
+      const rock=add(peaks,ICO,h<0 ? 0xb85233 : i%2 ? 0x666d95 : 0x888bad,x,0,d+Math.sin(i*7));
       rock.scale.set(3.2,height,3.8);
       rock.rotation.y=i*1.3;
-      add(peaks,ICO,0x525b82,x-.9,.24,d+3.2).scale.set(1.7,height*.29,1.3);
+      add(peaks,ICO,h<0 ? 0xe89355 : 0x525b82,x-.9,.24,d+3.2).scale.set(1.7,height*.29,1.3);
     }
   }
   shadows(peaks);
 }
 
-function moonHabitat(scene) {
-  const base=atQ(scene,37,8);
+function moonHabitat(base) {
+  const panels=[];
   for (const x of [-3.6,3.6]) {
     cylY(base,3.2,1.65,SM.white,x,.83,0,20);
     cylY(base,3.23,.42,SM.chute,x,.65,0,20);
@@ -981,6 +1043,7 @@ function moonHabitat(scene) {
     const x=-6+6*j;
     cylY(base,.18,1.68,SM.silver,x,.84,-8,8);
     const panel=grp(base,x,1.78,-8);
+    panels.push(panel);
     panel.rotation.x=.45;
     box(panel,5.72,.24,4.64,SM.silver,0,0,0);
     for (let i=0;i<4;i++) for (let k=0;k<3;k++) {
@@ -988,11 +1051,13 @@ function moonHabitat(scene) {
     }
   }
   shadows(base);
+  return panels;
 }
 
 function earth(scene,onUpdate) {
-  const globe=atQ(scene,15,-37);
-  globe.position.y=21;
+  const globe=atQ(scene,-6,0);
+  globe.position.y=-6;
+  globe.scale.setScalar(1.38);
   globe.userData.dynamic=true;
   const map=document.createElement('canvas');
   map.width=768; map.height=384;
@@ -1021,9 +1086,7 @@ function earth(scene,onUpdate) {
 }
 
 function buildBase(scene, onUpdate) {
-  earth(scene,onUpdate);
-  moonHabitat(scene);
-  lunarRidges(scene);
+
   // mission control: glass front, dish on the roof
   { const g = atQ(scene, 10.5, -1); rbox(g, 7, 3.6, 5, 0.12, SM.off, 0, 1.8, 0, 0.02); box(g, 6, 1.8, 0.06, MT.glassD, 0, 2.2, 2.52); rbox(g, 7.4, 0.3, 5.4, 0.05, SM.panel, 0, 3.75, 0, 0.02);
     rbox(g, 2, 0.12, 1.2, 0.03, SM.white, 0, 3.9, 2.4, 0.01); const hd = grp(g, -2.2, 4.6, -1); const d = add(hd, new THREE.SphereGeometry(1.1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 3), SM.white); d.material = SM.white.clone(); d.material.side = THREE.DoubleSide; d.rotation.x = -0.8; cylY(g, 0.12, 0.8, SM.grey, -2.2, 4.2, -1, 8);
@@ -1033,17 +1096,6 @@ function buildBase(scene, onUpdate) {
   [[-17, -29], [-14, -32]].forEach(([h, d]) => { const g = atQ(scene, h, d); sph(g, 1.3, SM.white, 0, 2.1, 0); [0, 1, 2, 3].forEach((k) => rod(g, new V3(Math.cos(k * 1.57) * 0.8, 0, Math.sin(k * 1.57) * 0.8), new V3(Math.cos(k * 1.57) * 0.7, 1.6, Math.sin(k * 1.57) * 0.7), 0.07, SM.grey)); shadows(g); });
   // lamps along the roads
   [[4, -6, 0], [17, -4, Math.PI], [4, 4, 0], [-2.6, -16, 0], [-2.6, -8, 0], [-8, -9, Math.PI / 2], [-20, -9, Math.PI / 2]].forEach(([h, d, r]) => { const [x, z] = Q(h, d); lamp(scene, x, z, YAW + r); });
-  // the Moon area: craters and grey rocks
-  for (const [h,d,r] of [[39,23,4.2],[32,28,2.1],[34,18,1.6],[12,28,2.5],[-39,26,3.1],
-    [-41,-24,3.4],[-26,-2,3.2],[-18,1,1.4],[3,-31,2.7],[26,22,1.4],[15,13,1.1],[24,12,.9],[14,23,1.2]]) {
-    crater(scene,h,d,r);
-  }
-  instanced(scene, ICO, 60, (i, d) => { const a = rnd(0, 6.28), r = rnd(4, 11); const [x, z] = Q(20 + Math.cos(a) * r, 18 + Math.sin(a) * r); d.position.set(x, 0.1, z); d.scale.setScalar(rnd(0.2, 0.6)); d.rotation.set(rnd(0, 3), rnd(0, 3), 0); return pick([0xa8aab6, 0x8e909c, 0xc2c4d0]); });
-  // the Mars area: red rocks, little hills, a dome for the explorers
-  instanced(scene, ICO, 90, (i, d) => { const a = rnd(0, 6.28), r = rnd(5, 12); const [x, z] = Q(-22 + Math.cos(a) * r, 18 + Math.sin(a) * r); d.position.set(x, 0.1, z); d.scale.set(rnd(0.2, 0.7), rnd(0.15, 0.5), rnd(0.2, 0.7)); d.rotation.set(rnd(0, 3), rnd(0, 3), 0); return pick([0x9a4a2a, 0xb85a32, 0x7a3a22]); });
-  [[-30, 12, 2.6], [-14, 27, 2.0], [-28, 26, 1.8]].forEach(([h, d, r]) => { const [x, z] = Q(h, d); add(scene, new THREE.ConeGeometry(r, r * 0.8, 10), SM.mars, x, r * 0.4, z); });
-  { const g = atQ(scene, -31, 20); const dm = add(g, new THREE.SphereGeometry(2.6, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), std(0xdfe8ff, 0.1, 0.1, { transparent: true, opacity: 0.55 })); dm.castShadow = false;
-    rbox(g, 1.2, 1.4, 1.0, 0.1, SM.off, 0, 0.7, 0, 0.02); sph(g, 0.5, std(0x5ab05a, 0.8, 0), -1, 0.4, 0.6); sph(g, 0.4, std(0x4c9a4a, 0.8, 0), 0.9, 0.35, -0.8); rbox(g, 1.2, 1.2, 1.6, 0.2, SM.off, 0, 0.6, 3.0, 0.02); shadows(g); }
   // the crew who waves at visitors
   const crew = [[6, 11.5], [7.2, 10.5], [5, 12.6]].map(([h, d]) => { const [x, z] = Q(h, d); const a = astronaut(scene, x, 0, z, 1.1); a.rotation.y = -Math.PI / 4; a.userData.dynamic = true; shadows(a); return a; });
   { let T = 0; onUpdate((dt) => { T += dt; crew.forEach((a, i) => { const [r, l] = a.userData.arms; r.rotation.x = -(1.9 + Math.sin(T * 6 + i * 2) * 0.5) * (i === 1 ? 0.15 : 1); l.rotation.x = i === 1 ? 2.2 + Math.sin(T * 6) * 0.5 : 0.15; }); }); }
@@ -1063,4 +1115,32 @@ function buildLife(scene, onUpdate) {
   all.push(...spacemen, ...techs);
   const t2 = traffic(walkLoop, [...spacemen, ...techs], 0.9, { gap: 1.2 });
   onUpdate((dt) => { t1.update(dt, all); t2.update(dt, all); });
+}
+
+function terrain(scene) {
+  lunarRidges(scene);
+  // Fine, flat patches of dust and tracks under the rover.
+  const dust = atQ(scene,0,0);
+  for (const side of [-1,1]) {
+    for (let i=0;i<64;i++) {
+      const h=side*(6+(i*19.7)%32), d=-18+(i*13.9)%45;
+      const patch=cylY(dust,1,.012,side<0 ? 0xcd633e : 0xa2a9c5,h,.008,d,9);
+      patch.scale.x=.65+(i%5)*.54;
+      patch.scale.z=.41+(i%4)*.26;
+      patch.rotation.y=Math.sin(i)*.45;
+    }
+  }
+  for(const z of [16,20]) for(let i=0;i<35;i++)
+    box(dust,.22,.02,.78,0xb95432,-39+i*.68,.024,z).rotation.y=.18;
+  freeze(dust);
+  // the Moon area: craters and grey rocks
+  for (const [h,d,r] of [[36,22,3.8],[32,28,2.1],[34,18,1.6],[12,28,2.5],[8,-4,3.1],[36,-11,3.4],[16,5,2.7],[26,22,1.4],[15,13,1.1],[24,12,.9],[14,23,1.2]]) {
+    crater(scene,h,d,r);
+  }
+  instanced(scene, ICO, 60, (i, d) => { const a = rnd(0, 6.28), r = rnd(4, 11); const [x, z] = Q(20 + Math.cos(a) * r, 18 + Math.sin(a) * r); d.position.set(x, 0.1, z); d.scale.setScalar(rnd(0.2, 0.6)); d.rotation.set(rnd(0, 3), rnd(0, 3), 0); return pick([0xa8aab6, 0x8e909c, 0xc2c4d0]); });
+  // the Mars area: red rocks, little hills, a dome for the explorers
+  instanced(scene, ICO, 90, (i, d) => { const a = rnd(0, 6.28), r = rnd(5, 12); const [x, z] = Q(-22 + Math.cos(a) * r, 18 + Math.sin(a) * r); d.position.set(x, 0.1, z); d.scale.set(rnd(0.2, 0.7), rnd(0.15, 0.5), rnd(0.2, 0.7)); d.rotation.set(rnd(0, 3), rnd(0, 3), 0); return pick([0x9a4a2a, 0xb85a32, 0x7a3a22]); });
+  [[-26, 10, 2.6], [-14, 27, 2.0], [-28, 26, 1.8]].forEach(([h, d, r]) => { const [x, z] = Q(h, d); add(scene, new THREE.ConeGeometry(r, r * 0.8, 10), SM.mars, x, r * 0.4, z); });
+  { const g = atQ(scene, -36, 11); const dm = add(g, new THREE.SphereGeometry(2.6, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), std(0xdfe8ff, 0.1, 0.1, { transparent: true, opacity: 0.55 })); dm.castShadow = false;
+    rbox(g, 1.2, 1.4, 1.0, 0.1, SM.off, 0, 0.7, 0, 0.02); sph(g, 0.5, std(0x5ab05a, 0.8, 0), -1, 0.4, 0.6); sph(g, 0.4, std(0x4c9a4a, 0.8, 0), 0.9, 0.35, -0.8); rbox(g, 1.2, 1.2, 1.6, 0.2, SM.off, 0, 0.6, 3.0, 0.02); shadows(g); }
 }

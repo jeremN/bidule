@@ -34,6 +34,7 @@ function shell(world, root, homeHref) {
     <button class="icon-btn" id="tagsBtn" aria-pressed="false" aria-label="Cacher les bulles" title="Bulles d'info">${ICON_TAGS}</button>
     <button class="icon-btn" id="mute" aria-pressed="false" aria-label="Couper le son">${ICON_MUTE}</button>
   </header>
+  ${world.destinations ? '<nav id="destinations" aria-label="Dioramas"></nav>' : ''}
   <p class="caption" id="caption">${world.hint || 'Touche un engin pour le découvrir.'}</p>
   <div class="grow"></div>
   <section class="sheet" id="sheet" hidden aria-live="polite">
@@ -152,7 +153,7 @@ export function createStage(world, root, opts = {}) {
 
   // painted ground
   const G = world.ground;
-  const gtex = (() => {
+  const gtex = G.base && (() => {
     const S = RAD > 30 ? 2048 : 1024, R = RAD, cv = document.createElement('canvas'); cv.width = cv.height = S; const x = cv.getContext('2d');
     const P = (wx, wz) => [((wx / R + 1) / 2) * S, ((wz / R + 1) / 2) * S], U = (w) => (w / (2 * R)) * S;
     const g = x.createRadialGradient(S * 0.48, S * 0.5, S * 0.04, S / 2, S / 2, S * 0.5);
@@ -180,8 +181,8 @@ export function createStage(world, root, opts = {}) {
     const t = new THREE.CanvasTexture(cv); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
   })();
   const surface = G.surface ? G.surface(scene, RAD) : new THREE.CircleGeometry(RAD, 96);
-  const ground = new THREE.Mesh(surface, new THREE.MeshLambertMaterial({ map: gtex }));
-  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const ground = surface && new THREE.Mesh(surface, new THREE.MeshLambertMaterial({ map: gtex }));
+  if (ground) { ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground); }
   if (world.floating) {
     // a floating island: rocky underside, stars all around
     if (!G.surface) {
@@ -263,6 +264,15 @@ export function createStage(world, root, opts = {}) {
 
   /* ---------- UI refs ---------- */
   const sheetEl = $('#sheet'), captionEl = $('#caption'), startEl = $('#start'), dockEl = $('#dock'), tagsEl = $('#tags'), goBtn = $('#go');
+  const destinations = $('#destinations');
+  for (const { id, label, icon } of world.destinations ?? []) {
+    const button = document.createElement('button');
+    button.setAttribute('aria-pressed', String(id === world.zone));
+    button.innerHTML = icon;
+    button.append(label);
+    button.onclick = () => { if (!busy && id !== world.zone) opts.onDestination?.(id); };
+    destinations.append(button);
+  }
   let current = null, busy = false, activeKey = null;
   function step(text, key) { captionEl.textContent = text; captionEl.hidden = false; activeKey = key || null; return say(text); }
 
@@ -289,7 +299,7 @@ export function createStage(world, root, opts = {}) {
   const ov = world.overview || { w: 44, h: 31, focus: [1.5, 2, 2.5] };
   const focus = new V3(...ov.focus), focusT = focus.clone();
   function computeView() {
-    const topB = $('#top').getBoundingClientRect().bottom, dockT = dockEl.getBoundingClientRect().top;
+    const topB = (destinations && !destinations.hidden ? destinations : $('#top')).getBoundingClientRect().bottom, dockT = dockEl.getBoundingClientRect().top;
     let L = 0, R = SW, T, B;
     if (!startEl.hidden) { VT = Math.max(34 * SK, (46 * SK * SH) / SW); fxT = 0.5; fyT = 0.5; focusT.set(...ov.focus); return; }
     if (current) {
@@ -343,11 +353,14 @@ export function createStage(world, root, opts = {}) {
   /* ---------- UI ---------- */
   const strip = dockArt[`../art/dock/${world.id}.webp`];
   if (strip) dockEl.style.setProperty('--dock-art', `url("${strip}")`);
-  world.order.forEach((id, index) => {
+  const artOrder = world.artOrder ?? world.order;
+  world.order.forEach(id => {
+    const index = artOrder.indexOf(id);
     const st = stations.find((s) => s.id === id);
     const b = document.createElement('button'); b.className = 'card'; b.setAttribute('aria-pressed', 'false');
     // The SVG remains visible while the strip loads, or if it is unavailable.
-    b.style.setProperty('--panel-y', `${100 * index / Math.max(1, world.order.length - 1)}%`);
+    if (index < 0) b.style.setProperty('--dock-art', 'none');
+    b.style.setProperty('--panel-y', `${100 * index / Math.max(1, artOrder.length - 1)}%`);
     b.innerHTML = `<span class="machine-art" aria-hidden="true"><svg class="ic" viewBox="0 0 120 80">${world.icons[id]}</svg></span><b>${st.short}</b>`;
     b.addEventListener('click', () => select(st)); dockEl.appendChild(b); st.card = b;
     const t = document.createElement('button'); t.className = ov.pins ? 'tag name pin' : 'tag name'; t.textContent = st.short; t.addEventListener('click', () => select(st)); tagsEl.appendChild(t); st.nameTag = t;
@@ -365,6 +378,7 @@ export function createStage(world, root, opts = {}) {
     initAudio();
     if (busy || !startEl.hidden) return;
     if (current === st) { say(`${st.full}. ${st.use}`); hop(st); return; }
+    if (destinations) destinations.hidden = true;
     current = st; activeKey = null;
     // Measure once per selection to avoid forcing layout during camera movement.
     st.partTags.forEach(tag => {
@@ -378,7 +392,8 @@ export function createStage(world, root, opts = {}) {
     resetView(); computeView(); hop(st); say(`${st.full}. ${st.use} ${st.how}`);
   }
   function overview() {
-    if (busy) return; current = null; activeKey = null;
+    if (busy) return; current = null;
+    if (destinations) destinations.hidden = false; activeKey = null;
     stations.forEach((s) => s.card.setAttribute('aria-pressed', 'false'));
     sheetEl.hidden = true; $('#back').hidden = true; $('#brand').hidden = false;
     captionEl.textContent = world.hint || 'Touche un engin pour le découvrir.'; captionEl.hidden = !!ov.pins; resetView(); computeView();
@@ -568,7 +583,13 @@ export function createStage(world, root, opts = {}) {
     placeTags();
     if (alive) raf = requestAnimationFrame(frame);
   }
+  if (audio.muted) {
+    $('#mute').setAttribute('aria-pressed', 'true');
+    $('#mute').setAttribute('aria-label', 'Remettre le son');
+    $('#muteX').setAttribute('opacity', '1');
+  }
   resize();
+  if (opts.skipStart) $('#play').click();
   try { ro = new ResizeObserver(resize); ro.observe(stageEl); } catch (e) { window.addEventListener('resize', resize); }
   V = VT; fx = fxT; fy = fyT; focus.copy(focusT);
   raf = requestAnimationFrame(frame);

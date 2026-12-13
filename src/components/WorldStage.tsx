@@ -9,7 +9,11 @@ type WorldModule = { default: unknown };
  * Mounts a 3D world. The engine (three.js + canvas textures) only exists in the browser,
  * so it is loaded lazily inside the effect and never runs during prerendering.
  */
-export function WorldStage({ load }: { load: () => Promise<WorldModule> }) {
+export function WorldStage({ load, onDestination, skipStart }: {
+  load: () => Promise<WorldModule>
+  onDestination?: (zone: string) => void
+  skipStart?: boolean
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const path = useLocation({ select: location => location.pathname.replace(/\/$/, '') });
@@ -35,6 +39,7 @@ export function WorldStage({ load }: { load: () => Promise<WorldModule> }) {
     Promise.all([import('../kit/stage.js'), load(), painted]).then(([{ createStage }, module]) => {
       if (cancelled || !ref.current) return;
       dispose = createStage(module.default, ref.current, {
+        onDestination, skipStart,
         onHome: () => navigate({ to: '/' }),
         onReady: () => {
           const show = () => { if (!cancelled) setPhase('ready'); };
@@ -54,7 +59,7 @@ export function WorldStage({ load }: { load: () => Promise<WorldModule> }) {
       dispose?.();
       document.documentElement.classList.remove('in-world');
     };
-  }, [load, navigate]);
+  }, [load, navigate, onDestination, skipStart]);
 
   return (
     <>
