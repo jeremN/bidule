@@ -298,12 +298,14 @@ export function createStage(world, root, opts = {}) {
   let az = OVAZ, azT = az, V = 40, VT = 40, fx = 0.5, fxT = 0.5, fy = 0.5, fyT = 0.5, SW = 1, SH = 1;
   const ov = world.overview || { w: 44, h: 31, focus: [1.5, 2, 2.5] };
   const focus = new V3(...ov.focus), focusT = focus.clone();
+  let sheetBounds;
   function computeView() {
     const topB = (destinations && !destinations.hidden ? destinations : $('#top')).getBoundingClientRect().bottom, dockT = dockEl.getBoundingClientRect().top;
     let L = 0, R = SW, T, B;
     if (!startEl.hidden) { VT = Math.max(34 * SK, (46 * SK * SH) / SW); fxT = 0.5; fyT = 0.5; focusT.set(...ov.focus); return; }
     if (current) {
       T = topB + 70; const sr = sheetEl.getBoundingClientRect();
+      sheetBounds = sr;
       if (SW >= 760 && SW > SH) { L = sr.right + 8; B = dockT - 8; } else B = sr.top - 8;
       const fw = Math.max(80, R - L), fh = Math.max(80, B - T);
       VT = Math.max((current.size.h * SH) / fh, (current.size.w * SH) / fw);
@@ -517,7 +519,7 @@ export function createStage(world, root, opts = {}) {
       st.nameTag.classList.toggle('show', showName);
       let cx = SW * fx;
       if (current === st) { (st.focusAt || st.tagAt).getWorldPosition(pv).project(cam); cx = ((pv.x + 1) / 2) * SW; }
-      const occupied = [];
+      const occupied = current === st && sheetBounds ? [sheetBounds] : [];
       const visible = [];
       st.partTags.forEach(tag => {
         const { p, el } = tag;

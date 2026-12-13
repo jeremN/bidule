@@ -135,7 +135,7 @@ function dinosaur(g,color){
   return {neck,head};
 }
 function landscape(g){
-  for(const [x,z,h] of [[-13,-8,1.7],[13,-7,1.5],[-13,3,1],[13,4,1],[-5,10,.64],[5,10,.63]])palm(g,x,z,h);
+  for(const [x,z,h] of [[-13,-8,1.7],[13,-9,1.5],[-13,3,1],[13,1,1],[-5,10,.64],[5,10,.63]])palm(g,x,z,h);
   add(g,new THREE.CylinderGeometry(1.35,4,5.6,10),0x935438,0,2.8,-9);
   add(g,new THREE.CylinderGeometry(1.35,1.91,1.1,10),0xf0642f,0,5.13,-9);
   cylY(g,1.16,.2,gold,0,5.72,-9);
