@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 import { roadRoller } from '../kit/road-roller.js';
 // Le Chantier — a whole neighbourhood being built: the earthworks, a block of flats going up with the crane,
 // a new street with its houses, and the site base. Each machine works where it would on a real site.
@@ -160,8 +161,6 @@ export default {
   extY(tur,[[-1.38,-1.2],[-1.38,1.2],[-2.0,1.2],[-2.42,.75],[-2.5,0],[-2.42,-.75],[-2.0,-1.2]],.32,1.05,MT.yel,0,.95,0);
   rbox(tur,.04,.22,1.2,.02,MT.stripes,-2.52,.75,0,.01);
   [.62,-.62].forEach(z=>{rbox(tur,.12,.15,.265,.03,MT.dark,-2.43,1.2,z);rbox(tur,.04,.1,.2,.02,MT.tail,-2.503,1.2,z,.01);});
-  rbox(tur,1.6,.64,2.3,.14,MT.yel,-.58,.74,0);
-  [1,-1].forEach(s=>{for(let k=0;k<7;k++)box(tur,.045,.36,.02,MT.black,-1.18+k*.13,.72,s*1.155);});
   rbox(tur,.9,.04,.9,.02,MT.black,-.75,1.07,-.4,.01);
   cylY(tur,.07,.62,MT.black,-.95,1.35,-.62,10);const cap=cylY(tur,.085,.03,MT.black,-.97,1.67,-.62,10);cap.rotation.z=.4;
   rbox(tur,1.1,.72,.92,.1,MT.yel,.62,.8,-.73);
@@ -204,6 +203,10 @@ export default {
     hydraulic(tur,anchor(tur,1.0,.42,-.19),anchor(boom,1.35,-.08,-.17),{barrel:1.0,rb:.1}),
     hydraulic(boom,anchor(boom,1.95,.78,0),anchor(stick,-.55,.32,0),{barrel:1.15,rb:.1}),
     linkage, hydraulic(stick,anchor(stick,.25,.38,0),linkage.joint,{barrel:1.3,rb:.085})];
+  fittings(tur, d => {
+    kit.bonnet(d, -.58, .74, 0, 1.6, .64, 2.3, MT.yel, true);
+    kit.workLights(d, -.13, 1.041, -.66, .69);
+  });
   fittings(boom, d => {
     for (const s of [-1,1]) {
       rail(d, [[.28,.27,s*.19],[1.68,.74,s*.19],[2.92,.34,s*.19]], .028, MT.black);
@@ -272,6 +275,12 @@ export default {
   const gate=grp(bed,-.02,1.08,0);rbox(gate,.1,1.02,2.12,.03,MT.orange,-.04,-.52,0);[.6,0,-.6].forEach(z=>rbox(gate,.05,.95,.07,.01,MT.orangeD,-.1,-.5,z,.01));
   cylZ(bed,.05,2.3,MT.chrome,-.02,1.08,0,8);
   tipperDetails(m,bed,gate);
+  fittings(bed, d => {
+    for (const s of [-1,1]) {
+      kit.truss(d, 1.45, .552, s*1.14, 2.94, .893, MT.orangeD);
+      kit.ladder(d, 3.362, .687, s*1.12, .48, 1.21);
+    }
+  });
   fittings(bed, d => {
     // Upper tie rail with sockets for the removable cover.
     for (const s of [-1,1]) {
@@ -350,6 +359,8 @@ export default {
   [1.78,-1.78].forEach(z=>{ext(blade,[[.17,.06],[-.18,.28],[-.18,1.2],[.12,1.42]],.04,.07,MT.yelD,0,0,z,.01);rbox(blade,.16,.3,.08,.02,MT.steel,.22,.2,z*1.01,.01);});
   cabKit(cab,1.65,.78);
   fittings(m, d => {
+    for (const s of [-1,1]) kit.radiator(d, .59, 1.462, s*.759, 1.17, .618, MT.yelD);
+    kit.workLights(d, 1.242, 1.87, 0, 1.16);
     badge(d,'D 85',-1.36,1.57,.884,.78,.26);
     for (const s of [-1,1]) {
       steps(d,-.82,1.19,s*.98,.68,2,.34);
@@ -427,7 +438,11 @@ export default {
   sph(slew,.1,MT.tail,Lj,.6,0);
   rbox(slew,4.6,.16,1.1,.04,MT.dark,-2.5,.3,0);rail(slew,[[-.5,.38,.55],[-4.7,.38,.55]],.02,MT.yel);rail(slew,[[-.5,.75,.55],[-4.7,.75,.55]],.02,MT.yel);
   for(let i=0;i<3;i++)rbox(slew,.42,1.3,1.05,.04,MT.concrete,-4.45+i*.46,-.35,0);
-  cylZ(slew,.3,.7,MT.dark,-2.0,.65,0,16);rbox(slew,.6,.5,.4,.05,MT.grey,-2.0,.65,.55);rbox(slew,.5,.7,.3,.04,MT.white,-1.1,.73,-.4);
+  fittings(slew, d => {
+    kit.reel(d, -2, .65, 0, .35, .7, MT.red);
+    for (const s of [-1,1]) kit.truss(d, -2.812, .586, s*.55, 3.652, .41, MT.yel, 7);
+  });
+  rbox(slew,.6,.5,.4,.05,MT.grey,-2.0,.65,.55);rbox(slew,.5,.7,.3,.04,MT.white,-1.1,.73,-.4);
   rod(slew,A,new V3(6.5,1.0,.15),.025,MT.dark,6);rod(slew,A,new V3(6.5,1.0,-.15),.025,MT.dark,6);rod(slew,A,new V3(-4.6,.4,.3),.025,MT.dark,6);rod(slew,A,new V3(-4.6,.4,-.3),.025,MT.dark,6);
   const trolley=grp(slew,6,.2,0);rbox(trolley,.75,.18,.85,.03,MT.dark,0,0,0);[.4,-.4].forEach(z=>{cylZ(trolley,.08,.06,MT.steel,.25,.1,z,10);cylZ(trolley,.08,.06,MT.steel,-.25,.1,z,10);});
   cylZ(trolley,.12,.12,MT.steel,.15,-.14,0,12);cylZ(trolley,.12,.12,MT.steel,-.15,-.14,0,12);
@@ -437,6 +452,10 @@ export default {
   cylY(hook,.04,.15,MT.steel,0,-.1,0,8);
   const hc=new THREE.CatmullRomCurve3([new V3(0,-.17,0),new V3(0,-.38,0),new V3(.1,-.5,0),new V3(.2,-.42,0),new V3(.2,-.32,0)]);
   add(hook,new THREE.TubeGeometry(hc,16,.035,8),MT.steel);
+  fittings(cab, d => {
+    kit.workLights(d, .396, .52, 0, .793);
+    for (const s of [-1,1]) kit.truss(d, 0, -.476, s*.494, .982, .196, MT.white, 3);
+  });
   fittings(slew, d => {
     for (const s of [-1,1]) {
       for (let x=-4.65;x<-.4;x+=.65) box(d,.045,.58,.045,MT.yel,x,.64,s*.55);
@@ -525,6 +544,13 @@ export default {
     for (const [x,r] of [[-1.46,.878],[.25,1.23],[1.1,1.13]]) {
       add(d,new THREE.TorusGeometry(r,.038,5,32),MT.steel,x,0,0).rotation.y=Math.PI/2;
     }
+  });
+  fittings(tilt, d => {
+    kit.reel(d, 2.176, 0, 0, .436, .851, MT.blue, MT.shoe);
+  });
+  fittings(m, d => {
+    kit.ladder(d, -2.94, 1.909, 1.076, .517, 1.564);
+    for (const y of [1.223,2.597]) box(d, .493, .073, .632, MT.steel, -2.94, y, .786);
   });
   fittings(m, d => {
     cylZ(d,.25,1.99,MT.white,1.09,2.53,0,16);
@@ -639,6 +665,12 @@ export default {
   const skip=grp(m,1.6,1.2,0);
   ext(skip,[[-1.5,.02],[0,.02],[.32,.95],[.3,1.05],[-1.62,1.08]],.06,1.6,MT.yel,0,0,0,.02);
   rbox(skip,1.5,.06,1.62,.02,MT.yelD,-.75,.02,0,.01);
+  fittings(m, d => {
+    for (const s of [-1,1]) kit.radiator(d, -1.02, 1.292, s*.674, .947, .473);
+    rbox(d, 1.229, .09, 1.48, .035, MT.yel, -.764, 2.788, 0);
+    for (const s of [-1,1]) rail(d,[[-1.25,2.26,s*.62],[-.618,2.748,s*.62]],.037,MT.dark);
+    kit.workLights(d, -.243, 2.818, 0, 1.28);
+  });
   fittings(skip, d => {
     badge(d,'DS 4',-.76,.63,.843,.63,.21);
     for (const s of [-1,1]) {
@@ -687,8 +719,7 @@ export default {
   const GRAV=0x9a8e80,R=.82;
   rbox(m,4.3,.5,1.0,.08,MT.dark,-.2,.95,0);
   // rear frame: engine and counterweight
-  rbox(m,2.0,.95,1.5,.16,MT.yel,-1.55,1.55,0);rbox(m,.4,.9,1.6,.12,MT.yelD,-2.65,1.25,0);
-  for(let k=0;k<6;k++)box(m,.04,.5,.02,MT.black,-2.3+k*.2,1.6,.76);
+  rbox(m,.4,.9,1.6,.12,MT.yelD,-2.65,1.25,0);
   rbox(m,.05,.22,1.2,.02,MT.stripes,-2.86,.95,0,.01);[.6,-.6].forEach(z=>rbox(m,.04,.1,.18,.02,MT.tail,-2.86,1.45,z,.01));
   cylY(m,.08,.7,MT.black,-1.9,2.3,-.45,10);
   rail(m,[[-2.5,2.03,.7],[-2.5,2.35,.7],[-.95,2.35,.7]],.025,MT.yel);
@@ -714,6 +745,10 @@ export default {
   [1.25,-1.25].forEach(z=>ext(bucket,[[-.1,.52],[-.1,-.48],[1.05,-.48],[.2,.25]],0,.06,MT.yelD,0,0,z,.01));
   rbox(bucket,.16,.07,2.55,.02,MT.steel,1.05,-.46,0,.01);
   const TOOTH=new THREE.ConeGeometry(.05,.2,4);TOOTH.rotateZ(-Math.PI/2);for(let i=-4;i<=4;i++)add(bucket,TOOTH,MT.steel,1.18,-.45,i*.28);
+  fittings(m, d => {
+    kit.bonnet(d, -1.55, 1.55, 0, 2, .95, 1.5, MT.yel, true);
+    kit.workLights(d, -2.664, 1.69, 0, 1.31, true);
+  });
   cabKit(cab,1.69,.62);
   fittings(arm, d => {
     badge(d,'WL 90',.54,-.04,.762,.76,.19,-.09);
@@ -812,6 +847,16 @@ export default {
   [[.62],[-.62]].forEach(([z])=>rail(plat,[[-1.3,.1,z],[-1.3,1.1,z],[1.3,1.1,z],[1.3,.1,z]],.03,MT.yel));
   rail(plat,[[1.3,1.1,.62],[1.3,1.1,-.62]],.03,MT.yel);rail(plat,[[-1.3,1.1,.62],[-1.3,1.1,-.62]],.03,MT.yel);rail(plat,[[-1.3,.6,.62],[1.3,.6,.62]],.025,MT.yel);
   rbox(plat,.3,.4,.25,.04,MT.dark,-1.05,.3,.4);
+  for (const pin of pins) fittings(pin, d => {
+    for (const s of [-1,1]) {
+      cylZ(d, .104, .055, MT.steel, 0, 0, s*.557, 12);
+      cylZ(d, .063, .07, MT.black, 0, 0, s*.575, 6);
+    }
+  });
+  fittings(m,d => {
+    kit.hatch(d, -.534, .562, -.601, .77, .322, MT.orange);
+    kit.radiator(d, .447, .562, -.601, .884, .326);
+  });
   fittings(plat,d => {
     for(const s of [-1,1]) {
       box(d,2.66,.186,.06,MT.orange,0,.18,s*.63);
@@ -867,7 +912,6 @@ export default {
   const writeH=()=>{heaps.forEach((h,i)=>{const s=h.s*Math.max(.001,h.k);dummy.position.set(h.x,h.y*h.k,h.z);dummy.rotation.set(h.x,h.z,0);dummy.scale.set(s,s*.8,s);dummy.updateMatrix();hm.setMatrixAt(i,dummy.matrix);});hm.instanceMatrix.needsUpdate=true;};writeH();
   const m=grp(S,START,0,0);st.m=m;st.lastX=START;
   // rear: engine and cab on two pairs of wheels
-  rbox(m,2.4,.85,1.5,.14,MT.yel,-2.2,1.25,0);for(let k=0;k<5;k++)box(m,.04,.4,.02,MT.black,-2.9+k*.18,1.3,.76);
   rbox(m,.06,.2,1.1,.02,MT.stripes,-3.42,.9,0,.01);[.55,-.55].forEach(z=>rbox(m,.04,.1,.16,.02,MT.tail,-3.42,1.35,z,.01));
   rbox(m,3.6,.35,.8,.06,MT.dark,-1.8,.75,0);cylY(m,.07,.6,MT.black,-2.8,1.95,-.4,10);
   const cab=grp(m,-.75,1.25,0);rbox(cab,1.35,.1,1.4,.03,MT.dark,0,.05,0);[[.6,.62],[.6,-.62],[-.6,.62],[-.6,-.62]].forEach(([x,z])=>rbox(cab,.08,1.5,.08,.03,MT.yel,x,.78,z,.01));
@@ -884,6 +928,8 @@ export default {
   st.links=[hydraulic(m,anchor(m,1.4,1.85,.45),anchor(bladeG,-.3,.25,.9),{barrel:.55,rb:.07}),hydraulic(m,anchor(m,1.4,1.85,-.45),anchor(bladeG,-.3,.25,-.9),{barrel:.55,rb:.07})];
   cabKit(cab,1.62,.62,.6);
   fittings(m, d => {
+    kit.bonnet(d, -2.2, 1.25, 0, 2.4, .85, 1.5, MT.yel, true);
+    kit.workLights(d, -3.109, 1.596, 0, 1.14, true);
     badge(d,'GR 160',-1.55,1.35,.772,.78,.21);
     for(const s of [-1,1]) {
       rail(d,[[-.2,1.63,s*.24],[1.49,2.09,s*.24],[3.23,1.34,s*.24]],.039,MT.black);
@@ -934,6 +980,13 @@ export default {
   const drv=operator(m,-1.3,1.95,.4);drv.rotation.y=Math.PI/2;
   const screed=grp(m,-1.8,.1,0);rbox(screed,.6,.4,3.4,.06,MT.yel,0,.2,0);rbox(screed,.62,.08,3.42,.02,MT.dark,0,.02,0);rail(screed,[[-.3,.45,1.7],[-.3,.85,1.7],[-.3,.85,-1.7],[-.3,.45,-1.7]],.025,MT.yel);
   beacon(st,m,-.4,3.4,0);
+  fittings(m,d => {
+    kit.workLights(d, -.631, 3.358, 0, 1.83);
+    for (const s of [-1,1]) {
+      kit.hatch(d, .51, 1.048, s, .83, .568, MT.yel);
+      kit.truss(d, -.647, 1.039, s*1.01, 1.267, .52, MT.yelD, 3);
+    }
+  });
   fittings(m,d => {
     for (const s of [-1,1]) {
       grille(d,.15,1.08,s*1.005,1.03,.44);
@@ -991,7 +1044,6 @@ export default {
   const st=makeStation('tractopelle'),S=st.g,TZ=-2.1;
   const m=grp(S,0,0,0);st.m=m;
   rbox(m,3.6,.5,1.2,.08,MT.dark,0,.95,0);
-  rbox(m,1.7,.9,1.4,.14,MT.yel,1.0,1.55,0);for(let k=0;k<5;k++)box(m,.04,.4,.02,MT.black,.5+k*.2,1.55,.71);
   const cab=grp(m,-.75,1.2,0);rbox(cab,1.4,.1,1.45,.03,MT.dark,0,.05,0);[[.62,.65],[.62,-.65],[-.62,.65],[-.62,-.65]].forEach(([x,z])=>rbox(cab,.08,1.6,.08,.03,MT.yel,x,.82,z,.01));
   rbox(cab,1.55,.12,1.6,.05,MT.yel,0,1.65,0);box(cab,.02,1.3,1.25,MT.glass,.62,.85,0);box(cab,1.2,1.3,.02,MT.glass,0,.85,.65);box(cab,1.2,1.3,.02,MT.glass,0,.85,-.65);box(cab,.02,1.3,1.25,MT.glass,-.62,.85,0);
   const drv=operator(cab,0,.1,0);drv.rotation.y=Math.PI;beacon(st,cab,.3,1.72,.4);
@@ -1010,6 +1062,9 @@ export default {
   const REST=[1.2,-2.6,-1.4];setArm(...REST);
   st.links=[hydraulic(sw,anchor(sw,.1,.05,0),anchor(boom,1.0,.15,0),{barrel:.6,rb:.07}),hydraulic(boom,anchor(boom,1.4,1.05,0),anchor(stick,-.1,.15,0),{barrel:.55,rb:.06})];
   cabKit(cab,1.71,.65);
+  fittings(m, d => {
+    kit.bonnet(d, 1, 1.55, 0, 1.7, .9, 1.4, MT.yel);
+  });
   fittings(boom,d => {
     for(const s of [-1,1]) {
       rail(d,[[0,.1,s*.137],[1.17,1.02,s*.137],[2.32,.82,s*.137]],.032,MT.black);
@@ -1076,6 +1131,11 @@ export default {
   [[b1,4.6,.34],[b2,4.3,.28],[b3,3.8,.22]].forEach(([g,L,t])=>{rbox(g,L,t,t,.04,MT.red,L/2,0,0);cylY(g,.08,L,MT.steel,L/2,t/2+.05,0,8).rotation.z=Math.PI/2;cylZ(g,t*.7,t+.1,MT.dark,0,0,0,10);});
   const hose=grp(b3,3.8,0,0);const hoseM=cylY(hose,.1,1.4,MT.black,0,-.7,0,10);
   // The swivel and its fork support the boom even when fully extended.
+  fittings(m, d => {
+    kit.reel(d, -3.43, 1.579, .891, .328, .26, MT.red);
+    kit.radiator(d, -3.43, 1.58, -.807, .905, .624);
+    for (const s of [-1,1]) kit.hatch(d, -1.19, 1.405, s, 1.375, .429, MT.red);
+  });
   fittings(tur,d => {
     cylY(d,.54,.105,MT.dark,0,.49,0,24);
     cylY(d,.42,.49,MT.red,0,.76,0,18);
