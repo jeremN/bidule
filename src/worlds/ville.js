@@ -487,8 +487,15 @@ export default {
       const hanger = grp(cab); rbox(hanger, 0.6, 0.18, 0.7, 0.04, MT.dark, 0, 0, 0, 0.02); [0.2, -0.2].forEach((x) => cylZ(hanger, 0.1, 0.62, MT.steel, x, 0.08, 0, 10)); rod(hanger, new V3(0, 0, 0), new V3(0, -1.2, 0), 0.05, MT.dark);
       const box1 = grp(cab, 0, -2.3, 0); rbox(box1, 1.9, 1.4, 1.5, 0.3, VM.cab, 0, 0, 0, 0.04); [1, -1].forEach((s) => rbox(box1, 1.5, 0.55, 0.03, 0.08, MT.glassD, 0, 0.2, s * 0.76, 0.01)); [1, -1].forEach((s) => rbox(box1, 0.03, 0.55, 1.1, 0.08, MT.glassD, s * 0.96, 0.2, 0, 0.01)); rbox(box1, 1.95, 0.12, 1.55, 0.05, VM.white, 0, -0.35, 0, 0.01);
       fittings(box1, d => {
+        // The hanger ends 1.1 units above the cabin centre.
+        box(d, 1.14, .09, .27, MT.steel, 0, .72, 0);
+        cylZ(d, .108, .24, MT.dark, 0, 1.12, 0, 12);
+        cylZ(d, .052, .28, MT.chrome, 0, 1.12, 0, 10);
+        for (const x of [-.49, .49]) {
+          rod(d, new V3(0, 1.12, 0), new V3(x, .76, 0), .053, MT.dark, 8);
+        }
         for (const s of [-1, 1]) {
-          for (const x of [-.45,0,.45]) box(d, .046, .6, .05, MT.dark, x, .08, s*.773);
+          for (const x of [-.45,0,.45]) box(d, .046, .6, .05, MT.dark, x, .2, s*.773);
           box(d, 1.62, .05, .06, MT.chrome, 0, -.41, s*.75);
         }
       });
