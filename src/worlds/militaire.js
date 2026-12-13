@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 // La Base militaire — tanks, a bridge-laying tank, an amphibious vehicle, a helicopter, a drone, a fighter and a big transport plane.
 // No fighting here: the machines show how they move, cross obstacles, fly and carry things.
 import { fittings, flange, markers, steps } from '../kit/workshop.js';
@@ -206,6 +207,8 @@ export default {
       const TK = armyTruck(S); const m = TK.g; m.position.x = -6; st.m = m; st.lastX = -6; st.wheels = TK.wheels; const flap = TK.flap, tarp = TK.tarp;
       fittings(m, d => {
         for (const s of [-1, 1]) {
+          kit.truss(d,-1.594,1.697,s*1.213,4.538,.365,KM.oliveD,7);
+          kit.ladder(d,-3.742,1.151,s*1.209,.327,1.18);
           steps(d, 1.86, .62, s*1.04, .59, 3, .24);
           markers(d, -1.6, 1.35, s*1.16, 4.69, 10);
           for (let i=0; i<4; i++) box(d, .23, .07, .05, MT.chrome, -3.25+i*1.1, 1.53, s*1.205);
@@ -339,6 +342,12 @@ export default {
       const P = transport(S); st.m = P; const ramp = P.userData.ramp;
       fittings(ramp, d => {
         for (const s of [-1, 1]) {
+          for (let i=0; i<7; i++) {
+            const x = -.45-i*.564;
+            box(d,.238,.031,.18,MT.steel,x,.101,s*1.022);
+            cylY(d,.06,.025,MT.black,x,.122,s*1.024,10);
+          }
+          kit.truss(d,-1.435,.415,s*1.369,2.576,.367,KM.oliveD,6);
           markers(d, -2.19, .12, s*1.37, 4.13, 9);
           flange(d, -.21, .15, s*1.37, .19);
         }

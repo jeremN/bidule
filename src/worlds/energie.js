@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 // L'Énergie — the journey of electricity, from where it is made to the plug of a house.
 // The dam, the wind turbine and the solar farm make it; the substation and the big pylons carry it;
 // in the village a bucket truck repairs a line, an electric car charges, and a lamp lights up at home.
@@ -247,6 +248,12 @@ export default {
       rbox(PH, X1 - X0, H, 0.3, 0.03, EM.wall, (X0 + X1) / 2, H / 2, Z0, 0.02);
       [X0, X1].forEach((x) => { rbox(PH, 0.3, H, Z1 - Z0, 0.03, EM.wall, x, H / 2, (Z0 + Z1) / 2, 0.02); [-0.9, 1.4].forEach((z) => { rbox(PH, 0.06, 1.6, 1.4, 0.03, MT.glassD, x + Math.sign(x - 8) * 0.14, 3.7, z, 0.01); }); });
       rbox(PH, X1 - X0 + 0.5, 0.35, Z1 - Z0 + 0.3, 0.04, EM.concD, (X0 + X1) / 2, H + 0.15, (Z0 + Z1) / 2 - 0.15, 0.02);
+      kit.truss(PH,(X0+X1)/2,H-.259,Z1-.123,X1-X0,.489,EM.yel,9);
+      kit.ladder(PH,X1,2.638,Z1,.42,5.113);
+      for (const x of [6.545,8.445,10.345]) {
+        kit.radiator(PH,x,4.231,Z0+.161,1.494,1.089,EM.galva);
+        box(PH,1.288,.114,.216,MT.lamp,x,5.335,Z0+.288);
+      }
       rbox(PH, X1 - X0 - 0.3, 0.22, Z1 - Z0 - 0.2, 0.03, EM.tile, (X0 + X1) / 2, 2.0, (Z0 + Z1) / 2 + 0.1, 0.02); // generator hall floor
       rbox(PH, X1 - X0 + 0.3, 0.12, Z1 - Z0, 0.02, EM.concD, (X0 + X1) / 2, 0.06, (Z0 + Z1) / 2, 0.01);
       rbox(PH, X1 - X0 + 0.32, 0.26, 0.32, 0.02, EM.red, (X0 + X1) / 2, H - 0.3, Z1 - 0.05, 0.01); // the cut edge, painted
@@ -736,6 +743,14 @@ function pylonCat(p, H = 13, detail = false) {
   [1, -1].forEach((sz) => { [0.32, -0.32].forEach((x) => R(V(x, Yb + 0.55, sz * 1.8), V(0, H + 0.5, sz * 2.3), 0.04)); R(V(0, Yb + 0.55, sz * 2.9), V(0, H + 0.5, sz * 2.3), 0.035); sph(g, 0.08, M, 0, H + 0.5, sz * 2.3); });
   const att = [-2.95, 0, 2.95].map((z) => { for (let i = 0; i < 9; i++) add(g, DISC, EM.glassIns, 0, Yb - 0.25 - i * 0.19, z); rbox(g, 0.18, 0.12, 0.3, 0.03, M, 0, Yb - 1.95, z, 0.01); return V(0, Yb - 2.0, z); });
   if (detail) {
+    const platform = grp(g,0,Hw-.195,0);
+    box(platform,1.565,.112,1.565,M,0,0,0);
+    for (const s of [-1,1]) {
+      kit.truss(platform,0,.343,s*.745,1.446,.644,EM.galva,4);
+      box(platform,.069,.061,1.481,EM.galva,s*.716,.627,0);
+    }
+    for (const x of [-.224,.224]) R(V(x,Hw-.195,.696),V(x,Hw-2.117,hw(Hw-2.117)),.036);
+    for (let i=0; i<6; i++) box(g,.507,.036,.053,M,0,Hw-.446-i*.308,.705);
     const y = 2.6; danger(g, 0, y, hw(y) + 0.06, 0.9);
     // anti-climb spikes, step bolts, a number plate
     C.forEach(([sx, sz]) => { const a = hw(3.4); for (let k = -3; k <= 3; k++) { const c = add(g, new THREE.ConeGeometry(0.03, 0.22, 4), EM.dark, sx * a + (sz === 1 ? 0 : 0), 3.4, sz * a * (k / 3.2)); c.rotation.z = sx * -1.2; } });
@@ -817,6 +832,12 @@ function turbine(p, detail) {
   // the cover, hinged along its back top edge (opens like a car bonnet)
   const cover = grp(yaw, 0, 0.62, -0.7); cover.userData.dynamic = true;
   ext(cover, [[-2.0, 0], [1.25, 0], [1.45, 0.22], [1.32, 0.72], [-1.8, 0.78], [-2.05, 0.36]], 0.14, 1.4, EM.white, 0, 0, 0.7, 0.05);
+  kit.radiator(cover,-1.198,.404,1.406,1.18,.368,EM.greyL);
+  kit.hatch(cover,.363,.338,1.406,.835,.438,EM.white);
+  for (const x of [-1.368,.744]) {
+    cylX(cover,.095,.412,MT.steel,x,.053,0,12);
+    for (const dx of [-.163,.163]) cylX(cover,.114,.06,EM.dark,x+dx,.053,0,10);
+  }
   rod(cover, V(-1.6, 0.78, 0.7), V(-1.6, 1.3, 0.7), 0.02, EM.dark, 4); cylY(cover, 0.05, 0.05, MT.tail, -1.6, 1.33, 0.7, 8); rbox(cover, 0.2, 0.06, 0.06, 0.01, EM.dark, -1.45, 1.2, 0.7, 0.01);
   freeze(cover);
   // hub and blades
@@ -837,14 +858,23 @@ function trackerTable(p, x, z, n = 8) {
   const g = grp(p, x, 0, z);
   for (let i = 0; i < 4; i++) { const px = -((n - 1) * 1.04) / 2 + (i * (n - 1) * 1.04) / 3; rbox(g, 0.12, 1.5, 0.1, 0.02, EM.galva, px, 0.75, 0, 0.01); rbox(g, 0.3, 0.12, 0.3, 0.03, EM.conc, px, 0.06, 0, 0.01); }
   rbox(g, 0.35, 0.3, 0.32, 0.04, EM.grey, 0.5, 1.35, 0.25, 0.02);
-  const tab = grp(g, 0, 1.55, 0); tab.userData.dynamic = true;
+  const tab = grp(g, 0, 1.55, 0);
   cylX(tab, 0.07, n * 1.04 + 0.2, EM.galva, 0, 0, 0, 10);
   for (let i = 0; i < n; i++) { const px = (i - (n - 1) / 2) * 1.04; box(tab, 0.05, 0.06, 1.9, EM.galva, px - 0.4, 0.06, 0); rbox(tab, 1.0, 0.05, 2.0, 0.02, EM.greyL, px, 0.12, 0, 0.01); box(tab, 0.94, 0.02, 1.94, PANEL, px, 0.15, 0); }
+  for (let i=0;i<n;i++) {
+    const x = (i-(n-1)/2)*1.04;
+    for (const dx of [-.232,0,.232]) box(tab,.011,.012,1.924,EM.galva,x+dx,.161,0);
+    for (const z of [-.647,0,.647]) box(tab,.937,.013,.012,EM.galva,x,.163,z);
+    box(tab,.237,.106,.161,EM.dark,x,-.037,.341);
+    box(tab,.066,.181,.076,EM.galva,x,.006,.341);
+  }
   for (const s of [-1, 1]) {
     box(tab, n*1.04, .072, .065, EM.galva, 0, .117, s);
     cylX(tab, .13, .11, EM.dark, s*n*.52, 0, 0, 10);
   }
-  freeze(tab); return tab;
+  freeze(tab);
+  tab.userData.dynamic = true;
+  return tab;
 }
 /** Battery storage container with a gauge (4 cells that light up). Returns the cell materials. */
 function container(g) {
@@ -878,6 +908,13 @@ function transformerM(T) {
   [-0.9, 0, 0.9].forEach((x) => { add(d, INS, EM.porc, x, 3.1, -0.45).scale.set(0.95, 1.4, 0.95); cylY(d, 0.1, 0.14, EM.galva, x, 4.55, -0.45, 10); add(d, INS, EM.porc, x, 3.1, 0.55).scale.set(0.7, 0.8, 0.7); cylY(d, 0.08, 0.1, EM.galva, x, 3.93, 0.55, 10); });
   rbox(d, 0.8, 1.0, 0.3, 0.04, EM.greyL, 1.0, 1.4, 1.2, 0.02); box(d, 0.02, 0.9, 0.02, EM.dark, 1.0, 1.4, 1.36); rbox(d, 0.5, 0.3, 0.03, 0.02, EM.white, -0.7, 1.6, 1.07, 0.01);
   danger(d, -0.7, 2.3, 1.08, 0.7);
+  kit.hatch(d,.574,2.413,1.068,1.103,.806,EM.greyL);
+  kit.ladder(d,1.21,1.827,-1.065,.449,2.581);
+  for (const x of [-.78,-.32,.14]) {
+    cylZ(d,.152,.113,MT.steel,x,2.213,-1.09,16);
+    cylZ(d,.11,.057,MT.white,x,2.213,-1.173,16);
+    box(d,.02,.119,.022,MT.red,x,2.25,-1.209).rotation.z=.446;
+  }
   for (const x of [-.82,.82]) grille(d, x, 1.49, 1.05, 1.04, .78, EM.tank);
   for (const x of [-.91,.51]) cylX(d, .36, .061, EM.galva, x, 3.95, -.8, 18);
   freeze(d);
@@ -897,6 +934,8 @@ function bucketTruck(st, p) {
   const legs = [];
   [[0.75, 1], [0.75, -1], [-3.3, 1], [-3.3, -1]].forEach(([x, s]) => { rbox(d, 0.28, 0.7, 0.28, 0.03, EM.yel, x, 1.05, s * 1.25, 0.01); const l = grp(g, x, 0, s * 1.25); l.userData.dynamic = true; cylY(l, 0.08, 0.7, EM.steel, 0, 0.98, 0, 8); cylY(l, 0.24, 0.06, EM.dark, 0, 0.66, 0, 12); legs.push(l); });
   for (const s of [-1, 1]) {
+    kit.hatch(d,-.422,.76,s*1.217,.727,.347,EM.greyL);
+    kit.ladder(d,-3.39,1.479,s*1.194,.37,1.274);
     markers(d, -1.2, 1.24, s*1.17, 4.52, 9);
     for (let i=0; i<4; i++) for (const y of [1.52, 1.9])
       box(d, .097, .061, .041, MT.steel, -3.64+i*1.12, y, s*1.18);
@@ -925,6 +964,12 @@ function borneM(p, x, z) {
   rbox(g, 0.7, 0.15, 0.6, 0.04, EM.conc, 0, 0.07, 0, 0.02); rbox(g, 0.45, 1.6, 0.34, 0.08, EM.white, 0, 0.95, 0, 0.02); rbox(g, 0.47, 0.18, 0.36, 0.05, EM.green, 0, 1.68, 0, 0.02);
   const ring = lit(0x3aa46a, 0x4cff7a); ring.emissiveIntensity = 0.8; box(g, 0.02, 0.9, 0.04, ring, -0.23, 0.95, 0.12);
   rbox(g, 0.03, 0.42, 0.26, 0.03, EM.dark, -0.235, 1.3, 0, 0.01);
+  kit.hatch(g,0,.814,-.177,.332,.749,EM.white);
+  for (const x of [-.127,0,.127]) {
+    cylZ(g,.039,.037,MT.dark,x,1.273,.178,10);
+    cylZ(g,.024,.021,x===0 ? EM.lime : EM.galva,x,1.273,.208,10);
+  }
+  box(g,.321,.032,.054,EM.dark,0,1.423,.188);
   grille(g, 0, .45, .17, .31, .23);
   for (const z of [-.17,.17]) box(g, .35, .051, .027, MT.amber, 0, 1.63, z);
   const screen = [0, 1, 2, 3].map((i) => { const m = lit(0x1e3a2a, 0x4cff7a); box(g, 0.02, 0.07, 0.18, m, -0.25, 1.17 + i * 0.085, 0); return m; });
@@ -988,6 +1033,15 @@ function houseCut(S) {
   // red cut edges, to show the house is opened like a doll's house
   [-5.2, -1.5, 1.9, 5.2].forEach((x) => box(d, 0.24, 3.0, 0.05, EM.red, x, 1.7, x === -1.5 || x === 1.9 ? 1.5 : 3.2)); box(d, 10.6, 0.17, 0.05, EM.red, 0, 3.26, 0.9);
   // kitchen: meter, panel, fridge (its door opens), table and chairs
+  for (const x of [-3.321,.152,3.519]) {
+    cylY(d,.033,.41,EM.galva,x,3.018,-1.124,8);
+    add(d,new THREE.CylinderGeometry(.104,.327,.276,14),EM.yel,x,2.751,-1.124);
+    sph(d,.143,EM.white,x,2.642,-1.124);
+  }
+  for (const x of [-4.47,-.95,4.57]) {
+    box(d,.235,.269,.082,EM.white,x,1.303,-2.916);
+    box(d,.142,.179,.063,EM.greyL,x,1.303,-2.861).rotation.x=.219;
+  }
   rbox(d, 0.32, 0.45, 0.14, 0.04, EM.lime, -4.55, 1.75, -2.9, 0.01); box(d, 0.2, 0.08, 0.02, MT.glassD, -4.55, 1.85, -2.82);
   rbox(d, 0.55, 0.7, 0.12, 0.03, EM.white, -4.0, 1.7, -2.9, 0.01); for (let r = 0; r < 2; r++) for (let i = 0; i < 5; i++) box(d, 0.07, 0.14, 0.03, i === 0 ? EM.red : EM.dark, -4.2 + i * 0.1, 1.55 + r * 0.28, -2.83);
   const fx0 = -3.0, fr = grp(S, fx0, 0.26, -2.5); fr.userData.dynamic = true;

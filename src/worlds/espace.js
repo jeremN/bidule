@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 // L'Espace — a floating spaceport island with a Moon corner and a Mars corner.
 import { extractor, fittings, grille, locker, markers } from '../kit/workshop.js';
 import { pilot } from '../kit/pilot.js';
@@ -107,6 +108,17 @@ function buildRocket(p, s = 1) {
   for (const side of [-1, 1]) {
     box(core, 0.085, 6.45, 0.13, SM.off, side * 0.91, 4.64, 0);
     for (const y of [2, 4, 6]) box(core, 0.1, 0.18, 0.18, SM.gold, side * 0.92, y, 0);
+  }
+  for (const y of [1.451,4.106,6.35]) {
+    for (let i=0;i<16;i++) {
+      const a=i*Math.PI/8;
+      box(core,.064,.198,.056,SM.silver,Math.sin(a)*.924,y,Math.cos(a)*.924).rotation.y=a;
+    }
+  }
+  for (const s of [-1,1]) {
+    const service = grp(core,0,0,0);
+    service.rotation.y = s*.598;
+    kit.hatch(service,0,2.079,.902,.446,.719,SM.off);
   }
   for (const s of [-1, 1]) {
     for (const y of [1.2, 4.8, 7.4]) box(core, .2, .14, .11, SM.silver, 0, y, s*.912);
@@ -239,6 +251,12 @@ export default {
       ext(ob, [[0, 0.15], [5.6, 0.12], [6.4, 0.35], [6.9, 0.7], [6.6, 1.1], [5.8, 1.3], [0.4, 1.3], [0, 1.1]], [0.05, 0.1, 0.3, 0.3, 0.2, 0.1, 0.05, 0.05], 1.4, SM.white, 0, 0, 0, 0.04);
       fittings(ob, d => {
         for (const s of [-1, 1]) {
+          kit.hatch(d,4.908,.878,s*.713,.593,.568,SM.off);
+          for (let i=0;i<10;i++) box(d,.194,.099,.031,SM.grey,.329+i*.442,.245,s*.714);
+          for (const z of [1.323,1.996,2.655]) {
+            box(d,.707,.029,.041,SM.grey,.921,.37,s*z);
+            box(d,.176,.066,.196,SM.black,.613,.353,s*z);
+          }
           for (let i=0; i<8; i++) box(d, .037, .51, .025, SM.grey, .73+i*.52, 1, s*.701);
           box(d, 4.48, .057, .043, SM.silver, 2.6, 1.22, s*.71);
         }
@@ -319,6 +337,8 @@ export default {
       rail(plat, [[-3.1, 0.6, -3.1], [-3.1, 1.1, -3.1], [3.1, 1.1, -3.1]], 0.03, MT.yel);
       fittings(plat, d => {
         for (const s of [-1, 1]) {
+          kit.ladder(d,2.35*s,.368,s*3.216,.418,1.131);
+          kit.workLights(d,-2.014*s,1.608,2.379*s,.846,s<0);
           markers(d, 0, .46, s*3.202, 6, 11);
           for (const x of [-2,0,2]) grille(d, x, .21, s*3.2, 1.5, .26);
         }
@@ -357,6 +377,11 @@ export default {
       pilot(body, onUpdate, -.17, .3, .27, .65);
       rbox(body, 1.9, 0.45, 1.25, 0.06, SM.white, 0, 0, 0); rbox(body, 1.95, 0.08, 1.3, 0.03, SM.gold, 0, 0.26, 0, 0.01);
       fittings(body, d => {
+        for (const x of [-.854,.854]) {
+          box(d,.081,.514,1.337,SM.silver,x,0,0);
+          for (const s of [-1,1]) cylZ(d,.063,.073,MT.dark,x,.115,s*.683,6);
+        }
+        kit.workLights(d,.858,.301,0,.852);
         for (const s of [-1, 1]) {
           locker(d, -.41, 0, s*.627, .71, .35, SM.gold);
           grille(d, .46, 0, s*.627, .68, .28);
@@ -417,6 +442,13 @@ export default {
       const wings = [-4.9, -3.6, 3.6, 4.9].map((x) => {
         const w = grp(iss, x, 0, 0); cylX(w, 0.22, 0.4, SM.silver, 0, 0, 0, 12);
         [1, -1].forEach((sd) => { rod(w, new V3(0, 0, sd * 0.2), new V3(0, 0, sd * 3.6), 0.03, SM.silver, 4); rbox(w, 0.95, 0.04, 3.2, 0.01, SM.panel, 0, 0, sd * 2.0, 0.005); box(w, 0.97, 0.05, 0.04, SM.gold, 0, 0, sd * 0.4); box(w, 0.97, 0.05, 0.04, SM.gold, 0, 0, sd * 3.6); });
+        fittings(w, d => {
+          for (const x of [-.162,.162]) cylX(d,.25,.081,SM.gold,x,0,0,18);
+          for (const s of [-1,1]) {
+            box(d,.035,.067,3.184,SM.silver,0,0,s*2);
+            for (const x of [-.46,.46]) box(d,.044,.077,3.18,SM.gold,x,0,s*2);
+          }
+        });
         fittings(w, d => {
           for (const s of [-1, 1]) for (let i=1; i<8; i++)
             box(d, .95, .056, .031, SM.silver, 0, 0, s*(.4+i*.4));
@@ -502,6 +534,12 @@ export default {
       const desc = grp(m, 0, 1.2, 0);
       cylY(desc, 1.15, 0.9, SM.gold, 0, 0, 0, 8); cylY(desc, 1.18, 0.08, SM.black, 0, 0.46, 0, 8);
       fittings(desc, d => {
+        for (const s of [-1,1]) {
+          const face = grp(d);
+          face.rotation.y = s*Math.PI/8;
+          kit.hatch(face,0,.047,1.074,.607,.598,SM.silver);
+          kit.radiator(face,0,.046,-1.074,.579,.488,SM.gold);
+        }
         for (let i=0; i<12; i++) {
           const a = i*Math.PI/6;
           box(d, .081, .79, .084, SM.silver, Math.sin(a)*1.14, 0, Math.cos(a)*1.14).rotation.y = a;
@@ -566,6 +604,10 @@ export default {
       { const ws = rbox(m, 0.04, 0.72, 1.55, 0.1, MT.glassD, 2.16, 1.72, 0, 0.01); ws.rotation.z = -0.62; }
       fittings(m, d => {
         extractor(d, -1.14, 2.21, 0, .39);
+        kit.workLights(d,1.578,2.126,0,1.346);
+        for (const x of [-1.973,-.355]) {
+          rail(d,[[x,2.172,-.747],[x,2.314,-.747],[x,2.314,.747],[x,2.172,.747]],.031,SM.silver);
+        }
         for (const s of [-1, 1]) {
           grille(d, -1.75, .88, s*.93, .66, .35);
           box(d, 1.96, .08, .17, SM.silver, .05, .46, s*.95);
@@ -627,6 +669,15 @@ export default {
       });
       const hotM = std(0x3a2a2a, 0.6, 0, { emissive: 0xff5a1a, emissiveIntensity: 0 }); const shield = cylY(body, 1.46, 0.1, hotM, 0, -0.04, 0, 24);
       const hatch = grp(body, 0, 1.2, 0.9); hatch.rotation.x = -0.45; const hd = cylZ(hatch, 0.35, 0.08, SM.off, 0, 0, 0.05, 16);
+      fittings(hatch, d => {
+        add(d,new THREE.TorusGeometry(.322,.029,6,24),SM.silver,0,0,.109);
+        for (let i=0; i<10; i++) {
+          const a=i*Math.PI/5;
+          cylZ(d,.021,.047,SM.black,.321*Math.cos(a),.321*Math.sin(a),.133,6);
+        }
+        cylZ(d,.161,.048,MT.glassD,0,.031,.109,18);
+        box(d,.146,.039,.049,SM.gold,0,-.183,.134);
+      });
       [[0.5, 1.5], [-0.5, 1.5]].forEach(([x, y]) => { const w = cylZ(body, 0.13, 0.05, MT.glassD, x, y, 0.85, 12); w.rotation.x = -0.4; });
       // three parachutes
       const chutes = [-1.6, 0, 1.6].map((x, i) => {
