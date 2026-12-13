@@ -380,10 +380,49 @@ export default {
   const bladeAnch={pa:anchor(blade,-.18,.35,1.35),pb:anchor(blade,-.18,.35,-1.35),la:anchor(blade,-.18,1.15,.55),lb:anchor(blade,-.18,1.15,-.55)};
   st.links=[strut(m,anchor(m,-.1,.55,1.42),bladeAnch.pa,.16,MT.yelD),strut(m,anchor(m,-.1,.55,-1.42),bladeAnch.pb,.16,MT.yelD),
     hydraulic(m,anchor(m,1.35,1.75,.6),bladeAnch.la,{barrel:.75,rb:.085}),hydraulic(m,anchor(m,1.35,1.75,-.6),bladeAnch.lb,{barrel:.75,rb:.085})];
-  rbox(m,.25,.25,1.5,.05,MT.dark,-2.05,1.0,0);
-  ext(m,[[0,0],[.16,0],[.12,-.85],[-.02,-1.05],[-.08,-.8]],.03,.12,MT.dark,-2.25,.98,0,.02);
-  const rt=add(m,new THREE.ConeGeometry(.06,.2,4),MT.steel,-2.27,.0,0);rt.rotation.z=rad(160);
-  [.5,-.5].forEach(z=>{rod(m,new V3(-1.88,1.55,z),new V3(-2.15,1.02,z),.06,MT.yel);rod(m,new V3(-1.95,1.42,z),new V3(-2.08,1.15,z),.035,MT.chrome);});
+  // Three replaceable teeth on a lifting crossbar. Keep the tips clear when reversing.
+  const ripper=grp(m,-1.81,1.08,0);
+  fittings(ripper,d=>{
+    rbox(d,.29,.26,1.91,.055,MT.yel,-.56,-.1,0);
+    for(const z of [-.65,0,.65]) {
+      box(d,.39,.33,.23,MT.yelD,-.56,-.12,z);
+      ext(d,[[-.69,.06],[-.47,.06],[-.46,-.57],[-.29,-.77],[-.49,-.82],[-.66,-.67]],.043,.134,MT.dark,0,0,z);
+      ext(d,[[-.52,-.72],[-.33,-.74],[-.16,-.86],[-.46,-.85]],.02,.16,MT.steel,0,0,z,.009);
+      cylZ(d,.061,.274,MT.chrome,-.56,-.14,z,8);
+    }
+    for(const sign of [-1,1]) {
+      box(d,.64,.14,.12,MT.yel,-.26,-.048,sign*.84).rotation.z=.17;
+      flange(d,0,0,sign*.906,.11);
+    }
+  });
+  for(const sign of [-1,1]) {
+    st.links.push(hydraulic(m,anchor(m,-1.79,1.71,sign*.74),anchor(ripper,-.57,.02,sign*.74),{barrel:.39,rb:.071,mat:MT.yel}));
+  }
+  fittings(m,d=>{
+    for(const sign of [-1,1]) {
+      const z=sign*1.14;
+      ext(d,[[-1.85,.99],[1.68,.99],[1.4,1.13],[-1.64,1.13]],.038,.55,MT.yel,0,0,z);
+      for(let i=0;i<8;i++) box(d,.091,.026,.41,MT.dark,-1.48+i*.175,1.154,z);
+      rail(d,[[-1.69,1.09,z],[-1.69,1.93,z],[-1.44,2.1,z],[-1.18,2.1,z],[-1.18,1.1,z]],.031,MT.dark);
+      flange(d,1.45,.5,sign*1.305,.194,MT.yelD);
+      flange(d,-.1,.55,sign*1.52,.118,MT.dark);
+      box(d,1.89,.086,.117,MT.yelD,0,.733,sign*1.29);
+    }
+    consoleBox(d,-.39,2.392,.38,.32);
+  });
+  fittings(blade,d=>{
+    for(let i=-3;i<=3;i++) {
+      box(d,.113,.154,.492,MT.steel,.21,.115,i*.5).rotation.z=-.29;
+      box(d,.078,.164,.043,MT.dark,.096,1.487,i*.5);
+    }
+    box(d,.093,.074,3.04,MT.yelD,.096,1.571,0);
+    for(const sign of [-1,1]) {
+      ext(d,[[-.19,.25],[.18,.065],[.18,1.39],[-.16,1.2]],.025,.071,MT.yelD,0,0,sign*1.827);
+      for(const y of [.23,.54,.88,1.19]) cylZ(d,.038,.045,MT.steel,.076,y,sign*1.872,6);
+      flange(d,-.17,.35,sign*1.41,.138,MT.dark);
+      rail(d,[[-.11,.36,sign*1.34],[-.29,.87,sign*1.29],[-.16,1.16,sign*.56]],.056,MT.yelD);
+    }
+  });
   const SG=new THREE.BoxGeometry(1,.04,3.3);SG.translate(.5,0,0);
   const strip=add(S,SG,0xc89270,2.45,.025,0);strip.scale.x=.001;
   const chunks=[];
@@ -400,12 +439,12 @@ export default {
       chunks.forEach(c=>{const p=c.m.position,r=c.b.s;if(p.x<front+r*.7){p.x=front+r*.7+Math.random()*.02;p.y+=(r*.45-p.y)*Math.min(1,dt*4);p.z=clamp(p.z*(1-dt*.25),-1.6,1.6);c.m.rotation.z-=dt*3;}});}};
   st.action=async function(){
     engineOn(48);
-    await Promise.all([step('Les vérins baissent la grande lame.','verins'),to(blade.position,'y',-.1,.9)]);
+    await Promise.all([step('Les vérins baissent la grande lame.','verins'),to(blade.position,'y',-.056,.9),to(ripper.rotation,'z',-.38,.9,easeSine)]);
     st.pushing=true;
     await Promise.all([to(m.position,'x',4.4,4.6,easeSine),(async()=>{await step('Le bulldozer avance et pousse la terre.','lame');await step("Ses chenilles l'empêchent de glisser.",'chenilles');})()]);
     st.pushing=false;
     await Promise.all([step('Et voilà, le sol est tout plat !','sol'),to(blade.position,'y',.05,.6)]);
-    st.reversing=true;st.beepT=0;await to(m.position,'x',0,2.6);st.reversing=false;blade.position.y=0;
+    st.reversing=true;st.beepT=0;await Promise.all([to(m.position,'x',0,2.6),to(ripper.rotation,'z',0,2.6,easeSine)]);st.reversing=false;blade.position.y=0;
     await tw(.4,k=>chunks.forEach(c=>c.m.scale.setScalar(Math.max(.01,c.b.s*(1-k)))));
     chunks.forEach(c=>c.m.position.set(c.b.x,c.b.y,c.b.z));
     await Promise.all([tw(.5,k=>strip.scale.x=Math.max(.001,strip.scale.x*(1-k))),tw(.7,k=>chunks.forEach(c=>c.m.scale.setScalar(Math.max(.01,c.b.s*k))),easeBack)]);
@@ -652,7 +691,22 @@ export default {
 (function(){
   const st=makeStation('dumper'),S=st.g,m=grp(S);st.m=m;
   const GRAV=0x9a8e80;
-  rbox(m,3.0,.32,.9,.06,MT.dark,-.1,.82,0);
+  const front=grp(m);
+  rbox(m,1.64,.32,.9,.06,MT.dark,-.82,.82,0);
+  rbox(front,1.36,.24,.8,.05,MT.dark,.74,.82,0);
+  fittings(m,d=>{
+    cylY(d,.184,.56,MT.steel,0,.842,0,16);
+    for(const y of [.62,1.052]) cylY(d,.216,.085,MT.dark,0,y,0,16);
+    for(const side of [-1,1]){
+      cylZ(d,.136,.56,MT.dark,-1.05,.55,side*.33,12);
+      rail(d,[[-1.24,2.75,side*.614],[-.258,2.75,side*.614],[-.258,1.55,side*.614],[-.49,1.28,side*.614]],.035,MT.dark);
+      rbox(d,.218,.36,.065,.028,MT.dark,-.27,2.31,side*.668);
+      box(d,.137,.263,.02,MT.glassD,-.27,2.31,side*.707);
+      rail(d,[[-.18,.862,side*.32],[-.215,1.235,side*.32],[-.469,1.397,side*.32]],.032,MT.black);
+    }
+    rbox(d,.37,.45,.67,.07,MT.dark,-.347,1.46,0);
+    consoleBox(d,-.306,1.751,-.186,.272);
+  });
   // rear unit: engine, seat, roll bar
   rbox(m,1.25,.72,1.3,.14,MT.yel,-1.0,1.25,0);for(let k=0;k<5;k++)box(m,.04,.36,.02,MT.black,-1.4+k*.18,1.28,.66);
   rbox(m,.06,.2,1.0,.02,MT.stripes,-1.64,1.0,0,.01);[.5,-.5].forEach(z=>rbox(m,.04,.1,.16,.02,MT.tail,-1.64,1.3,z,.01));
@@ -663,10 +717,28 @@ export default {
   beacon(st,m,-1.25,2.8,0);
   cylY(m,.06,.5,MT.black,-1.4,1.85,-.45,10);
   // front unit and the skip
-  rbox(m,1.3,.4,1.1,.08,MT.yelD,.75,1.0,0);
-  const skip=grp(m,1.6,1.2,0);
-  ext(skip,[[-1.5,.02],[0,.02],[.32,.95],[.3,1.05],[-1.62,1.08]],.06,1.6,MT.yel,0,0,0,.02);
-  rbox(skip,1.5,.06,1.62,.02,MT.yelD,-.75,.02,0,.01);
+  rbox(front,1.3,.4,1.1,.08,MT.yelD,.75,1.0,0);
+  const skip=grp(front,1.6,1.2,0);
+  // Hollow skip with a sloping discharge lip and wear strips inside.
+  fittings(skip,d=>{
+    box(d,1.51,.092,1.58,MT.yelD,-.75,.043,0);
+    box(d,.086,1.063,1.57,MT.yel,-1.55,.552,0).rotation.z=.105;
+    box(d,.083,1.069,1.56,MT.yel,.154,.535,0).rotation.z=-.304;
+    rbox(d,.164,.084,1.79,.02,MT.steel,.315,1.057,0);
+    for(const z of [-.5,0,.5]) box(d,1.35,.034,.45,MT.steel,-.741,.096,z);
+    for(const side of [-1,1]) {
+      ext(d,[[-1.5,.02],[0,.02],[.32,.95],[.3,1.05],[-1.62,1.08]],.047,.082,MT.yel,0,0,side*.769,.012);
+      for(const x of [-1.34,-.24]) for(const y of [.24,.89]) cylZ(d,.035,.046,MT.steel,x+(y-.55)*.16,y,side*.875,6);
+    }
+  });
+  fittings(front,d=>{
+    cylZ(d,.126,1.55,MT.dark,1.05,.55,0,14);
+    for(const side of [-1,1]){
+      fender(d,.614,.46,1.05,.55,side*.752,MT.dark,Math.PI*.56);
+      ext(d,[[1.17,.89],[1.68,.89],[1.68,1.24],[1.39,1.24]],.046,.125,MT.yelD,0,0,side*.59);
+      flange(d,1.59,1.201,side*.67,.12);
+    }
+  });
   fittings(m, d => {
     for (const s of [-1,1]) kit.radiator(d, -1.02, 1.292, s*.674, .947, .473);
     rbox(d, 1.229, .09, 1.48, .035, MT.yel, -.764, 2.788, 0);
@@ -674,7 +746,7 @@ export default {
     kit.workLights(d, -.243, 2.818, 0, 1.28);
   });
   fittings(skip, d => {
-    badge(d,'DS 4',-.76,.63,.843,.63,.21);
+    badge(d,'DS 4',-.76,.63,.854,.63,.21);
     for (const s of [-1,1]) {
       box(d,1.97,.086,.102,MT.yelD,-.65,1.055,s*.8);
       for(const x of [-1.34,-.24]) box(d,.094,.92,.106,MT.yelD,x,.55,s*.81).rotation.z=-.16;
@@ -690,15 +762,21 @@ export default {
   });
   const load=grp(skip,0,0,0);rbox(load,1.55,.22,1.45,.1,mat(GRAV),-.62,1.0,0);
   [[-1.0,1.15,.3,.45],[-.4,1.18,-.3,.5],[-.7,1.2,0,.55]].forEach(([x,y,z,s])=>{const l=add(load,ICO,0x8a7d70,x,y,z);l.scale.set(s,s*.5,s);});
-  st.links=[hydraulic(m,anchor(m,.2,.95,.3),anchor(skip,-1.1,.15,.3),{barrel:.55,rb:.07}),hydraulic(m,anchor(m,.2,.95,-.3),anchor(skip,-1.1,.15,-.3),{barrel:.55,rb:.07})];
-  st.wheels=[];[1,-1].forEach(s=>{st.wheels.push(tire(m,.55,.45,1.05,.55,s*.72,MT.yel),tire(m,.55,.45,-1.05,.55,s*.72,MT.yel));fender(m,.66,.5,-1.05,.55,s*.74,MT.yelD,Math.PI*.7);});
+  st.links=[hydraulic(m,anchor(front,.2,.95,.3),anchor(skip,-1.1,.15,.3),{barrel:.55,rb:.07}),hydraulic(m,anchor(front,.2,.95,-.3),anchor(skip,-1.1,.15,-.3),{barrel:.55,rb:.07})];
+  st.wheels=[];[1,-1].forEach(s=>{st.wheels.push(tire(front,.55,.45,1.05,.55,s*.72,MT.yel,s),tire(m,.55,.45,-1.05,.55,s*.72,MT.yel,s));fender(m,.66,.5,-1.05,.55,s*.74,MT.yelD,Math.PI*.7);});
+  for(const side of [-1,1]) st.links.push(hydraulic(m,anchor(m,-.385,.78,side*.4),anchor(front,.38,.78,side*.4),{barrel:.39,rb:.059}));
   const pl=pile(S,8.0,0,.45,GRAV);
   part(st,'benne','la benne',anchor(skip,-.6,1.3,0),true);
   part(st,'conducteur','le conducteur',anchor(m,-.85,2.4,.3),true);
-  part(st,'roues','les roues',anchor(m,1.05,.6,.9),true);
+  part(st,'roues','les roues',anchor(front,1.05,.6,.9),true);
   part(st,'tas','le tas de cailloux',anchor(pl,0,1.2,0),false);
   st.focus=new V3(2.6,1.3,0);st.size={w:12,h:6.5};st.tagAt=anchor(S,0,4.2,0);
-  st.update=dt=>roll(st,dt);
+  st.update=dt=>{
+    const t=m.position.x/4.6;
+    front.rotation.y=.19*Math.sin(2*Math.PI*t);
+    m.position.z=.29*Math.sin(Math.PI*t)**2;
+    roll(st,dt);
+  };
   st.action=async function(){
     engineOn(70);
     await Promise.all([step('Le dumper roule avec sa benne pleine de cailloux.','roues'),to(m.position,'x',4.6,3.2,easeSine)]);
@@ -919,13 +997,22 @@ export default {
   const cab=grp(m,-.75,1.25,0);rbox(cab,1.35,.1,1.4,.03,MT.dark,0,.05,0);[[.6,.62],[.6,-.62],[-.6,.62],[-.6,-.62]].forEach(([x,z])=>rbox(cab,.08,1.5,.08,.03,MT.yel,x,.78,z,.01));
   rbox(cab,1.5,.12,1.55,.05,MT.yel,0,1.56,0);box(cab,.02,1.25,1.2,MT.glass,.6,.8,0);box(cab,1.15,1.25,.02,MT.glass,0,.8,.62);box(cab,1.15,1.25,.02,MT.glass,0,.8,-.62);box(cab,.02,1.25,1.2,MT.glass,-.6,.8,0);
   operator(cab,-.1,.1,0);beacon(st,cab,-.4,1.62,.4);
-  st.wheels=[];[1,-1].forEach(s=>{[-1.55,-2.75].forEach(x=>st.wheels.push(tire(m,.55,.4,x,.55,s*1.0,MT.yel,s)));st.wheels.push(tire(m,.55,.36,3.3,.55,s*.92,MT.yel,s));});
+  const steering=[];
+  st.wheels=[];[1,-1].forEach(s=>{[-1.55,-2.75].forEach(x=>st.wheels.push(tire(m,.55,.4,x,.55,s*1.0,MT.yel,s)));const knuckle=grp(m,3.3,.55,s*.92);
+    steering.push(knuckle);
+    st.wheels.push(tire(knuckle,.55,.36,0,0,0,MT.yel,s));
+    st.links.push(strut(m,anchor(m,2.762,.627,s*.462),anchor(knuckle,-.16,.025,-s*.173),.048,MT.steel));
+    fittings(knuckle,d=>{
+      cylY(d,.091,.439,MT.dark,0,.125,-s*.229,10);
+      box(d,.29,.115,.118,MT.yelD,-.098,.041,-s*.211);
+    });
+  });
   // the long neck to the front wheels
   beam(m,new V3(-.2,1.45,0),new V3(1.5,1.9,0),.42,MT.yel);beam(m,new V3(1.5,1.9,0),new V3(3.3,1.15,0),.38,MT.yel);rbox(m,.5,.3,1.6,.06,MT.yel,3.3,.95,0);
   [.35,-.35].forEach(z=>rbox(m,.05,.1,.14,.02,MT.lamp,3.56,1.05,z,.01));
   // blade under the middle, slightly turned
   const bladeG=grp(m,.9,.62,0);bladeG.rotation.y=.42;
-  const bo=arc(.0,.3,.55,150,215,10),bi=arc(.0,.3,.47,215,150,10);ext(bladeG,bo.concat(bi),0,3.5,MT.yelD,0,-.2,0,.02);rbox(bladeG,.08,.06,3.5,.02,MT.steel,-.47,-.42,0,.01);
+  const bo=arc(.0,.3,.79,139,222,16),bi=arc(.0,.3,.71,222,139,16);ext(bladeG,bo.concat(bi),0,3.5,MT.yelD,0,-.2,0,.02);rbox(bladeG,.08,.06,3.5,.02,MT.steel,-.548,-.412,0,.01);
   rod(m,new V3(3.1,.85,0),new V3(.9,.85,0),.07,MT.dark,8);cylY(m,.55,.06,MT.dark,.9,.85,0,20);
   st.links=[hydraulic(m,anchor(m,1.4,1.85,.45),anchor(bladeG,-.3,.25,.9),{barrel:.55,rb:.07}),hydraulic(m,anchor(m,1.4,1.85,-.45),anchor(bladeG,-.3,.25,-.9),{barrel:.55,rb:.07})];
   cabKit(cab,1.62,.62,.6);
@@ -940,15 +1027,41 @@ export default {
     }
   });
   fittings(bladeG, d => {
-    for (let i=-5;i<=5;i++) cylX(d,.031,.042,MT.steel,-.57,.1,i*.29,6);
+    for (let i=-5;i<=5;i++) cylX(d,.031,.042,MT.steel,-.49,-.389,i*.29,6);
     for(const s of [-1,1]) rail(d,[[-.51,.17,s*.92],[0,.24,s*.89],[0,.24,0]],.064,MT.yel);
   });
-  part(st,'lame','la longue lame',anchor(bladeG,-.3,.2,1.6),true);
+  fittings(bladeG,d=>{
+    cylY(d,.49,.103,MT.yelD,0,.285,0,24);
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6;
+      cylY(d,.037,.054,MT.steel,.434*Math.cos(a),.348,.434*Math.sin(a),6);
+    }
+    for(const side of [-1,1]) {
+      rail(d,[[0,.274,side*.27],[-.4,.202,side*1.33],[-.741,.15,side*1.33]],.075,MT.dark);
+      ext(d,[[-.55,-.4],[-.794,.06],[-.61,.62],[-.83,.41],[-.91,-.12]],.036,.084,MT.yel,0,0,side*1.692);
+      box(d,.12,.17,.284,MT.stripes,-.605,.566,side*1.54);
+    }
+  });
+  fittings(m,d=>{
+    for(const side of [-1,1]) {
+      box(d,1.38,.218,.172,MT.yelD,-2.15,.569,side*1.212);
+      flange(d,-2.15,.57,side*1.326,.181);
+      for(const x of [-1.55,-2.75]) flange(d,x,.55,side*1.33,.142,MT.yel);
+      rail(d,[[.86,1.684,0],[1.38,1.82,side*.46],[1.77,1.768,0]],.069,MT.yelD);
+      rail(d,[[2.45,1.296,0],[2.758,.627,side*.462],[3.3,.679,side*.603]],.056,MT.dark);
+    }
+    consoleBox(d,-.345,1.806,.274,.32);
+  });
+  part(st,'lame','la longue lame' ,anchor(bladeG,-.3,.2,1.6),true);
   part(st,'cou','le long cou',anchor(m,1.6,2.2,0),true);
   part(st,'cailloux','les tas de cailloux',anchor(S,4.5,.8,0),false);
   part(st,'cabine','la cabine',anchor(cab,0,1.8,0),true);
   st.focusAt=anchor(m,0,1.2,0);st.size={w:14,h:6.5};st.tagAt=anchor(m,0,3.6,0);
-  st.update=dt=>{roll(st,dt);if(st.grading){const bx=m.position.x+.9+.75;let d=false;heaps.forEach(h=>{if(h.k>0&&h.x<bx){h.k=Math.max(0,h.k-dt*6);d=true;}});if(d)writeH();flat.scale.x=clamp(bx-X0,.001,X1-X0);}};
+  st.update=dt=>{
+    const turn=Math.sin(Math.PI*(m.position.x-START)/(END-START));
+    steering.forEach(k=>k.rotation.y=.144*turn);
+    bladeG.rotation.y=.42*clamp((.62-bladeG.position.y)/.12,0,1);
+    roll(st,dt);if(st.grading){const bx=m.position.x+.9+.75;let d=false;heaps.forEach(h=>{if(h.k>0&&h.x<bx){h.k=Math.max(0,h.k-dt*6);d=true;}});if(d)writeH();flat.scale.x=clamp(bx-X0,.001,X1-X0);}};
   st.action=async function(){
     if(st.done){engineOn(52);st.reversing=true;st.beepT=0;
       await Promise.all([step('Un camion a vidé de nouveaux tas de cailloux.','cailloux'),to(m.position,'x',START,2.6),tw(1,k=>{heaps.forEach(h=>h.k=k);writeH();flat.scale.x=Math.max(.001,flat.scale.x*(1-k));})]);
