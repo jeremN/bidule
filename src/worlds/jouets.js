@@ -1,0 +1,103 @@
+import { Color } from 'three';
+import { grp, box, cylZ, cylY, rbox, std, freeze } from '../kit/geo.js';
+import { discovery, room, oval, sides, ink, blue, red, cream, gold, green } from '../kit/discovery.js';
+import { pilot } from '../kit/pilot.js';
+
+function belt(g){
+  rbox(g,10,.56,4,.2,ink,0,1.1,0);
+  for(let i=-9;i<=9;i++)cylZ(g,.21,4.12,0xa9bbc9,i*.5,1.34,0);
+  for(const s of sides){
+    box(g,10,.38,.16,gold,0,1.2,s*2.08);
+    for(const x of [-4,4]) box(g,.45,1,.48,blue,x,.5,s*1.6);
+  }
+  freeze(g);
+}
+function car(g,paint){
+  const body=grp(g,0,1.55,0);
+  rbox(body,5.4,1.18,2.38,.49,paint,0,1,0);
+  rbox(body,2.94,1.5,2.04,.61,paint,-.26,1.78,0);
+  rbox(body,2.62,1.06,2.11,.32,0x70d7f4,-.23,1.89,0);
+  rbox(body,.74,.72,1.87,.22,0x70d7f4,1,1.85,0);
+  rbox(body,5.55,.29,2.31,.1,cream,0,.68,0);
+  box(body,.16,1.12,2.15,paint,-.44,1.91,0);
+  for(const s of sides){
+    oval(body,gold,2.62,1.22,s*.71,.16,.26,.26);
+    for(const x of [-1.66,1.66])cylZ(body,.15,.41,ink,x,.74,s*1.2);
+  }
+  freeze(body);
+  const wheels=[];
+  for(const s of sides)for(const x of [-1.66,1.66]){
+    const wheel=grp(body,x,.74,s*1.22);
+    cylZ(wheel,.74,.42,ink,0,0,0,26);cylZ(wheel,.47,.45,cream,0,0,0,22);cylZ(wheel,.28,.5,gold,0,0,0,14);
+    wheels.push({wheel,s});
+  }
+  return wheels;
+}
+function present(g,x,y,z,color){
+  rbox(g,2,1.72,2,.12,color,x,y+.86,z);
+  rbox(g,2.16,.41,2.16,.08,color,x,y+1.6,z);
+  box(g,.36,1.84,2.19,red,x,y+.92,z);
+  box(g,2.19,1.84,.36,red,x,y+.92,z);
+  for(const s of sides)oval(g,red,x+s*.32,y+2,z,.49,.21,.23).rotation.z=s*.43;
+}
+export default discovery('jouets','La fabrique de jouets','De la première roue au paquet cadeau, prépare une petite voiture !',
+  ['#8ad6ec','#66a6cf','#4386ba'],(g,ctx)=>{
+    room(g,0x7fbbd4,blue);
+    for(const s of sides){
+      for(let i=0;i<3;i++)present(g,s*(10+2*i),0,6,i%2?green:gold);
+      for(const z of [-8,-1,3])present(g,s*14,0,z,blue);
+    }
+    const desk=grp(g,0,0,-6);
+    rbox(desk,3,1.5,2,.2,blue,0,.75,0);
+    pilot(desk,ctx.onUpdate,0,1.5,0,2);
+  },{
+    roues:{name:'Les roues',verb:'Assembler',at:[-7,-3],height:4.7,width:13,
+      use:'Avec quatre roues, la petite voiture peut rouler.',how:'La machine place chaque roue sur une petite barre appelée axe.',
+      model(g,label){
+        belt(g);const vehicle=grp(g);const wheels=car(vehicle,red);
+        label(wheels[1].wheel,'la roue',0,0,.23);
+        return async play=>{
+          await play('On aligne les quatre roues sur les axes.','la roue',1.8,k=>wheels.forEach(({wheel,s})=>wheel.position.z=s*(3.25-2.03*k)));
+          await play('Clic ! Et maintenant, ça roule !',null,2,k=>{
+            vehicle.position.x=-1.38*Math.sin(k*2*Math.PI);
+            wheels.forEach(({wheel})=>wheel.rotation.z=-vehicle.position.x/.74);
+          });
+        };
+      }},
+    robot:{name:'Le robot',verb:'Peindre',at:[7,-3],height:7,width:13,
+      use:'Ce robot donne sa couleur au jouet.',how:'Son bras déplace un petit pistolet qui pulvérise la peinture.',
+      model(g,label){
+        belt(g);const paint=std(red,.36,.15);car(g,paint);
+        for(const x of [-4,4])box(g,.43,6,.47,blue,x,3,-1.7);
+        box(g,8.5,.52,.62,ink,0,6,-1.7);
+        const arm=grp(g,-3,6,0);
+        rbox(arm,1,.86,2.6,.18,gold,0,0,-.8);cylY(arm,.29,1,ink,0,-.61,0);
+        const spray=Array.from({length:18},(_,i)=>oval(arm,blue,.84*Math.cos(i*2.4),-1.6,.74*Math.sin(i*2.4),.065,.13,.065));
+        const set=k=>spray.forEach((d,i)=>{d.position.y=-1.1-(i/18+k*6)%1;d.visible=k>0&&k<1;});
+        set(0);label(arm,'la buse',0,-1,0);
+        return async play=>{
+          await play('Le robot passe au-dessus du toit.','la buse',1.5,k=>{arm.position.x=-3+3*k;paint.color.setHex(red);});
+          await play('Pschitt ! La voiture devient bleue.','la buse',2.8,k=>{
+            arm.position.x=2.86*Math.sin(2*Math.PI*k);set(k);
+            paint.color.setHex(red).lerp(blueColor,k);
+          });
+        };
+      }},
+    cadeau:{name:'Le cadeau',verb:'Emballer',at:[0,6],height:5,
+      use:'La boîte protège le jouet pendant son voyage.',how:'On ferme le couvercle puis on ajoute un ruban et un joli nœud.',
+      model(g,label){
+        belt(g);
+        const toy=grp(g,0,1,0);toy.scale.setScalar(.36);car(toy,red);
+        const pack=grp(g,0,1.56,0);pack.scale.setScalar(1.42);present(pack,0,0,0,gold);
+        label(pack,'le ruban',0,2,0);
+        return async play=>{
+          pack.visible=false;
+          await play('La voiture arrive dans la boîte.',null,2,k=>toy.position.x=-3.4*(1-k));
+          await play('On ferme le paquet et on fait un beau nœud.','le ruban',1.9,k=>{
+            pack.children.forEach((o,i)=>{o.visible=k>=i*.13;o.position.y=[.86,1.6,.92,.92,2,2][i]+Math.max(0,1-(k-i*.13)*4)*2;});
+            pack.visible=true;
+          });
+        };
+      }}
+  });
+const blueColor=new Color(blue);

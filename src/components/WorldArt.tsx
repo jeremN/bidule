@@ -112,6 +112,26 @@ export const worlds = [
     text: "Le voyage de l'électricité : le barrage, l'éolienne, les panneaux solaires, les pylônes, jusqu'à la lampe de la maison…",
     page: 4, panel: 3
   },
+  {
+    to: '/eau', title: 'Le circuit de l’eau',
+    text: 'Fais monter le bateau dans l’écluse, tourne la roue du moulin et ouvre le barrage.',
+    page: 5, panel: 0
+  },
+  {
+    to: '/dinosaures', title: 'Les dinosaures',
+    text: 'Nourris un grand dinosaure, découvre un bébé dans son œuf et déterre un fossile.',
+    page: 5, panel: 1
+  },
+  {
+    to: '/jouets', title: 'La fabrique de jouets',
+    text: 'Monte les roues de la petite voiture, peins-la et prépare un cadeau !',
+    page: 5, panel: 2
+  },
+  {
+    to: '/boulangerie', title: 'La boulangerie',
+    text: 'Du blé au pain, fais tourner le moulin, pétris la pâte et regarde le pain gonfler.',
+    page: 5, panel: 3
+  },
 ] as const;
 
 export function WorldArt({ world: w, eager = false }: { world: typeof worlds[number], eager?: boolean }) {
