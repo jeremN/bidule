@@ -1,3 +1,4 @@
+import { board } from '../kit/diorama.js';
 // Le Chemin de fer — the French railway and what makes trains run behind the scenes: the TGV and its catenary,
 // the wire train, a level crossing, a switch and its signal box, a freight train at the grain silo,
 // a tamping machine, and an old steam engine on the turntable of a museum roundhouse.
@@ -5,7 +6,7 @@ import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, lin } from '../kit/tween.js';
 import { engineOn, engineOff, thud, ding, chime, tone } from '../kit/audio.js';
-import { MT, UB, std, add, box, grp, cylY, cylZ, cylX, rod, rail, sph, rbox, ext, extY, anchor, wp, shadows, instanced, freeze } from '../kit/geo.js';
+import { MT, UB, ICO, std, add, box, grp, cylY, cylZ, cylX, rod, rail, sph, rbox, ext, extY, anchor, wp, shadows, instanced, freeze } from '../kit/geo.js';
 import { beacon, worker } from '../kit/parts.js';
 import { createFx } from '../kit/fx.js';
 import { autumnTree, barn, farmhouse, roundBaleStack, fence } from '../kit/props.js';
@@ -149,10 +150,9 @@ export default {
   hint: 'Touche un train pour le découvrir.', backLabel: 'Tout le chemin de fer',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="18" height="19" rx="4"/><path d="M7 15h18M11 27l2-4M21 27l-2-4M9 27h14"/><circle cx="11.5" cy="19" r="1"/><circle cx="20.5" cy="19" r="1"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 60, tufts: false, outerColor: 0x163a22,
-  forest: { dark: [0x1f4a2a, 0x2a5a32, 0x173a24, 0x24502c], bush: [0x4f9a3a, 0x3f8a32, 0x6aaa4a, 0x2f7a3a] },
-  overview: { w: 100, h: 66, focus: [0, 3, -2] },
-  ground: { base: ['#9cc464', '#7aa64c', '#557d3a'], rects: GR, blobs: GB, paths: GP },
+  radius: 101, tufts: false, forest: false, outerColor: 0x739ab9, sky: 0x739ab9,
+  overview: { w: 179, h: 93, focus: [0, 3, 0], az: YAW+.11, pins: true },
+  ground: { surface: railwayBoard, floorY: -8.97, base: ['#9cc464', '#7aa64c', '#557d3a'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
     const { scene, makeStation, part, roll, step, throwClod, onUpdate } = ctx;
@@ -412,7 +412,7 @@ export default {
       part(st, 'silo', 'le silo à grains', anchor(S, SX + 3, 9.9, SZ + 1.4), true);
       part(st, 'conteneurs', 'les conteneurs', anchor(wagons[0].g, 0, 4.2, 1.2), false);
       part(st, 'cereales', 'le blé', anchor(hops[0].g, 0, 4.6, 0.8), false);
-      st.focus = new V3(8, 4.5, -2); st.size = { w: 52, h: 17 }; st.tagAt = anchor(loco, 0, 5.4, 0);
+      st.focus = new V3(8, 4.5, -2); st.size = { w: 52, h: 17 }; st.tagAt = anchor(S, LX0, 6, 0);
       let ex = 0, gr = 0;
       st.update = (dt) => {
         all.forEach((c) => { const x = c.o.position.x, p = c.o.userData.px ?? x; if (x !== p) spinAx(c.ax, x - p); c.o.userData.px = x; c.o.visible = x - c.half < 46; });
@@ -547,8 +547,76 @@ export default {
 
 /* ================= the land: tracks, catenary, station, village, viaduct, hills, farms ================= */
 let CLOCK = null;
+const BRANCH = 54, DECK = 2.45;
+function railwayBoard(scene,radius) {
+  return board(scene,radius,77,64,11,0,(base,layer)=>{
+    layer(-.015,.87,0,0x67963b);
+    layer(-.885,2.38,-.04,0xa56944);
+    layer(-3.265,3.52,-.04,0x704433);
+    layer(-6.785,.51,.36,0xf5af31);
+    layer(-7.295,1.34,.36,0x214466);
+    layer(-8.635,.32,-.35,0x172636);
+    // The front edge is the cut end of the lake. Stone abutments retain the banks.
+    box(base,28,3.6,.15,0x299ed0,0,-1.77,64);
+    box(base,28,1.12,.15,0x126396,0,-4.13,64);
+    for(const s of [-1,1]) {
+      box(base,2,5,.34,W.stoneD,s*15,-2.46,64);
+      for(let i=0;i<20;i++) {
+        const x=s*(17+i*2.42);
+        add(base,ICO,i%3 ? 0x9b6244 : 0xe7aa64,x,-4.77+.67*Math.sin(i*17),63.94).scale.set(.9,.48,.18);
+      }
+    }
+  });
+}
+
+function portalHill(L,x,d,dir,radius,height,depth,deck=0) {
+  const hill=add(L,new THREE.SphereGeometry(1,24,12,0,Math.PI*2,0,Math.PI/2),W.hillD,x,0,d);
+  hill.scale.set(radius,height,depth);
+  const lip=grp(L,x-dir*(radius-.65),deck,d);
+  lip.rotation.y=-dir*Math.PI/2;
+  archWall(lip,8.2,7.6,4.6,4.45,1.75,1.2,W.stoneD,0,0,0);
+  box(lip,8.65,.4,1.55,W.stone,0,7.64,0);
+  box(lip,4.68,6.35,.2,W.dark,0,3.15,-.66);
+  for(const s of [-1,1]) box(lip,.37,6.5,.29,W.stone,s*3.23,3.25,.68);
+  for(const [a,b] of [[-.25,.36],[.12,-.32],[.55,.18]]) {
+    const tree=autumnTree(L,x+a*radius,d+b*depth,W.leaf);
+    tree.position.y=height*Math.sqrt(1-a*a-b*b)-.2;
+  }
+}
+
+function lakeside(L,sl) {
+  // A second line on a low embankment, with a steel truss over the lake.
+  const water=0x248dbe;
+  cylY(L,1,.08,water,0,.01,55,48).scale.set(18,.08,8.8);
+  box(L,28,.06,18,water,0,.024,55);
+  for(let i=0;i<26;i++) {
+    box(L,.75+(i%4)*.41,.016,.105,0x8ddcef,12*Math.sin(i*23),.065,47+i*.62);
+  }
+  track(L,-64,64,BRANCH,{y:DECK,sl});
+  box(L,128,.48,4.2,W.slate,0,DECK-.24,BRANCH);
+  for(const s of [-1,1]) {
+    box(L,44,DECK-.48,4.1,W.stoneD,s*42,(DECK-.48)/2,BRANCH);
+    portalHill(L,s*62,BRANCH,s,11,11.8,8,DECK);
+    for(const x of [7,20]) box(L,1.66,DECK,5,W.stone,s*x,DECK/2,BRANCH);
+    const truss=grp(L,0,DECK,BRANCH+s*2.16);
+    for(const y of [0,4]) box(truss,42,.35,.32,W.red,0,y,0);
+    for(let i=0;i<14;i++) {
+      const beam=box(truss,.26,5,.27,W.red,-19.5+i*3,2,0);
+      beam.rotation.z=(i%2 ? 1 : -1)*Math.atan2(3,4);
+    }
+    for(let i=-3;i<=3;i++) box(truss,.21,4,.24,W.red,i*6,2,0);
+    for(let i=0;i<12;i++) {
+      const h=46+i%4*5.7,d=31+Math.floor(i/4)*6.7;
+      autumnTree(L,s*h,d,i%3 ? W.leaf : W.leafD).scale.setScalar(.85+.28*(i%3));
+    }
+  }
+}
+
 function buildLand(L) {
+
   const SL = [];
+  lakeside(L,SL);
+  portalHill(L,66,DF,1,9.5,9,10);
   // main line (two tracks, electrified), secondary line, freight siding, viaduct line
   track(L, -66, 66, D1, { sl: SL }); track(L, -66, 66, D2, { sl: SL });
   track(L, -64, 64, DS, { sl: SL }); track(L, -4, 64, DF, { sl: SL });
@@ -571,7 +639,7 @@ function buildLand(L) {
   });
   // tunnels for the main line, in two hills
   [1, -1].forEach((e) => {
-    const hl = add(L, new THREE.SphereGeometry(1, 32, 18), W.hill, e * 62, 0, DM); hl.scale.set(13, 10.5, 17);
+    const hl = add(L, new THREE.SphereGeometry(1,32,18,0,Math.PI*2,0,Math.PI/2), W.hill, e * 62, 0, DM); hl.scale.set(13, 10.5, 17);
     const g = grp(L, e * 49.6, 0, DM); g.rotation.y = e > 0 ? -Math.PI / 2 : Math.PI / 2;
     archWall(g, 13.5, 10.2, 9.6, 6.0, 2.6, 1.4, W.stoneD, 0, 0, 0); rbox(g, 14, 0.5, 1.8, 0.05, W.stone, 0, 10.3, 0, 0.02); rbox(g, 1.0, 1.0, 1.5, 0.05, W.stone, 0, 8.4, 0.05, 0.02);
     box(L, 0.3, 9, 10, W.dark, e * 51.6, 4.5, DM);
@@ -591,7 +659,7 @@ function buildLand(L) {
     for (let i = 0; i <= 10; i++) rbox(L, 1.9, 0.6, 4.4, 0.05, W.stoneD, -36 + i * 7.2, 0.3, DV, 0.02);
     track(L, -48, 48, DV, { y: VH, sl: SL });
     [1, -1].forEach((e) => {
-      const hl = add(L, new THREE.SphereGeometry(1, 28, 18), W.hillD, e * 46, 0, DV); hl.scale.set(11.5, 16, 11);
+      const hl = add(L, new THREE.SphereGeometry(1,28,18,0,Math.PI*2,0,Math.PI/2), W.hillD, e * 46, 0, DV); hl.scale.set(11.5, 16, 11);
       const g = grp(L, e * 35.4, VH, DV); g.rotation.y = e > 0 ? -Math.PI / 2 : Math.PI / 2;
       archWall(g, 7.5, 6.8, 4.6, 4.0, 1.6, 1.0, W.stoneD, 0, 0, 0); box(L, 0.3, 5.4, 4.4, W.dark, e * 36.6, VH + 2.7, DV);
     });
@@ -649,7 +717,7 @@ function buildLand(L) {
   for (let h = -54; h <= 54; h += 7) { if (Math.abs(h + 10) < 5) continue; autumnTree(L, h, -2.6, W.leaf); }
   [[-6, -44], [7, -45], [-1, -36.5], [12, -36.5], [-22, -44], [20, -45], [-26, -35]].forEach(([h, d], i) => autumnTree(L, h, d, i % 2 ? W.leaf : W.leafD));
   [[5, -52], [-4, -54], [8, -50], [-1, -49]].forEach(([h, d]) => { const g = grp(L, h, 0, d); cylY(g, 0.18, 2.4, 0x5b3626, 0, 1.2, 0, 6); const c = add(g, new THREE.IcosahedronGeometry(1, 1), 0x3f7a32, 0, 4.4, 0); c.scale.set(0.9, 2.6, 0.9); });
-  [[-48, 28], [-50, 14], [48, 12], [52, 4], [46, 40], [-8, 50], [8, 52], [-46, -2], [44, -4], [20, 48], [-30, 52], [52, -32]].forEach(([h, d], i) => autumnTree(L, h, d, i % 3 ? W.leaf : W.leafD));
+  [[-48, 28], [-50, 14], [48, 12], [52, 8], [46, 40], [-18, 46], [18, 49], [-46, -2], [44, -4], [20, 48], [-30, 49], [52, -32]].forEach(([h, d], i) => autumnTree(L, h, d, i % 3 ? W.leaf : W.leafD));
   shadows(L);
   sleepers(L, SL);
   return L;
@@ -686,6 +754,17 @@ function buildLife(LL, onUpdate) {
   const t3 = traffic(sq, town, 1.0, { gap: 1.2 });
   // Normandy cows in the meadow: they graze, and look at the trains going by
   const cows = [[8, 30, 0.4], [14, 36, -2.2], [21, 31, 1.2], [27, 38, 2.8], [33, 29, -0.6], [11, 40, 1.8], [30, 34, 0.1]].map(([h, d, r]) => { const c = cow(LL, h, d); c.rotation.y = r; c.userData.ph = rnd(0, 6); return c; });
+  // The heritage railcar shuttles between the two lakeside tunnels.
+  const shuttle=picasso(LL);
+  shuttle.position.set(-31,DECK+RT,BRANCH);
+  const axles=shuttle.children.filter(o=>o.userData.r);
+  let phase=-.56;
+  onUpdate(dt=>{
+    phase+=dt*.107;
+    const x=58*Math.sin(phase);
+    spinAx(axles,x-shuttle.position.x);
+    shuttle.position.x=x;
+  });
   // a little regional train crossing the viaduct, from tunnel to tunnel
   const vt = ter(LL); vt.g.position.set(-70, VH + RT, DV); let vx = -70, wait = 4;
   let T = 0;
