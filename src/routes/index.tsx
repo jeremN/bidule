@@ -1,3 +1,4 @@
+import { rememberCard } from '../components/worldTransition';
 import { WorldArt, worlds } from '../components/WorldArt';
 import { Flight } from '../components/Pilot';
 import { createFileRoute, Link } from '@tanstack/react-router';
@@ -15,7 +16,7 @@ function Home() {
       </header>
       <section className="worlds" aria-label="Les mondes">
         {worlds.map((w) => (
-          <Link key={w.to} to={w.to} className="world">
+          <Link key={w.to} to={w.to} className="world" onClick={rememberCard}>
             <WorldArt world={w} />
             <div className="world-title"><h2>{w.title}</h2><b aria-hidden="true"></b></div>
             <p>{w.text}</p>

@@ -153,7 +153,11 @@ html:not(.in-world) body,.world-loader{
 .world b{background:#ffda3b;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;
   border:2.5px solid var(--ink);box-shadow:0 3px var(--ink);padding-left:3px;font-size:17px}
 @media (prefers-reduced-motion:no-preference){
-  .hub a.world:is(:hover,:focus-visible){transform:translateY(-5px) rotate(-.6deg)}
+  .hub a.world:focus-visible{transform:translateY(-5px) rotate(-.6deg)}
+  .hub a.world:active{transform:scale(.97);transition:transform 100ms cubic-bezier(.23,1,.32,1)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  .hub a.world:hover:not(:active){transform:translateY(-5px) rotate(-.6deg)}
 }
 .hub footer{text-align:center;margin-top:38px;font-size:14px}
 .hub footer a{color:inherit}
@@ -167,7 +171,7 @@ html:not(.in-world) body,.world-loader{
 .loader-card{
   margin-top:auto;flex:none;width:min(78vw,52svh,400px);background:#fffdf6;
   border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px var(--ink);
-  overflow:hidden;transform:rotate(-2deg)
+  overflow:hidden;transform-origin:50% 0;transform:rotate(-2deg)
 }
 .loader-card h1{font-size:clamp(22px,5vmin,34px);line-height:1.05;margin:12px}
 .world-loader p{margin:30px 0 12px}

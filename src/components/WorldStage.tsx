@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { moveCard } from './worldTransition';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { WorldArt, worlds } from './WorldArt';
 import { Link, useLocation, useNavigate } from '@tanstack/react-router';
 
@@ -15,6 +16,13 @@ export function WorldStage({ load }: { load: () => Promise<WorldModule> }) {
   const world = worlds.find(w => w.to === path);
   const [phase, setPhase] = useState<'loading' | 'ready' | 'error' | 'unavailable'>('loading');
 
+  const card = useRef<HTMLDivElement>(null);
+  const motion = useRef<Animation | undefined>(undefined);
+  useLayoutEffect(() => {
+    if (card.current) motion.current = moveCard(card.current, path);
+    return () => { motion.current?.cancel(); };
+  }, [path]);
+
   useEffect(() => {
     let cancelled = false;
     let dispose: (() => void) | undefined;
@@ -28,7 +36,11 @@ export function WorldStage({ load }: { load: () => Promise<WorldModule> }) {
       if (cancelled || !ref.current) return;
       dispose = createStage(module.default, ref.current, {
         onHome: () => navigate({ to: '/' }),
-        onReady: () => setPhase('ready'),
+        onReady: () => {
+          const show = () => { if (!cancelled) setPhase('ready'); };
+          if (motion.current?.playState === 'running') motion.current.finished.then(show, show);
+          else show();
+        },
         onUnavailable: () => setPhase('unavailable')
       });
     }).catch(error => {
@@ -49,7 +61,7 @@ export function WorldStage({ load }: { load: () => Promise<WorldModule> }) {
       <div ref={ref} className="world-root" inert={phase !== 'ready'} />
       {phase !== 'ready' && (
         <div className="world-loader">
-          <div className="loader-card">
+          <div ref={card} className="loader-card">
             {world && <WorldArt world={world} eager />}
             <h1>{world?.title ?? 'Bidule'}</h1>
           </div>
