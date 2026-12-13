@@ -1,3 +1,4 @@
+import { urbanCar, bellows } from '../kit/urban-rail.js';
 import * as kit from '../kit/machinery.js';
 // La Ville — transports in a Japanese-inspired town: car, bus, tram, metro, shinkansen, cable car.
 import { extractor, fittings, grille, handrail, locker, markers } from '../kit/workshop.js';
@@ -210,13 +211,7 @@ function railcar(p, x, L, o) {
     }
   }
   for (const door of doors) door.userData.dynamic = true;
-  if (o.stripe === VM.tram) {
-    kit.truss(g,0,H-.177,W/2,1.46,.183,MT.steel,5);
-    for (const x of [-1.12, 1.12]) extractor(g, x, H, 0, .33);
-  } else if (o.stripe === VM.orange) {
-    kit.radiator(g,0,H-.175,-W/2,1.542,.242);
-    for (const s of [-1, 1]) grille(g, 0, H-.19, s*W/2, 1.24, .23);
-  } else if (o.stripe === VM.blue) {
+  if (o.stripe === VM.blue) {
     for (const s of [-1,1]) kit.radiator(g,0,b+.137,s*W/2,1.093,.218,VM.white);
     rbox(g, 1.48, .105, .87, .05, MT.grey, -.65, H, 0, .02);
     for (let i=0; i<7; i++) box(g, .054, .035, .65, MT.steel, -1.16+i*.17, H+.061, 0);
@@ -479,16 +474,25 @@ export default {
       rod(S, new V3(-20, WY, 0), new V3(20, WY, 0), 0.015, MT.black, 4);
       const plat = grp(S, STOP, 0, -2.6); rbox(plat, 10, 0.35, 1.4, 0.04, VM.concrete, 0, 0.18, 0, 0.02); rbox(plat, 3, 0.08, 1.2, 0.02, VM.slate, 0, 2.5, 0, 0.01); [-1.3, 1.3].forEach((x) => cylY(plat, 0.04, 2.3, MT.dark, x, 1.4, -0.4, 6));
       const m = grp(S, START, 0, 0); st.m = m; st.lastX = START;
-      const car1 = railcar(m, 2.4, 4.8, { body: VM.white, stripe: VM.tram, ends: 'round', front: true, w: 1.9, h: 2.75, base: 0.3, doors: [1.2], doorW: 1.0, doorM: VM.tram });
-      const car2 = railcar(m, -2.5, 4.8, { body: VM.white, stripe: VM.tram, ends: 'round', w: 1.9, h: 2.75, base: 0.3, doors: [-1.2], doorW: 1.0, doorM: VM.tram });
-      rbox(m, 0.3, 2.2, 1.7, 0.08, MT.dark, -0.05, 1.45, 0, 0.02);
-      rbox(m, 9.8, 0.25, 1.92, 0.08, VM.tram, -0.05, 0.42, 0, 0.02);
+      const tram = { tram:true, body:VM.white, stripe:VM.tram };
+      const doorsAll = [
+        ...urbanCar(st,2.4,{...tram,doorXs:[1.2],cab:1}),
+        ...urbanCar(st,-2.5,{...tram,doorXs:[-1.2],cab:-1})
+      ];
+      bellows(m,-.05,1.81,2.07);
       const pan = grp(m, 2.4, 2.78, 0); rbox(pan, 0.8, 0.12, 0.8, 0.03, MT.dark, 0, 0, 0, 0.01);
       const low = grp(pan, 0.3, 0.08, 0); rod(low, new V3(0, 0, 0), new V3(-0.9, 0, 0), 0.03, MT.dark); const up = grp(low, -0.9, 0, 0); rod(up, new V3(0, 0, 0), new V3(0.9, 0, 0), 0.025, MT.dark);
       const shoe = grp(up, 0.9, 0, 0); rbox(shoe, 0.1, 0.05, 0.9, 0.02, MT.chrome, 0, 0, 0, 0.01);
       const setPan = (h) => { const a = Math.asin(clamp(h / 1.8, 0, 0.99)); low.rotation.z = -a; up.rotation.z = 2 * a; shoe.rotation.z = -a; };
       setPan(0.25);
-      const doorsAll = [...car1.doors, ...car2.doors];
+      for(const side of [-1,1]) {
+        const z=side*.205;
+        rail(low,[[0,0,z],[-.9,0,z]],.032,MT.dark);
+        rail(up,[[0,0,z],[.9,0,z]],.026,MT.steel);
+        cylY(pan,.064,.125,VM.tram,.3,.047,z,8);
+        rail(shoe,[[0,0,side*.4],[0,-.077,side*.57]],.027,MT.chrome);
+      }
+      cylZ(up,.058,.51,MT.dark,0,0,0,10);
       part(st, 'pantographe', 'le pantographe', anchor(pan, -0.3, 0.9, 0), true);
       part(st, 'fil', 'le fil électrique', anchor(S, -4, WY + 0.3, 0), true);
       part(st, 'rails', 'les rails', anchor(S, -6, 0.3, 0.9), true);
@@ -502,9 +506,9 @@ export default {
         engineOn(110); st.running = true;
         await Promise.all([step("L'électricité du fil fait tourner ses moteurs. Ding ding !", 'fil'), to(m.position, 'x', STOP, 5, easeSine)]);
         ding(); st.running = false;
-        await Promise.all([step('Il s’arrête à la station. Les portes s’ouvrent.', 'portes'), ...doorsAll.map((d) => to(d.position, 'x', d.position.x - 0.95, 1.0))]);
+        await Promise.all([step('Il s’arrête à la station. Les portes s’ouvrent.', 'portes'), ...doorsAll.map((d) => to(d.position, 'x', d.userData.closed + d.userData.travel, 1.0))]);
         await sleep(0.8);
-        await Promise.all(doorsAll.map((d) => to(d.position, 'x', d.position.x + 0.95, 1.0)));
+        await Promise.all(doorsAll.map((d) => to(d.position, 'x', d.userData.closed, 1.0)));
         st.running = true;
         await Promise.all([step('Il roule sur des rails : pas besoin de volant !', 'rails'), to(m.position, 'x', END, 4, easeIn)]);
         st.running = false; st.done = true;
@@ -531,9 +535,10 @@ export default {
       DOORX.forEach((x) => { const g = grp(plat, x, 1.0, 0.75); rbox(g, 1.0, 1.2, 0.05, 0.03, VM.orange, 0, 0.6, 0, 0.01); screens.push(g); });
       rbox(plat, 2.2, 0.5, 0.08, 0.03, VM.white, 0, 3.0, 0.7, 0.01);
       const m = grp(S, START, 0, 0); st.m = m; st.lastX = START;
-      const cars = [railcar(m, 4.85, 4.7, { body: VM.silver, stripe: VM.orange, ends: 'flat', front: true, doors: [1.1, -1.1], doorW: 0.9 }), railcar(m, 0, 4.7, { body: VM.silver, stripe: VM.orange, ends: 'flat', doors: [1.1, -1.1], doorW: 0.9 }), railcar(m, -4.85, 4.7, { body: VM.silver, stripe: VM.orange, ends: 'flat', doors: [1.1, -1.1], doorW: 0.9 })];
-      [2.43, -2.43].forEach((x) => rbox(m, 0.3, 1.3, 1.1, 0.05, MT.dark, x, 1.2, 0, 0.02));
-      const trainDoors = cars.flatMap((c) => c.doors);
+      const trainDoors = [-1,0,1].flatMap(cab=>urbanCar(st,4.85*cab,{
+        body:VM.silver,stripe:VM.orange,doorXs:[-1.1,1.1],cab
+      }));
+      for(const x of [-2.425,2.425]) bellows(m,x,1.42,1.52);
       part(st, 'tunnel', 'le tunnel', anchor(S, -11, 4.6, 0), true);
       part(st, 'quai', 'le quai', anchor(plat, -3, 3.9, 0), true);
       part(st, 'portes', 'les portes', anchor(m, 1.1, 2.4, -1), false);
@@ -546,9 +551,9 @@ export default {
         await Promise.all([step('...et il arrive à la station !', 'quai'), to(m.position, 'x', STOP, 3.4, (k) => 1 - Math.pow(1 - k, 2))]);
         engineOff(); ding();
         await Promise.all([step('Il s’arrête pile devant les portes du quai. Tout s’ouvre ensemble !', 'portes'),
-          ...trainDoors.map((d) => to(d.position, 'x', d.position.x - 0.85, 1.1)), ...screens.map((d) => to(d.position, 'y', 2.2, 1.1))]);
+          ...trainDoors.map((d) => to(d.position, 'x', d.userData.closed + d.userData.travel, 1.1)), ...screens.map((d) => to(d.position, 'y', 2.2, 1.1))]);
         await sleep(1);
-        await Promise.all([...trainDoors.map((d) => to(d.position, 'x', d.position.x + 0.85, 1.1)), ...screens.map((d) => to(d.position, 'y', 1.0, 1.1))]);
+        await Promise.all([...trainDoors.map((d) => to(d.position, 'x', d.userData.closed, 1.1)), ...screens.map((d) => to(d.position, 'y', 1.0, 1.1))]);
         engineOn(120);
         await Promise.all([step('Il repart dans le tunnel suivant.', 'tunnel'), to(m.position, 'x', END, 4.2, easeIn)]);
         st.done = true;
