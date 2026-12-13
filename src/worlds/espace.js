@@ -255,32 +255,14 @@ export default {
       const tank = grp(stack); cylY(tank, 1.05, 9.5, SM.tank, 0, 5.2, 0, 28); add(tank, nose(1.05, 2.0, 28), SM.tank, 0, 9.95, 0);
       const srbs = [1, -1].map((sd) => { const b = grp(stack, 0.3, 0, sd * 1.55); cylY(b, 0.45, 9, SM.white, 0, 4.9, 0, 20); add(b, nose(0.45, 1.1, 20), SM.white, 0, 9.4, 0); add(b, bell(0.4, 0.7), SM.grey, 0, 0.4, 0); [2, 7].forEach((y) => cylY(b, 0.46, 0.2, SM.black, 0, y, 0, 20)); return b; });
       // orbiter, built along +x (nose) with belly at y=0, then stood up against the tank
-      const orb = grp(stack, -1.75, 1.2, 0); flights.shuttle = orb; orb.rotation.z = Math.PI / 2;
+      const orb = grp(stack, -1.92, 1.2, 0); flights.shuttle = orb; orb.rotation.z = Math.PI / 2;
       const ob = grp(orb, 0, -0.65, 0);
-      ext(ob, [[0, 0.15], [5.6, 0.12], [6.4, 0.35], [6.9, 0.7], [6.6, 1.1], [5.8, 1.3], [0.4, 1.3], [0, 1.1]], [0.05, 0.1, 0.3, 0.3, 0.2, 0.1, 0.05, 0.05], 1.4, SM.white, 0, 0, 0, 0.04);
-      fittings(ob, d => {
-        for (const s of [-1, 1]) {
-          kit.hatch(d,4.908,.878,s*.713,.593,.568,SM.off);
-          for (let i=0;i<10;i++) box(d,.194,.099,.031,SM.grey,.329+i*.442,.245,s*.714);
-          for (const z of [1.323,1.996,2.655]) {
-            box(d,.707,.029,.041,SM.grey,.921,.37,s*z);
-            box(d,.176,.066,.196,SM.black,.613,.353,s*z);
-          }
-          for (let i=0; i<8; i++) box(d, .037, .51, .025, SM.grey, .73+i*.52, 1, s*.701);
-          box(d, 4.48, .057, .043, SM.silver, 2.6, 1.22, s*.71);
-        }
-      });
-      rbox(ob, 6.6, 0.1, 1.42, 0.03, SM.black, 3.3, 0.14, 0, 0.01);
-      [1, -1].forEach((sd) => { const w = extY(ob, [[0.6, 0.6 * sd], [4.6, 0.6 * sd], [1.9, 3.0 * sd], [0.4, 3.0 * sd]].map(([x, z]) => [x, z]), 0.08, 0.12, SM.white, 0, 0.3, 0, 0.02); box(ob, 3.0, 0.06, 0.25, SM.black, 1.6, 0.24, sd * 1.9).rotation.y = sd * 0.6; });
-      ext(ob, [[0.2, 1.3], [1.6, 1.3], [0.9, 3.0], [0.3, 3.0]], 0.05, 0.16, SM.white, 0, 0, 0, 0.02);
-      rbox(ob, 0.5, 0.18, 0.9, 0.06, SM.black, 6.0, 1.2, 0, 0.02);
-      [[0.95, 0], [0.6, 0.35], [0.6, -0.35]].forEach(([y, z]) => { const e = add(ob, bell(0.22, 0.4), SM.grey, -0.05, y, z); e.rotation.z = Math.PI / 2; });
-      const doors = [1, -1].map((sd) => { const h = grp(ob, 0, 1.3, sd * 0.68); rbox(h, 4.6, 0.06, 0.68, 0.02, SM.off, 3.1, 0.03, -sd * 0.34, 0.01); return h; });
-      shuttleTrim(tank, srbs, ob, doors);
-      const arm = grp(ob, 5.2, 1.2, 0.45); const a1 = rod(arm, new V3(0, 0, 0), new V3(-2.2, 0, 0), 0.05, SM.off); const elbow = grp(arm, -2.2, 0, 0); rod(elbow, new V3(0, 0, 0), new V3(2.0, 0, 0), 0.045, SM.off);
-      const osat = grp(ob, 3.0, 0.9, -0.1); rbox(osat, 1.2, 0.6, 0.7, 0.05, SM.gold, 0, 0, 0, 0.02);
+      const doors = shuttleTrim(tank, srbs, ob);
+      const arm = grp(ob, 5.02, 1.09, .47); const a1 = rod(arm, new V3(0, 0, 0), new V3(-2.2, 0, 0), 0.05, SM.off); const elbow = grp(arm, -2.2, 0, 0); rod(elbow, new V3(0, 0, 0), new V3(2.0, 0, 0), 0.045, SM.off);
+      const osat = grp(ob, 3, 1.015, -.06); rbox(osat, 1.2, 0.6, 0.7, 0.05, SM.gold, 0, 0, 0, 0.02);
       const gear = [[5.6, 0], [1.6, 0.5], [1.6, -0.5]].map(([x, z]) => { const g = grp(ob, x, 0.1, z); rod(g, new V3(0, 0, 0), new V3(0, -0.45, 0), 0.04, SM.grey); cylZ(g, 0.16, 0.12, MT.rubberS, 0, -0.5, 0, 12); g.visible = false; return g; });
-      shuttleEquipment(ob, arm, elbow, osat, gear);
+      cylZ(osat, .07, .23, SM.silver, 0, .12, .45, 10);
+      shuttleEquipment(arm, elbow, osat, gear);
       const chute = grp(ob, -0.4, 0.8, 0); const ch = add(chute, new THREE.SphereGeometry(1.1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), SM.chute); ch.rotation.z = Math.PI / 2; ch.position.x = -2.4; ch.material = SM.chute.clone(); ch.material.side = THREE.DoubleSide;
       [[0.6, 0.6], [0.6, -0.6], [-0.6, 0.6], [-0.6, -0.6]].forEach(([y, z]) => rod(chute, new V3(0, 0, 0), new V3(-2.4, y, z), 0.01, SM.black, 4)); chute.visible = false;
       const tw0 = grp(S, -1.4, 0.6, -2.6); const H = 14;
@@ -296,13 +278,13 @@ export default {
       part(st, 'portes', 'les portes de la soute', anchor(ob, 3, 1.6, 0.7), false);
       part(st, 'bras', 'le bras robot', anchor(elbow, 1, 0.3, 0), false);
       part(st, 'parachute', 'le parachute', anchor(chute, -2.4, 0.8, 0), false);
-      const follow = anchor(stack, 0, 7, 0); st.focusAt = follow; st.size = { w: 13, h: 19 }; st.tagAt = anchor(S, 0, 15, 0);
+      const follow = anchor(stack, 0, 7, 0); st.focusAt = follow; st.az = YAW-.72; st.size = { w: 12, h: 16 }; st.tagAt = anchor(S, 0, 15, 0);
       st.update = () => { if (st.firing) { burn(st.nozz, 1); if (stack.position.y < 5) groundSmoke(S.position, 1); } };
       st.action = async function () {
         if (st.done) {
           await step('On remet la navette sur son pas de tir.', 'navette'); restore(saved);
           doors.forEach((d) => (d.rotation.x = 0)); para.forEach((c) => (c.visible = false)); arm.rotation.set(0, 0, 0); elbow.rotation.set(0, 0, 0); gear.forEach((g) => (g.visible = false)); chute.visible = false;
-          st.focusAt = follow; pop(stack, 0.8); st.done = false;
+          st.size = { w: 12, h: 16 }; st.focusAt = follow; pop(stack, 0.8); st.done = false;
         }
         await countdown();
         engineOn(32); st.nozz = [...nozz]; st.firing = true;
@@ -315,11 +297,23 @@ export default {
         await Promise.all([step('Le grand réservoir orange se détache à son tour.', 'reservoir'), to(orb.position, 'y', orb.position.y + 4, 2.4, lin),
           tw(2.4, (k) => { tank.position.y -= 0.08; tank.position.x += 0.04; tank.rotation.z += 0.006; tank.scale.setScalar(Math.max(0.01, 1 - k * 0.9)); }, lin)]);
         tank.visible = false; st.firing = false; engineOff();
+        st.size = { w: 12, h: 9 };
         await Promise.all([step("Dans l'espace, la navette se met à plat.", 'navette'), to(orb.rotation, 'z', 0, 2.0)]);
         await Promise.all([step('Elle ouvre les portes de sa soute.', 'portes'), ...doors.map((d, i) => to(d.rotation, 'x', (i ? 1 : -1) * 2.2, 1.8))]);
-        await Promise.all([step('Le bras robot sort un satellite.', 'bras'), to(arm.rotation, 'z', -.93, 1.6), to(elbow.rotation, 'z', -1.92, 1.6), to(osat.position, 'y', 2.4, 1.6)]);
-        S.attach(osat); tw(3, (k) => { osat.position.y += 0.02; osat.rotation.y += 0.01; }, lin);
-        await Promise.all([to(arm.rotation, 'z', 0, 1.2), to(elbow.rotation, 'z', 0, 1.2), ...doors.map((d) => to(d.rotation, 'x', 0, 1.2))]);
+        await Promise.all([step('Le bras robot sort un satellite.', 'bras'), tw(2.4, k => {
+          // Two-link arm, solving both angles from the payload trunnion.
+          const reach = Math.min(1, k / .45);
+          osat.position.y = 1.015 + 2.1 * (k - reach * .45) / .55;
+          const dx = osat.position.x - arm.position.x, dy = osat.position.y + .12 - arm.position.y;
+          const bend = Math.acos((dx * dx + dy * dy - 2.2 ** 2 - 4) / 8.8);
+          const shoulder = Math.atan2(dy, dx) - Math.atan2(2 * Math.sin(bend), 2.2 + 2 * Math.cos(bend));
+          arm.rotation.z = (shoulder - Math.PI) * reach;
+          elbow.rotation.z = (bend - Math.PI) * reach;
+        }, easeSine)]);
+        S.attach(osat);
+        await Promise.all([to(osat.position, 'y', osat.position.y+2, 1.5), to(osat.rotation, 'y', .85, 1.5)]);
+        await Promise.all([to(arm.rotation, 'z', 0, 1.2), to(elbow.rotation, 'z', 0, 1.2)]);
+        await Promise.all([...doors.map((d) => to(d.rotation, 'x', 0, 1.2))]);
         osat.visible = false;
         // back to Earth: glide onto the runway
         orb.position.set(RW.x0 - 9, 9, RW.z); orb.rotation.set(0, 0, -0.18); gear.forEach((g) => (g.visible = true)); st.focusAt = anchor(orb, 3.5, 0, 0);

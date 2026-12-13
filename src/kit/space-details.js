@@ -75,7 +75,7 @@ export function rocketTrim(core,upper,boosters,sat) {
   });
 }
 
-export function shuttleTrim(tank,boosters,body,doors) {
+export function shuttleTrim(tank,boosters,body) {
   fittings(tank,d=>{
     for(const y of [.69,2.45,6.86,7.5,9.79]) cylY(d,1.063,.093,0x904120,0,y,0,32);
     for(let i=0;i<32;i++) {
@@ -87,30 +87,92 @@ export function shuttleTrim(tank,boosters,body,doors) {
     for(let j=0;j<7;j++) box(d,.18,.12,.27,alloy,1.1,1+j*1.35,0);
   });
   boosters.forEach(b=>fittings(b,d=>jacket(d,.45,.55,9.36)));
+  // Nose sections: longitudinal position, half beam, underside and crown.
+  const sections=[[5.25,.74,.12,1.58],[5.76,.72,.12,1.62],[6.12,.68,.14,1.54],
+    [6.46,.63,.18,1.19],[6.94,.52,.24,.98],[7.24,.39,.33,.89],[7.48,.21,.48,.79],[7.55,.01,.62,.65]];
   fittings(body,d=>{
-    // The cockpit is above the cargo doors. The bay stays clear when they open.
-    ext(d,[[5.44,1.26],[5.6,1.52],[6.02,1.5],[6.47,1.09]],.05,1.24,white,0,0,0);
-    box(d,.065,.41,1.17,dark,6.24,1.342,0).rotation.z=.81;
-    for(const z of [-.37,0,.37]) box(d,.078,.42,.044,alloy,6.255,1.36,z).rotation.z=.81;
-    for(const s of sides) {
-      ext(d,[[5.56,1.31],[5.68,1.46],[6,1.46],[6.14,1.31]],.01,.04,lens,0,0,.636*s);
-      box(d,4.71,.12,.06,dark,2.7,.415,.72*s);
-      patch(d,2.94,.83,s*.74,.28,s);
-      patch(d,.75,2.38,s*.105,.25,s);
-      const wing=grp(d);
-      extY(wing,[[.41,3],[1.94,3],[4.63,.65],[4.31,.65],[1.79,2.81],[.41,2.81]].map(([x,z])=>[x,z*s]),.01,.043,dark,0,.385,0);
-      for(let j=0;j<5;j++) box(wing,.24,.055,.38,alloy,.63,.39,s*(.99+j*.403));
-      box(wing,.86,.06,.24,blue,1.47,.405,s*2.45);
-      box(wing,.86,.06,.09,orange,1.47,.405,s*2.25);
-      rbox(d,1.46,.46,.47,.17,white,.76,1.29,s*.77);
-      cylX(d,.21,.2,dark,0,1.29,s*.77,16);
-      cylX(d,.135,.26,alloy,-.05,1.29,s*.77,16);
+    const mesh=[], triangles=[];
+    sections.forEach(([x,w,low,high],j)=>{
+      for(let i=0;i<32;i++) {
+        const a=i*tau/32, sin=Math.sin(a), cos=Math.cos(a);
+        mesh.push(x,(high+low+(high-low)*Math.sign(cos)*Math.abs(cos)**.67)/2,w*Math.sign(sin)*Math.abs(sin)**.7);
+        if (!j) continue;
+        const k=(j-1)*32+i, next=(j-1)*32+(i+1)%32;
+        triangles.push(k,next,k+32,next,next+32,k+32);
+      }
+    });
+    const shell=new THREE.BufferGeometry();
+    shell.setAttribute('position',new THREE.Float32BufferAttribute(mesh,3));
+    shell.setIndex(triangles);
+    shell.computeVertexNormals();
+    const paint=[];
+    for(let j=0;j<sections.length;j++) for(let i=0;i<32;i++) {
+      const color=new THREE.Color(j>=5 || (i>=12 && i<=20) ? dark : white);
+      paint.push(color.r,color.g,color.b);
     }
-    box(d,.61,.16,.2,dark,.6,2.95,0);
+    shell.setAttribute('color',new THREE.Float32BufferAttribute(paint,3));
+    // Keep the heat shield vertex colours out of the static geometry merge.
+    add(body,shell,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.48}));
+    // Bay floor, bulkheads and the heat shield.
+    rbox(d,5.55,.42,1.46,.12,dark,2.85,.29,0);
+    rbox(d,4.52,.19,1.26,.05,alloy,3.04,.55,0);
+    for(const x of [.46,5.22]) rbox(d,x<1 ? .86 : .22,1.28,1.46,.09,white,x,.82,0);
+    for(let i=0;i<9;i++) box(d,.062,.1,1.22,white,1.02+i*.48,.668,0);
+    for(const s of sides) {
+      rbox(d,5.3,.73,.145,.05,white,2.72,.69,.666*s);
+      box(d,4.66,.102,.056,blue,2.95,.49,.729*s);
+      patch(d,3.08,.78,s*.754,.224,s);
+      for(let j=0;j<9;j++) cylX(d,.051,.23,alloy,.94+j*.49,1.06,s*.719,8);
+      ext(d,[[5.44,1.06],[5.55,1.39],[5.97,1.38],[6.21,1.05]],.055,.046,dark,0,0,s*.668,.012);
+      box(d,.044,.318,.05,alloy,5.79,1.22,.701*s);
+      for(let i=0;i<2;i++) {
+        const pane=grp(d,6.31,1.337,s*(.142+.258*i));
+        pane.rotation.y=-s*i*.21;
+        pane.rotation.z=.81;
+        box(pane,.077,.42,.242,dark,0,0,0);
+        box(pane,.083,.32,.195,lens,0,0,0);
+      }
+      for(let i=0;i<3;i++) cylZ(d,.047,.045,dark,6.5+.126*i,.69,s*(.625-.022*i),10);
+      // Cranked delta wings, segmented elevons, thermal leading edges.
+      const wing=(pts,y,t,col)=>extY(d,pts.map(([x,z])=>[x,z*s]),.025,t,col,0,y,0,.009);
+      wing([[.1,.61],[5.53,.61],[3.72,1.23],[1.64,3.42],[.44,3.42]],.28,.19,dark);
+      wing([[.33,.68],[5.06,.68],[3.61,1.15],[1.54,3.28],[.54,3.28]],.385,.057,white);
+      for(let j=0;j<5;j++) box(d,.32,.064,.43,alloy,.54+j*.036,.411,s*(1.02+j*.49));
+      box(d,.74,.042,.25,blue,1.25,.435,s*2.52);
+      box(d,.74,.043,.09,orange,1.25,.437,s*2.32);
+      rbox(d,1.52,.55,.48,.18,white,.67,1.19,s*.792);
+      cylX(d,.207,.22,dark,-.12,1.19,s*.792,16);
+      cylX(d,.137,.24,alloy,-.15,1.19,s*.792,16);
+      patch(d,.57,2.35,s*.109,.218,s);
+    }
+    ext(d,[[.05,1.32],[1.92,1.32],[.55,3.18],[-.17,3.18]],.044,.18,dark,0,0,0,.014);
+    ext(d,[[.14,1.43],[1.75,1.43],[.485,3.03],[-.058,3.03]],.032,.201,white,0,0,0,.01);
+    box(d,.069,1.62,.222,alloy,.27,2.22,0).rotation.z=.145;
+    for(const [y,z] of [[1.03,0],[.54,.376],[.54,-.376]]) {
+      add(d,new THREE.CylinderGeometry(.205,.324,.61,20,1,true),alloy,-.267,y,z).rotation.z=-Math.PI/2;
+      cylX(d,.315,.08,dark,-.55,y,z,20);
+      cylX(d,.221,.1,0x513a39,-.56,y,z,20);
+      for(let i=0;i<4;i++) cylX(d,.228+i*.031,.042,dark,-.08-i*.132,y,z,20);
+    }
   });
-  doors.forEach((door,i)=>fittings(door,d=>{
-    for(let j=0;j<8;j++) box(d,.045,.086,.63,alloy,1+j*.59,.025,i ? .34 : -.34);
-  }));
+  const doors=sides.map(s=>{
+    const hinge=grp(body,.86,1.06,s*.68);
+    fittings(hinge,d=>{
+      const shape=[];
+      for(const r of [.683,.631]) {
+        for(let i=0;i<=12;i++) {
+          const a=Math.PI*(r>.65 ? i : 12-i)/24;
+          shape.push([r*Math.cos(a),.78*r*Math.sin(a)]);
+        }
+      }
+      const panel=grp(d,0,0,-.68*s);
+      panel.rotation.y=-s*Math.PI/2;
+      ext(panel,shape,0,4.34,white,0,0,-2.17*s,.004);
+      for(let j=0;j<9;j++) ext(panel,shape,0,.028,alloy,0,.008,-s*(.12+j*.51),.002);
+    });
+    return hinge;
+  });
+  return doors;
 }
 
 export function crawlerTrim(deck,tower) {
@@ -314,11 +376,7 @@ export function crewVanTrim(m,door) {
   fittings(door,d=>patch(d,0,.922,-.055,.186,-1));
 }
 
-export function shuttleEquipment(ob, arm, elbow, satellite, gear) {
-  fittings(ob,d=>{
-    box(d,4.36,.018,1.22,dark,3.04,1.313,0);
-    for(let i=0;i<8;i++) box(d,.054,.03,1.2,alloy,1.1+i*.55,1.321,0);
-  });
+export function shuttleEquipment(arm, elbow, satellite, gear) {
   for(const [joint,dir] of [[arm,-1],[elbow,1]]) fittings(joint,d=>{
     cylZ(d,.138,.19,alloy,0,0,0,12);
     cylZ(d,.091,.205,blue,0,0,0,12);
