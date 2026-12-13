@@ -10,6 +10,11 @@ function belt(g){
     box(g,10,.38,.16,gold,0,1.2,s*2.08);
     for(const x of [-4,4]) box(g,.45,1,.48,blue,x,.5,s*1.6);
   }
+  for(const s of sides){
+    for(let i=-9;i<=9;i++)cylZ(g,.092,.08,ink,i*.5,1.24,s*2.18);
+    rbox(g,1.4,.74,.36,.1,blue,3.8,.89,s*2.23);
+    for(const j of sides)cylZ(g,.19,.16,j>0?green:red,3.8+j*.32,.92,s*2.44);
+  }
   freeze(g);
 }
 function car(g,paint){
@@ -24,11 +29,31 @@ function car(g,paint){
     oval(body,gold,2.62,1.22,s*.71,.16,.26,.26);
     for(const x of [-1.66,1.66])cylZ(body,.15,.41,ink,x,.74,s*1.2);
   }
+  // Chrome grille, racing stripes and door hardware follow the paint carriage.
+  rbox(body,.14,.42,1.04,.06,ink,2.68,1.08,0);
+  for(let i=-3;i<=3;i++)box(body,.06,.33,.041,cream,2.76,1.08,i*.13);
+  for(const s of sides){
+    box(body,1.13,.027,.17,cream,1.85,1.592,s*.22);
+    box(body,1.75,.026,.17,cream,-.26,2.535,s*.22);
+    oval(body,red,-2.62,1.11,s*.72,.16,.2,.24);
+    rbox(body,.34,.12,.08,.04,cream,-.16,1.32,s*1.19);
+    oval(body,paint,.86,1.72,s*1.17,.23,.15,.23);
+    oval(body,ink,.73,1.72,s*1.21,.1,.11,.15);
+    cylZ(body,.43,.045,cream,0,.98,s*1.2);
+    box(body,.11,.59,.05,blue,0,.98,s*1.23).rotation.z=-.42;
+  }
   freeze(body);
   const wheels=[];
   for(const s of sides)for(const x of [-1.66,1.66]){
     const wheel=grp(body,x,.74,s*1.22);
     cylZ(wheel,.74,.42,ink,0,0,0,26);cylZ(wheel,.47,.45,cream,0,0,0,22);cylZ(wheel,.28,.5,gold,0,0,0,14);
+    for(let i=0;i<18;i++){
+      const lug=grp(wheel);lug.rotation.z=i*Math.PI/9;
+      box(lug,.122,.059,.43,0x35455e,0,.744,0);
+      if(i%3===0)cylZ(lug,.062,.07,ink,0,.369,.23*s);
+    }
+    cylZ(wheel,.13,.54,blue,0,0,0);
+    freeze(wheel);
     wheels.push({wheel,s});
   }
   return wheels;
@@ -72,6 +97,13 @@ export default discovery('jouets','La fabrique de jouets','De la première roue 
         box(g,8.5,.52,.62,ink,0,6,-1.7);
         const arm=grp(g,-3,6,0);
         rbox(arm,1,.86,2.6,.18,gold,0,0,-.8);cylY(arm,.29,1,ink,0,-.61,0);
+        for(const x of [-4,4]){
+          rbox(g,.96,1.52,.88,.14,gold,x,5.63,-1.7);
+          for(let j=0;j<4;j++)box(g,.65,.085,.07,ink,x,5.16+j*.19,-1.24);
+        }
+        cylY(arm,.48,.34,blue,0,.5,0);
+        cylY(arm,.41,.24,gold,0,-.97,0);
+        for(let i=-1;i<=1;i++)cylY(arm,.079,.18,ink,i*.24,-1.15,0);
         const spray=Array.from({length:18},(_,i)=>oval(arm,blue,.84*Math.cos(i*2.4),-1.6,.74*Math.sin(i*2.4),.065,.13,.065));
         const set=k=>spray.forEach((d,i)=>{d.position.y=-1.1-(i/18+k*6)%1;d.visible=k>0&&k<1;});
         set(0);label(arm,'la buse',0,-1,0);

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { grp, box, cylY, cylZ, rbox, add, std, rail } from '../kit/geo.js';
-import { discovery, oval, sides, ink, red, cream, wood, gold } from '../kit/discovery.js';
+import { discovery, oval, ring, sides, ink, red, cream, wood, gold } from '../kit/discovery.js';
 import { pilot } from '../kit/pilot.js';
 
 function loaf(g,x,y,z){
@@ -33,6 +33,17 @@ export default discovery('boulangerie','La boulangerie','Du grain de blé au pai
         add(g,new THREE.CylinderGeometry(1.8,2.76,6,24),cream,0,3,0);
         add(g,new THREE.ConeGeometry(2.28,2.3,24),red,0,7,0);
         rbox(g,1.46,2.24,.42,.18,wood,0,1.12,2.38);
+        for(const s of sides){
+          const window=grp(g);window.rotation.y=s*.89;
+          rbox(window,.99,1.38,.22,.11,wood,0,3.26,2.21);
+          box(window,.77,1.09,.12,0x88dafa,0,3.26,2.34);
+          box(window,.09,1.12,.14,cream,0,3.26,2.41);
+          box(window,.81,.1,.14,cream,0,3.26,2.41);
+        }
+        for(const y of [.26,2.39,5.88])cylY(g,2.81-y*.16,.16,wood,0,y,0);
+        for(const y of [.33,.92])cylY(g,.96,.12,ink,2.64,y,1.85);
+        for(let i=-2;i<=2;i++)box(g,.034,1.72,.05,0x753820,i*.26,1.03,2.6);
+        cylZ(g,.102,.2,gold,.46,1.13,2.67);
         const fan=grp(g,0,4.86,2.81);
         cylZ(fan,.41,2,gold,0,0,-.6);
         for(let i=0;i<4;i++){
@@ -56,6 +67,12 @@ export default discovery('boulangerie','La boulangerie','Du grain de blé au pai
         rbox(g,1.55,4,2,.44,red,-2.14,3.9,0);
         rbox(g,5.26,1.36,2.23,.54,red,-.4,5.74,0);
         cylZ(g,.38,.19,ink,-1.94,5.72,1.1);
+        ring(g,0xe3f4ff,.73,3.86,0,1.69,.097).rotation.x=Math.PI/2;
+        for(const s of sides)ring(g,ink,.73+s*1.67,3.27,0,.36,.073);
+        rbox(g,2.74,.61,.16,.07,cream,.14,5.76,1.12);
+        for(let i=0;i<5;i++)cylZ(g,.117,.18,i<3?gold:ink,-.79+i*.45,5.76,1.2);
+        cylZ(g,.27,.12,cream,-1.94,5.72,1.24);
+        box(g,.07,.29,.07,ink,-1.88,5.81,1.33).rotation.z=-.56;
         const hook=grp(g,.73,5.18,0);
         rail(hook,[[0,0,0],[0,-1,0],[.6,-1.52,0],[.45,-2,0],[-.34,-2,0]],.12,ink);
         add(g,new THREE.CylinderGeometry(1.72,1.16,1.66,26),std(0xc5d5e5,.24,.52),.73,3,0);
@@ -75,6 +92,15 @@ export default discovery('boulangerie','La boulangerie','Du grain de blé au pai
         for(const y of [.4,1.05,3.76,4.4])for(let j=-2;j<=2;j++)rbox(g,1.31,.56,.4,.12,0xdf7942,j*1.34,y,.94);
         rbox(g,5,2.36,.28,.62,ink,0,2.32,1.1);
         rbox(g,4.5,1.93,.24,.51,0xff7515,0,2.3,1.24);
+        for(const s of sides){
+          for(let i=0;i<3;i++)rbox(g,.83,.66,.48,.12,0xe8844a,2.99*s,1.64+.71*i,.99);
+          box(g,.42,1.62,3.44,wood,s*1.78,.81,2.66);
+        }
+        rbox(g,1.4,1.72,1.36,.1,0xb44326,-1.81,5.26,-1.72);
+        rbox(g,1.72,.28,1.65,.08,0xe8844a,-1.81,6.12,-1.72);
+        cylZ(g,.55,.26,ink,0,4.12,1.21);
+        cylZ(g,.46,.28,cream,0,4.12,1.23);
+        box(g,.071,.42,.09,red,.11,4.25,1.4).rotation.z=-.71;
         const tray=grp(g,0,1.42,3.57);
         box(tray,4,.17,2.64,wood,0,0,0);box(tray,.25,.19,2.38,wood,0,0,2.32);
         const bread=loaf(tray,0,.51,0);

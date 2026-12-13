@@ -39,6 +39,15 @@ export default discovery('eau','Le circuit de l’eau','Suis la rivière ! Fais 
         box(g,8.8,2.1,.34,0xada99d,0,1.05,s*2.15);
         for(let i=-4;i<=4;i++)box(g,.21,2.38,.42,wood,i,1.19,s*2.15);
       }
+      for(const s of sides){
+        for(const x of [-.87,-.3,.27])box(boat,.35,.41,.035,0x69d9eb,x,1.39,s*.78);
+        for(const x of [.89,1.34,1.79])cylY(boat,.028,.41,cream,x,1.01,s*.78);
+        rail(boat,[[.86,1.21,s*.78],[1.8,1.21,s*.78],[1.8,1.21,0]],.04,cream);
+        ring(boat,red,-.34,1.06,1.05*s,.265,.082);
+        for(const x of [-.6,-.08])box(boat,.16,.13,.18,cream,x,1.06,s*1.05);
+      }
+      cylY(boat,.037,.89,ink,-.99,2.31,0);
+      box(boat,.57,.31,.05,gold,-1.26,2.55,0);
       freeze(boat);pilot(boat,ctx.onUpdate,.02,1.84,0,.92);
       const gates=sides.map(s=>{
         const gate=grp(g,4,0,2*s);
@@ -70,7 +79,21 @@ export default discovery('eau','Le circuit de l’eau','Suis la rivière ! Fais 
         box(arm,.18,2.2,.28,wood,0,1,0);
         box(arm,.16,.68,1.6,0xf5a445,0,2.12,0);
       }
+      for(let i=0;i<12;i++){
+        const bolt=grp(wheel);bolt.rotation.z=i*Math.PI/6;
+        cylZ(bolt,.094,.16,ink,0,2.1,.82);
+        cylZ(bolt,.06,.16,gold,0,2.1,.89);
+      }
+      ring(wheel,ink,0,0,.72,1.84,.069);
       freeze(wheel);
+      for(const s of sides){
+        box(g,.22,4,.21,wood,2.31*s,2,.07);
+        box(g,3.42,.19,.2,wood,s*1.38,4.62,.21).rotation.z=-s*.51;
+        for(let i=0;i<7;i++)box(g,.13,.14,4.06,0xb32c25,s*(.14+i*.43),5.66-i*.24,-1.5).rotation.z=-s*.51;
+      }
+      box(g,5.1,.23,.19,wood,0,3.92,.1);
+      cylZ(g,.43,.24,wood,0,4.51,.19);
+      cylZ(g,.32,.26,0x93d9ec,0,4.51,.2);
       label(wheel,'la roue',0,0,.94);
       box(g,1.1,.28,2.72,wood,-2.16,4.35,-.28);
       box(g,.93,.12,2.72,water,-2.16,4.54,-.28);
@@ -90,8 +113,16 @@ export default discovery('eau','Le circuit de l’eau','Suis la rivière ! Fais 
       for(const x of [-3.6,-1.2,1.2,3.6])rbox(g,.65,4.1,2,.14,0xd4d7de,x,2.05,0);
       box(g,8,.4,1.6,ink,0,4.1,0);
       rail(g,[[-3.8,4.2,.7],[-3.8,4.98,.7],[3.8,4.98,.7],[3.8,4.2,.7]],.06,gold);
+      for(const s of sides){
+        for(let i=-4;i<=4;i++)cylY(g,.048,.87,gold,i,4.74,s*.68);
+        box(g,8.17,.096,.096,gold,0,5.16,s*.68);
+      }
       const gates=grp(g),flow=grp(g,0,.18,1);
       for(const x of [-2.4,0,2.4]){
+        cylY(gates,.092,2.27,0xd4d7de,x,4.24,0);
+        rbox(g,1.21,.57,.98,.12,blue,x,4.59,0);
+        ring(g,red,x,4.6,.57,.37,.075);
+        for(const a of [0,Math.PI/2])box(g,.73,.081,.094,red,x,4.6,.57).rotation.z=a;
         box(gates,1.88,3.86,.34,red,x,2,.32);
         for(let i=0;i<6;i++)box(gates,1.8,.09,.13,ink,x,.36+i*.6,.54);
         for(let i=-2;i<=2;i++)rbox(flow,.36,2.74,.33,.13,i%2?water:0x81eeff,x+.34*i,.93,.35).rotation.x=-.69;
