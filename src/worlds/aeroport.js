@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
 import { engineOn, engineOff, thud, ding, chime, tone } from '../kit/audio.js';
-import { MT, ICO, std, add, box, grp, cylY, cylZ, cylX, rod, rail, sph, rbox, ext, anchor, beam, wp, shadows, instanced, freeze } from '../kit/geo.js';
+import { MT, ICO, std, add, box, grp, cylY, cylZ, cylX, rod, rail, sph, rbox, ext, anchor, beam, wp, shadows, freeze } from '../kit/geo.js';
 import { tire, operator, beacon, truckCab, glassCab, fender, hydraulic } from '../kit/parts.js';
 import { createFx } from '../kit/fx.js';
 import { lamp, autumnTree } from '../kit/props.js';
@@ -141,6 +141,40 @@ export default {
       placeOn(P, taxi, 0);
       const wheels = P.userData.gear.flatMap((g) => g.children.filter((c) => c.userData && c.userData.r));
       const spinW = spin(st, P, wheels, 0.42);
+      // Preserve wheel groups for spinW and put the rotation centres at the strut heads.
+      const pivots = P.userData.gear.map(leg=>{
+        const {x,z} = leg.position;
+        const hinge = grp(P,x,1.485,z);
+        hinge.add(leg);
+        leg.position.set(0,-1.485,0);
+        fittings(leg,d=>{
+          cylY(d,.124,.338,MT.grey,0,1.239,0,12);
+          for (const side of [-1,1]) {
+            cylZ(d,.064,.053,MT.chrome,-.254,.783,side*.116,8);
+            rail(d,[[.031,1.378,side*.09],[.249,.916,side*.093],[.261,.684,side*.085],[.06,.448,side*.059]],.024,MT.black);
+            if (!z) box(d,.552,.443,.037,MT.white,-.136,1.106,side*.175);
+          }
+          if (z) {
+            const side = Math.sign(z);
+            rbox(d,.767,.623,.052,.026,AM.grey,.016,1.126,side*.248);
+            for (const x of [-.271,.271]) box(d,.044,.507,.035,AM.metal,x,1.115,side*.284);
+          } else cylX(d,.077,.16,MT.lamp,.119,.861,0,12);
+        });
+        return {hinge,side:Math.sign(z)};
+      });
+      const retract = k => {
+        for(const {hinge,side} of pivots) {
+          hinge.rotation.x = side*k*Math.PI/2;
+          hinge.rotation.z = side ? 0 : -k*Math.PI/2;
+          hinge.visible = k<1;
+        }
+      };
+      const flaps = k => {
+        for(const panel of P.userData.flaps) {
+          panel.rotation.z=.329*k;
+          panel.position.set(-.176*k,-.05*k,0);
+        }
+      };
       part(st, 'reacteurs', 'les réacteurs', anchor(P, 1.4, P.userData.Y - 1.0, 3.9), true);
       part(st, 'ailes', 'les ailes', anchor(P, -2.6, P.userData.Y - 0.4, -6.5), true);
       part(st, 'roues', 'le train d’atterrissage', anchor(P, -0.9, 0.9, 2.2), false);
@@ -150,15 +184,15 @@ export default {
       st.update = (dt) => { spinW(); P.userData.fans.forEach((f) => (f.rotation.x += dt * (st.thrust || 0.6) * 20)); if (st.thrust > 1.5 && Math.random() < 0.6) [3.3, -3.3].forEach((z) => exhaust(P, -1.2, P.userData.Y - 1.25, z, 1, 0xd8dce8)); };
       const RW = route([[30, -12], [30 + RUN, -12]], false, 0);
       st.action = async function () {
-        if (st.done) { P.visible = true; P.rotation.set(0, 0, 0); P.userData.gear.forEach((g) => (g.scale.y = 1)); placeOn(P, taxi, 0); P.position.y = 0; pop(P, 0.6); st.done = false; await sleep(0.6); }
+        if (st.done) { P.visible = true; P.rotation.set(0, 0, 0); retract(0); flaps(0); placeOn(P, taxi, 0); P.position.y = 0; pop(P, 0.6); st.done = false; await sleep(0.6); }
         st.thrust = 0.8; engineOn(110);
-        await Promise.all([step("L'avion roule doucement vers la piste.", 'roues'), along(P, taxi, 0, taxi.len, 7, easeSine)]);
+        await Promise.all([step("L'avion roule doucement vers la piste.", 'roues'), along(P, taxi, 0, taxi.len, 7, easeSine), tw(2,flaps,easeSine)]);
         await Promise.all([step('Le pilote pousse les manettes : les réacteurs rugissent !', 'reacteurs'), tw(1.6, (k) => (st.thrust = 0.8 + k * 2.4), lin), tone(120, 0, 1.6, 'sawtooth', 0.03, 260)]);
         let x = 0;
         await Promise.all([step("Il fonce sur la piste, de plus en plus vite...", 'piste'), tw(5, (k) => { x = 30 * k * k; placeOn(P, RW, x); }, lin)]);
         await Promise.all([step("...et hop ! L'air sous les ailes le soulève.", 'ailes'),
           tw(4, (k) => { placeOn(P, RW, 30 + 26 * k + 4 * k * k); P.position.y = 7 * k * k; P.rotation.z = Math.min(0.2, k * 0.5); }, lin)]);
-        await Promise.all([step('Il rentre ses roues, et monte dans le ciel. Bon voyage !', 'roues'), tw(1.2, (k) => P.userData.gear.forEach((g) => (g.scale.y = Math.max(0.01, 1 - k)))),
+        await Promise.all([step('Il rentre ses roues, et monte dans le ciel. Bon voyage !', 'roues'), tw(1.2,retract,easeSine), tw(4,k=>flaps(1-k),easeSine),
           tw(5, (k) => { placeOn(P, RW, 60 + 30 * k); P.position.y = 7 + 26 * k; }, lin)]);
         st.thrust = 0.6; engineOff(); P.visible = false; st.done = true;
       };
@@ -181,6 +215,17 @@ export default {
           box(d,.18,.025,3.54,MT.red,1.065,y+.685,s*2.38);
           for(const z of [1.32,2.83,3.83]) box(d,.93,.018,.026,MT.steel,.74,y+.686,z*s);
           cylX(d,.073,.056,MT.lamp,1.23,y+.62,3.76*s,12);
+        }
+        for(const side of [-1,1]) {
+          rail(d,[[.227,y-.367,side*.447],[.7,y+.586,side*2.016],[1.135,y-.244,side*.513]],.029,MT.steel);
+          for (const z of [1.617,2.369,3.126]) {
+            box(d,.133,.036,.127,AM.dark,.409,y+.703,side*z);
+            box(d,.085,.017,.082,AM.chrome,.409,y+.729,side*z);
+          }
+          rail(d,[[-2.477,y+.17,side*.163],[-3.13,y+1.328,side*.053]],.014,MT.steel);
+          box(d,.078,.833,.046,AM.white,-3.122,y+.825,side*.069);
+          cylX(d,.072,.126,AM.dark,2.941,y-.116,side*.224,12);
+          cylX(d,.052,.031,MT.lamp,3.017,y-.116,side*.224,12);
         }
         cylX(d,.377,.067,MT.steel,2.96,y,0,22);
         cylX(d,.227,.072,MT.dark,2.992,y,0,18);
@@ -220,7 +265,12 @@ export default {
       const P = gatePlane(S, XM.red); P.position.set(0, 0, 0);
       const tug = grp(S); st.m = tug;
       // a low, heavy tug: the hitch end (+x) faces the plane; the driver sits in a small glazed cab
-      ext(tug, [[-1.7, 0.3], [1.7, 0.3], [1.82, 0.55], [1.7, 0.95], [-1.6, 0.95], [-1.8, 0.62]], 0.1, 2.1, XM.yel, 0, 0, 0, 0.03);
+      const arch = x => Array.from({length:17},(_,i)=>{
+        const angle=Math.PI*i/16;
+        return [x-.472*Math.cos(angle),.371+.472*Math.sin(angle)];
+      });
+      ext(tug,[[-1.7,.3],...arch(-.9),...arch(.9),[1.7,.3],[1.82,.55],[1.7,.95],[-1.6,.95],[-1.8,.62]],
+        .047,2.1,XM.yel,0,0,0,.026);
       rbox(tug, 3.3, 0.06, 2.0, 0.02, XM.dark, -0.05, 0.97, 0, 0.01); // anti-slip deck
       [1.84, -1.86].forEach((x) => { rbox(tug, 0.14, 0.24, 1.9, 0.04, MT.stripes, x, 0.62, 0, 0.01); [0.7, -0.7].forEach((z) => rbox(tug, 0.16, 0.3, 0.3, 0.05, MT.black, x + Math.sign(x) * 0.05, 0.42, z, 0.02)); });
       [0.62, -0.62].forEach((z) => { rbox(tug, 0.06, 0.12, 0.26, 0.03, MT.lamp, 1.84, 0.8, z, 0.01); rbox(tug, 0.06, 0.1, 0.18, 0.03, MT.tail, -1.86, 0.8, z, 0.01); });
@@ -232,9 +282,18 @@ export default {
       fittings(tug,d => {
         kit.workLights(d, -.172, 2.057, -.364, .966);
         kit.radiator(d, -.17, 1.185, .941, 1.213, .309);
-        kit.hatch(d, .953, .678, -1.05, .672, .379, XM.yel);
+        kit.hatch(d,-1.536,.619,-1.055,.282,.431,XM.yel);
+        wipers(d,.049,1.529,.968,.759,0);
+        rail(d,[[-.955,1.025,-.914],[-.955,1.132,-1.093],[-.955,1.82,-1.093],[-.955,1.82,-.914]],.036,MT.steel);
+        box(d,.419,.068,.071,MT.black,-.684,1.29,-.953);
+        for (const s of [-1,1]) {
+          box(d,.782,.083,.32,MT.dark,0,.273,s*1.056);
+          for(let i=0;i<6;i++) box(d,.05,.024,.22,MT.steel,-.316+i*.127,.326,s*1.097);
+          rail(d,[[-.352,.331,s*1.122],[-.352,.61,s*1.119],[-.352,.718,s*1.037]],.035,MT.steel);
+          box(d,.247,.184,.076,MT.stripes,-1.587,.551,s*1.051);
+        }
         for(const s of [-1,1]) {
-          grille(d,.024,.715,s*1.057,.84,.325);
+          grille(d,.024,.715,s*1.057,.676,.325);
           for (const x of [-1.46,1.42]) box(d,.25,.13,.048,MT.amber,x,.81,s*1.066);
           rail(d,[[.41,1,s*.92],[.41,1.27,s*.92],[1.36,1.27,s*.92],[1.36,1,s*.92]],.032,XM.yel);
         }
@@ -353,14 +412,37 @@ export default {
       ext(bl, [[-1.9, 0.35], [1.8, 0.35], [1.95, 0.6], [1.8, 0.85], [-1.9, 0.85]], 0.08, 1.5, XM.yel, 0, 0, 0, 0.02);
       [[1.2, 1], [1.2, -1], [-1.2, 1], [-1.2, -1]].forEach(([x, s]) => { tire(bl, 0.3, 0.22, x, 0.3, s * 0.75, XM.grey, s); fender(bl, 0.38, 0.26, x, 0.3, s * 0.75, XM.dark, Math.PI * 0.7); });
       rbox(bl, 0.12, 0.2, 1.4, 0.04, MT.black, 1.98, 0.55, 0, 0.02); rbox(bl, 0.08, 0.16, 1.3, 0.02, MT.stripes, -1.95, 0.6, 0, 0.01);
-      rbox(bl, 0.9, 0.5, 0.65, 0.08, XM.yelD, -1.3, 1.1, 0.42, 0.02); operator(bl, -1.3, 0.85, 0.42).scale.setScalar(0.8);
+      rbox(bl, 0.9, 0.5, 0.65, 0.08, XM.yelD, -1.3, 1.1, 0.42, 0.02); operator(bl,-1.361,1.269,.42).scale.setScalar(.862);
       [[-0.9, 0.78], [-0.9, 0.06], [-1.75, 0.78], [-1.75, 0.06]].forEach(([x, z]) => box(bl, 0.05, 1.3, 0.05, XM.dark, x, 1.5, z)); rbox(bl, 1.0, 0.06, 0.85, 0.03, XM.yelD, -1.32, 2.17, 0.42, 0.01);
-      box(bl, 0.03, 0.5, 0.65, XM.glass, -0.88, 1.6, 0.42); beacon(st, bl, -1.32, 2.2, 0.42);
+      beacon(st, bl, -1.32, 2.2, 0.42);
       const belt = grp(bl, -0.6, 1.0, -0.2); const beltB = grp(belt); rbox(beltB, 4.6, 0.18, 0.8, 0.06, XM.dark, 2.3, 0, 0, 0.02);
       [0.42, -0.42].forEach((z) => { rbox(beltB, 4.6, 0.16, 0.06, 0.02, XM.yel, 2.3, 0.12, z, 0.01); for (let x = 0.3; x < 4.5; x += 0.55) cylZ(beltB, 0.06, 0.04, MT.steel, x, -0.04, z * 1.05, 8); rail(beltB, [[0.2, 0.2, z * 1.1], [0.2, 0.55, z * 1.1], [4.4, 0.55, z * 1.1], [4.4, 0.2, z * 1.1]], 0.02, XM.yel); });
-      { const CL = new THREE.BoxGeometry(0.04, 0.05, 0.7); const cl = []; for (let x = 0.15; x < 4.5; x += 0.3) cl.push(x); instanced(beltB, CL, cl.length, (i, d) => { d.position.set(cl[i], 0.1, 0); d.rotation.set(0, 0, 0); d.scale.set(1, 1, 1); return 0x1d1f26; }); }
+      const cleats = Array.from({length:15},(_,i)=>box(beltB,.048,.052,.698,MT.steel,.15+i*.3,.102,0));
+      const rollers = [.094,4.474].map(x=>{
+        const pivot=grp(beltB,x,0,0);
+        cylZ(pivot,.106,.812,MT.steel,0,0,0,12);
+        for(const side of [-1,1]) {
+          cylZ(pivot,.103,.057,XM.dark,0,0,side*.486,12);
+          box(pivot,.161,.037,.026,XM.yel,0,0,side*.523);
+        }
+        return freeze(pivot);
+      });
+      const conveyor = distance => {
+        cleats.forEach((bar,i)=>{ bar.position.x=(.15+i*.3+distance)%4.5; });
+        for(const roller of rollers) roller.rotation.z=-distance/.106;
+      };
       rbox(beltB, 0.16, 0.3, 0.9, 0.06, MT.black, 4.62, 0.05, 0, 0.02); // rubber bumper against the plane
       fittings(bl,d=>{
+        kit.workLights(d,-.98,2.193,.423,.631);
+        box(d,.044,.725,.701,MT.glass,-1.748,1.721,.421);
+        rail(d,[[-1.684,1.121,.787],[-1.684,1.121,.891],[-1.684,1.936,.891],[-1.684,1.936,.771]],.027,MT.steel);
+        box(d,.471,.075,.297,MT.dark,-.598,.36,.778);
+        box(d,.471,.075,.297,MT.dark,-.598,.661,.778);
+        rail(d,[[-.607,.676,.891],[-.607,1.259,.887],[-.898,1.253,.757]],.025,MT.steel);
+        kit.hatch(d,1.692,.602,.763,.364,.35,XM.yel);
+        box(d,.202,.171,.577,MT.dark,-.961,1.357,.427);
+        rail(d,[[-.972,1.365,.424],[-1.104,1.568,.424]],.026,MT.steel);
+        add(d,new THREE.TorusGeometry(.117,.021,6,14),MT.black,-1.104,1.568,.424).rotation.y=.8;
         box(d,.81,.81,.028,MT.glass,-1.33,1.682,.78);
         box(d,.029,.81,.69,MT.glass,-.9,1.682,.426);
         grille(d,.03,.586,.76,1.04,.34);
@@ -407,7 +489,11 @@ export default {
           const a = S.worldToLocal(wp(beltB, 0).add(new V3(0, 0.35, 0))), z = S.worldToLocal(beltB.localToWorld(new V3(4.4, 0.35, 0)));
           S.attach(b); const p0 = b.position.clone(); ding();
           await tw(0.5, (k) => b.position.lerpVectors(p0, a, k), easeSine);
-          await tw(0.9, (k) => b.position.lerpVectors(a, z, k), lin); b.visible = false;
+          await tw(.9,k=>{
+            conveyor(k*4.5);
+            b.position.lerpVectors(a,z,k);
+          },lin);
+          b.visible = false;
         }
         await Promise.all([step('Toutes les valises sont dans la soute. Le tapis redescend.', 'tapis'), to(belt.rotation, 'z', 0.05, 1.5)]);
         st.done = true;

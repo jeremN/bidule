@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { V3 } from './util.js';
 import { MT, std, toonMat, grp, add, box, rbox, cylX, cylY, cylZ, rod, sph, ext, shadows, instanced, freeze } from './geo.js';
-import { tire } from './parts.js';
+import { operator, tire } from './parts.js';
 
 export const AM = {
   white: std(0xf6f7fb, 0.3, 0.1), grey: std(0xc9ccd8, 0.4, 0.3), dark: std(0x2a2f40, 0.5, 0.2), win: std(0x1f2a44, 0.2, 0.1),
@@ -108,9 +108,19 @@ export function airliner(parent, o = {}) {
   [-0.2, 0.2].forEach((d) => skin(g, P, 8.5, 7.95, -Math.PI / 2 + d * 1.7, 0.6, AM.win, Y, 1.008, 4));
   [[0, 1], [Math.PI, -1]].forEach(([b, s]) => { skin(g, P, 7.9, 7.5, b - s * 0.75, 0.32, AM.win, Y, 1.008, 3); skin(g, P, 7.42, 7.1, b - s * 0.62, 0.28, AM.win, Y, 1.008, 3); });
   // windows
-  const WIN = new THREE.BoxGeometry(0.2, 0.26, 0.06); const wins = [];
-  for (let x = 5.6; x > -5.4; x -= 0.58) if (Math.abs(x + 0.3) > 0.4) [1, -1].forEach((s) => wins.push([x, s]));
-  instanced(g, WIN, wins.length, (i, d) => { const [x, s] = wins[i]; d.position.set(x, Y + 0.3, s * 1.115); d.rotation.set(-s * 0.27, 0, 0); d.scale.set(1, 1, 1); return 0x1f2a44; });
+  const wins = [];
+  for (let x = 5.6; x > -5.4; x -= .58) {
+    if (Math.abs(x + .3) > .4) for (const side of [-1,1]) wins.push([x,side]);
+  }
+  // Two instanced ellipses per window. Follow the narrowing tail instead of a fixed offset.
+  const windowGeo = new THREE.SphereGeometry(1,10,7);
+  for (const rim of [true,false]) instanced(g,windowGeo,wins.length,(i,d)=>{
+    const [x,side] = wins[i], r = rAt(P,x);
+    d.position.set(x,Y+.3,side*(Math.sqrt(r*r-.09)+(rim ? .004 : .027)));
+    d.rotation.set(-side*Math.asin(.3/r),0,0);
+    d.scale.set(rim ? .131 : .102,rim ? .179 : .148,.038);
+    return rim ? 0x8795a7 : 0x172b45;
+  });
   // doors: dark outline, white door, little window — both sides; the cargo door on the right
   hatch(g, P, Y, 6.3, 0.75, -0.75, 0.85, AM.line, W, AM.win); hatch(g, P, Y, -6.2, 0.7, -0.6, 0.75, AM.line, W, AM.win);
   skin(g, P, -2.7, -3.9, 0.58, 0.98, AM.line, Y, 1.006, 3); skin(g, P, -2.73, -3.87, 0.58, 0.94, W, Y, 1.009, 3);
@@ -119,8 +129,19 @@ export function airliner(parent, o = {}) {
   const fair = sph(g, 1, W, -0.4, Y - 0.72, 0); fair.scale.set(3.6, 0.55, 1.2);
   const xte = (z) => -2.4 - (Math.abs(z) - 0.9) / 7.7;
   [1, -1].forEach((s) => {
-    plate(g, [[1.8, s * 0.9], [-2.3, s * 8.6], [-3.4, s * 8.6], [-2.4, s * 0.9]], 0.22, W, Y - 0.55);
-    plate(g, [[xte(1.4) + 0.5, s * 1.4], [xte(7.8) + 0.4, s * 7.8], [xte(7.8) - 0.02, s * 7.8], [xte(1.4) - 0.02, s * 1.4]], 0.24, AM.grey, Y - 0.55);
+    const hingeX = z => xte(z)+.541;
+    plate(g,[[1.8,s*.9],[-2.3,s*8.6],[-3.4,s*8.6],[xte(7.8),s*7.8],
+      [hingeX(7.8),s*7.8],[hingeX(1.4),s*1.4],[xte(1.4),s*1.4],[-2.4,s*.9]],.22,W,Y-.55);
+    const pivot = grp(g,hingeX(1.4),Y-.55,s*1.4);
+    pivot.rotation.y = -s*Math.atan(1/7.7);
+    const flap = grp(pivot);
+    for(const [start,end] of [[.04,3.151],[3.199,6.392]]) {
+      const centre = s*(start+end)/2;
+      rbox(flap,.526,.172,end-start,.043,AM.grey,-.287,0,centre);
+      box(flap,.05,.176,end-start,AM.metal,-.513,0,centre);
+    }
+    freeze(flap);
+    (g.userData.flaps ||= []).push(flap);
     plate(g, [[1.75, s * 1.0], [-2.3, s * 8.55], [-2.42, s * 8.55], [1.6, s * 1.0]], 0.25, AM.metal, Y - 0.55, 0.02); // leading edge
     [2.6, 4.8, 6.6].forEach((z) => { const f = sph(g, 1, AM.grey, xte(z) - 0.1, Y - 0.7, s * z); f.scale.set(0.95, 0.12, 0.13); });
     const wl = fin(g, [[0, 0], [0.55, 0], [0.12, 1.2], [-0.12, 1.2]], 0.08, tail, s * 8.62); wl.position.set(-2.9, Y - 0.5, s * 8.62); wl.rotation.x = -s * 0.25;
@@ -155,11 +176,33 @@ export function airliner(parent, o = {}) {
 export function propPlane(parent, color) {
   const g = grp(parent); const c = std(color || 0xe5452c, 0.35, 0.2), W = AM.white, Y = 1.1;
   const P = [[3.0, 0.28], [2.9, 0.42], [2.4, 0.56], [1.2, 0.64], [-0.6, 0.56], [-2.6, 0.22], [-3.3, 0.1]];
-  body(g, P, W, Y, 24);
-  skin(g, P, 3.0, 1.9, 0, Math.PI * 2, c, Y, 1.006, 4); // painted cowling
-  [0.25, Math.PI - 0.25].forEach((ph) => skin(g, P, 1.9, -3.1, ph, 0.14, c, Y, 1.008, 10));
-  skin(g, P, 1.55, 1.1, -Math.PI / 2, 1.9, AM.glassO, Y, 1.02, 3); // windscreen
-  [[0, 1], [Math.PI, -1]].forEach(([b, s]) => { skin(g, P, 1.05, 0.15, b - s * 0.6, 0.55, AM.win, Y, 1.01, 3); skin(g, P, 0.0, -0.6, b - s * 0.55, 0.45, AM.win, Y, 1.01, 3); skin(g, P, 1.1, 0.1, b + s * 0.05, 0.9, AM.line, Y, 1.003, 3); });
+  // Split the shell at the cockpit so the pilot and instrument panel show through.
+  const cabin = grp(g);
+  body(cabin,[...P.slice(0,3),[1.54,rAt(P,1.54)]],W,Y);
+  body(cabin,P.slice(4),W,Y);
+  skin(cabin,P,1.54,-.6,Math.PI/2,Math.PI,W,Y,1,14);
+  skin(cabin,P,1.54,-.6,-Math.PI/2,Math.PI,AM.glass,Y,1,14);
+  skin(cabin,P,3,1.9,0,Math.PI*2,c,Y,1.009,8);
+  skin(cabin,P,1.54,1.064,-Math.PI/2,.073,W,Y,1.024,4);
+  for (const side of [-1,1]) {
+    const ph = side>0 ? 0 : Math.PI;
+    skin(cabin,P,1.9,-3.1,ph+side*.25,.14,c,Y,1.013,22);
+    skin(cabin,P,1.54,-.6,ph-side*.049,.126,W,Y,1.012,8);
+    skin(cabin,P,1.517,-.591,ph+side*.074,.053,AM.dark,Y,1.017,8);
+    for (const x of [-.558,.133,1.084,1.519]) skin(cabin,P,x,x-.059,ph-side*.766,1.558,W,Y,1.021,3);
+    for (const x of [.122,1.083]) skin(cabin,P,x,x-.021,ph+side*.506,.896,AM.line,Y,1.017,3);
+    box(cabin,.157,.038,.057,AM.chrome,.257,Y-.089,side*.608);
+    rbox(cabin,.134,.391,.296,.057,AM.dark,-.316,Y+.091,side*.202);
+    rod(cabin,new V3(.168,Y-.345,side*.519),new V3(.924,Y-.345,side*.519),.026,AM.metal,8);
+    for(const x of [.219,.875]) cylZ(cabin,.031,.233,AM.metal,x,Y-.345,side*.454,8);
+    for(let i=0;i<4;i++) skin(cabin,P,2.669+i*.068,2.698+i*.068,ph-side*.157,.442,AM.dark,Y,1.021,2);
+  }
+  rbox(cabin,.203,.372,1.016,.036,AM.dark,1.227,Y-.057,0);
+  rbox(cabin,1.695,.091,.873,.03,AM.grey,.383,Y-.287,0);
+  operator(cabin,.496,Y-.217,.203,AM.dark).scale.setScalar(.784);
+  add(cabin,new THREE.TorusGeometry(.117,.017,6,16),AM.dark,.853,Y+.053,.2).rotation.y=1.177;
+  rod(cabin,new V3(1.173,Y,.2),new V3(.85,Y+.053,.2),.021,AM.chrome,8);
+  freeze(cabin);
   [1, -1].forEach((s) => { const d = grp(g); if (s < 0) d.rotation.y = Math.PI; const t = decal(d, 'F-BIDU', 1.4, 0.26, '#2a2f40', s * -1.6, Y + 0.02, 0.43, null); t.rotation.x = -0.1; });
   cylZ(g, 0.04, 0.22, AM.metal, 2.3, Y - 0.38, 0.3, 6); // exhaust
   plate(g, [[1.2, -4.6], [1.3, 4.6], [0.3, 4.6], [0.2, -4.6]], 0.12, W, Y + 0.62);
@@ -172,7 +215,18 @@ export function propPlane(parent, color) {
   plate(g, [[-2.5, -1.4], [-2.6, 1.4], [-3.2, 1.4], [-3.2, -1.4]], 0.08, W, Y + 0.1);
   sph(g, 0.06, AM.navR, -3.3, Y + 1.5, 0);
   const prop = grp(g, 3.02, Y, 0); body(prop, [[0.36, 0], [0.2, 0.12], [0, 0.18], [-0.02, 0.18]], c, 0, 14);
-  [0, 1].forEach((k) => { const h = grp(prop); h.rotation.x = k * Math.PI; const b = rbox(h, 0.05, 0.75, 0.13, 0.04, AM.dark, 0, 0.42, 0, 0.01); b.rotation.y = 0.35; box(h, 0.052, 0.08, 0.13, std(0xf2c21c, 0.4, 0.1), 0, 0.76, 0).rotation.y = 0.35; });
+  const yellow = std(0xf2c21c,.4,.1);
+  cylX(prop,.169,.049,AM.metal,.038,0,0,20);
+  for(const angle of [0,Math.PI]) {
+    const blade = grp(prop);
+    blade.rotation.x = angle;
+    const foil = grp(blade);
+    foil.rotation.y = .307;
+    ext(foil,[[-.038,.106],[.046,.106],[.089,.384],[.066,.73],[-.066,.73],[-.091,.459]],.023,.044,AM.dark,0,0,0,.009).rotation.y=Math.PI/2;
+    rbox(foil,.047,.101,.142,.019,yellow,0,.765,0);
+    cylY(blade,.066,.148,AM.chrome,0,.203,0,10);
+  }
+  freeze(prop);
   const gear = [];
   [[1.8, 0], [-0.1, 0.8], [-0.1, -0.8]].forEach(([x, z]) => {
     const lg = grp(g, x, 0, z); rod(lg, new V3(0, Y - 0.4, z ? -z * 0.4 : 0), new V3(0, 0.25, 0), 0.04, AM.grey);
