@@ -14,7 +14,7 @@ import { tire, fender, hydraulic } from '../kit/parts.js';
 import { createFx } from '../kit/fx.js';
 import { lamp, autumnTree } from '../kit/props.js';
 import { route, placeOn, person as walker, miniCar, traffic } from '../kit/life.js';
-import { body, skin, plate, fin, decal, hatch, AM } from '../kit/aircraft.js';
+import { rescueEquipment, body, skin, plate, fin, decal, hatch, AM } from '../kit/aircraft.js';
 
 const S2 = Math.SQRT1_2, YAW = Math.PI / 4;
 const Q = (h, d) => [(h + d) * S2, (d - h) * S2];
@@ -613,7 +613,13 @@ function dragon(S) {
   // rescue hoist above the right door
   rod(g, new V3(0.5, Y + 0.95, 0.75), new V3(0.5, Y + 1.0, 1.42), 0.045, SM.alu, 6); rbox(g, 0.3, 0.22, 0.3, 0.05, SM.dark, 0.5, Y + 0.98, 1.5, 0.02);
   rod(g, new V3(0.5, Y + 0.85, 1.5), new V3(0.5, Y + 0.45, 1.5), 0.012, SM.dark, 4); sph(g, 0.05, SM.yel, 0.5, Y + 0.43, 1.5);
-  sph(g, 0.12, SM.alu, 2.2, Y - 0.82, 0.3); // search light
+  fittings(g, d => {
+    for (const x of [.09,.91]) rod(d,new V3(x,Y+.85,.54),new V3(.5,Y+.98,1.42),.038,SM.alu,8);
+    cylZ(d,.116,.16,J,.5,Y+.98,1.627,14);
+    cylZ(d,.067,.017,SM.dark,.5,Y+.98,1.712,12);
+    cylY(d,.075,.121,J,.5,Y+.483,1.5,10);
+    add(d,new THREE.TorusGeometry(.074,.021,6,12),SM.alu,.5,Y+.352,1.5);
+  });
   const pil = walker(g, 1.6, 0.35, { top: 0xf2781c, bottom: 0x23305a, hat: SM.white }); sit(pil); pil.position.y = Y - 0.95; pil.scale.setScalar(0.8);
   fittings(g,d => {
     for (const s of [-1,1]) {
@@ -643,6 +649,7 @@ function dragon(S) {
     }
   });
   const tail = grp(g, -6.55, Y + 0.95, -0.12); cylZ(tail, 0.08, 0.12, AM.metal, 0, 0, 0, 8); for (let k = 0; k < 2; k++) { const b = grp(tail); box(b, 0.06, 1.0, 0.12, SM.dark, 0, 0.5, -0.04); b.rotation.z = k * Math.PI; }
+  rescueEquipment(g,rotor,0,2.2,Y-.82,J);
   g.userData = { rotor, tail, Y };
   shadows(g); return g;
 }

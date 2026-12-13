@@ -14,7 +14,7 @@ import { trackUnit, tire, fender, operator, beacon, truckCab, hydraulic, strut }
 import { createFx } from '../kit/fx.js';
 import { lamp } from '../kit/props.js';
 import { route, placeOn, person as walker, miniCar, traffic } from '../kit/life.js';
-import { body, skin, plate, fin, decal, AM } from '../kit/aircraft.js';
+import { rescueEquipment, body, skin, plate, fin, decal, AM } from '../kit/aircraft.js';
 
 const S2 = Math.SQRT1_2, YAW = Math.PI / 4, UP = (3 * Math.PI) / 4; // UP: the machine faces up the slope
 const Q = (h, d) => [(h + d) * S2, (d - h) * S2];
@@ -1120,11 +1120,16 @@ function rescueHeli(p) {
     sph(g, 0.06, s > 0 ? AM.navG : AM.navR, -4.8, Y + 0.12, s * 1.17);
     const dd = grp(g); if (s < 0) dd.rotation.y = Math.PI; decal(dd, 'SECOURS', 1.6, 0.28, '#d62a2a', s * -3.85, Y + 0.02, 0.34, null);
   });
-  sph(g, 0.14, D, 2.3, Y - 1.0, 0.3); sph(g, 0.09, PM.lamp, 2.42, Y - 1.02, 0.3); sph(g, 0.07, AM.navW, -6.9, Y + 1.9, 0); sph(g, 0.08, AM.navR, -1.5, Y + 1.22, 0);
+  sph(g, 0.07, AM.navW, -6.9, Y + 1.9, 0); sph(g, 0.08, AM.navR, -1.5, Y + 1.22, 0);
   rod(g, new V3(1.2, Y + 1.2, 0), new V3(1.0, Y + 1.6, 0), 0.02, D, 4);
   // main rotor
   const rotor = grp(g, -0.25, Y + 2.02, 0); cylY(rotor, 0.34, 0.2, D, 0, 0, 0, 14); sph(rotor, 0.22, D, 0, 0.12, 0).scale.y = 0.6;
   for (let k = 0; k < 4; k++) { const b = grp(rotor); b.rotation.y = (k / 4) * Math.PI * 2 + 0.3; box(b, 0.5, 0.08, 0.14, AM.metal, 0.4, 0.02, 0); rbox(b, 3.9, 0.05, 0.3, 0.05, D, 2.55, 0.04, 0, 0.01); box(b, 0.32, 0.052, 0.3, PM.yel, 4.35, 0.04, 0); }
+  rescueEquipment(g,rotor,.3,2.3,Y-.955,R);
+  fittings(door,d=>{
+    rail(d,[[.47,-.15,1.124],[.47,-.15,1.217],[.47,.112,1.217],[.47,.112,1.124]],.025,D);
+    for (const x of [-.51,.59]) box(d,.12,.08,.096,AM.metal,x,.49,.991);
+  });
   g.userData = { rotor, fan, door, Y };
   shadows(g); return g;
 }

@@ -4,6 +4,34 @@ Une fiche correspond à une sélection dans le jeu, avec ses accessoires. Les 20
 
 La première colonne de détails décrit les ajouts entre `4deb868` et `14c94a5`. La dernière donne des exemples de la passe suivante. L’ampleur varie selon la fiche, de la reprise du châssis et des tambours du tandem à l’ajout de ferrures sur les ailes de l’avion à hélice.
 
+## Reprises ciblées après `09d22b9`
+
+Ces 21 fiches réparties dans 12 mondes font partie des 160 déjà comptées.
+
+| Monde | Fiche | Modifications |
+| --- | --- | --- |
+| Le Chantier | Le bulldozer | Lame renforcée, plaques d’usure et défonceuse arrière à trois dents sur vérins |
+| Le Chantier | Le dumper | Châssis articulé, benne creuse, train roulant et console de conduite |
+| Le Chantier | La niveleuse | Lame orientable, biellettes de direction et moyeux du tandem |
+| La Ferme | Le tracteur | Capot profilé, blocs optiques et attelage triangulé |
+| La Ferme | La moissonneuse | Vis à pas inversés, diviseurs de coupe pointus et grille arrière |
+| La Ville | Le camion-poubelle | Trémie ouverte, pelle de compactage et bac solidaire du lève-conteneur |
+| La Ville | Les pompiers | Tuyaux sur le toit, nervures de coffres et ailes |
+| Les Secours | Le fourgon pompe | Rideau à lames mobiles et raccords de tuyaux |
+| Le Port | Le porte-conteneurs | Embarcations de secours, bossoirs, chaîne d’ancre et échappements |
+| Le Chantier | La pelleteuse | Protection de cabine, balancier renforcé et plateforme |
+| Le Chantier | La tractopelle | Joues et dents du godet arrière, vérin mobile et conduites |
+| Le Chantier | La toupie | Fixations du tambour, plateformes et vérin de goulotte |
+| La Carrière | La chargeuse | Grille de retenue, joues et bord d’usure du godet, mains courantes |
+| La Forêt | L'abatteuse | Essieux tandem, axes et flexibles articulés du bras |
+| La Forêt | Le porteur | Ranchers, essieux tandem et flexibles de grue |
+| Le Recyclage | Le camion grue | Poulies du crochet, flexibles, bagues de flèche et patins de stabilisation |
+| La Route | La balayeuse | Brosses en touffes, flexibles et rampes d’arrosage |
+| Le Colis | Le camion | Raccords en spirale, garde-boue et boucles de bâche |
+| Les Secours | L'hélicoptère | Treuil renforcé, anneau de levage, projecteur sur étrier et biellettes de rotor |
+| La Montagne | L'hélicoptère | Poignée solidaire de la porte, projecteur sur étrier et biellettes de rotor |
+| L'Aéroport | L'avion | Aubes de soufflante profilées, becs segmentés, compas et trappes du train |
+
 ## Reprises ciblées après `ca0731d`
 
 Les six fiches repérées lors du passage précédent ont été reprises. Elles font partie des 160 déjà comptées.

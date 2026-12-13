@@ -75,7 +75,14 @@ function nacelle(p, x, y, z, R, L, m) {
   const fan = grp(n, L * 0.45, 0, 0);
   body(fan, [[0.32, 0], [0.2, R * 0.2], [0, R * 0.3], [-0.05, R * 0.3]], AM.metal, 0, 14);
   box(fan, 0.04, 0.05, R * 0.2, AM.white, 0.16, R * 0.16, 0);
-  for (let k = 0; k < 14; k++) { const b = grp(fan); b.rotation.x = (k / 14) * Math.PI * 2; const bl = box(b, 0.05, R * 0.55, 0.16, AM.fan, 0, R * 0.55, 0); bl.rotation.y = 0.5; }
+  for (let k = 0; k < 14; k++) {
+    const b = grp(fan);
+    b.rotation.x = k * Math.PI / 7;
+    const blade = grp(b);
+    blade.rotation.y = Math.PI / 2 + .34;
+    ext(blade, [[-.04,.24],[.085,.25],[.205,.72],[.17,.799],[-.086,.81],[-.012,.56]]
+      .map(([u,v]) => [u*R,v*R]), 0, .023, AM.line, 0, 0, 0, 0);
+  }
   // Split cowl, polished retaining bands and paired service catches.
   for (const [pos, radius] of [[0.25, 1.05], [-0.2, 0.96]]) {
     cylX(n, R * radius, L * 0.018, AM.metal, L * pos, 0, 0, 28);
@@ -142,7 +149,13 @@ export function airliner(parent, o = {}) {
     }
     freeze(flap);
     (g.userData.flaps ||= []).push(flap);
-    plate(g, [[1.75, s * 1.0], [-2.3, s * 8.55], [-2.42, s * 8.55], [1.6, s * 1.0]], 0.25, AM.metal, Y - 0.55, 0.02); // leading edge
+    // Segmented slats follow the sweep and taper of the wing.
+    const edge = z => 1.8 - 4.1*(z-.9)/7.7;
+    for (const [a,b] of [[1.19,2.88],[3.64,5.25],[5.29,6.91],[6.95,8.52]]) {
+      plate(g, [[edge(a),s*a],[edge(b),s*b],[edge(b)-.37+.03*b,s*b],
+        [edge(a)-.37+.03*a,s*a]], .253, AM.metal, Y-.55, .012);
+    }
+
     [2.6, 4.8, 6.6].forEach((z) => { const f = sph(g, 1, AM.grey, xte(z) - 0.1, Y - 0.7, s * z); f.scale.set(0.95, 0.12, 0.13); });
     const wl = fin(g, [[0, 0], [0.55, 0], [0.12, 1.2], [-0.12, 1.2]], 0.08, tail, s * 8.62); wl.position.set(-2.9, Y - 0.5, s * 8.62); wl.rotation.x = -s * 0.25;
     nav(g, -2.6, Y - 0.5, s * 8.7);
@@ -161,7 +174,21 @@ export function airliner(parent, o = {}) {
   const gear = [];
   const leg = (x, z, bog) => {
     const lg = grp(g, x, 0, z); rod(lg, new V3(0, Y - 0.85, 0), new V3(0, 0.45, 0), 0.09, AM.chrome, 8); rod(lg, new V3(0, Y - 0.85, 0), new V3(0, 1.0, 0), 0.13, AM.grey, 8);
-    rod(lg, new V3(0.05, 1.0, 0.05), new V3(0.25, 0.7, 0.05), 0.03, AM.grey, 4);
+    const gearDetails = grp(lg);
+    for (const side of [-1,1]) {
+      const knee = new V3(.23,.924,side*.075);
+      for (const height of [.708,1.14]) rod(gearDetails,new V3(0,height,side*.064),knee,.034,AM.metal,6);
+      if (!bog || side === Math.sign(z)) {
+        const panel = grp(gearDetails,0,1.152,side*.243);
+        panel.rotation.x = -side*.29;
+        box(panel,bog ? .94:.63,.542,.045,W,0,0,0);
+        box(panel,bog ? .79:.48,.39,.026,AM.line,0,0,-side*.027);
+      }
+    }
+    cylZ(gearDetails,.052,.23,AM.dark,.23,.924,0,10);
+    cylY(gearDetails,.138,.087,AM.metal,0,.68,0,12);
+    if (!bog) cylX(gearDetails,.077,.085,AM.navW,.137,1.108,0,10);
+    freeze(gearDetails);
     if (bog) { box(lg, 1.0, 0.1, 0.12, AM.grey, 0, 0.45, 0); [0.36, -0.36].forEach((dx) => [0.2, -0.2].forEach((dz) => tire(lg, 0.4, 0.26, dx, 0.4, dz, AM.grey, Math.sign(dz)))); }
     else [0.18, -0.18].forEach((dz) => tire(lg, 0.36, 0.24, 0, 0.36, dz, AM.grey, Math.sign(dz)));
     gear.push(lg); return lg;
@@ -375,4 +402,29 @@ export function helicopter(parent, col = 0x6a7a52) {
   for (let k = 0; k < 4; k++) { const b = grp(tail); box(b, 0.08, 1.2, 0.14, D, 0, 0.6, 0); b.rotation.z = (k / 4) * Math.PI * 2; }
   g.userData = { rotor, tail, Y };
   shadows(g); return g;
+}
+
+// Keep the pitch links on the rotating head, and the light on the cabin.
+export function rescueEquipment(g, rotor, phase, x, y, colour) {
+  const head = grp(rotor);
+  cylY(head,.36,.065,AM.metal,0,-.116,0,20);
+  for (let i=0;i<4;i++) {
+    const link = grp(head);
+    link.rotation.y = phase + i*Math.PI/2;
+    rod(link,new V3(.28,-.135,.13),new V3(.53,.04,.096),.029,AM.chrome,8);
+    cylZ(link,.072,.272,AM.dark,.53,.04,0,10);
+    cylY(link,.048,.155,colour,.53,.058,0,8);
+    box(link,.31,.06,.098,AM.metal,.395,.126,0);
+  }
+  freeze(head);
+  const mount = grp(g,x,y,.3);
+  cylY(mount,.115,.294,AM.dark,0,.234,0,12);
+  for (const side of [-1,1]) box(mount,.13,.226,.046,AM.metal,0,.09,side*.166);
+  cylZ(mount,.068,.429,colour,0,0,0,12);
+  const lamp = grp(mount);
+  lamp.rotation.z = -.37;
+  cylX(lamp,.158,.24,AM.dark,0,0,0,14);
+  cylX(lamp,.149,.055,AM.chrome,.122,0,0,14);
+  cylX(lamp,.115,.025,AM.navW,.151,0,0,14);
+  freeze(mount);
 }
