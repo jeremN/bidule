@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AeroportRouteImport } from './routes/aeroport'
+import { Route as AquariumRouteImport } from './routes/aquarium'
 import { Route as BoulangerieRouteImport } from './routes/boulangerie'
 import { Route as CarriereRouteImport } from './routes/carriere'
 import { Route as ChantierRouteImport } from './routes/chantier'
@@ -26,9 +27,12 @@ import { Route as GarageRouteImport } from './routes/garage'
 import { Route as JouetsRouteImport } from './routes/jouets'
 import { Route as LivraisonRouteImport } from './routes/livraison'
 import { Route as LuneMarsRouteImport } from './routes/lune-mars'
+import { Route as MaisonRouteImport } from './routes/maison'
 import { Route as MerRouteImport } from './routes/mer'
+import { Route as MeteoRouteImport } from './routes/meteo'
 import { Route as MilitaireRouteImport } from './routes/militaire'
 import { Route as MontagneRouteImport } from './routes/montagne'
+import { Route as MusiqueRouteImport } from './routes/musique'
 import { Route as OrbiteRouteImport } from './routes/orbite'
 import { Route as PortRouteImport } from './routes/port'
 import { Route as RailRouteImport } from './routes/rail'
@@ -46,6 +50,11 @@ const IndexRoute = IndexRouteImport.update({
 const AeroportRoute = AeroportRouteImport.update({
   id: '/aeroport',
   path: '/aeroport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AquariumRoute = AquariumRouteImport.update({
+  id: '/aquarium',
+  path: '/aquarium',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BoulangerieRoute = BoulangerieRouteImport.update({
@@ -123,9 +132,19 @@ const LuneMarsRoute = LuneMarsRouteImport.update({
   path: '/lune-mars',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MaisonRoute = MaisonRouteImport.update({
+  id: '/maison',
+  path: '/maison',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MerRoute = MerRouteImport.update({
   id: '/mer',
   path: '/mer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeteoRoute = MeteoRouteImport.update({
+  id: '/meteo',
+  path: '/meteo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MilitaireRoute = MilitaireRouteImport.update({
@@ -136,6 +155,11 @@ const MilitaireRoute = MilitaireRouteImport.update({
 const MontagneRoute = MontagneRouteImport.update({
   id: '/montagne',
   path: '/montagne',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MusiqueRoute = MusiqueRouteImport.update({
+  id: '/musique',
+  path: '/musique',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrbiteRoute = OrbiteRouteImport.update({
@@ -182,6 +206,7 @@ const VilleRoute = VilleRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aeroport': typeof AeroportRoute
+  '/aquarium': typeof AquariumRoute
   '/boulangerie': typeof BoulangerieRoute
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
@@ -197,9 +222,12 @@ export interface FileRoutesByFullPath {
   '/jouets': typeof JouetsRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
+  '/maison': typeof MaisonRoute
   '/mer': typeof MerRoute
+  '/meteo': typeof MeteoRoute
   '/militaire': typeof MilitaireRoute
   '/montagne': typeof MontagneRoute
+  '/musique': typeof MusiqueRoute
   '/orbite': typeof OrbiteRoute
   '/port': typeof PortRoute
   '/rail': typeof RailRoute
@@ -212,6 +240,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aeroport': typeof AeroportRoute
+  '/aquarium': typeof AquariumRoute
   '/boulangerie': typeof BoulangerieRoute
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
@@ -227,9 +256,12 @@ export interface FileRoutesByTo {
   '/jouets': typeof JouetsRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
+  '/maison': typeof MaisonRoute
   '/mer': typeof MerRoute
+  '/meteo': typeof MeteoRoute
   '/militaire': typeof MilitaireRoute
   '/montagne': typeof MontagneRoute
+  '/musique': typeof MusiqueRoute
   '/orbite': typeof OrbiteRoute
   '/port': typeof PortRoute
   '/rail': typeof RailRoute
@@ -243,6 +275,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aeroport': typeof AeroportRoute
+  '/aquarium': typeof AquariumRoute
   '/boulangerie': typeof BoulangerieRoute
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
@@ -258,9 +291,12 @@ export interface FileRoutesById {
   '/jouets': typeof JouetsRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
+  '/maison': typeof MaisonRoute
   '/mer': typeof MerRoute
+  '/meteo': typeof MeteoRoute
   '/militaire': typeof MilitaireRoute
   '/montagne': typeof MontagneRoute
+  '/musique': typeof MusiqueRoute
   '/orbite': typeof OrbiteRoute
   '/port': typeof PortRoute
   '/rail': typeof RailRoute
@@ -275,6 +311,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/aeroport'
+    | '/aquarium'
     | '/boulangerie'
     | '/carriere'
     | '/chantier'
@@ -290,9 +327,12 @@ export interface FileRouteTypes {
     | '/jouets'
     | '/livraison'
     | '/lune-mars'
+    | '/maison'
     | '/mer'
+    | '/meteo'
     | '/militaire'
     | '/montagne'
+    | '/musique'
     | '/orbite'
     | '/port'
     | '/rail'
@@ -305,6 +345,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/aeroport'
+    | '/aquarium'
     | '/boulangerie'
     | '/carriere'
     | '/chantier'
@@ -320,9 +361,12 @@ export interface FileRouteTypes {
     | '/jouets'
     | '/livraison'
     | '/lune-mars'
+    | '/maison'
     | '/mer'
+    | '/meteo'
     | '/militaire'
     | '/montagne'
+    | '/musique'
     | '/orbite'
     | '/port'
     | '/rail'
@@ -335,6 +379,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/aeroport'
+    | '/aquarium'
     | '/boulangerie'
     | '/carriere'
     | '/chantier'
@@ -350,9 +395,12 @@ export interface FileRouteTypes {
     | '/jouets'
     | '/livraison'
     | '/lune-mars'
+    | '/maison'
     | '/mer'
+    | '/meteo'
     | '/militaire'
     | '/montagne'
+    | '/musique'
     | '/orbite'
     | '/port'
     | '/rail'
@@ -366,6 +414,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AeroportRoute: typeof AeroportRoute
+  AquariumRoute: typeof AquariumRoute
   BoulangerieRoute: typeof BoulangerieRoute
   CarriereRoute: typeof CarriereRoute
   ChantierRoute: typeof ChantierRoute
@@ -381,9 +430,12 @@ export interface RootRouteChildren {
   JouetsRoute: typeof JouetsRoute
   LivraisonRoute: typeof LivraisonRoute
   LuneMarsRoute: typeof LuneMarsRoute
+  MaisonRoute: typeof MaisonRoute
   MerRoute: typeof MerRoute
+  MeteoRoute: typeof MeteoRoute
   MilitaireRoute: typeof MilitaireRoute
   MontagneRoute: typeof MontagneRoute
+  MusiqueRoute: typeof MusiqueRoute
   OrbiteRoute: typeof OrbiteRoute
   PortRoute: typeof PortRoute
   RailRoute: typeof RailRoute
@@ -408,6 +460,13 @@ declare module '@tanstack/react-router' {
       path: '/aeroport'
       fullPath: '/aeroport'
       preLoaderRoute: typeof AeroportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aquarium': {
+      id: '/aquarium'
+      path: '/aquarium'
+      fullPath: '/aquarium'
+      preLoaderRoute: typeof AquariumRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/boulangerie': {
@@ -515,11 +574,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LuneMarsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/maison': {
+      id: '/maison'
+      path: '/maison'
+      fullPath: '/maison'
+      preLoaderRoute: typeof MaisonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mer': {
       id: '/mer'
       path: '/mer'
       fullPath: '/mer'
       preLoaderRoute: typeof MerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meteo': {
+      id: '/meteo'
+      path: '/meteo'
+      fullPath: '/meteo'
+      preLoaderRoute: typeof MeteoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/militaire': {
@@ -534,6 +607,13 @@ declare module '@tanstack/react-router' {
       path: '/montagne'
       fullPath: '/montagne'
       preLoaderRoute: typeof MontagneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/musique': {
+      id: '/musique'
+      path: '/musique'
+      fullPath: '/musique'
+      preLoaderRoute: typeof MusiqueRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/orbite': {
@@ -598,6 +678,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AeroportRoute: AeroportRoute,
+  AquariumRoute: AquariumRoute,
   BoulangerieRoute: BoulangerieRoute,
   CarriereRoute: CarriereRoute,
   ChantierRoute: ChantierRoute,
@@ -613,9 +694,12 @@ const rootRouteChildren: RootRouteChildren = {
   JouetsRoute: JouetsRoute,
   LivraisonRoute: LivraisonRoute,
   LuneMarsRoute: LuneMarsRoute,
+  MaisonRoute: MaisonRoute,
   MerRoute: MerRoute,
+  MeteoRoute: MeteoRoute,
   MilitaireRoute: MilitaireRoute,
   MontagneRoute: MontagneRoute,
+  MusiqueRoute: MusiqueRoute,
   OrbiteRoute: OrbiteRoute,
   PortRoute: PortRoute,
   RailRoute: RailRoute,

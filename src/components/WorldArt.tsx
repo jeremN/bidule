@@ -132,6 +132,26 @@ export const worlds = [
     text: 'Du blé au pain, fais tourner le moulin, pétris la pâte et regarde le pain gonfler.',
     page: 5, panel: 3
   },
+  {
+    to: '/aquarium', title: 'L’aquarium',
+    text: 'Nourris les poissons, pilote le sous-marin et découvre une épave.',
+    page: 6, panel: 0
+  },
+  {
+    to: '/musique', title: 'La musique',
+    text: 'Écoute le tambour, le piano et les notes du xylophone.',
+    page: 6, panel: 1
+  },
+  {
+    to: '/meteo', title: 'La météo',
+    text: 'Fais tomber la pluie, découvre un arc-en-ciel et regarde les flocons.',
+    page: 6, panel: 2
+  },
+  {
+    to: '/maison', title: 'La maison',
+    text: 'Suis le chemin de l’eau, fais tourner la machine à laver et passe l’aspirateur.',
+    page: 6, panel: 3
+  },
 ] as const;
 
 export function WorldArt({ world: w, eager = false }: { world: typeof worlds[number], eager?: boolean }) {
