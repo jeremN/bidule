@@ -894,10 +894,35 @@ function blower(st, p) {
   [0.45, -0.45].forEach((z) => rbox(d, 5.4, 0.28, 0.16, 0.03, MT.black, 0.3, 1.0, z, 0.01));
   // short cab and bonnet
   const cab = grp(g, 0.2, 1.2, 0), c = grp(cab);
-  ext(c, [[0, 0], [1.45, 0], [1.5, 0.75], [1.36, 1.55], [0.05, 1.6]], [0.05, 0.05, 0.1, 0.12, 0.08], 2.1, Y, 0, 0, 0, 0.03);
-  const ws = box(c, 0.03, 0.72, 1.85, PM.glass, 1.44, 1.16, 0); ws.rotation.z = 0.17;
-  [1, -1].forEach((s) => { rbox(c, 1.0, 0.65, 0.03, 0.05, PM.glass, 0.72, 1.12, s * 1.05, 0.01); rod(c, new V3(1.35, 1.25, s * 1.05), new V3(1.6, 1.35, s * 1.35), 0.025, PM.dark); rbox(c, 0.06, 0.36, 0.18, 0.02, PM.dark, 1.62, 1.28, s * 1.37, 0.01); rbox(c, 0.4, 0.06, 0.3, 0.02, PM.dark, 0.8, -0.3, s * 1.0, 0.01); });
-  rbox(c, 1.4, 0.1, 2.15, 0.05, Y, 0.7, 1.64, 0, 0.02);
+  // Glazed cab with a sloping windscreen and an open footwell.
+  rbox(c, 1.46, .42, 2.1, .07, Y, .73, .21, 0);
+  rbox(c, 1.54, .12, 2.22, .05, Y, .71, 1.64, 0);
+  box(c, .035, 1.14, 1.97, PM.glassT, .04, 1, 0);
+  box(c, .035, 1.16, 1.97, PM.glassT, 1.405, 1, 0).rotation.z = .16;
+  operator(c, .55, .46, .47, Y);
+  rbox(c, .32, .25, 1.96, .05, PM.dark, 1.25, .555, 0);
+  rail(c, [[1.23,.54,.47],[.95,.8,.47]], .04, PM.steel);
+  add(c, new THREE.TorusGeometry(.18,.024,6,16), PM.black, .95,.8,.47).rotation.y = 1.03;
+  for (const s of [-1, 1]) {
+    const z = s * 1.02;
+    ext(c, [[.07,.42],[1.49,.42],[1.3,1.58],[.07,1.58]], .04, .026, PM.glassT, 0,0,z);
+    box(c,.1,1.18,.09,Y,.045,1,z);
+    box(c,.105,1.2,.09,Y,1.405,1,z).rotation.z = .16;
+    box(c,.044,1.16,.045,PM.dark,.32,1,z);
+    box(c,1.42,.055,.06,PM.black,.74,.43,z);
+    rbox(c,.24,.055,.06,.02,PM.dark,.48,.32,s*1.065);
+    rail(c, [[.13,.21,z],[.13,.21,s*1.15],[.13,1.03,s*1.15],[.13,1.03,z]], .026, PM.chrome);
+    rail(c, [[1.37,1.3,z],[1.59,1.37,s*1.37],[1.59,1.11,s*1.37]], .03, PM.dark);
+    rbox(c,.09,.38,.21,.035,PM.dark,1.59,1.2,s*1.37);
+    box(c,.02,.31,.16,PM.chrome,1.54,1.2,s*1.37);
+    rail(c, [[1.54,.46,.15*s],[1.46,.92,.6*s]], .022, PM.black);
+    rail(c, [[1.504,.7,.33*s],[1.437,1.12,.87*s]], .026, PM.black);
+    for (const x of [.46,1.14]) box(c,.06,.4,.06,PM.dark,x,-.16,z);
+    box(c,.78,.08,.28,PM.steel,.8,-.34,z);
+    for (let i=0;i<6;i++) box(c,.05,.025,.24,PM.black,.5+i*.12,-.29,z);
+    kit.workLights(c,1.28,1.74,s*.71,.51,false);
+  }
+  rbox(c,.67,.1,1,.04,PM.dark,.54,1.73,0);
   bake(c); beacon(st, cab, 0.6, 1.7, 0);
   ext(d, [[1.6, 1.2], [3.05, 1.2], [3.1, 1.7], [2.95, 2.0], [1.6, 2.05]], [0.04, 0.06, 0.12, 0.1, 0.04], 1.7, Y, 0, 0, 0, 0.03);
   for (let i = 0; i < 5; i++) box(d, 0.03, 0.05, 1.1, PM.dark, 3.08, 1.35 + i * 0.1, 0);
@@ -922,12 +947,49 @@ function blower(st, p) {
   [1.3, -1.3].forEach((z) => cylZ(bh, 0.64, 0.06, Y, 0, 0, z, 22));
   rbox(bh, 0.2, 0.12, 2.6, 0.03, PM.steel, 0.35, -0.6, 0, 0.01);
   cylX(bh, 0.48, 0.5, Y, -0.75, 0.1, 0, 18); rbox(bh, 0.5, 0.6, 0.9, 0.06, PM.dark, -0.95, 0.25, 0, 0.02);
+  for (const s of [-1, 1]) {
+    const z = s * 1.34;
+    cylZ(bh,.36,.04,PM.yelD,.05,0,z,24);
+    cylZ(bh,.215,.08,PM.dark,.05,0,z,16);
+    cylZ(bh,.11,.14,PM.steel,.05,0,z,10);
+    for (let i=0;i<8;i++) {
+      const t = Math.PI*i/4;
+      cylZ(bh,.035,.075,PM.chrome,.05+.285*Math.cos(t),.285*Math.sin(t),z,6);
+    }
+    rail(bh, [[-.5,.2,z],[-.29,.57,z],[-.29,.93,z]], .035, PM.dark);
+    cylY(bh,.052,.23,PM.amber,-.29,.89,z,8);
+    rail(bh, [[-.5,.34,s*.93],[-.93,.74,s*.71],[-1.3,.51,s*.63]], .04, PM.black);
+  }
   bake(bh);
-  const augers = [1, -1].map((s) => { const a = grp(bw, 0.05, 0, 0); cylZ(a, 0.07, 2.5, PM.dark, 0, 0, 0, 8); for (let k = 0; k < 9; k++) { const b = grp(a, 0, 0, s * (0.15 + k * 0.12)); b.rotation.z = s * k * 0.75; box(b, 0.05, 0.42, 0.14, PM.steel, 0, 0.3, 0); } bake(a); return a; });
+  // Opposite helices feed the centre. Each ribbon turns with its own shaft.
+  const augers = [1, -1].map((s) => {
+    const a = grp(bw,.05,0,0);
+    cylZ(a,.089,1.28,PM.dark,0,0,s*.64,12);
+    const points = [];
+    for (let i=0;i<=48;i++) {
+      const t = s*i*Math.PI/12, z = s*(.08+i*.024);
+      for (const r of [.22,.525]) points.push(r*Math.cos(t),r*Math.sin(t),z);
+      if (i%12===0) rail(a, [[0,0,z],[.47*Math.cos(t),.47*Math.sin(t),z]],.038,PM.steel);
+    }
+    const geo = new THREE.BufferGeometry(), indices = [];
+    for (let j=0;j<96;j+=2) indices.push(j,j+1,j+2,j+2,j+1,j+3);
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    add(a,geo,PMD.yel,0,0,0);
+    bake(a);
+    return a;
+  });
   const chute = grp(bw, -0.75, 0.55, 0), chg = grp(chute);
   cylY(chg, 0.24, 1.1, Y, 0, 0.55, 0, 14); add(chg, new THREE.TorusGeometry(0.26, 0.05, 6, 16), PM.dark, 0, 0.1, 0).rotation.x = Math.PI / 2;
   const top = rbox(chg, 0.48, 0.8, 0.48, 0.12, Y, 0, 1.3, 0.25, 0.03); top.rotation.x = 0.8;
   const defl = rbox(chg, 0.5, 0.06, 0.55, 0.03, PM.dark, 0, 1.6, 0.65, 0.01); defl.rotation.x = 0.3;
+  for (const y of [.23,.96]) cylY(chg,.266,.065,PM.yelD,0,y,0,16);
+  for (const s of [-1,1]) {
+    rail(chg, [[s*.24,.44,0],[s*.27,1.22,.14],[s*.27,1.54,.69]], .029, PM.steel);
+    cylX(chg,.084,.085,PM.dark,s*.254,1.28,.22,10);
+  }
+  box(chg,.403,.35,.035,PM.dark,0,1.404,.672).rotation.x=.8;
   bake(chg);
   const tip = anchor(chute, 0, 1.55, 0.75);
   shadows(g); return { g, wheels, cab, blow: bw, augers, chute, tip };
@@ -957,10 +1019,47 @@ function snowmobile(p) {
   });
   for (const s of [-1, 1]) for (let i=0; i<9; i++)
     box(d, .073, .03, .17, PM.chrome, -1.32+.17*i, .613, s*.305);
+  for (const s of [-1,1]) {
+    // Ski loop, sprung strut and lower wishbone.
+    const z = s*.5;
+    rail(d, [[1.93,.224,z],[1.76,.295,z],[1.51,.092,z],[1.44,.079,z]], .026, B);
+    rail(d, [[.48,.078,z],[1.65,.078,z]], .021, PM.chrome);
+    rail(d, [[.61,.305,s*.36],[1.1,.135,z],[1.41,.4,s*.39]], .026, PM.steel);
+    cylZ(d,.064,.175,PM.dark,1.1,.115,z,12);
+    cylZ(d,.034,.195,PM.chrome,1.1,.115,z,6);
+    const shock = grp(d,1.1,.14,z);
+    shock.rotation.z = .65;
+    cylY(shock,.028,.42,PM.chrome,0,.21,0,8);
+    for (let i=0;i<6;i++) cylY(shock,.059,.023,PM.yel,0,.13+i*.047,0,10);
+    rail(d, [[-.98,.53,s*.33],[-.87,.39,s*.485],[.12,.39,s*.485],[.37,.55,s*.46]],.023, PM.chrome);
+    for (let i=0;i<9;i++) box(d,.062,.032,.18,PM.dark,-.86+i*.12,.391,s*.399);
+    for (const x of [-1.23,-.83,-.43,-.03]) {
+      cylZ(d,.132,.055,PM.black,x,.213,s*.22,16);
+      cylZ(d,.088,.035,PM.steel,x,.213,s*.25,12);
+      cylZ(d,.042,.04,B,x,.213,s*.269,8);
+    }
+    rail(d, [[-1.23,.213,s*.266],[-.96,.437,s*.266],[-.43,.213,s*.266]], .02, PM.dark);
+    box(d,.26,.055,.026,PM.tail,-1.317,.527,s*.338);
+    rail(d, [[1.29,.376,s*.48],[1.61,.427,s*.41],[1.64,.46,0]],.03,PM.dark);
+    rail(d, [[.724,.965,s*.35],[.531,1.33,s*.35],[.531,1.33,0]],.016,PM.dark);
+  }
   bake(d);
   const rider = operator(g, -0.3, 0.82, 0, std(0xd62a2a, 0.3, 0.2));
-  rider.children[0].visible = false; rider.children[1].visible = false; // no backrest on a snowmobile
-  rider.traverse((o) => { if (o.material === MT.vest) o.material = std(0xd62a2a, 0.75, 0); if (o.material === MT.refl) o.material = PM.white; if (o.material === MT.pants) o.material = PM.black; });
+  // The standard seat and legs are merged by material. Replace them with a straddling pose.
+  rider.traverse((o) => {
+    if (o.material === MT.black || o.material === MT.pants) o.visible = false;
+    if (o.material === MT.vest) o.material = PM.red;
+    if (o.material === MT.refl) o.material = PM.white;
+  });
+  for (const side of [-1,1]) {
+    const z = side*.34;
+    rail(rider,[[0,.127,side*.143],[.265,.032,z],[.205,-.314,z]],.092,PM.dark);
+    rbox(rider,.269,.136,.152,.04,PM.black,.251,-.355,z);
+    rail(rider,[[.234,.346,side*.24],[.448,.258,z]],.054,PM.red);
+    sph(rider,.064,PM.black,.448,.258,z);
+  }
+  rbox(rider,.097,.083,.231,.036,PM.black,.047,.749,0);
+  rbox(rider,.053,.049,.223,.022,PM.glassT,.086,.751,0);
   box(rider, 0.02, 0.22, 0.07, PM.white, -0.2, 0.47, 0); box(rider, 0.02, 0.07, 0.22, PM.white, -0.2, 0.5, 0);
   shadows(g); return { g, track };
 }
