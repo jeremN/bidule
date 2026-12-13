@@ -1,3 +1,4 @@
+import { board } from '../kit/diorama.js';
 import { elbowHoses } from '../kit/details.js';
 import * as kit from '../kit/machinery.js';
 // La Forêt — a working forest: the harvester fells and cuts a tree, the forwarder carries the logs to the track,
@@ -93,11 +94,13 @@ const ROAD2 = [[16, -5], [32, -2], [52, 2]];
 const SPUR = [[-12, -4], [-10, -14], [-6, -25], [14, -26]];
 const SKID = [[-36, -16], [-31, -8], [-29, 6], [-14, 6], [-12, -4]];
 const TRAIL = [[4, 30], [14, 35], [30, 33], [38, 22], [36, 14], [28, 18], [14, 25]];
+const FOOTPATH = [[4,30],[-5,28],[-15,29],[-15,42],[-24,43]];
 const HOUSE = [26, 29], GLADE = [9, -14];
 const HZONES = [[...HOUSE, 7], [...GLADE, 4.5], [-20.5, 28, 3.5]], HSEGS = [];
 Object.keys(CLEAR).forEach((k) => { const [h, d] = POS[k], [x0, x1, z, r] = CLEAR[k]; HSEGS.push([h + x0, d + z, h + x1, d + z, r], [h, d, h, d + 11, 6]); });
 { const [h, d] = POS.scierie; HSEGS.push([h + 1, d + 1, h + 9, d + 12, 6.5]); } // the sawmill is seen from the outfeed side: keep that view free of trees
 [ROAD, ROAD2, SPUR].forEach((pl) => { for (let i = 0; i < pl.length - 1; i++) HSEGS.push([...pl[i], ...pl[i + 1], 2.6]); });
+for(let i=1;i<FOOTPATH.length;i++) HSEGS.push([...FOOTPATH[i-1],...FOOTPATH[i],1.7]);
 for (let i = 0; i < TRAIL.length; i++) HSEGS.push([...TRAIL[i], ...TRAIL[(i + 1) % TRAIL.length], 1.4]);
 const ZONES = HZONES.map(([h, d, r]) => [...Q(h, d), r]);
 const SEGS = HSEGS.map(([a, b, c, d, r]) => [...Q(a, b), ...Q(c, d), r]);
@@ -112,6 +115,7 @@ const path = (pts, w, col, al = 0.9, closed = false) => GP.push({ pts: (closed ?
 blob(-30, -6, 18, 'rgba(176,160,96,.55)'); blob(-6, 18, 13, 'rgba(120,84,52,.7)'); blob(26, -16, 13, 'rgba(184,150,108,.85)'); blob(24, 8, 8, 'rgba(176,150,100,.6)');
 blob(...GLADE, 6, 'rgba(160,190,90,.5)'); blob(...HOUSE, 8, 'rgba(170,190,110,.55)'); blob(2, -25, 9, 'rgba(176,160,96,.45)');
 rect(26, -16, 24, 12, '#b39470', 0.9);
+path(FOOTPATH,1.52,'#d7aa69');
 path(SKID, 2.6, '#7a5a3a', 0.55); path(ROAD, 3.8, '#a8875e'); path(ROAD2, 3.4, '#a8875e'); path(SPUR, 3.0, '#a8875e', 0.85);
 path(ROAD, 0.5, '#8a6a46', 0.5); path(TRAIL, 1.3, '#cbb48c', 0.85, true);
 
@@ -122,16 +126,16 @@ export default {
   hint: 'Touche une machine pour la découvrir.', backLabel: 'Toute la forêt',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l-7 10h4l-6 8h18l-6-8h4z"/><path d="M16 21v7"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 54, outerColor: 0x14301e, zones: ZONES, segs: SEGS,
-  forest: { dark: [0x163a24, 0x1b4429, 0x12301f, 0x21502f, 0x173a2a], bush: [0x2f6b3a, 0x3a7a3a, 0x285a33, 0x4a8a3a] },
-  tuftColors: [0x4a8a3a, 0x3a7a34, 0x5a9a44, 0x2f6a30, 0x6aa84a],
-  overview: { w: 90, h: 62, focus: [0, 3, 0] },
-  ground: { base: ['#7a9a50', '#5c7e3e', '#3a5530'], rects: GR, blobs: GB, paths: GP },
+  radius: 74, outerColor: 0x7dabb4, sky: 0x7dabb4, zones: ZONES, segs: SEGS,
+  forest: false, tufts: false,
+  overview: { w: 126, h: 72, focus: [0, 3, 0], az: YAW-.13, pins: true },
+  ground: { surface: woodlandBoard, floorY: -8, base: ['#9bb857', '#79a444', '#58863c'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
     const { scene, makeStation, part, roll, step, throwClod, onUpdate } = ctx;
     const fx = createFx(scene, 160); onUpdate((dt) => fx.update(dt));
     freeze(buildForest(grp(scene)));
+    forestCreek(scene,onUpdate);
     const exhaust = (o, x, y, z, n = 1) => { for (let i = 0; i < n; i++) fx.smoke(o.localToWorld(new V3(x, y, z)), new V3(rnd(-0.2, 0.2), rnd(1, 1.6), rnd(-0.2, 0.2)), rnd(0.15, 0.3), 0x8a8a92, 1.2); };
     const dust = (S, x, z, n = 4, col = 0xb8a07a) => { for (let i = 0; i < n; i++) fx.smoke(S.localToWorld(new V3(x + rnd(-0.6, 0.6), 0.2, z + rnd(-0.6, 0.6))), new V3(rnd(-0.6, 0.6), rnd(0.4, 1), rnd(-0.6, 0.6)), rnd(0.3, 0.6), col, 1.2); };
     /** Let `o` fall from where it is (reparented to S) down to height y, optionally sliding to x/z. */
@@ -1069,12 +1073,143 @@ const MUSH_S = new THREE.CylinderGeometry(0.05, 0.06, 0.18, 6); MUSH_S.translate
 const MUSH_C = new THREE.SphereGeometry(0.13, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2); MUSH_C.translate(0, 0.16, 0);
 const FERN = mergeGeos([0, 1, 2, 3, 4].map((i) => { const c = new THREE.ConeGeometry(0.12, 0.9, 4); c.translate(0, 0.45, 0); c.rotateZ(0.7); c.rotateY((i / 5) * Math.PI * 2); return c; }));
 
+function woodlandBoard(scene,radius) {
+  return board(scene,radius,55,47,10,0,(base,layer)=>{
+    layer(-.01,.71,0,0x538339);
+    layer(-.72,1.56,-.04,0x73402b);
+    layer(-2.28,3.8,-.04,0xb36a33);
+    layer(-6.08,.42,.3,0xf7b342);
+    layer(-6.5,1.05,.3,0x194336);
+    layer(-7.55,.43,-.35,0x16352b);
+    // Roots, stones and a fox den visible in the cross-section.
+    for(const sign of [-1,1]) {
+      const wall=grp(base);
+      if(sign<0) wall.rotation.y=Math.PI;
+      for(let i=-14;i<=14;i++) {
+        const x=i*3;
+        if(Math.abs(x+5)<4 || Math.abs(x-26)<6) continue;
+        const tip=new V3(x+.56,-3.34+.67*Math.cos(i),47);
+        rod(wall,new V3(x,-.64,47),tip,.154,0x513220,6);
+        for(const s of [-1,1]) {
+          rod(wall,tip,new V3(x+1.23*s,tip.y-.68,47),.071,0x513220,5);
+          add(wall,ICO,s>0 ? 0x91502c : 0xe59a57,x+s*.62,-5+.48*Math.sin(i+s),47).scale.set(.57,.33,.13);
+        }
+      }
+      const den=grp(wall,26,-3.95,47);
+      add(den,ICO,0x44291d).scale.set(4.62,1.9,.27);
+      for(const x of [-1.25,1.22]) {
+        const fox=grp(den,x,-.05,.37);
+        add(fox,ICO,0xf26820).scale.set(1.09,.77,.48);
+        for(const s of [-1,1]) {
+          add(fox,new THREE.ConeGeometry(.42,.91,4),0xff8128,s*.58,.69,0);
+          cylZ(fox,.096,.18,MT.black,s*.39,.07,.45,8);
+        }
+        add(fox,ICO,0xffe6bc,0,-.32,.37).scale.set(.72,.36,.33);
+        sph(fox,.16,MT.black,0,-.21,.66);
+      }
+    }
+  });
+}
+
+const banks = [[-55,18],[-48,18],[-39,22],[-34,31],[-24,36],[-15,36],[-9,36],[-5,40],[-5,47]];
+const stream = new THREE.CatmullRomCurve3(banks.map(([h,d])=>new V3(h,0,d)));
+const streamLine=stream.getPoints(80);
+
+function forestCreek(scene,onUpdate) {
+  const bed=at(scene,0,0);
+  // One continuous strip with sandy margins, shallow edges and a deeper centre.
+  const sides=[-3.1,-2.61,-1.91,1.91,2.61,3.1];
+  const colors=[0xd4a75d,0x54d3d4,0x168bbc,0x54d3d4,0xd4a75d];
+  const pts=[], indices=[];
+  streamLine.forEach((v,i)=>{
+    const dir=stream.getTangent(i/80);
+    for(const w of sides) pts.push(v.x-dir.z*w,.056,v.z+dir.x*w);
+    if(i===80) return;
+    for(const sign of [-1,1]) {
+      if(Math.abs(v.x+15)<2 || (i+sign)%3===0) continue;
+      const stone=add(bed,ICO,i%2 ? 0x808781 : 0xa39e86,v.x-sign*dir.z*2.9,.15,v.z+sign*dir.x*2.9);
+      stone.scale.set(.62,.27+.22*Math.cos(i)**2,.58);
+    }
+  });
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+  for(let k=0;k<colors.length;k++) {
+    geo.addGroup(indices.length,80*6,k);
+    for(let i=0;i<80;i++) {
+      const n=i*sides.length+k;
+      indices.push(n,n+1,n+6,n+1,n+7,n+6);
+    }
+  }
+  geo.setIndex(indices); geo.computeVertexNormals();
+  // Keep the material groups through the static geometry merge.
+  bed.add(new THREE.Mesh(geo,colors.map(color=>new THREE.MeshLambertMaterial({color}))));
+  const bridge=grp(bed,-15,0,36);
+  for(let i=-8;i<=8;i++) box(bridge,2.94,.18,.47,i%2 ? 0xc37738 : 0xda9049,0,.12,i*.5);
+  for(const s of [-1,1]) {
+    for(let i=-2;i<=2;i++) cylY(bridge,.124,1.45,FM.woodD,1.36*s,.65,i*2,8);
+    cylZ(bridge,.107,8.35,FM.timber,1.36*s,1.31,0,8);
+    cylZ(bridge,.077,8.35,FM.timber,1.36*s,.73,0,8);
+  }
+  const falls=grp(bed,-5,0,47);
+  for(let i=-5;i<=5;i++) {
+    box(falls,.49,6.12,.33,i%2 ? 0x26add2 : 0x68dbe2,i*.47,-3,.03);
+    add(falls,ICO,0xc0f4e8,i*.47,-5.84,.22).scale.set(.56,.38,.46);
+  }
+  freeze(bed);
+  const flow=at(scene,0,0);
+  const highlights=instanced(flow,new THREE.BoxGeometry(1,1,1),34,()=>0xc3f9ff);
+  highlights.castShadow=false;
+  highlights.frustumCulled=false;
+  const pt=new V3(), tangent=new V3(), transform=new THREE.Object3D();
+  onUpdate((dt,time)=>{
+    for(let i=0;i<34;i++) {
+      if(i<25) {
+        const u=(i/25+time*.041)%1;
+        stream.getPointAt(u,pt);
+        stream.getTangentAt(u,tangent);
+        const offset=Math.sin(i*7)*1.63;
+        transform.position.set(pt.x-tangent.z*offset,.096,pt.z+tangent.x*offset);
+        transform.rotation.y=-Math.atan2(tangent.z,tangent.x);
+        transform.scale.set(Math.max(.001,Math.min(1,u*45,(1-u)*45))*(1+i%3*.38),.027,.085);
+      } else {
+        transform.position.set(-7+(i-25)*.5,-.45-(time*4.8+i*2.78)%5.1,47.23);
+        transform.rotation.y=0;
+        transform.scale.set(.084,.78,.045);
+      }
+      transform.updateMatrix();
+      highlights.setMatrixAt(i,transform.matrix);
+    }
+    highlights.instanceMatrix.needsUpdate=true;
+  });
+}
+
+// The machines stay on level ground. Only the ridge behind the clearings rises.
+const hills=[[-36,-37,13,8,7],[-18,-38,12,8,9],[0,-40,10,6,5],[21,-37,15,9,10],[40,-33,10,8,6]];
+function hillHeight(h,d) {
+  let y=0;
+  for(const [x,z,w,l,rise] of hills) {
+    const f=1-((h-x)/w)**2-((d-z)/l)**2;
+    if(f>0) y=Math.max(y,rise*Math.sqrt(f));
+  }
+  return y;
+}
+function onLand(h,d) {
+  if(Math.abs(h)>52 || Math.abs(d)>44 || Math.abs(h)+Math.abs(d)>90) return false;
+  return d<13 || !streamLine.some(v=>(v.x-h)**2+(v.z-d)**2<16);
+}
+
 function buildForest(scene) {
   const RAD = 54, trees = [];
-  for (let gx = -RAD; gx <= RAD; gx += 2.7) for (let gz = -RAD; gz <= RAD; gz += 2.7) {
-    const x = gx + rnd(-1, 1), z = gz + rnd(-1, 1); if (Math.hypot(x, z) > RAD - 1.5 || Math.random() < 0.1 || !freeAt(x, z)) continue;
+  for(const [h,d,w,l,rise] of hills) {
+    const hill=at(scene,h,d);
+    add(hill,new THREE.SphereGeometry(1,24,12,0,Math.PI*2,0,Math.PI/2),0x589345).scale.set(w,rise,l);
+  }
+  for(let h0=-52;h0<=52;h0+=2.82) for(let d0=-44;d0<=44;d0+=2.82) {
+    const h=h0+rnd(-1,1), d=d0+rnd(-1,1), [x,z]=Q(h,d);
+    if(!onLand(h,d) || Math.random()<.14 || !freeAt(x,z,1.2)) continue;
+    const y=hillHeight(h,d);
     const u = Math.sin(x * 0.11) + Math.cos(z * 0.13) + rnd(-0.6, 0.6); // patches: pines here, oaks and birches there
-    trees.push({ x, z, k: u > 0.3 ? 0 : u > -0.6 ? 1 : 2, s: rnd(0.85, 1.3), ry: rnd(0, 6.28) });
+    trees.push({ x, z, y, k: y>0 || u > 0.3 ? 0 : u > -0.6 ? 1 : 2, s: rnd(.82,1.27)*(d>13 ? .65 : 1), ry: rnd(0, 6.28) });
   }
   const kinds = [
     [PINE_T, [0x6b4a34, 0x5e4230], PINE_C, [0x2a6236, 0x2f6b3a, 0x336f3c, 0x285a33, 0x3a7a40]],
@@ -1083,7 +1218,7 @@ function buildForest(scene) {
   ];
   kinds.forEach(([tg, tc, cg, cc], k) => {
     const list = trees.filter((t) => t.k === k); if (!list.length) return;
-    const put = (i, d) => { const t = list[i]; d.position.set(t.x, 0, t.z); d.rotation.set(0, t.ry, 0); d.scale.setScalar(t.s); };
+    const put = (i, d) => { const t = list[i]; d.position.set(t.x, t.y*.97, t.z); d.rotation.set(0, t.ry, 0); d.scale.setScalar(t.s); };
     instanced(scene, tg, list.length, (i, d) => { put(i, d); return pick(tc); });
     instanced(scene, cg, list.length, (i, d) => { put(i, d); return pick(cc); });
   });
@@ -1094,7 +1229,7 @@ function buildForest(scene) {
   const sPut = (i, d) => { const [x, z, r, h] = stumps[i]; d.position.set(x, 0, z); d.rotation.set(0, i, 0); d.scale.set(r, h, r); };
   instanced(scene, STUMP_T, stumps.length, (i, d) => { sPut(i, d); return 0x6e4b32; });
   instanced(scene, STUMP_C, stumps.length, (i, d) => { sPut(i, d); return 0xe2b878; });
-  const under = (n, m) => { const o = []; for (let i = 0; i < n * 8 && o.length < n; i++) { const a = rnd(0, 6.28), r = rnd(6, RAD - 3), x = Math.cos(a) * r, z = Math.sin(a) * r; if (freeAt(x, z, m)) o.push([x, z]); } return o; };
+  const under = (n, m) => { const o = []; for (let i = 0; i < n * 8 && o.length < n; i++) { const a = rnd(0, 6.28), r = rnd(6, RAD - 3), x = Math.cos(a) * r, z = Math.sin(a) * r; if (freeAt(x,z,m) && onLand((x-z)*S2,(x+z)*S2) && (x+z)*S2>-28) o.push([x,z]); } return o; };
   const ferns = under(140, 0.5); instanced(scene, FERN, ferns.length, (i, d) => { d.position.set(ferns[i][0], 0, ferns[i][1]); d.rotation.set(0, rnd(0, 6), 0); d.scale.setScalar(rnd(0.7, 1.3)); return pick([0x4a8a3a, 0x3a7a34, 0x5a9a44]); });
   const rocks = under(40, 0.5); instanced(scene, ICO, rocks.length, (i, d) => { d.position.set(rocks[i][0], 0.1, rocks[i][1]); d.rotation.set(rnd(0, 3), rnd(0, 3), 0); const s = rnd(0.25, 0.6); d.scale.set(s, s * 0.6, s * 0.8); return pick([0x9a968c, 0x8a867c, 0xaaa69c]); });
   const shrooms = []; for (let i = 0; i < 18; i++) { const [x, z] = Q(...pick([[-14, 26], [6, -16], [34, 20], [-40, 6], [14, 14], [-18, -22]])); for (let k = 0; k < 3; k++) { const px = x + rnd(-1.5, 1.5), pz = z + rnd(-1.5, 1.5); if (freeAt(px, pz, -0.5)) shrooms.push([px, pz]); } }
@@ -1149,6 +1284,17 @@ function bird(p, col) {
 }
 function buildLife(scene, onUpdate, fx) {
   const R = (pts, t = 0.3) => route(pts.map(([h, d]) => Q(h, d)), true, t);
+  // A hiker crosses the timber footbridge and turns back at the lookout.
+  const hiker=walker(scene,0,0,{top:0xed5527,hat:MT.hat});
+  const crossing=route(FOOTPATH.map(([h,d])=>Q(h,d)),false,.08);
+  onUpdate((dt,t)=>{
+    const step=t*1.35%(2*crossing.len), returning=step>crossing.len;
+    placeOn(hiker,crossing,returning ? 2*crossing.len-step : step);
+    if(returning) hiker.rotation.y+=Math.PI;
+    const {x,z}=hiker.position;
+    if(Math.abs((x-z)*S2+15)<1.5) hiker.position.y=.21*clamp((4.55-Math.abs((x+z)*S2-36))*3,0,1);
+    hiker.userData.walk(t*6);
+  });
   // walkers and a family on the trail
   const trail = R(TRAIL, 0.4);
   const folks = [{}, { kid: true }, { top: 0x2f7de0 }, {}, { kid: true, top: 0xf2b21c }].map((o) => { const w = walker(scene, 0, 0, o); if (!o.kid) rbox(w, 0.16, 0.36, 0.3, 0.06, std(pick([0xd8402a, 0x2f6b3a, 0xf2b21c]), 0.7, 0), -0.2, 0.75, 0, 0.02); return w; });
