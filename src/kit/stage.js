@@ -195,7 +195,7 @@ export function createStage(world, root, opts = {}) {
     const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
     const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false })); stars.layers.set(1); scene.add(stars);
   } else {
-    const outer = new THREE.Mesh(new THREE.CircleGeometry(90 * SK, 48), mat(world.outerColor || 0x0e1d22));
+    const outer = new THREE.Mesh(new THREE.CircleGeometry(G.surface ? 24 * RAD : 90 * SK, 48), mat(world.outerColor || 0x0e1d22));
     outer.rotation.x = -Math.PI / 2; outer.position.y = G.floorY ?? -0.04; outer.receiveShadow = true; scene.add(outer);
   }
 
@@ -324,9 +324,17 @@ export function createStage(world, root, opts = {}) {
     pan.lerp(panT, 1 - Math.exp(-dt * 10)); zoom += (zoomT - zoom) * (1 - Math.exp(-dt * 10)); el += (elT - el) * (1 - Math.exp(-dt * 8));
     focus.lerp(focusT, k); V += (VT * zoom - V) * k; fx += (fxT - fx) * k; fy += (fyT - fy) * k; az += (azT - az) * (1 - Math.exp(-dt * (drag ? 14 : 2.6)));
     const a = SW / SH;
+    // At shallow angles the tabletop can cross the near plane. Moving an
+    // orthographic camera back keeps the framing and the touch targets intact.
+    let distance = 120;
+    if (G.surface) {
+      const reach = V / Math.tan(el);
+      distance = Math.max(120, (1-fy)*reach + 20);
+      cam.far = Math.max(400, distance + fy*reach + (focus.y-G.floorY)/Math.sin(el) + 60);
+    }
     cam.left = -fx * V * a; cam.right = (1 - fx) * V * a; cam.top = fy * V; cam.bottom = -(1 - fy) * V; cam.updateProjectionMatrix();
     const fp = tmpF.copy(focus).add(pan);
-    cam.position.set(fp.x + Math.sin(az) * Math.cos(el) * 120, fp.y + Math.sin(el) * 120, fp.z + Math.cos(az) * Math.cos(el) * 120);
+    cam.position.set(fp.x + Math.sin(az) * Math.cos(el) * distance, fp.y + Math.sin(el) * distance, fp.z + Math.cos(az) * Math.cos(el) * distance);
     cam.lookAt(fp);
   }
 
