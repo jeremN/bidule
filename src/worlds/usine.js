@@ -1,3 +1,5 @@
+import { conveyor } from '../kit/conveyor.js';
+import { cutaway, grove } from '../kit/cutaway.js';
 import { overheadGuard, liftChains } from '../kit/forklift.js';
 import * as kit from '../kit/machinery.js';
 // L'Usine — a car factory: a car is built step by step, from a steel coil to the truck that takes it to the garages.
@@ -101,6 +103,45 @@ for (let k = 0; k < 6; k++) { rect(-11.5 + k * 0.8, 7.2, 0.4, 1.8, '#f3efe2'); r
 blob(-2.5, -7, 30, 'rgba(255,255,255,.08)'); blob(-40, 15, 6, 'rgba(255,255,255,.3)');
 GP.push({ pts: [Q(-11.5, 8), Q(-11.5, 21)], w: 3, col: '#7a7e8e', al: 1 });
 
+const modelBase = cutaway({
+  width: 55, back: 34, front: 34, accent: 0xff8a30, trim: 0x3e5580, height: 68,
+  scenery(root) {
+    grove(root, [[-48,-23],[-37,-27],[-23,-28],[-5,-29],[15,-28],[34,-27],[48,-24],[-47,28],[46,28]]);
+  }
+});
+
+function buildCutaway(fixed,room,span) {
+  for (const x of [-6,6]) {
+    for (const z of [-2.7,2.7]) box(fixed,1,7.9,.83,0xee7923,x,3.95,z);
+    box(fixed,1.6,.6,6.4,0x8eabcd,x,7.82,0);
+  }
+  box(fixed,12,1,6.6,0xff8a30,0,7.6,0);
+  box(fixed,11.8,.22,6.4,MT.lamp,0,7,0);
+  const bodies=[];
+  const move=conveyor(fixed,room,span,5,(g,i)=>{
+    const color=new THREE.MeshLambertMaterial();
+    bodies.push({g,color,paint:[0xe4492e,0x32bde7,0xfab823,0x61ad47,0xe05a95][i]});
+    rbox(g,8,1.52,3.45,.54,color,0,1.38,0);
+    rbox(g,4.45,1.74,3.15,.62,color,-.35,2.61,0);
+    box(g,3.85,.94,3.2,0x193855,-.35,2.73,0);
+    box(g,.22,1.16,3.28,color,-.35,2.73,0);
+    for (const x of [-2.47,2.47]) {
+      cylZ(g,1,3.6,0x141f32,x,1,0,14);
+      cylZ(g,.54,3.74,0xb1ccdc,x,1,0,10);
+    }
+    box(g,.35,.4,3.14,MT.lamp,3.85,1.44,0);
+  });
+  const spray=new THREE.MeshBasicMaterial({transparent:true,opacity:.36,depthWrite:false,color:0xffe7c2});
+  for (const x of [-3,0,3]) add(fixed,new THREE.ConeGeometry(1.34,2.82,10),spray,x,5.56,0);
+  const primer=new THREE.Color(0x9ba9b5);
+  return dt=>{
+    move(dt);
+    for (const {g,color,paint} of bodies) {
+      color.color.setHex(paint).lerp(primer,Math.max(0,Math.min(1,.5-g.position.x/6)));
+    }
+  };
+}
+
 export default {
   id: 'usine', title: "L'Usine", titleHtml: "L'<span>Usine</span>",
   subtitle: "Une usine où l'on fabrique une voiture, étape par étape : la presse, les robots, la peinture, le montage… et le camion qui l'emporte.",
@@ -108,12 +149,11 @@ export default {
   hint: 'Touche une machine pour la découvrir.', backLabel: "Toute l'usine",
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 27V14l7 4v-4l7 4v-4l7 4V5h4v22z"/><path d="M8 22h3M15 22h3M22 22h3"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 54, tufts: false,
-  forest: { dark: [0x245a36, 0x2e6a3e, 0x1f4a32, 0x3a7a46], bush: [0x4a9a46, 0x5aae52, 0x3f8a3e, 0xf4b2cc] },
-  overview: { w: 94, h: 64, focus: [-1.5, 3, 1.5] },
-  ground: { base: ['#8cc06a', '#6aa452', '#4a7a3e'], rects: GR, blobs: GB, paths: GP },
+  ...modelBase.settings,
+  ground: { ...modelBase.ground, base: ['#8cc06a', '#6aa452', '#4a7a3e'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
+    modelBase.build(ctx, buildCutaway);
     const { scene, makeStation, part, roll, step, onUpdate } = ctx;
     const fx = createFx(scene, 260); onUpdate((dt) => fx.update(dt));
     { const root = grp(scene), H = grp(root); H.rotation.y = YAW; buildFactory(H); freeze(root); }

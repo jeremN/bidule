@@ -1,3 +1,4 @@
+import { cutaway, grove } from '../kit/cutaway.js';
 import { elbowHoses } from '../kit/details.js';
 import { overheadGuard, liftChains } from '../kit/forklift.js';
 import * as kit from '../kit/machinery.js';
@@ -563,6 +564,45 @@ for (let h = 6; h <= 16; h += 2.5) rect(h, -2, 0.14, 4, '#f3efe2');
 path([[-48.5, 2.9], [-46, 10], [-48.5, 17.5], [-8, 17.5], [-6.5, 10], [-8, 2.9]], 1.4); path([[-44, 21], [-36, 21]], 2.2, '#e9d9a8');
 path([[-10, -1], [-10, -8], [-20, -14], [-26, -16]], 2.6, '#9a8a78', 0.8);
 
+const modelBase = cutaway({
+  width: 56, back: 46, front: 33, accent: 0xb4e63c, trim: 0x267869, height: 76,
+  scenery(root) {
+    grove(root, [[-50,-30],[-29,-39],[0,-40],[37,-37],[46,-34],[50,19],[32,26],[4,24],[-36,27]]);
+  }
+});
+
+function buildCutaway(fixed,room) {
+  const presses=[];
+  for (let i=0;i<3;i++) {
+    const x=(i-1)*18;
+    const color=[0x29b38d,0xf3b731,0x4794e5][i];
+    for (const side of [-1,1]) {
+      box(fixed,1,8,4,0x196159,x+side*6.8,4,0);
+      for(let j=0;j<5;j++) box(fixed,.88,.48,.12,0xffb821,x+side*6.8,1.4+j,2.04).rotation.z=.34;
+    }
+    box(fixed,14.6,.92,5,color,x,7.65,0);
+    const ram=cylY(room,1.15,1,0xbdd4de,x,6,0);
+    const platen=box(room,12,.72,4.4,0xe95a25,x,5.8,0);
+    const bale=grp(room,x,0,0);
+    for (let j=0;j<4;j++) for (let k=0;k<6;k++) {
+      const item=rbox(bale,1.81,1.17,3.8,.18,(j+k)%4 ? color : 0xeae3cf,k*1.95-4.87,j*1.24+.65,0);
+      item.rotation.z=.05*Math.sin(k*7+j);
+    }
+    presses.push({platen,ram,bale:freeze(bale)});
+  }
+  let t=0;
+  return dt=>{
+    t+=dt;
+    presses.forEach(({platen,ram,bale},i)=>{
+      const h=3.68+1.32*Math.cos(t*1.7+i*2.09);
+      bale.scale.y=h/5;
+      platen.position.y=h+.36;
+      ram.scale.y=7.4-h;
+      ram.position.y=(7.4+h)/2;
+    });
+  };
+}
+
 export default {
   id: 'recyclage', title: 'Le Recyclage', titleHtml: 'Le <span>Recyclage</span>',
   subtitle: 'Des camions qui ramassent les poubelles, un centre de tri, un aimant géant, une presse... et la bouteille redevient une bouteille !',
@@ -570,12 +610,11 @@ export default {
   hint: 'Touche un engin pour le découvrir.', backLabel: 'Tout le recyclage',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9l3-5h4l3 5"/><path d="M24 13l2 4-2 4h-4"/><path d="M12 25H7l-2-4 2-4"/><path d="M19 7l2 2-2 2M22 23l-2 2 2 2M6 14l1-3 3 1"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 54, tufts: false, outerColor: 0x1f4630,
-  forest: { dark: [0x2f6a3a, 0x3a7a44, 0x285a34, 0x346e3c], bush: [0x5aa85a, 0x4a9a4a, 0x7ac06a, 0xe8d05a] },
-  overview: { w: 84, h: 58, focus: [-4, 3, -6] },
-  ground: { base: ['#8fc47c', '#73aa64', '#55894e'], rects: GR, blobs: GB, paths: GP },
+  ...modelBase.settings,
+  ground: { ...modelBase.ground, base: ['#8fc47c', '#73aa64', '#55894e'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
+    modelBase.build(ctx, buildCutaway);
     const { scene, makeStation, part, roll, step, throwClod, onUpdate } = ctx;
     const fx = createFx(scene, 140); onUpdate((dt) => fx.update(dt));
     freeze(buildWorld(grp(scene)));

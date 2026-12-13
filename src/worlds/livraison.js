@@ -1,3 +1,5 @@
+import { conveyor } from '../kit/conveyor.js';
+import { cutaway, grove } from '../kit/cutaway.js';
 import { vanShell, innerDoor } from '../kit/van.js';
 import * as kit from '../kit/machinery.js';
 // Le Colis — follow a present (a teddy bear!) from the big warehouse to a child's front door:
@@ -744,6 +746,34 @@ rect(25.5, -21, 6.5, 7, PAVE); rect(13.6, 1.4, 4.6, 2.2, PAVE);
 [33, 39, 45].forEach((h) => rect(h, -19.8, 5.8, 6.2, LAWN));
 blob(-14, 20, 9, 'rgba(120,200,110,.5)'); blob(40, -20, 5, 'rgba(120,200,110,.4)');
 
+const modelBase = cutaway({
+  width: 57, back: 38, front: 38, accent: 0xffb538, trim: 0x24649b, height: 74,
+  scenery(root) {
+    grove(root, [[-50,-24],[-40,-32],[-22,-32],[8,-31],[19,-30],[50,-22],[49,23],[-47,28]]);
+  }
+});
+
+function buildCutaway(fixed,room,span) {
+  const move=conveyor(fixed,room,span,9,(g,i)=>{
+    const h=2.6+(i%3)*.65;
+    rbox(g,4.2,h,3.2,.15,i%2 ? 0xe7a352 : 0xc87e3f,0,h/2,0);
+    box(g,.68,h+.06,3.3,0xffdc87,0,h/2,0);
+    box(g,1.29,.94,.06,0xfffdfa,1.13,h-.78,1.63);
+    for(let j=0;j<5;j++) box(g,.09,.57,.07,0x222944,.65+j*.22,h-.77,1.65);
+  });
+  for (const x of [-14,14]) {
+    for (const s of [-1,1]) box(fixed,.86,7,1,0x227ab0,x,3.5,s*2.35);
+    box(fixed,1.65,.85,6.4,0xffa815,x,7,0);
+    box(fixed,1.17,.23,5,MT.lamp,x,6.48,0);
+  }
+  const scanners=[-14,14].map(x=>box(room,1.65,.14,.12,0x64fffb,x,4,3.01));
+  let t=0;
+  return dt=>{
+    move(dt); t+=dt;
+    scanners.forEach((light,i)=>{light.position.y=4.2+1.94*Math.sin(3*t+i);});
+  };
+}
+
 export default {
   id: 'livraison', title: 'Le Colis', titleHtml: 'Le <span>Colis</span>',
   subtitle: "Suis le cadeau de Léo : de l'entrepôt jusqu'à sa porte, en camion, en robot, en vélo et même en drone !",
@@ -751,13 +781,11 @@ export default {
   hint: 'Touche un engin pour le découvrir.', backLabel: 'Tout le voyage',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l12-6 12 6v12l-12 6-12-6z"/><path d="M4 10l12 6 12-6M16 16v12M10 7l12 6"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: 58, tufts: false,
-  forest: { dark: [0x1f4a2e, 0x2a5a36, 0x183a2a, 0x2f6a3a, 0x214a33], bush: [0x4a8a3a, 0x3f7a34, 0x5a9a44, 0x6aa84c] },
-  outerColor: 0x1a3226,
-  overview: { w: 98, h: 64, focus: [0, 2, 0] },
-  ground: { base: ['#8cbc6a', '#6f9f52', '#4f7a3e'], rects: GR, blobs: GB },
+  ...modelBase.settings,
+  ground: { ...modelBase.ground, base: ['#8cbc6a', '#6f9f52', '#4f7a3e'], rects: GR, blobs: GB },
 
   build(ctx) {
+    modelBase.build(ctx, buildCutaway);
     const { scene, makeStation, part, roll, step, onUpdate } = ctx;
     const fx = createFx(scene, 120); onUpdate((dt) => fx.update(dt));
     freeze(buildWorld(grp(scene)));
