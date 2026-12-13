@@ -74,7 +74,13 @@ export function trackUnit(p, o) {
   const lg = new THREE.BoxGeometry(pitch * 0.95, 0.07, 0.07); lg.translate(0, 0.02, 0);
   const plates = new THREE.InstancedMesh(pg, MT.shoe, N), grous = new THREE.InstancedMesh(gg, MT.shoe, N);
   const links = new THREE.InstancedMesh(lg, MT.black, N * 2);
-  [plates, grous, links].forEach((m) => {
+  // One outward-facing hinge pin per shoe, carried by the same transform.
+  const pin = new THREE.CylinderGeometry(.036,.036,.047,6);
+  pin.rotateX(Math.PI/2);
+  pin.translate(-pitch*.41,.014,Math.sign(o.z)*(o.w*.28+.038));
+  const pins = new THREE.InstancedMesh(pin,MT.steel,N);
+  pins.instanceMatrix = plates.instanceMatrix;
+  [plates, grous, links, pins].forEach((m) => {
     m.castShadow = true; m.receiveShadow = true; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); g.add(m);
   });
   let off = 0;
@@ -137,7 +143,7 @@ export function trackUnit(p, o) {
     cylZ(cap,r*.051,.089,MT.chrome,r*.41*Math.cos(a),r*.41*Math.sin(a),0,6);
   }
   freeze(cap);
-  return { g, update(dx) { off -= dx; write(); idler.rotation.z -= dx / (r * 0.86); spr.rotation.z -= dx / r; } };
+  return { g, update(dx) { if (!dx) return; off -= dx; write(); idler.rotation.z -= dx / (r * 0.86); spr.rotation.z -= dx / r; } };
 }
 
 /** Tyre + rim with nuts. side = +1/-1 for the outer face. */
@@ -162,15 +168,19 @@ export function tire(p, R, w, x, y, z, rimM, side, rubber) {
   }
   // Raised shoulder blocks, with a small amber balance mark.
   if (!rubber && R >= 0.32) {
-    const blocks = new THREE.InstancedMesh(UB, MT.shoe, 32);
-    for (let i = 0; i < 32; i++) {
-      const a = i * Math.PI / 16;
-      dummy.position.set(Math.cos(a) * R * .965, Math.sin(a) * R * .965, 0);
-      dummy.rotation.set(0, 0, a);
-      dummy.scale.set(.08 * R, .105 * R, .81 * w);
+    // Two offset rows leave a drainage groove. Wider, deeper lugs for earthmoving.
+    const earth = rimM === MT.yel, n = earth ? 17 : 26;
+    const blocks = new THREE.InstancedMesh(UB, MT.shoe, n*2);
+    for (let i=0;i<n*2;i++) {
+      const row = i%2 ? 1 : -1;
+      const a = (Math.floor(i/2) + row*.12)*2*Math.PI/n;
+      dummy.position.set(Math.cos(a)*R*.965, Math.sin(a)*R*.965, row*w*.237);
+      dummy.rotation.set(row*(earth ? .48 : .19),0,a,'ZYX');
+      dummy.scale.set(R*(earth ? .126 : .081),R*(earth ? .195 : .15),w*(earth ? .49 : .424));
       dummy.updateMatrix();
-      blocks.setMatrixAt(i, dummy.matrix);
+      blocks.setMatrixAt(i,dummy.matrix);
     }
+    dummy.rotation.set(0,0,0,'XYZ');
     g.add(blocks);
     cylZ(g, .046 * R, .02, MT.hat, .77 * R, 0, s * w * .5, 8);
   }
@@ -251,6 +261,15 @@ export function operator(p, x, y, z, hatM) {
   rbox(g, 0.26, 0.42, 0.38, 0.1, MT.vest, -0.06, 0.42, 0); rbox(g, 0.27, 0.05, 0.39, 0.02, MT.refl, -0.06, 0.36, 0);
   rod(g, new V3(-0.04, 0.58, 0.2), new V3(0.24, 0.34, 0.24), 0.055, MT.vest); rod(g, new V3(-0.04, 0.58, -0.2), new V3(0.24, 0.34, -0.24), 0.055, MT.vest);
   sph(g, 0.035, MT.black, 0.26, 0.34, 0.24); sph(g, 0.035, MT.black, 0.26, 0.34, -0.24);
+  // Padded head restraint, arm rests and hand controls.
+  box(g,.102,.165,.319,MT.dark,-.226,.659,0);
+  for (const side of [-1,1]) {
+    const z=side*.24;
+    box(g,.327,.055,.076,MT.dark,-.052,.289,z);
+    box(g,.076,.25,.059,MT.black,-.132,.16,z);
+    rod(g,new V3(.155,.055,z),new V3(.26,.34,z),.019,MT.steel,6);
+    box(g,.178,.068,.134,MT.black,.401,-.19,side*.1);
+  }
   workerFace(g, -.04, .75, .11);
   add(g, new THREE.SphereGeometry(0.125, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), hatM || MT.hat, -0.04, 0.78, 0);
   cylY(g, 0.15, 0.02, hatM || MT.hat, -0.02, 0.78, 0, 16);
@@ -273,12 +292,28 @@ export function worker(scene, x, z, ry, hatM) {
 export function truckCab(p, bodyM, x0) {
   const g = grp(p, x0, 1.12, 0);
   truckTrim(g);
-  ext(g, [[0, 0], [1.62, 0], [1.68, 0.55], [1.62, 0.92], [1.47, 1.62], [1.26, 1.8], [0, 1.8]], [0.04, 0.08, 0.1, 0.1, 0.18, 0.2, 0.06], 2.2, bodyM, 0, 0, 0, 0.04);
-  // The pane sits outside the bevel of the sloped casting.
-  const windscreen = grp(g,1.606,1.275,0);
+  // Split the casting at the waist so the cab is hollow above the dashboard.
+  ext(g, [[0,0],[1.62,0],[1.68,.55],[1.62,.965],[0,.965]], .05,2.2,bodyM,0,0,0,.04);
+  rbox(g,1.49,.192,2.2,.069,bodyM,.745,1.704,0);
+  box(g,.155,.75,2.19,bodyM,.078,1.285,0);
+  box(g,1.39,.039,2.04,MT.dark,.788,1.604,0);
+  rbox(g,.376,.122,2.05,.043,MT.dark,1.37,.988,0);
+  const driver = operator(g,.702,.793,.49);
+  driver.scale.setScalar(.862);
+  for (const z of [-.49,.49]) {
+    box(g,.135,.468,.482,MT.dark,.455,1.077,z);
+    box(g,.129,.15,.328,MT.black,.455,1.374,z);
+  }
+  const wheel = grp(g,1.093,1.112,.49);
+  wheel.rotation.z = -.57;
+  cylX(wheel,.039,.289,MT.black,.115,0,0,8);
+  box(wheel,.041,.039,.365,MT.dark,0,0,0);
+  add(wheel,new THREE.TorusGeometry(.181,.024,5,16),MT.black).rotation.y=Math.PI/2;
+  const windscreen = grp(g,1.56,1.275,0);
   windscreen.rotation.z = .211;
-  rbox(windscreen,.051,.747,1.97,.022,MT.black,0,0,0);
-  rbox(windscreen,.028,.668,1.875,.012,MT.glassD,.033,0,0);
+  for (const z of [-1.028,1.028]) box(windscreen,.132,.786,.146,bodyM,0,0,z);
+  for (const y of [-.312,.324]) box(windscreen,.081,.061,2.03,MT.black,0,y,0);
+  box(windscreen,.014,.639,1.981,MT.glass,.033,0,0);
   box(windscreen,.023,.668,.042,MT.black,.05,0,0);
   for (const z of [-.46,.46]) {
     rod(windscreen,new V3(.058,-.35,z-.17),new V3(.077,-.064,z),.018,MT.black);
@@ -286,7 +321,10 @@ export function truckCab(p, bodyM, x0) {
   }
   freeze(windscreen);
   [1, -1].forEach((s) => {
-    rbox(g, 0.95, 0.62, 0.03, 0.06, MT.glassD, 1.0, 1.28, s * 1.1, 0.01); rbox(g, 0.28, 0.45, 0.03, 0.05, MT.glassD, 0.3, 1.36, s * 1.1, 0.01);
+    box(g,.084,.701,.094,bodyM,.483,1.282,s*1.053);
+    box(g,.33,.655,.014,MT.glass,.309,1.282,s*1.083);
+    ext(g,[[.519,.944],[1.61,.944],[1.472,1.614],[.519,1.614]],0,.014,MT.glass,0,0,s*1.083,0);
+    box(g,1.43,.04,.05,MT.black,.862,.962,s*1.102);
     box(g, 0.02, 1.05, 0.02, MT.black, 1.5, 0.55, s * 1.105); box(g, 0.02, 1.05, 0.02, MT.black, 0.48, 0.55, s * 1.105);
     rbox(g, 0.12, 0.035, 0.03, 0.01, MT.chrome, 0.62, 0.78, s * 1.12, 0.008);
     rod(g, new V3(1.42, 1.38, s * 1.1), new V3(1.7, 1.46, s * 1.36), 0.025, MT.black);
