@@ -328,7 +328,7 @@ export function wheelLoader(p) {
   cylY(rear, 0.09, 0.7, MT.black, -2.2, 2.75, 0.45, 10); cylY(rear, 0.16, 0.4, MT.dark, -1.5, 2.65, -0.45, 12); sph(rear, 0.2, MT.dark, -1.5, 2.9, -0.45);
   [1, -1].forEach((s) => {
     fender(rear, R + 0.14, W + 0.25, -1.7, R, s * 1.35, M, Math.PI * 0.62);
-    rbox(rear, 1.1, 0.08, 0.7, 0.02, MT.grate, -0.2, 1.62, s * 1.1, 0.01); // walkway beside the cab
+    rbox(rear, 1.1, 0.08, 0.7, 0.02, QM.grate, -0.2, 1.62, s * 1.1, 0.01); // walkway beside the cab
     rail(rear, [[-0.7, 1.65, s * 1.42], [-0.7, 2.45, s * 1.42], [0.3, 2.45, s * 1.42], [0.3, 1.65, s * 1.42]], 0.03, M);
   });
   [0.3, 0.7, 1.1].forEach((y, i) => rbox(rear, 0.35, 0.05, 0.4, 0.02, MT.black, -0.35 - i * 0.05, y, -1.62, 0.01)); rod(rear, new V3(-0.15, 0.2, -1.8), new V3(-0.25, 1.6, -1.8), 0.03, M);
@@ -515,7 +515,7 @@ export function waterTruck(p, cabM) {
   [-3.2, -2.1, -1.0, 0.1, 1.15].forEach((x) => { const b = cylX(d, 0.975, 0.08, MT.blue, x, 2.12, 0, 28); b.scale.z = 1.25; });
   const end = add(d, new THREE.SphereGeometry(0.95, 20, 10, 0, Math.PI), QM.tank, -3.4, 2.12, 0); end.rotation.y = -Math.PI / 2; end.scale.set(1.25, 1, 0.25);
   [1, -1].forEach((s) => { rbox(d, 4.6, 0.12, 0.04, 0.01, MT.blue, -1.05, 1.95, s * 1.19, 0.005); decal(d, 'EAU', 1.2, 0.45, '#2f6fe0', -1.6, 2.35, s * 1.2).rotation.y = s > 0 ? 0 : Math.PI; });
-  rbox(d, 4.0, 0.06, 0.7, 0.02, MT.grate, -1.2, 3.12, 0, 0.01); [0.38, -0.38].forEach((z) => rail(d, [[-3.1, 3.15, z], [-3.1, 3.6, z], [0.6, 3.6, z], [0.6, 3.15, z]], 0.025, MT.grey));
+  rbox(d, 4.0, 0.06, 0.7, 0.02, QM.grate, -1.2, 3.12, 0, 0.01); [0.38, -0.38].forEach((z) => rail(d, [[-3.1, 3.15, z], [-3.1, 3.6, z], [0.6, 3.6, z], [0.6, 3.15, z]], 0.025, MT.grey));
   cylY(d, 0.3, 0.12, MT.grey, -2.2, 3.15, 0, 16);
   for (let y = 0.6; y < 3.1; y += 0.35) box(d, 0.05, 0.04, 0.5, MT.grey, -3.65, y, 0.5); [0.27, 0.73].forEach((z) => box(d, 0.04, 2.6, 0.04, MT.grey, -3.65, 1.85, z));
   // pump, spray bar with nozzles, side hose reel, mud flaps
