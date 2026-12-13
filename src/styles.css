@@ -33,8 +33,9 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* Keep the miniature visible. The button text also supplies its accessible name. */
 .tag.name.pin{width:26px;height:26px;padding:0;font-size:0;background:transparent;box-shadow:none}
 .tag.name.pin::after{display:none}
-.tag.name.pin::before{content:"+";display:grid;place-items:center;margin:auto;width:16px;height:16px;border:2px solid #fff9e9;border-radius:50%;
-  font:700 15px/1 var(--f-display);background:#17365b;color:white;box-shadow:0 2px 3px #16244573}
+.tag.name.pin::before{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;border:2px solid #fff9e9;border-radius:50%;
+  background:linear-gradient(white,white) center/10px 2px no-repeat,linear-gradient(white,white) center/2px 10px no-repeat,#17365b;
+  box-shadow:0 2px 3px #16244573}
 .tag.name.pin:focus-visible,.tag.name.pin:hover{width:auto;padding:3px 10px;background:var(--card);font-size:14px;z-index:2}
 .tag.name.pin:focus-visible::before,.tag.name.pin:hover::before{display:none}
 .tag.part{width:0;height:0}
