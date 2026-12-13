@@ -8,6 +8,10 @@ import { updateTweens, clearTweens, tw, lin } from './tween.js';
 import { audio, say, stopVoice, initAudio, pickVoice, engineOff, hornSound, beep } from './audio.js';
 import { C, ICO, mat, add, grp, instanced, shadows, toonMat } from './geo.js';
 
+// Each world has one vertical strip of comic panels in world.order order.
+// Vite imports the URLs only. The active dock requests its own strip.
+const dockArt = import.meta.glob('../art/dock/*.webp', { eager: true, import: 'default' });
+
 const ICON_AGAIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const ICON_RECENTER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="8"/></svg>';
 const ICON_TAGS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/><path id="tagsX" d="M3 3l18 18" opacity="0"/></svg>';
@@ -95,6 +99,10 @@ export function createStage(world, root, opts = {}) {
   let renderer = null;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
   if (!renderer) {
+    if (opts.onUnavailable) {
+      opts.onUnavailable();
+      return () => { root.innerHTML = ''; };
+    }
     const d = document.createElement('div'); d.className = 'nogl';
     d.textContent = "Le monde en 3D ne peut pas s'afficher sur cet appareil. Essaie avec un autre navigateur.";
     root.appendChild(d); $('#start').hidden = true; $('#hud').hidden = true; return () => { root.innerHTML = ''; };
@@ -321,10 +329,14 @@ export function createStage(world, root, opts = {}) {
   }
 
   /* ---------- UI ---------- */
-  world.order.forEach((id) => {
+  const strip = dockArt[`../art/dock/${world.id}.webp`];
+  if (strip) dockEl.style.setProperty('--dock-art', `url("${strip}")`);
+  world.order.forEach((id, index) => {
     const st = stations.find((s) => s.id === id);
     const b = document.createElement('button'); b.className = 'card'; b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = `<svg class="ic" viewBox="0 0 120 80" aria-hidden="true">${world.icons[id]}</svg><b>${st.short}</b>`;
+    // The SVG remains visible while the strip loads, or if it is unavailable.
+    b.style.setProperty('--panel-y', `${100 * index / Math.max(1, world.order.length - 1)}%`);
+    b.innerHTML = `<span class="machine-art" aria-hidden="true"><svg class="ic" viewBox="0 0 120 80">${world.icons[id]}</svg></span><b>${st.short}</b>`;
     b.addEventListener('click', () => select(st)); dockEl.appendChild(b); st.card = b;
     const t = document.createElement('button'); t.className = 'tag name'; t.textContent = st.short; t.addEventListener('click', () => select(st)); tagsEl.appendChild(t); st.nameTag = t;
     st.partTags = st.parts.map((p) => {
@@ -510,6 +522,7 @@ export function createStage(world, root, opts = {}) {
       scene.overrideMaterial = null; scene.background = bg; cam.layers.enable(1);
     }
     renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+    if (fc === 1) opts.onReady?.();
     placeTags();
     if (alive) raf = requestAnimationFrame(frame);
   }

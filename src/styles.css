@@ -15,7 +15,6 @@ html,body{min-height:100%}
 body{background:var(--night);color:var(--cream);font-family:var(--f-body);margin:0}
 /* a world takes the whole screen */
 html.in-world,html.in-world body{height:100%;overflow:hidden}
-.world-root:empty::after{content:'Chargement…';position:fixed;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:22px;color:#c9d0e8}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;background:none;padding:0}
@@ -83,13 +82,16 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .horn svg{width:28px;height:28px}
 .horn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--card-line)}
 
-.dock{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;scroll-snap-type:x proximity}
+.dock{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:5px 2px 8px;scroll-snap-type:x proximity}
 .dock::-webkit-scrollbar{display:none}
-.card{flex:0 0 auto;width:102px;scroll-snap-align:start;background:var(--card);color:var(--card-ink);border:3px solid transparent;border-radius:18px;padding:4px 4px 7px;
-  display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:0 5px 0 rgba(0,0,0,.35);transition:transform .15s,border-color .2s,opacity .2s}
-.card svg{width:90px;height:60px}
-.card b{font-size:12.5px;font-weight:800;line-height:1.1;text-align:center}
-.card[aria-pressed="true"]{border-color:var(--sun);transform:translateY(-4px)}
+.card{flex:0 0 auto;width:102px;scroll-snap-align:start;background:#fffdf6;color:#282443;border:3px solid #282443;border-radius:17px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:stretch;box-shadow:0 4px #18152c;transition:transform .15s,background .15s,opacity .2s}
+.machine-art{display:block;position:relative;aspect-ratio:3/2}
+.machine-art svg{display:block;width:100%;height:100%}
+.machine-art::after{content:"";position:absolute;inset:0;background:var(--dock-art,none) center var(--panel-y) / 100% auto no-repeat}
+.card b{flex:1;display:grid;place-items:center;border-top:2px solid #282443;padding:4px 2px 5px;
+  font:600 13px/1.05 var(--f-display);text-wrap:balance;overflow-wrap:anywhere}
+.card[aria-pressed="true"]{background:#ffda3b;border-color:#ffda3b;transform:translateY(-3px)}
 .busy .card:not([aria-pressed="true"]){opacity:.55}
 
 .ic .y{fill:var(--m-yel)} .ic .yd{fill:var(--m-yeld)} .ic .k{fill:var(--m-dark)} .ic .s{fill:var(--m-steel)} .ic .g{fill:var(--m-glass)}
@@ -126,7 +128,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){ .play .disc{animation:none} }
 
 /* Illustrated world picker */
-html:not(.in-world) body{
+html:not(.in-world) body,.world-loader{
   background:radial-gradient(#91c9df55 1.4px,transparent 1.6px) 0 0/24px 24px,
     linear-gradient(#bcecff,#f1fbff 720px) #f1fbff fixed;
 }
@@ -142,8 +144,8 @@ html:not(.in-world) body{
 .hub a.world{display:block;background:#fffdf6;color:inherit;text-decoration:none;border:3px solid var(--ink);border-radius:26px;
   overflow:hidden;box-shadow:0 6px var(--ink);transition:transform .18s}
 .hub a.world:focus-visible{outline:4px solid #1979da;outline-offset:7px}
-.world .art{display:block;position:relative;aspect-ratio:3/2;border-bottom:3px solid var(--ink);overflow:hidden}
-.world .art img{position:absolute;width:201%;height:201%;max-width:none}
+:is(.world,.loader-card) .art{display:block;position:relative;aspect-ratio:3/2;border-bottom:3px solid var(--ink);overflow:hidden}
+:is(.world,.loader-card) .art img{position:absolute;width:201%;height:201%;max-width:none}
 .world-title{display:flex;align-items:center;justify-content:space-between;margin:13px 17px 6px;gap:6px}
 .world h2{margin:0;font:600 28px/1 var(--f-display)}
 .world p{margin:0 18px 20px;font-size:15px;font-weight:600;color:#54516a;line-height:1.4}
@@ -155,3 +157,26 @@ html:not(.in-world) body{
 }
 .hub footer{text-align:center;margin-top:38px;font-size:14px}
 .hub footer a{color:inherit}
+
+/* Keep the chosen comic panel visible until the first 3D frame. */
+.world-loader{
+  --ink:#282443;position:fixed;inset:0;z-index:1000;overflow:auto;display:flex;
+  flex-direction:column;align-items:center;padding:24px 12px;color:var(--ink);
+  text-align:center;font:500 clamp(18px,3vw,24px)/1.2 var(--f-display)
+}
+.loader-card{
+  margin-top:auto;flex:none;width:min(78vw,52svh,400px);background:#fffdf6;
+  border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px var(--ink);
+  overflow:hidden;transform:rotate(-2deg)
+}
+.loader-card h1{font-size:clamp(22px,5vmin,34px);line-height:1.05;margin:12px}
+.world-loader p{margin:30px 0 12px}
+.world-loader i{display:inline-block;width:.46em;height:.46em;border-radius:50%;border:2px solid var(--ink);background:#ffda3b;margin-left:.23em}
+.world-loader i:nth-child(2){background:#ff6958;animation-delay:.12s}
+.world-loader i:nth-child(3){background:#55bff2;animation-delay:.24s}
+.world-loader a{color:inherit;margin:0 0 auto;padding:12px;font-size:16px;text-underline-offset:4px}
+.world-loader button{border:3px solid var(--ink);border-radius:30px;background:#ffda3b;padding:8px 18px;box-shadow:0 3px var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .world-loader i{animation:loader-hop 1s ease-in-out infinite}
+  @keyframes loader-hop{0%,45%,100%{transform:translateY(0)}22%{transform:translateY(-.45em)}}
+}
