@@ -1,3 +1,4 @@
+import { rocketTrim, shuttleTrim, shuttleEquipment, crawlerTrim, roverTrim, stationTrim, landerTrim, crewVanTrim, capsuleTrim } from '../kit/space-details.js';
 import { board } from '../kit/diorama.js';
 import * as kit from '../kit/machinery.js';
 // L'Espace — a floating spaceport island with a Moon corner and a Mars corner.
@@ -148,6 +149,7 @@ function buildRocket(p, s = 1) {
     add(b, bell(0.4, 0.7), SM.grey, 0, 0.05, 0); rod(b, new V3(0, 5.2, -sd * 0.4), new V3(0, 5.2, -sd * 0.95), 0.06, SM.grey);
     return b;
   });
+  rocketTrim(core, upper, boosters, sat);
   const nozzles = [anchor(core, 0, -0.9, 0), ...boosters.map((b) => anchor(b, 0, -0.6, 0))];
   return { g, core, upper, sat, panels, fair, boosters, nozzles };
 }
@@ -274,9 +276,11 @@ export default {
       rbox(ob, 0.5, 0.18, 0.9, 0.06, SM.black, 6.0, 1.2, 0, 0.02);
       [[0.95, 0], [0.6, 0.35], [0.6, -0.35]].forEach(([y, z]) => { const e = add(ob, bell(0.22, 0.4), SM.grey, -0.05, y, z); e.rotation.z = Math.PI / 2; });
       const doors = [1, -1].map((sd) => { const h = grp(ob, 0, 1.3, sd * 0.68); rbox(h, 4.6, 0.06, 0.68, 0.02, SM.off, 3.1, 0.03, -sd * 0.34, 0.01); return h; });
+      shuttleTrim(tank, srbs, ob, doors);
       const arm = grp(ob, 5.2, 1.2, 0.45); const a1 = rod(arm, new V3(0, 0, 0), new V3(-2.2, 0, 0), 0.05, SM.off); const elbow = grp(arm, -2.2, 0, 0); rod(elbow, new V3(0, 0, 0), new V3(2.0, 0, 0), 0.045, SM.off);
       const osat = grp(ob, 3.0, 0.9, -0.1); rbox(osat, 1.2, 0.6, 0.7, 0.05, SM.gold, 0, 0, 0, 0.02);
       const gear = [[5.6, 0], [1.6, 0.5], [1.6, -0.5]].map(([x, z]) => { const g = grp(ob, x, 0.1, z); rod(g, new V3(0, 0, 0), new V3(0, -0.45, 0), 0.04, SM.grey); cylZ(g, 0.16, 0.12, MT.rubberS, 0, -0.5, 0, 12); g.visible = false; return g; });
+      shuttleEquipment(ob, arm, elbow, osat, gear);
       const chute = grp(ob, -0.4, 0.8, 0); const ch = add(chute, new THREE.SphereGeometry(1.1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), SM.chute); ch.rotation.z = Math.PI / 2; ch.position.x = -2.4; ch.material = SM.chute.clone(); ch.material.side = THREE.DoubleSide;
       [[0.6, 0.6], [0.6, -0.6], [-0.6, 0.6], [-0.6, -0.6]].forEach(([y, z]) => rod(chute, new V3(0, 0, 0), new V3(-2.4, y, z), 0.01, SM.black, 4)); chute.visible = false;
       const tw0 = grp(S, -1.4, 0.6, -2.6); const H = 14;
@@ -313,7 +317,7 @@ export default {
         tank.visible = false; st.firing = false; engineOff();
         await Promise.all([step("Dans l'espace, la navette se met à plat.", 'navette'), to(orb.rotation, 'z', 0, 2.0)]);
         await Promise.all([step('Elle ouvre les portes de sa soute.', 'portes'), ...doors.map((d, i) => to(d.rotation, 'x', (i ? 1 : -1) * 2.2, 1.8))]);
-        await Promise.all([step('Le bras robot sort un satellite.', 'bras'), to(arm.rotation, 'z', 0.9, 1.6), to(elbow.rotation, 'z', -1.6, 1.6), to(osat.position, 'y', 2.4, 1.6)]);
+        await Promise.all([step('Le bras robot sort un satellite.', 'bras'), to(arm.rotation, 'z', -.93, 1.6), to(elbow.rotation, 'z', -1.92, 1.6), to(osat.position, 'y', 2.4, 1.6)]);
         S.attach(osat); tw(3, (k) => { osat.position.y += 0.02; osat.rotation.y += 0.01; }, lin);
         await Promise.all([to(arm.rotation, 'z', 0, 1.2), to(elbow.rotation, 'z', 0, 1.2), ...doors.map((d) => to(d.rotation, 'x', 0, 1.2))]);
         osat.visible = false;
@@ -385,6 +389,7 @@ export default {
       });
       const mlp = grp(plat, 0, 0.6, 0); rbox(mlp, 5, 1.0, 4.6, 0.08, SM.black, 0, 0.5, 0);
       const twr = grp(mlp, -1.9, 1, -1.5); [[0.35, 0.35], [0.35, -0.35], [-0.35, 0.35], [-0.35, -0.35]].forEach(([x, z]) => rod(twr, new V3(x, 0, z), new V3(x, 10, z), 0.06, SM.red, 6)); for (let y = 0; y < 10; y += 1) rod(twr, new V3(-0.35, y, 0.35), new V3(0.35, y + 1, 0.35), 0.035, SM.red, 5);
+      crawlerTrim(mlp, twr);
       const R = buildRocket(mlp, 0.72); R.g.position.y = 1.0;
       beacon(st, plat, 2.9, 0.6, 2.9); beacon(st, plat, -2.9, 0.6, -2.9);
       trucks.forEach(([x, z]) => [0.5, -0.5].forEach((dz) => st.links.push(hydraulic(m, anchor(m, x + 0.5, 1.15, z + dz), anchor(plat, x + 0.5, 0.05, z + dz), { barrel: 0.25, rb: 0.08, mat: SM.grey }))));
@@ -440,6 +445,7 @@ export default {
       const head = grp(mast, 0, 1.4, 0); rbox(head, 0.36, 0.2, 0.55, 0.05, SM.white, 0, 0, 0); [0.12, -0.12].forEach((z) => cylX(head, 0.065, 0.06, SM.black, 0.19, 0, z, 12));
       const dishG = grp(body, -0.5, 0.35, -0.35); const dd = add(dishG, new THREE.CylinderGeometry(0.3, 0.05, 0.1, 16), SM.off, 0, 0.1, 0);
       const armG = grp(body, 0.95, -0.05, 0); const ua = grp(armG); rod(ua, new V3(0, 0, 0), new V3(0.75, 0, 0), 0.04, SM.off); const fa = grp(ua, 0.75, 0, 0); rod(fa, new V3(0, 0, 0), new V3(0.65, 0, 0), 0.035, SM.off);
+      roverTrim(body, mast, head, dishG, wheels, ua, fa);
       const turret = grp(fa, 0.65, 0, 0); rbox(turret, 0.2, 0.2, 0.2, 0.04, SM.grey, 0, 0, 0); const drill = cylY(turret, 0.03, 0.3, SM.silver, 0, -0.22, 0, 8);
       ua.rotation.z = 1.4; fa.rotation.z = -2.6; armG.rotation.y = 0;
       const rock = add(S, ICO, SM.mars, END + 2.4, 0.3, 0); rock.scale.set(0.6, 0.45, 0.6);
@@ -510,6 +516,7 @@ export default {
       const port = cylX(mod, 0.3, 0.3, SM.grey, 3.25, 0, 0, 16);
       const lock = grp(mod, -0.1, 0, 0.6); cylZ(lock, 0.3, 0.12, SM.grey, 0, 0, 0, 16);
       const hatch = grp(lock, -0.27, 0, 0.07); const hd = cylZ(hatch, 0.26, 0.05, SM.white, 0.27, 0, 0, 16);
+      stationTrim(mod, iss, lock);
       // capsule (nose towards the station, along -x)
       const cap = grp(S, 14, H - 1.25, 0); const capB = grp(cap); capB.rotation.z = Math.PI / 2;
       add(capB, new THREE.CylinderGeometry(0.38, 0.75, 1.0, 20), SM.white, 0, 0.5, 0); cylY(capB, 0.75, 0.9, SM.black, 0, -0.45, 0, 20);
@@ -596,6 +603,7 @@ export default {
       [[0.75, 0.75, 0.35], [0.75, 0.75, -0.35]].forEach(([x, y, z]) => { const w = box(asc, 0.05, 0.28, 0.22, SM.black, x + 0.18, y, z); w.rotation.z = -0.6; });
       rbox(asc, 0.4, 0.6, 0.5, 0.05, SM.off, 1.0, 0.3, 0, 0.02); rod(asc, new V3(-0.3, 1.2, 0.3), new V3(-0.3, 1.8, 0.5), 0.02, SM.grey); cylY(asc, 0.18, 0.04, SM.white, -0.3, 1.82, 0.5, 12);
       [[0.9, 0.9], [0.9, -0.9], [-0.9, 0.9], [-0.9, -0.9]].forEach(([x, z]) => rbox(asc, 0.15, 0.15, 0.15, 0.03, SM.grey, x, 0.9, z, 0.02));
+      landerTrim(desc, asc, legs);
       const ascN = anchor(asc, 0, -0.1, 0), descN = anchor(desc, 0, -0.95, 0);
       const astro = astronaut(m, 1.1, 1.35, 0); astro.visible = false;
       const flag = grp(S, 3.4, 0, 1.4); rod(flag, new V3(0, 0, 0), new V3(0, 1.8, 0), 0.025, SM.silver); rod(flag, new V3(0, 1.78, 0), new V3(0, 1.78, 0.9), 0.015, SM.silver);
@@ -702,6 +710,7 @@ export default {
         box(d,.92,.055,.07,SM.off,0,1.996,0);
         box(d,.058,.24,.055,MT.black,.337,1.136,-.057);
       });
+      crewVanTrim(m, door);
       st.wheels=[1.69,-1.52].flatMap(x=>[-1,1].map(side=>tire(m,.42,.28,x,.42,side*.866,MT.grey,side)));
       const home = [[-0.6, -4.2], [0.2, -4.5], [1.0, -4.2]];
       const crew = home.map(([x, z]) => { const a = astronaut(S, x, 0, z, 0.9); a.rotation.y = Math.PI / 2; a.visible = false; shadows(a); return a; });
@@ -757,7 +766,7 @@ export default {
       const st = makeStation('capsule'), S = st.g, HIGH = 32;
       const pad = add(S, new THREE.CircleGeometry(3.4, 32), 0xd6d2e6, 0, 0.04, 0); pad.rotation.x = -Math.PI / 2;
       const ring = add(S, new THREE.RingGeometry(2.2, 2.5, 32), 0xf26a2a, 0, 0.05, 0); ring.rotation.x = -Math.PI / 2;
-      const m = grp(S, 0, HIGH, 0); st.m = m; m.visible = false;
+      const m = grp(S, 0, .02, 0); st.m = m;
       const body = grp(m);
       add(body, new THREE.CylinderGeometry(0.75, 1.45, 1.7, 24), SM.white, 0, 1.0, 0); cylY(body, 1.48, 0.25, SM.black, 0, 0.1, 0, 24);
       cylY(body, 0.55, 0.3, SM.grey, 0, 1.95, 0, 18);
@@ -779,11 +788,21 @@ export default {
         box(d,.146,.039,.049,SM.gold,0,-.183,.134);
       });
       [[0.5, 1.5], [-0.5, 1.5]].forEach(([x, y]) => { const w = cylZ(body, 0.13, 0.05, MT.glassD, x, y, 0.85, 12); w.rotation.x = -0.4; });
+      capsuleTrim(body, hatch);
       // three parachutes
       const chutes = [-1.6, 0, 1.6].map((x, i) => {
         const g = grp(m, x * 0.6, 2.2, (i - 1) * 0.6); const dome = add(g, new THREE.SphereGeometry(1.6, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), i === 1 ? SM.chute2 : SM.chute, x, 7.0, 0);
         dome.material = dome.material.clone(); dome.material.side = THREE.DoubleSide; dome.scale.y = 0.7;
-        for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2; rod(g, new V3(0, 0, 0), new V3(x + Math.cos(a) * 1.5, 7.0, Math.sin(a) * 1.5), 0.012, SM.black, 3); }
+        fittings(g,d=>{
+          for (let k=0;k<12;k++) {
+            const a=k*Math.PI/6;
+            if (k%2===0) {
+              const stripe=add(d,new THREE.SphereGeometry(1.61,4,8,a,Math.PI/6,0,Math.PI/2),i===1 ? SM.chute : SM.chute2,x,7,0);
+              stripe.scale.y=.7;
+            }
+            rod(d,new V3(0,0,0),new V3(x+Math.cos(a)*1.6,7,Math.sin(a)*1.6),.012,SM.black,4);
+          }
+        });
         g.visible = false; return g;
       });
       const astro = astronaut(S, 1.6, 0, 1.2, 0.9); astro.visible = false; astro.rotation.y = -Math.PI / 4;
