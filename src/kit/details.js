@@ -5,11 +5,11 @@ import { badge } from './finish.js';
 import { V3 } from './util.js';
 
 // A pair of flexible lines crossing the moving elbow. Both ends are in boom space.
-function elbowHoses(boom, stick) {
+export function elbowHoses(boom, stick, rise=.49, tip=.37, spacing=.12) {
   const count = 18, radius = .034;
   const lines = new THREE.InstancedMesh(cylGeo(8), MT.black, count * 2);
   boom.add(lines);
-  const curve = new THREE.CubicBezierCurve3(new V3(2.62,.49,0), new V3(3.35,.72,0));
+  const curve = new THREE.CubicBezierCurve3(new V3(stick.position.x-.63,stick.position.y+rise,0), new V3(stick.position.x+.1,stick.position.y+rise+.23,0));
   const axis = new V3(0,1,0), direction = new V3(), a = new V3(), b = new V3();
   const segment = new THREE.Object3D();
   let angle;
@@ -17,8 +17,8 @@ function elbowHoses(boom, stick) {
     update() {
       if (stick.rotation.z === angle) return;
       angle = stick.rotation.z;
-      curve.v3.set(.57,.37,0).applyQuaternion(stick.quaternion).add(stick.position);
-      curve.v2.set(.57,1.08,0).applyQuaternion(stick.quaternion).add(stick.position);
+      curve.v3.set(.57,tip,0).applyQuaternion(stick.quaternion).add(stick.position);
+      curve.v2.set(.57,tip+.71,0).applyQuaternion(stick.quaternion).add(stick.position);
       a.copy(curve.v0);
       for (let i = 0; i < count; i++) {
         curve.getPoint((i + 1) / count, b);
@@ -27,7 +27,7 @@ function elbowHoses(boom, stick) {
         segment.quaternion.setFromUnitVectors(axis, direction.normalize());
         segment.position.lerpVectors(a, b, .5);
         for (let j = 0; j < 2; j++) {
-          segment.position.z = j ? .12 : -.12;
+          segment.position.z = j ? spacing : -spacing;
           segment.updateMatrix();
           lines.setMatrixAt(2 * i + j, segment.matrix);
         }

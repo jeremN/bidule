@@ -1,3 +1,4 @@
+import { elbowHoses } from '../kit/details.js';
 import { overheadGuard, liftChains } from '../kit/forklift.js';
 import * as kit from '../kit/machinery.js';
 // Le Recyclage — from the street to the factory: the bins are collected, the glass banks emptied, everything is sorted,
@@ -312,10 +313,38 @@ function craneTruck(st, p) {
   rbox(tool, 0.22, 0.2, 0.22, 0.04, RM.dark, 0, -0.5, 0, 0.01); add(tool, new THREE.TorusGeometry(0.09, 0.025, 6, 12, PI * 1.5), RM.grey, 0, -0.67, 0);
   const rams = [hydraulic(slew, anchor(slew, 0.25, 0.35, 0), anchor(boom, 1.2, -0.2, 0), { barrel: 0.9, mat: RM.yelD, rb: 0.1 }),
     hydraulic(boom, anchor(boom, l1 - 1.5, 0.22, 0), anchor(jib, -0.25, 0.38, 0), { barrel: 0.8, mat: RM.yelD, rb: 0.08 })];
+  rams.push(elbowHoses(boom,jib,.229,.191,.105));
+  fittings(boom,d=>{
+    for(const side of [-1,1]) {
+      flange(d,0,0,side*.26,.181,RM.yelD);
+      rail(d,[[.09,.106,side*.201],[.387,.225,side*.105],[l1-.58,.225,side*.105]],.026,MT.dark);
+      for(let i=0;i<4;i++) box(d,.069,.104,.129,MT.steel,.53+i*.575,.208,side*.1);
+      box(d,.72,.127,.027,MT.stripes,.64,-.036,side*.18);
+    }
+  });
+  fittings(jib,d=>{
+    for(const side of [-1,1]) {
+      ext(d,[[-.413,.022],[-.319,.434],[-.179,.438],[.217,.108],[.16,-.076]],.049,.066,RM.yelD,0,0,side*.136,.014);
+      flange(d,-.251,.373,side*.181,.075);
+      flange(d,0,0,side*.221,.143);
+      rail(d,[[.493,.19,side*.107],[1.82,.19,side*.107],[2.55,.09,side*.107]],.023,MT.dark);
+      for(const x of [1.71,2.369]) box(d,.122,.319,.051,MT.steel,x,0,side*.143);
+    }
+  });
+  fittings(tool,d=>{
+    cylZ(d,.128,.26,MT.dark,0,-.091,0,12);
+    for(const side of [-1,1]) {
+      cylZ(d,.078,.028,MT.steel,0,-.091,side*.142,10);
+      rail(d,[[0,-.09,side*.146],[0,-.382,side*.103],[0,-.495,side*.103]],.019,RM.yelD);
+    }
+  });
   // outriggers, both sides
   const outs = [1, -1].map((s) => {
     const o = grp(g, 2.15, 1.0, s * 0.6); rbox(o, 0.26, 0.24, 1.2, 0.03, Y, 0, 0, 0, 0.01);
     cylY(o, 0.1, 0.6, RM.yelD, 0, -0.15, s * 0.55, 10); const foot = grp(o, 0, -0.45, s * 0.55); cylY(foot, 0.055, 0.8, MT.chrome, 0, 0.35, 0, 8); cylY(foot, 0.22, 0.06, RM.dark, 0, -0.03, 0, 14);
+    box(o,.279,.133,.359,MT.stripes,0,0,s*.181);
+    cylY(o,.118,.074,MT.steel,0,-.385,s*.55,12);
+    cylY(foot,.189,.045,MT.dark,0,-.02,0,12);
     return { o, foot, s };
   });
   const setOut = (k) => outs.forEach(({ o, foot, s }) => { o.position.z = s * (0.6 + 0.85 * clamp(k * 1.6, 0, 1)); foot.position.y = -0.45 - 0.5 * clamp((k - 0.5) * 2, 0, 1); });

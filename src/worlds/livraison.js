@@ -200,11 +200,35 @@ function semiTruck(p, o = {}) {
       rbox(d, 0.7, 0.45, 0.3, 0.04, LM.dark, 10.0, 0.8, s * 0.95, 0.02);
     });
     cylY(d, 0.09, 2.6, MT.chrome, 12.0, 2.2, 0.78, 10); cylY(d, 0.1, 0.12, MT.black, 12.0, 3.5, 0.78, 10);
-    rail(d, [[12.15, 2.1, 0.2], [11.4, 1.85, 0.25], [10.6, 1.9, 0.25], [10.5, 1.6, 0.25]], 0.025, LM.red);
-    rail(d, [[12.15, 2.1, -0.2], [11.4, 1.85, -0.25], [10.6, 1.9, -0.25], [10.5, 1.6, -0.25]], 0.025, LM.yel);
+    // Coiled connections on the catwalk between tractor and trailer.
+    for(const side of [-1,1]) {
+      const line=[[12.157,2.124,side*.325]];
+      for(let i=0;i<=54;i++) {
+        const a=i*Math.PI/3;
+        line.push([11.935-i*.022,1.989+.111*Math.cos(a)-.168*Math.sin(Math.PI*i/54),side*.325+.111*Math.sin(a)]);
+      }
+      line.push([10.5,1.772,side*.325]);
+      rail(d,line,.025,side>0?LM.red:LM.yel);
+      for(const x of [10.727,11.284]) cylX(d,.311,.067,MT.steel,x,.75,side*.95,16);
+      cylY(d,.092,.096,MT.black,10.994,1.082,side*.964,10);
+      for(let i=0;i<4;i++) box(d,.104,.046,.33,MT.steel,10.715+i*.164,1.162,side*.68);
+      box(d,.152,1.197,.082,LM.orange,12.272,2.346,side*1.11);
+      box(d,1.195,.078,.168,MT.dark,13.019,2.847,side*.963);
+    }
     [1, -1].forEach((s) => fender(d, 0.58, 0.42, 13.0, 0.5, s * 1.0, LM.navy, PI * 0.5));
   }
   for (const s of [-1, 1]) {
+    for(const x of [1.5,2.8,4.1]) {
+      fender(d,.559,.437,x,.5,s*1.003,LM.navy,PI*.684);
+      box(d,.063,.563,.405,MT.rubberS,x-.53,.524,s*1.025);
+    }
+    for(const x of [5.016,6.845,7.752]) box(d,.089,.49,.068,MT.steel,x,.844,s*1.181);
+    for(const y of [.591,.771]) box(d,2.954,.077,.068,MT.steel,6.387,y,s*1.213);
+    if(!o.open||s<0) for(let i=0;i<10;i++){
+      const x=.725+i*.995;
+      box(d,.052,.517,.049,LM.navy,x,Y0+.424,s*(W/2+.033));
+      box(d,.085,.131,.068,MT.steel,x,Y0+.278,s*(W/2+.057));
+    }
     kit.truss(d,L*.558,Y0-.3,s*(W/2-.117),2.968,.357,MT.steel,5);
     kit.ladder(d,.286,Y0-.163,s*(W/2+.011),.448,.848);
     for (let i=0; i<10; i++) {

@@ -313,6 +313,17 @@ function sweeper(st, p) {
     rail(d,[[-2.15,2.73,s*.85],[-2.15,2.92,s*.85],[-.44,2.92,s*.85],[-.44,2.73,s*.85]],.032,MT.steel);
     flange(d,-2.78,.83,s*1.124,.142);
   }
+  // External suction manifold, inspection hatch and spray lines.
+  for(const side of [-1,1]) {
+    const z=side*1.173;
+    rail(d,[[.169,.731,z],[.169,1.916,z],[-.17,2.399,z],[-.773,2.453,z],[-.773,2.634,side*.93]],.117,TM.hose);
+    for(let i=0;i<8;i++) cylY(d,.13,.046,MT.steel,.169,.857+i*.138,z,12);
+    rail(d,[[-1.012,.887,z],[-.452,.847,z],[-.15,.577,z],[.372,.557,z]],.029,TM.blue);
+    kit.hatch(d,-1.89,2.11,side*1.112,1.376,.714,Wm);
+    box(d,.684,.07,.07,MT.dark,-1.91,2.171,z);
+    box(d,.46,.113,.048,MT.stripes,-2.712,1.957,z);
+  }
+  extractor(d,-1.206,2.78,0,.446);
   bake(d);
   [0.7, -0.7].forEach((z) => beacon(st, g, -3.0, 2.9, z)); beacon(st, g, 1.9, 2.95, 0.6);
   // two round brushes on swinging arms, between the axles
@@ -322,9 +333,20 @@ function sweeper(st, p) {
     rod(arm, new V3(0, 0, 0), new V3(0.15, -0.15, s * 0.55), 0.05, MT.dark); hydraulic(arm, anchor(arm, 0, 0.12, 0), anchor(arm, 0.1, 0, s * 0.5), { barrel: 0.3, rb: 0.04 }).update();
     const b = grp(arm, 0.15, -0.2, s * 0.6); b.rotation.x = s * 0.12; b.rotation.z = 0.12;
     cylY(b, 0.16, 0.18, MT.dark, 0, 0.05, 0, 14); cylY(b, 0.12, 0.08, TM.blue, 0, 0.17, 0, 12);
-    add(b, new THREE.CylinderGeometry(0.16, 0.55, 0.22, 22, 1, true), std(0x3a2e22, 0.9, 0, { side: THREE.DoubleSide }), 0, -0.1, 0);
-    for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; rod(b, new V3(Math.cos(a) * 0.15, -0.0, Math.sin(a) * 0.15), new V3(Math.cos(a) * 0.58, -0.24, Math.sin(a) * 0.58), 0.03, k % 2 ? TM.bristle : TM.brush, 4); }
-    cylY(b, 0.02, 0.1, MT.chrome, 0.3, 0.12, 0, 6);
+    cylY(b,.293,.059,O,0,.001,0,22);
+    for(let k=0;k<36;k++) {
+      const a=k*2*Math.PI/36;
+      const bristle=grp(b);
+      bristle.rotation.y=a;
+      rod(bristle,new V3(.22,-.019,0),new V3(.511,-.269,.104),.046,k%3 ? TM.bristle : TM.brush,5);
+      if(k%6===0) cylY(bristle,.023,.058,MT.chrome,.228,.043,0,6);
+    }
+    bake(b);
+    fittings(arm,d=>{
+      rail(d,[[.081,.162,0],[.17,.179,s*.535],[.473,-.033,s*.65]],.032,TM.blue);
+      cylY(d,.047,.142,MT.steel,.473,-.075,s*.65,10);
+      box(d,.315,.073,.293,O,.145,.054,s*.599);
+    });
     brushes.push(b);
   });
   const wheels = [];
