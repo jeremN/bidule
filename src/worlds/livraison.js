@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 // Le Colis — follow a present (a teddy bear!) from the big warehouse to a child's front door:
 // the truck at the loading dock, the pallet truck, the shelf robots, the parcel sorter, the van and its parcel lockers,
 // the electric cargo bike, the delivery drone and the little sidewalk robot.
@@ -204,6 +205,13 @@ function semiTruck(p, o = {}) {
     [1, -1].forEach((s) => fender(d, 0.58, 0.42, 13.0, 0.5, s * 1.0, LM.navy, PI * 0.5));
   }
   for (const s of [-1, 1]) {
+    kit.truss(d,L*.558,Y0-.3,s*(W/2-.117),2.968,.357,MT.steel,5);
+    kit.ladder(d,.286,Y0-.163,s*(W/2+.011),.448,.848);
+    for (let i=0; i<10; i++) {
+      const x = .725+i*.995;
+      box(d,.122,.128,.061,MT.chrome,x,Y0+.104,s*(W/2+.013));
+      box(d,.073,.035,.067,MT.black,x,Y0+.104,s*(W/2+.018));
+    }
     markers(d, L/2, Y0-.09, s*(W/2+.025), L-.45, 16);
     locker(d, L*.58, Y0-.46, s*(W/2-.06), 1.45, .55, LM.navy);
   }
@@ -234,6 +242,11 @@ function palletJack(st, p) {
   rod(d, new V3(0.0, 0.98, 0), new V3(-0.25, 1.2, 0), 0.04, K); rbox(d, 0.14, 0.12, 0.52, 0.04, K, -0.28, 1.22, 0, 0.01);
   [1, -1].forEach((s) => cylZ(d, 0.035, 0.12, LM.red, -0.33, 1.24, s * 0.24, 8)); box(d, 0.01, 0.06, 0.14, LM.screen, -0.21, 1.25, 0);
   decal(d, 'BIDULE', 0.5, 0.12, '#1f3a7a', -0.15, 0.62, 0.4, null);
+  kit.hatch(d, -.242, .656, -.397, .443, .344, Y);
+  for (const s of [-1,1]) {
+    rail(d,[[-.486,.353,s*.39],[-.512,.467,s*.438],[-.512,.876,s*.438],[-.486,.916,s*.39]],.018,MT.dark);
+    box(d,.135,.041,.044,MT.amber,.114,.748,s*.397);
+  }
   for (const s of [-1, 1]) grille(d, -.13, .39, s*.405, .4, .18);
   for (const z of [-.12, 0, .12]) box(d, .08, .02, .055, MT.amber, -.28, 1.28, z);
   bake(d);
@@ -254,6 +267,15 @@ function shelfBot(p) {
   rbox(d, 0.96, 0.28, 0.82, 0.12, LM.orange, 0, 0.2, 0, 0.03); rbox(d, 0.98, 0.08, 0.84, 0.06, LM.dark, 0, 0.07, 0, 0.02);
   [1, -1].forEach((s) => { box(d, 0.01, 0.06, 0.34, MT.glassD, s * 0.485, 0.22, 0); box(d, 0.6, 0.03, 0.01, LM.screen, 0, 0.27, s * 0.415); });
   decal(d, 'BIDULE', 0.4, 0.08, '#ffffff', 0, 0.17, 0.416, null);
+  for (const s of [-1,1]) {
+    const lidar = grp(d,s*.48,.216,0);
+    if (s<0) lidar.rotation.y = Math.PI;
+    for (const z of [-.104,0,.104]) {
+      cylX(lidar,.039,.025,MT.steel,.011,0,z,12);
+      cylX(lidar,.027,.014,LM.screen,.031,0,z,12);
+    }
+    for (const z of [-.28,.28]) box(lidar,.043,.039,.101,MT.dark,-.021,-.077,z);
+  }
   for (const s of [-1, 1]) {
     for (const x of [-.29, .29]) box(d, .106, .065, .04, MT.amber, x, .19, s*.41);
     box(d, .64, .035, .04, MT.chrome, 0, .275, s*.408);
@@ -325,6 +347,11 @@ function sorter(p) {
   });
   rbox(d, 1.2, 0.9, 1.2, 0.05, LM.greyD, 13.0, 0.45, 0, 0.02); box(d, 1.05, 0.02, 1.05, LM.dark, 13.0, 0.9, 0);
   for (const s of [-1, 1]) {
+    for (const x of [-9,-3,3,9]) {
+      kit.truss(d,x,BY-.302,s*.492,5.872,.319,MT.steel,6);
+      box(d,.157,.538,.135,MT.dark,x,BY-.233,s*.523);
+      box(d,.092,.183,.068,LM.screen,x,BY-.228,s*.613);
+    }
     markers(d, 0, BY-.12, s*.52, 23, 24);
     consoleBox(d, -2, BY-.17, s*.54);
   }
@@ -364,6 +391,11 @@ function deliveryVan(p) {
   box(d, 0.01, 1.95, 1.86, LM.ply, -2.815, 1.5, 0); [1.1, 1.75].forEach((y) => box(d, 0.03, 0.03, 1.8, LM.greyD, -2.83, y, 0));
   [1, -1].forEach((s) => [1.85, -1.75].forEach((x) => fender(d, 0.45, 0.32, x, 0.38, s * 0.86, LM.dark, PI * 0.62)));
   for (const s of [-1, 1]) {
+    kit.radiator(d,-2.36,.975,s*W/2,.555,.312);
+    for (const x of [-2.496,-.249]) {
+      rail(d,[[x,2.526,s*.724],[x,2.726,s*.724],[x,2.726,-s*.724]],.033,MT.dark);
+      box(d,.211,.061,.16,MT.steel,x,2.578,s*.724);
+    }
     for (const y of [.89, 1.56, 2.26]) box(d, .13, .085, .06, MT.chrome, -2.72, y, s*W/2);
     box(d, 1.17, .08, .19, MT.steel, .62, .39, s*W/2);
   }
@@ -424,6 +456,14 @@ function cargoBike(p) {
   [1, -1].forEach((s) => { box(bx, 0.03, 0.52, 0.72, F, s * 0.475, 0.28, 0); box(bx, 0.95, 0.52, 0.03, F, 0, 0.28, s * 0.36); });
   decal(bx, 'BIDULE', 0.7, 0.16, '#ffffff', 0, 0.3, 0.38, null);
   cylX(d, 0.05, 0.06, LM.dark, 1.24, 0.75, 0, 10); cylX(d, 0.04, 0.02, MT.lamp, 1.27, 0.75, 0, 10); box(d, 0.03, 0.05, 0.08, MT.tail, -1.26, 0.72, 0);
+  for (const x of [-.34,.34]) {
+    box(bx,.032,.027,.697,LM.dark,x,.057,0);
+    for (const s of [-1,1]) {
+      box(bx,.072,.134,.043,MT.steel,x,.456,s*.391);
+      cylZ(bx,.021,.025,MT.black,x,.435,s*.424,8);
+    }
+  }
+  rail(d,[[-1.24,.746,.138],[-1.24,.846,.138],[-.682,.846,.138],[-.682,.746,.138]],.015,MT.chrome);
   for (const s of [-1, 1]) {
     box(bx, .99, .028, .04, LM.dark, 0, .524, s*.366);
     for (const x of [-.415, .415]) box(bx, .045, .48, .026, MT.chrome, x, .276, s*.381);
@@ -450,6 +490,11 @@ function deliveryDrone(p) {
     const a = (k * PI) / 3 + PI / 6, ex = Math.cos(a), ez = Math.sin(a);
     rod(d, new V3(ex * 0.25, 0.26, ez * 0.25), new V3(ex, 0.3, ez), 0.035, K);
     cylY(d, 0.08, 0.14, K, ex, 0.33, ez, 12); cylY(d, 0.05, 0.03, MT.chrome, ex, 0.41, ez, 10);
+    const mount = grp(d,ex,.321,ez);
+    mount.rotation.y = -a;
+    for (const y of [-.039,.016,.067]) cylY(mount,.085,.014,MT.steel,0,y,0,12);
+    box(mount,.078,.04,.055,k%2 ? MT.tail : LM.screen,.069,0,0);
+    rod(d,new V3(ex*.28,.138,ez*.28),new V3(ex,.27,ez),.019,MT.steel,6);
     sph(d, 0.035, ex > 0.1 ? (ez > 0 ? glow(0x2aff5a, 1) : glow(0xff3a2a, 1)) : MT.lamp, ex * 1.06, 0.28, ez * 1.06);
     const pr = grp(g, ex, 0.44, ez); box(pr, 0.82, 0.012, 0.07, LM.grey, 0, 0, 0); sph(pr, 0.035, K, 0, 0.01, 0); bake(pr); props.push(pr);
   }
@@ -474,6 +519,12 @@ function sidewalkBot(p) {
   [0.2, -0.2].forEach((z) => { rbox(d, 0.02, 0.04, 0.08, 0.01, MT.lamp, 0.385, 0.32, z, 0.005); rbox(d, 0.02, 0.04, 0.08, 0.01, MT.tail, -0.385, 0.34, z, 0.005); });
   box(d, 0.6, 0.05, 0.545, LM.orange, 0, 0.45, 0); box(d, 0.64, 0.01, 0.46, K, 0, 0.495, 0);
   decal(d, 'BIDULE', 0.36, 0.08, '#1f3a7a', -0.02, 0.33, 0.276, null);
+  kit.hatch(d,0,.345,-.272,.367,.158,LM.white);
+  for (const z of [-.094,.094]) {
+    box(d,.279,.023,.021,K,0,.508,z);
+    for (const x of [-.128,.128]) cylY(d,.025,.028,MT.steel,x,.532,z,8);
+  }
+  box(d,.046,.048,.412,MT.dark,.379,.223,0);
   [1, -1].forEach((s) => box(d, 0.62, 0.05, 0.03, K, 0, 0.14, s * 0.31));
   rod(d, new V3(-0.3, 0.48, 0.2), new V3(-0.3, 1.55, 0.2), 0.01, K); ext(d, [[0, 0], [0.32, 0.09], [0, 0.18]], 0.01, 0.012, LM.orange, -0.3, 1.36, 0.2, 0); sph(d, 0.03, MT.amber, -0.3, 1.57, 0.2);
   for (const s of [-1, 1]) {

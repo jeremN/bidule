@@ -1,8 +1,9 @@
+import * as kit from '../kit/machinery.js';
 // La Montagne — a ski resort in winter: a little snowy village at the foot of a ski slope.
 // The groomer prepares the slope at night, the snow cannon makes snow, the chairlift and the gondola carry people up,
 // the snowplough and the snow blower clear the road and the car park, the snowmobile brings food to the mountain
 // restaurant and the rescue helicopter helps a skier with a small bobo.
-import { fittings, grille, handrail, locker, markers } from '../kit/workshop.js';
+import { flange, fittings, grille, handrail, locker, markers } from '../kit/workshop.js';
 import * as THREE from 'three';
 import { BufferGeometryUtils } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
@@ -606,6 +607,8 @@ function groomer(st, p) {
   [0.6, -0.6].forEach((z) => rbox(c, 0.06, 0.14, 0.3, 0.03, lampM, 0.97, 0.3, z, 0.01));
   beacon(st, c, -0.4, 1.85, 0.75); beacon(st, c, -0.4, 1.85, -0.75);
   for (const s of [-1, 1]) {
+    kit.radiator(d,-1.001,1.901,s*1.225,1.555,.316,R);
+    kit.workLights(d,-2.152,2.011,s*.722,.539,true);
     handrail(d, -1.13, 1.29, s*1.74, 1.86, .71, PM.chrome);
     box(c, .29, .055, .055, PM.dark, -.52, .38, s*1.13);
   }
@@ -769,10 +772,18 @@ function chairTpl() {
   const bk = rbox(t, 0.12, 0.66, 2.24, 0.05, PM.blue, -0.44, -2.22, 0, 0.02); bk.rotation.z = -0.1;
   [1.14, -1.14].forEach((z) => rail(t, [[-0.44, -1.98, z], [0.2, -2.1, z], [0.2, -2.6, z]], 0.03, C));
   rail(t, [[-0.35, -1.95, 1.12], [0.42, -2.12, 1.12], [0.42, -2.12, -1.12], [-0.35, -1.95, -1.12]], 0.03, C);
-  [0.5, -0.5].forEach((z) => rod(t, new V3(0.42, -2.12, z), new V3(0.62, -3.0, z), 0.03, C, 6)); rod(t, new V3(0.62, -3.0, -0.7), new V3(0.62, -3.0, 0.7), 0.035, C, 6);
+  [0.5, -0.5].forEach((z) => rod(t, new V3(0.42, -2.12, z), new V3(0.62, -3.0, z), 0.03, C, 6));
   for (const z of [-.825, -.275, .275, .825]) {
     rbox(t, .54, .06, .5, .03, PM.dark, -.06, -2.54, z, .01);
     rbox(t, .065, .47, .5, .03, PM.dark, -.37, -2.23, z, .01).rotation.z = -.1;
+    box(t,.153,.045,.323,PM.grey,.62,-2.984,z);
+    box(t,.078,.034,.24,PM.dark,.62,-2.951,z);
+    box(t,.042,.034,.139,PM.chrome,.62,-2.932,z);
+  }
+  rod(t,new V3(.62,-3,-1.027),new V3(.62,-3,1.027),.033,C,8);
+  for (const s of [-1,1]) {
+    flange(t,-.441,-1.986,s*1.15,.082);
+    rail(t,[[-.426,-2.578,s*.548],[.214,-2.578,s*.548],[.214,-2.412,s*.548]],.021,PM.grey);
   }
   freeze(t); return t;
 }
@@ -781,6 +792,12 @@ function cabinTpl(col) {
   const t = new THREE.Group();
   rbox(t, 0.66, 0.3, 0.3, 0.06, PM.grey, 0, 0.0, 0, 0.02); [0.24, -0.24].forEach((x) => cylZ(t, 0.09, 0.4, PM.dark, x, 0.17, 0, 10));
   rod(t, new V3(0, -0.1, 0), new V3(0, -1.0, 0), 0.07, PM.greyD, 8); rod(t, new V3(0, -1.0, 0), new V3(0, -1.65, 0.0), 0.05, PM.greyD, 8);
+  for (const s of [-1,1]) {
+    rail(t,[[0,-.912,0],[s*.496,-1.594,0],[s*.496,-1.722,0]],.045,PM.greyD);
+    flange(t,.241*s,.17,.201,.068);
+    box(t,.913,.072,.067,MT.steel,0,-3.49,s*.789);
+    for (const x of [-.51,.51]) box(t,.04,1.336,.04,PM.dark,x,-2.754,s*.784);
+  }
   rbox(t, 0.6, 0.1, 0.5, 0.04, PM.greyD, 0, -1.62, 0, 0.02);
   rbox(t, 1.72, 0.3, 1.56, 0.32, col, 0, -1.83, 0, 0.04); // roof
   rbox(t, 1.72, 0.9, 1.56, 0.32, col, 0, -3.18, 0, 0.04); // lower body
@@ -821,6 +838,8 @@ function snowGun(p) {
   for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; rod(bb, new V3(-0.82, 0, 0), new V3(-0.82, Math.cos(a) * 0.72, Math.sin(a) * 0.72), 0.018, PM.dark, 4); }
   rbox(bb, 0.7, 0.3, 0.4, 0.05, PM.grey, -0.2, 0.82, 0, 0.02); // compressor box on top
   for (const s of [-1, 1]) {
+    flange(bb,.141,0,s*.799,.164,PM.orangeD);
+    rail(bb,[[-.63,.357,s*.633],[-.57,.553,s*.756],[.557,.553,s*.756],[.714,.39,s*.632]],.028,MT.steel);
     grille(bb, -.2, .82, s*.2, .5, .22);
     rail(bb, [[.11,.8,s*.14],[.46,.86,s*.24],[.94,.76,s*.24],[1.13,.69,s*.24]], .033, PM.dark);
   }
@@ -847,6 +866,8 @@ function plough(st, p) {
   cylY(d, 0.07, 1.2, PM.chrome, 1.25, 2.6, -0.9, 8);
   rbox(d, 0.28, 0.14, 1.6, 0.04, PM.dark, 2.6, 3.0, 0, 0.02); [0.4, -0.4].forEach((z) => rbox(d, 0.08, 0.12, 0.3, 0.02, PM.lamp, 2.75, 3.0, z, 0.01));
   for (const s of [-1, 1]) {
+    kit.ladder(d,-2.462,1.986,s*1.153,.498,1.478);
+    kit.truss(d,-.777,1.675,s*1.127,2.789,.561,PM.yelD,5);
     markers(d, -1, 2.1, s*1.17, 3.43, 7);
     for (const x of [-2.48,-1.73,-.98,-.23,.52]) box(d, .075, .47, .06, PM.yelD, x, 2.36, s*1.11);
   }
@@ -885,6 +906,10 @@ function blower(st, p) {
   [0.8, -0.8].forEach((z) => rbox(d, 0.06, 0.14, 0.22, 0.02, PM.tail, -2.02, 1.4, z, 0.01));
   cylY(d, 0.06, 1.0, PM.chrome, 1.5, 2.3, -0.85, 8);
   rbox(d, 0.18, 1.0, 1.6, 0.04, PM.dark, 3.2, 1.0, 0, 0.02);
+  for (const s of [-1,1]) {
+    kit.radiator(d,2.387,1.597,s*.86,.934,.526,Y);
+    kit.ladder(d,-1.832,1.226,s*1.02,.315,.836);
+  }
   locker(d, -1.3, 1.9, .8, .83, .4);
   for (const s of [-1, 1]) grille(d, -1.16, 1.4, s, 1.14, .36);
   bake(d);
@@ -915,6 +940,10 @@ function snowmobile(p) {
   rbox(d, 1.9, 0.12, 0.62, 0.04, PM.dark, -0.55, 0.6, 0, 0.02); [1, -1].forEach((s) => rbox(d, 1.8, 0.18, 0.05, 0.02, B, -0.6, 0.52, s * 0.31, 0.01));
   ext(d, [[0.2, 0.35], [1.25, 0.3], [1.6, 0.42], [1.4, 0.75], [0.7, 1.0], [0.3, 1.0], [0.1, 0.75]], [0.05, 0.1, 0.15, 0.15, 0.1, 0.05, 0.05], 0.95, B, 0, 0, 0, 0.03);
   [1, -1].forEach((s) => rbox(d, 0.8, 0.14, 0.04, 0.04, PM.white, 0.9, 0.62, s * 0.475, 0.01));
+  for (const s of [-1,1]) {
+    kit.radiator(d,.86,.473,s*.477,.684,.172);
+    rail(d,[[.43,.731,s*.43],[.569,.897,s*.498],[.906,.838,s*.498],[1.193,.696,s*.436]],.026,MT.dark);
+  }
   rbox(d, 0.06, 0.14, 0.36, 0.04, PM.lamp, 1.5, 0.62, 0, 0.01);
   const ws = rbox(d, 0.05, 0.42, 0.7, 0.05, PM.glassT, 0.62, 1.15, 0, 0.01); ws.rotation.z = 0.5;
   rod(d, new V3(0.15, 1.08, 0.42), new V3(0.15, 1.08, -0.42), 0.025, PM.dark, 6); [0.42, -0.42].forEach((z) => cylZ(d, 0.035, 0.12, PM.black, 0.15, 1.08, z, 8));
@@ -968,6 +997,11 @@ function rescueHeli(p) {
   // engine cowling, exhausts, mast
   rbox(g, 2.9, 0.5, 1.15, 0.22, YL, -0.75, Y + 1.32, 0, 0.03); [1, -1].forEach((s) => { cylX(g, 0.14, 0.4, D, -2.15, Y + 1.38, s * 0.42, 10); rbox(g, 0.6, 0.22, 0.04, 0.03, D, 0.2, Y + 1.36, s * 0.58, 0.01); });
   fittings(g, d => {
+    kit.reel(d,.341,Y+1.106,.771,.185,.294,PM.yel,MT.dark);
+    for (const s of [-1,1]) {
+      box(d,.664,.07,.224,MT.steel,.13,Y+1.212,s*.623);
+      kit.workLights(d,.364,Y+1.23,s*.541,.296);
+    }
     for (const s of [-1, 1]) grille(d, -1.18, Y+1.32, s*.575, 1.07, .32);
   });
   cylY(g, 0.12, 0.45, AM.metal, -0.25, Y + 1.75, 0, 10);

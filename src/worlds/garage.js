@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 // Le Garage — the family car has a flat tyre and won't start. A tow truck brings it in, the garage lifts it, changes the tyre,
 // the oil and the battery, checks the headlights, washes it, and it fills up at the station before going home.
 // The car's insides are shown in "cut-away" moments: the bonnet opens on the engine, the cover lifts on the pistons.
@@ -142,6 +143,16 @@ function car(p, o = {}) {
   rod(d, new V3(0.75, 0.97, 0.1), new V3(0.5, 1.1, -0.45), 0.012, MT.black, 4);
   { const sp = rbox(d, 0.34, 0.05, CW - 0.3, 0.02, B, -1.52, 1.47, 0); sp.rotation.z = 0.12; } rbox(d, 0.16, 0.18, CW - 0.02, 0.05, GM.dark, -2.05, 0.4, 0); plate(d, -2.135, 0.62, 0, -Math.PI / 2);
   // underside: floor pan, rear axle, fuel tank, exhaust (pipes, silencers, the shiny tail pipe sticking out at the back)
+  if (!o.lite) {
+    const nose = grp(d,2.106,.544,0);
+    nose.rotation.y = Math.PI/2;
+    kit.radiator(nose,0,0,0,.786,.179);
+    for (const s of [-1,1]) {
+      box(d,1.678,.073,.088,GM.dark,0,.308,s*HW);
+      box(d,1.389,.023,.034,MT.chrome,0,.341,s*(HW+.044));
+      for (const x of [-.667,.556]) box(d,.183,.045,.025,MT.amber,x,.38,s*(HW+.017));
+    }
+  }
   box(d, 3.3, 0.02, 1.2, GM.dark, -0.4, 0.29, 0); box(d, 0.08, 0.08, 1.3, GM.dark, RA, 0.3, 0);
   if (!o.lite) rbox(d, 0.75, 0.14, 0.8, 0.04, GM.tank, -0.7, 0.22, -0.2, 0.02);
   R.tank = anchor(m, -0.7, 0.12, 0.1);
@@ -241,7 +252,15 @@ function towTruck(st, S) {
   [1, -1].forEach((s) => { rbox(bd, 5.9, 0.24, 0.1, 0.02, O, 0.65, -0.02, s * 1.15, 0.01); [-1.6, 0.5, 2.6].forEach((x) => box(bd, 0.1, 0.05, 0.02, MT.amber, x, 0.0, s * 1.205)); box(bd, 0.04, 0.08, 0.12, MT.tail, -2.31, -0.02, s * 1.0); });
   rbox(bd, 0.12, 0.8, 2.3, 0.03, O, 3.55, 0.45, 0, 0.01); for (let z = -0.9; z <= 0.9; z += 0.3) box(bd, 0.13, 0.5, 0.05, W, 3.55, 0.5, z);
   rbox(bd, 0.3, 0.3, 0.1, 0.02, GM.greyD, 3.25, 0.3, 0.42, 0.01); rbox(bd, 0.3, 0.3, 0.1, 0.02, GM.greyD, 3.25, 0.3, -0.42, 0.01);
-  cylZ(bd, 0.13, 0.75, GM.dark, 3.25, 0.3, 0, 14); cylZ(bd, 0.15, 0.5, MT.black, 3.25, 0.3, 0, 14); cylZ(bd, 0.1, 0.3, GM.red, 3.25, 0.3, 0.6, 12);
+  cylZ(bd, 0.1, 0.3, GM.red, 3.25, 0.3, 0.6, 12);
+  kit.hatch(d,-.749,.664,1.174,.657,.31,GM.alu);
+  kit.reel(bd,3.251,.302,0,.18,.716,GM.red,MT.steel);
+  for (const s of [-1,1]) {
+    for (let i=0; i<6; i++) {
+      const x = -1.866+i*.851;
+      rail(bd,[[x,.079,s*1.164],[x,.173,s*1.164],[x+.212,.173,s*1.164],[x+.212,.079,s*1.164]],.023,MT.steel);
+    }
+  }
   for (const s of [-1, 1]) {
     flange(bd, 3.25, .3, s*(s>0 ? .75 : .47), .123);
     for (let i=0; i<7; i++) box(bd, .22, .074, .022, MT.chrome, -2+i*.85, -.07, s*1.21);
@@ -272,6 +291,13 @@ function postLift(S) {
   for (const s of [-1, 1]) {
     box(d, .36, .12, .39, MT.steel, 0, 3.89, s*Z);
     for (let i=0; i<12; i++) box(d, .14, .044, .025, MT.chrome, 0, .32+i*.25, s*(Z+.17));
+  }
+  const cross = grp(d,.166,4.07,0);
+  cross.rotation.y = Math.PI/2;
+  kit.truss(cross,0,0,0,2*Z,.275,MT.steel,8);
+  for (const s of [-1,1]) {
+    kit.hatch(d,0,.527,s*(Z+.172),.379,.521,M);
+    rail(d,[[.193,.1,s*Z],[.239,.1,s*Z],[.239,3.786,s*Z],[.187,3.944,s*Z]],.025,MT.chrome);
   }
   consoleBox(d, 0, 1.31, Z+.2, .37);
   bake(d);
@@ -322,6 +348,11 @@ function oilCaddy(p) {
   for (const y of [.27, .73]) cylY(d, .313, .04, MT.chrome, 0, y, 0, 22);
   box(d, .09, .43, .04, MT.dark, 0, .51, .304);
   box(d, .045, .23, .02, MT.amber, 0, .44, .33);
+  cylY(d,.053,.169,GM.grey,.163,.955,.111,10);
+  cylZ(d,.095,.07,MT.dark,.162,1.068,.119,18);
+  cylZ(d,.078,.013,MT.white,.162,1.068,.16,18);
+  box(d,.011,.078,.013,MT.red,.151,1.082,.175).rotation.z=.62;
+  rail(d,[[-.152,.873,-.163],[-.23,1.062,-.21],[-.41,1.067,-.21],[-.41,.335,-.21],[-.212,.209,-.122]],.023,MT.black);
   bake(d);
   const tube = grp(g, 0, 0.95, 0); cylY(tube, 0.045, 0.7, GM.greyD, 0, -0.35, 0, 10);
   add(tube, new THREE.CylinderGeometry(0.36, 0.06, 0.26, 20, 1, true), std(0xd89a14, 0.45, 0.1, { side: THREE.DoubleSide }), 0, 0.13, 0);
@@ -350,6 +381,9 @@ function tyreChanger(p, x) {
   rbox(d, 0.22, 1.35, 0.22, 0.04, M, -0.55, 1.5, 0, 0.02); rbox(d, 0.9, 0.14, 0.14, 0.03, M, -0.15, 2.14, 0, 0.01);
   rbox(d, 0.1, 0.5, 0.08, 0.02, GM.dark, 0.45, 0.55, 0.42, 0.01); rbox(d, 0.5, 0.06, 0.06, 0.02, GM.dark, 0.25, 0.45, 0.46, 0.01); rbox(d, 0.04, 0.22, 0.2, 0.02, GM.alu, 0.0, 0.45, 0.48, 0.01); // bead breaker
   cylZ(d, 0.09, 0.03, GM.white, 0.3, 1.2, 0.41, 16); cylZ(d, 0.095, 0.02, MT.black, 0.3, 1.2, 0.4, 16); rod(d, new V3(0.3, 1.1, 0.4), new V3(0.4, 0.6, 0.42), 0.015, MT.black); // air gauge
+  kit.hatch(d,-.195,.524,.406,.286,.5,M);
+  kit.radiator(d,0,.503,-.406,.691,.441);
+  for (const y of [1.029,1.714,1.903]) box(d,.251,.052,.258,GM.greyD,-.549,y,0);
   grille(d, .18, .46, .4, .43, .34);
   for (let i=0; i<3; i++) box(d, .112, .055, .22, MT.steel, -.34+.14*i, .1, .49);
   bake(d);
@@ -380,6 +414,12 @@ function diagCart(p) {
   rbox(d, 0.5, 0.04, 0.36, 0.02, B, 0.02, 1.02, 0.02, 0.01); rbox(d, 0.38, 0.02, 0.16, 0.01, GM.dark, 0.04, 1.05, 0.08, 0.005);
   rbox(d, 0.6, 0.42, 0.05, 0.02, GM.dark, 0, 1.36, -0.13, 0.01); rod(d, new V3(0.28, 1.0, -0.2), new V3(0.4, 1.0, -0.2), 0.02, GM.grey);
   add(d, new THREE.TorusGeometry(0.1, 0.015, 6, 14), MT.black, -0.24, 0.85, 0.05).rotation.y = Math.PI / 2; // coiled cable
+  kit.radiator(d,0,1.337,-.156,.425,.196);
+  for (const x of [-.16,-.079,0,.079,.16]) {
+    box(d,.062,.047,.046,MT.black,x,.675,.167);
+    box(d,.038,.023,.02,MT.amber,x,.679,.191);
+  }
+  rail(d,[[-.253,.531,.119],[-.347,.78,.119],[-.347,1.028,.119],[-.211,1.028,.119]],.016,MT.steel);
   grille(d, .02, .67, .15, .29, .14);
   for (let i=0; i<3; i++) for (let j=0; j<8; j++)
     box(d, .035, .009, .028, MT.grey, -.13+j*.047, 1.064, .035+i*.043);
@@ -414,6 +454,8 @@ function washGantry(S) {
   for (let z = -1.4; z <= 1.4; z += 0.35) sph(d, 0.045, GM.dark, 0.32, 2.82, z);
   rbox(d, 0.5, 0.32, 2.6, 0.06, B, -0.42, 2.75, 0, 0.02); for (let z = -1.1; z <= 1.1; z += 0.22) box(d, 0.3, 0.02, 0.1, GM.dark, -0.42, 2.585, z); // dryer
   for (const s of [-1, 1]) {
+    kit.hatch(d,0,.693,s*(Z+.187),.395,.708,B);
+    rail(d,[[-.193,1.117,s*(Z+.172)],[-.189,1.225,s*(Z+.252)],[-.189,2.789,s*(Z+.252)],[-.189,2.942,s*(Z+.156)]],.026,MT.steel);
     grille(d, 0, 2.61, s*(Z+.18), .39, .46);
     for (let i=0; i<6; i++) box(d, .04, .1, .16, MT.chrome, .25, .4+i*.35, s*Z);
   }
@@ -440,6 +482,13 @@ function fuelPump(p, x, z) {
   cylY(d, 0.04, 0.08, GM.dark, 0.3, 1.9, 0.12, 8); cylY(d, 0.04, 0.08, GM.dark, 0.3, 1.9, -0.12, 8);
   const n2 = nozzle(d, GM.yel); n2.position.set(0.44, 1.15, -0.12); rod(d, new V3(0.3, 1.9, -0.12), new V3(0.55, 0.9, -0.2), 0.03, MT.black, 6); rod(d, new V3(0.55, 0.9, -0.2), new V3(0.46, 1.3, -0.12), 0.03, MT.black, 6);
   { const t = decal(d, 'CARBURANT', 0.6, 0.14, '#ffffff', 0, 2.02, 0.255, null); void t; }
+  kit.hatch(d,0,.821,-.245,.597,.989,GM.white);
+  for (const s of [-1,1]) {
+    const side = grp(d,s*.378,1.083,0);
+    side.rotation.y = s*Math.PI/2;
+    kit.radiator(side,0,0,0,.349,.184);
+    box(d,.041,1.5,.044,MT.steel,s*.355,1.051,.235);
+  }
   grille(d, 0, .47, .24, .52, .23);
   for (const x of [-.26, .26]) box(d, .045, 1.21, .03, MT.chrome, x, 1.12, -.24);
   bake(d);

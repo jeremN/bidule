@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 // La Ville — transports in a Japanese-inspired town: car, bus, tram, metro, shinkansen, cable car.
 import { extractor, fittings, grille, handrail, locker, markers } from '../kit/workshop.js';
 import * as THREE from 'three';
@@ -125,22 +126,39 @@ function railcar(p, x, L, o) {
   if (o.ends === 'nose') { const ws = rbox(g, 1.2, 0.35, W * 0.7, 0.12, MT.glassD, half - 2.2, H - 0.42, 0, 0.02); ws.rotation.z = -0.38; [0.35, -0.35].forEach((zz) => rbox(g, 0.1, 0.12, 0.25, 0.04, MT.lamp, half - 0.25, b + 0.35, zz, 0.01)); }
   if (o.ends === 'flat' || o.ends === 'round') { if (o.front) { rbox(g, 0.05, (H - b) * 0.38, W * 0.8, 0.08, MT.glassD, half + 0.01, winY, 0, 0.01); [0.45, -0.45].forEach((zz) => rbox(g, 0.05, 0.12, 0.22, 0.03, MT.lamp, half + 0.02, b + 0.3, zz * W / 1.5, 0.01)); } }
   const doors = (o.doors || []).map((dx) => [1, -1].map((s) => { const d = grp(g, dx, 0, s * (W / 2 + 0.025)); rbox(d, o.doorW || 0.9, (H - b) * 0.82, 0.03, 0.04, o.doorM || VM.grey, 0, b + (H - b) * 0.45, 0, 0.01); rbox(d, (o.doorW || 0.9) * 0.6, (H - b) * 0.32, 0.035, 0.04, MT.glassD, 0, b + (H - b) * 0.6, 0, 0.01); return d; })).flat();
+  for (const door of doors) {
+    const w = o.doorW || .9, h = H-b, s = Math.sign(door.position.z);
+    fittings(door, d => {
+      box(d,.032,h*.803,.032,MT.dark,0,b+h*.45,s*.024);
+      for (const side of [-1,1]) {
+        box(d,.042,h*.194,.04,MT.steel,side*w*.11,b+h*.336,s*.04);
+        box(d,w*.354,.052,.033,MT.amber,side*w*.241,b+h*.091,s*.026);
+      }
+    });
+  }
   if (o.bogies !== false) [-(half - 1.3), half - 1.3].forEach((bx) => { rbox(g, 1.6, 0.25, W * 0.8, 0.05, MT.dark, bx, 0.3, 0, 0.02); [-0.45, 0.45].forEach((wx) => [1, -1].forEach((s) => cylZ(g, 0.2, 0.08, MT.black, bx + wx, 0.22, s * 0.68, 12))); });
   if (o.bogies !== false) {
     for (const side of [-1, 1]) {
       for (let i = -3; i <= 3; i++) box(g, 0.082, 0.025, W * 0.45, MT.dark, side * L / 4 + i * 0.15, H + 0.195, 0);
       for (const offset of [-0.45, 0.45]) {
         const x = side * (half - 1.3) + offset;
+        for (const s of [-1,1]) {
+          cylZ(g,.154,.132,MT.black,x,.202,s*W*.415,14);
+          cylZ(g,.084,.144,MT.steel,x,.202,s*W*.419,10);
+        }
         cylZ(g, 0.103, 1.48, MT.steel, x, 0.22, 0, 10);
       }
     }
   }
   for (const door of doors) door.userData.dynamic = true;
   if (o.stripe === VM.tram) {
+    kit.truss(g,0,H-.177,W/2,1.46,.183,MT.steel,5);
     for (const x of [-1.12, 1.12]) extractor(g, x, H, 0, .33);
   } else if (o.stripe === VM.orange) {
+    kit.radiator(g,0,H-.175,-W/2,1.542,.242);
     for (const s of [-1, 1]) grille(g, 0, H-.19, s*W/2, 1.24, .23);
   } else if (o.stripe === VM.blue) {
+    for (const s of [-1,1]) kit.radiator(g,0,b+.137,s*W/2,1.093,.218,VM.white);
     rbox(g, 1.48, .105, .87, .05, MT.grey, -.65, H, 0, .02);
     for (let i=0; i<7; i++) box(g, .054, .035, .65, MT.steel, -1.16+i*.17, H+.061, 0);
   }
@@ -266,7 +284,15 @@ export default {
       ext(m, [[-1.55, 0.32], [1.55, 0.32], [1.62, 0.72], [1.05, 0.92], [0.55, 1.5], [-1.35, 1.52], [-1.6, 1.15]], [0.06, 0.12, 0.2, 0.15, 0.2, 0.2, 0.15], 1.45, VM.teal, 0, 0, 0, 0.05);
       [1, -1].forEach((s) => { rbox(m, 0.75, 0.42, 0.03, 0.06, MT.glassD, 0.05, 1.18, s * 0.73, 0.01); rbox(m, 0.7, 0.4, 0.03, 0.06, MT.glassD, -0.85, 1.19, s * 0.73, 0.01); box(m, 0.02, 0.6, 0.02, MT.black, -0.35, 0.75, s * 0.735); rbox(m, 0.1, 0.03, 0.02, 0.01, MT.chrome, 0.15, 0.82, s * 0.74, 0.005); });
       fittings(m, d => {
+        const nose = grp(d,1.619,.625,0);
+        nose.rotation.y = Math.PI/2;
+        kit.radiator(nose,0,0,0,.592,.174);
+        box(d, .036,.119,.413,MT.white,1.705,.397,0);
         for (const s of [-1, 1]) {
+          for (const x of [-1.325,-.353,.473]) box(d,.018,.491,.026,MT.dark,x,.676,s*.73);
+          rod(d,new V3(.462,1.047,s*.717),new V3(.582,1.089,s*.89),.024,MT.dark,6);
+          rbox(d,.132,.095,.159,.035,VM.teal,.592,1.11,s*.895,.014);
+          box(d,.027,.049,.12,MT.chrome,.523,1.113,s*.895);
           for (const x of [-1.07, -.15]) box(d, .18, .04, .045, MT.chrome, x, .882, s*.73);
           box(d, 1.74, .065, .064, MT.dark, -.11, .38, s*.73);
         }
@@ -309,6 +335,10 @@ export default {
       rbox(m, 0.06, 0.32, 1.2, 0.04, VM.paper, 4.22, 2.6, 0, 0.01);
       rbox(m, 1.8, 0.3, 1.4, 0.1, std(0xdfe2ea, 0.5, 0.2), -1.5, 3.0, 0, 0.02); // air conditioning on the roof
       fittings(m, d => {
+        for (const s of [-1,1]) {
+          kit.radiator(d,-1.486,3.027,s*.702,1.474,.167);
+          kit.hatch(d,-1.792,.784,s*1.06,1.063,.481,VM.green);
+        }
         for (const x of [-1.93,-1.07]) extractor(d, x, 3.15, 0, .365);
         for (const s of [-1, 1]) grille(d, -3.48, .84, s*1.05, 1, .47);
       });
@@ -488,6 +518,10 @@ export default {
       const box1 = grp(cab, 0, -2.3, 0); rbox(box1, 1.9, 1.4, 1.5, 0.3, VM.cab, 0, 0, 0, 0.04); [1, -1].forEach((s) => rbox(box1, 1.5, 0.55, 0.03, 0.08, MT.glassD, 0, 0.2, s * 0.76, 0.01)); [1, -1].forEach((s) => rbox(box1, 0.03, 0.55, 1.1, 0.08, MT.glassD, s * 0.96, 0.2, 0, 0.01)); rbox(box1, 1.95, 0.12, 1.55, 0.05, VM.white, 0, -0.35, 0, 0.01);
       fittings(box1, d => {
         // The hanger ends 1.1 units above the cabin centre.
+        for (const s of [-1,1]) {
+          kit.radiator(d,0,.568,s*.749,.734,.136,VM.cab);
+          for (const x of [-.114,.114]) box(d,.043,.221,.044,MT.steel,x,-.188,s*.777);
+        }
         box(d, 1.14, .09, .27, MT.steel, 0, .72, 0);
         cylZ(d, .108, .24, MT.dark, 0, 1.12, 0, 12);
         cylZ(d, .052, .28, MT.chrome, 0, 1.12, 0, 10);
@@ -529,6 +563,8 @@ export default {
       const body = grp(m, -1.2, 1.15, 0); rbox(body, 4.2, 1.9, 2.1, 0.3, G, 0, 0.95, 0, 0.04); rbox(body, 4.25, 0.25, 2.12, 0.04, MT.white, 0, 0.5, 0, 0.01);
       fittings(body, d => {
         for (const s of [-1, 1]) {
+          kit.ladder(d,-1.784,.984,s*1.083,.372,1.561);
+          kit.truss(d,0,1.682,s*1.058,3.64,.261,MT.white,6);
           markers(d, 0, .18, s*1.084, 3.84, 8);
           for (let i=0; i<5; i++) box(d, .072, 1.21, .07, MT.white, -1.52+.76*i, 1, s*1.06);
         }
@@ -585,6 +621,8 @@ export default {
       const lights = []; [0.5, -0.5].forEach((z) => { const L = std(0x3a6aff, 0.3, 0, { emissive: 0x2a4aff, emissiveIntensity: 0.2 }); rbox(m, 0.3, 0.15, 0.3, 0.05, L, 2.7, 3.0, z, 0.02); lights.push(L); });
       st.wheels = []; [1, -1].forEach((s) => { st.wheels.push(tire(m, 0.55, 0.4, 2.3, 0.55, s * 0.9, MT.grey)); [-1.2, -2.3].forEach((x) => st.wheels.push(tire(m, 0.55, 0.3, x, 0.55, s * 0.95, MT.grey, s))); });
       fittings(m, d => {
+        kit.ladder(d,-2.962,1.923,-1.163,.375,1.651);
+        kit.reel(d,-2.653,2.852,.539,.312,.652,MT.red,MT.shoe);
         for (const s of [-1, 1]) for (const x of [-2.32, -1, .32])
           locker(d, x, 1.86, s*1.11, 1.19, 1.12, MT.steel);
       });
@@ -646,6 +684,14 @@ export default {
       const cab = grp(m, -0.4, 0.62, 0); rbox(cab, 4.0, 0.1, 1.6, 0.03, VM.white, 0, 0.05, 0, 0.01); [[1.9, 0.75], [1.9, -0.75], [-1.9, 0.75], [-1.9, -0.75], [0, 0.75], [0, -0.75]].forEach(([x, z]) => rbox(cab, 0.07, 1.0, 0.07, 0.02, VM.white, x, 0.55, z, 0.01));
       box(cab, 3.8, 0.7, 1.52, MT.glass, 0, 0.55, 0); rbox(cab, 4.2, 0.14, 1.75, 0.06, VM.blue, 0, 1.1, 0, 0.02);
       fittings(cab, d => {
+        kit.workLights(d,1.785,1.179,0,1.372);
+        for (const x of [-1.911,1.911]) {
+          for (const s of [-1,1]) {
+            const ring = add(d,new THREE.TorusGeometry(.214,.056,6,18),MT.orange,x,.483,s*.872);
+            ring.rotation.z = Math.PI/4;
+            box(d,.069,.154,.066,MT.white,x,.694,s*.876);
+          }
+        }
         for (const s of [-1, 1]) {
           for (let i=0; i<6; i++) box(d, .065, .83, .052, MT.white, -1.8+i*.72, .61, s*.763);
           handrail(d, 0, 1.17, s*.76, 3.77, .35, MT.chrome);
