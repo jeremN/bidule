@@ -1,3 +1,4 @@
+import * as kit from './machinery.js';
 // Quarry machines built in code, all facing +x with the wheels / tracks on y = 0 (used by La Carrière):
 // big excavators (bucket or hydraulic hammer), the rigid haul truck, the wheel loader, the drill rig,
 // the water truck, the road tipper and belt conveyors.
@@ -80,6 +81,10 @@ export function excavator(p, o = {}) {
   [0.75, -0.75].forEach((z) => rbox(d, 0.05, 0.1, 0.22, 0.02, MT.tail, -2.9, 1.12, z, 0.01));
   // engine compartment across the back, with louvres, exhaust stack and air cleaner
   rbox(d, 1.75, 0.88, 2.86, 0.12, M, -0.95, 0.74, 0);
+  for (const s of [-1,1]) {
+    kit.radiator(d,-1.14,.763,s*1.443,1.014,.623,M);
+    kit.hatch(d,-.36,.74,s*1.441,.381,.661,M);
+  }
   [1, -1].forEach((s) => { for (let i = 0; i < 8; i++) box(d, 0.05, 0.44, 0.02, MT.black, -1.6 + i * 0.16, 0.74, s * 1.43); });
   for (let i = 0; i < 6; i++) box(d, 0.08, 0.02, 1.0, MT.black, -1.5 + i * 0.2, 1.19, -cs * 0.55);
   cylY(d, 0.08, 0.75, MT.black, -1.25, 1.55, -cs * 0.95, 10); cylY(d, 0.1, 0.06, MT.black, -1.25, 1.94, -cs * 0.95, 10);
@@ -220,6 +225,9 @@ export function haulTruck(p, o = {}) {
   [1, -1].forEach((s) => { cylY(d, 0.16, 1.0, MT.dark, 2.3, 2.05, s * 1.75, 12); cylY(d, 0.1, 0.4, MT.chrome, 2.3, 1.45, s * 1.75, 10); });
   const cab = glassCab(d, 2.85, 3.36, -1.45, { len: 1.7, wid: 1.8, h: 1.25, mat: M, roof: M });
   for(const s of [-1,1]) {
+    kit.hatch(d,.247,1.401,s*1.943,1.104,.794,M);
+    for (const y of [1.279,2.626]) box(d,.612,.092,1.563,MT.shoe,3.535,y,s*1.692);
+    kit.ladder(d,3.535,1.952,s*2.466,.517,1.482);
     grille(d,2.89,2.05,s*.97,1.57,.79);
     markers(d,3.864,1.218,s*2.466,.435,3);
     cylX(d,.152,.108,MT.lamp,4.141,1.162,s*1.74,12);
@@ -281,6 +289,10 @@ export function wheelLoader(p) {
   });
   [0.3, 0.7, 1.1].forEach((y, i) => rbox(rear, 0.35, 0.05, 0.4, 0.02, MT.black, -0.35 - i * 0.05, y, -1.62, 0.01)); rod(rear, new V3(-0.15, 0.2, -1.8), new V3(-0.25, 1.6, -1.8), 0.03, M);
   glassCab(rear, -0.35, 1.6, 0, { len: 1.6, wid: 1.5, h: 1.85, mat: M, roof: M });
+  for (const s of [-1,1]) {
+    kit.radiator(rear, -2.611, 1.992, s*1.041, 1.352, .698, M);
+    kit.hatch(rear, -1.462, 1.972, s*1.022, .693, .712, M);
+  }
   bake(rear);
   const front = grp(g), fd = grp(front);
   rbox(fd, 2.4, 0.8, 1.3, 0.08, MT.dark, 1.3, 1.1, 0); cylY(fd, 0.28, 0.9, MT.dark, 0.05, 1.1, 0, 14);
@@ -344,6 +356,8 @@ export function drillRig(p, o = {}) {
   decal(d, 'FORAGE', 1.5, 0.35, '#1d1f26', -1.1, 1.75, 1.17);
   extractor(d,-1.21,2.403,.29,.56);
   for(const s of [-1,1]) {
+    kit.radiator(d,-1.453,1.798,s*1.177,.973,.892,M);
+    kit.workLights(d,-1.904,2.377,s*.79,.591,true);
     locker(d,-.478,1.755,s*1.16,.612,.87,M);
     markers(d,-1.15,1.23,s*1.173,1.74);
   }
@@ -419,6 +433,8 @@ export function waterTruck(p, cabM) {
   for(const s of [-1,1]){
     rail(d,[[-3.29,1.95,s*.87],[-3.36,1.33,s*1.01],[-1.85,1.31,s*1.01],[-1.52,1.74,s*.91]],.071,MT.blue);
     for(const x of [-2.84,-2.08]) cylX(d,.091,.092,MT.steel,x,1.32,s*1.01,8);
+    kit.ladder(d,-3.113,2.106,s*.962,.409,1.943);
+    rail(d,[[-3.13,1.35,s*.65],[-3.13,1.35,s*.966],[-3.13,2.846,s*.966],[-3.13,2.846,s*.468]],.033,MT.steel);
     flange(d,-2.47,2.23,s*.947,.205,MT.blue);
   }
   bake(d);

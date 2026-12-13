@@ -1,3 +1,4 @@
+import * as kit from '../kit/machinery.js';
 // La Carrière — an open-pit stone quarry: the rock is drilled, broken, loaded, hauled to the crusher,
 // crushed, sorted into gravel by size, and leaves in a truck for the building sites. No explosives here.
 import { flange, grille, markers } from '../kit/workshop.js';
@@ -338,6 +339,9 @@ export default {
       for (let i = 0; i < 8; i++) rbox(d, 0.32, 0.04, 0.8, 0.01, QM.grate, 3.75 + i * 0.3, 2.3 - i * 0.3, 1.5, 0.01);
       rod(d, new V3(3.7, 3.2, 1.92), new V3(6.1, 0.85, 1.92), 0.03, MT.yel);
       rbox(d, 1.4, 1.6, 1.3, 0.06, RM.cabin, 3.3, 0.8, -1.4, 0.02); box(d, 0.9, 0.55, 0.04, MT.glassD, 3.3, 1.15, -0.74); rbox(d, 1.5, 0.12, 1.4, 0.03, QM.plantD, 3.3, 1.66, -1.4, 0.01);
+      kit.hatch(d,3.3,.492,-2.06,1.066,.586,RM.cabin);
+      kit.ladder(d,3.827,.866,-2.058,.401,1.533);
+      kit.truss(d,0,1.435,.859,2.21,.538,MT.yel);
       for(const x of [-.95,1.15]) {
         for(const y of [.819,2.122]) flange(d,x,y,.862,.135);
         box(d,.137,.528,.042,MT.stripes,x,1.411,.848);
@@ -413,6 +417,8 @@ export default {
       rbox(sd, 0.9, 0.9, 2.5, 0.05, QM.plantD, -2.4, 0.55, 0, 0.02); // feed box
       cylZ(sd, 0.14, 2.6, MT.steel, 0.2, 1.15, 0, 12); [1.3, -1.3].forEach((z) => cylZ(sd, 0.45, 0.16, MT.yel, 0.2, 1.15, z, 20)); rbox(sd, 0.6, 0.5, 0.5, 0.05, MT.dark, -0.6, 1.1, 0.0, 0.02);
       for(const s of [-1,1]) {
+        kit.hatch(sd,-2.413,.573,s*1.256,.72,.675,QM.plantD);
+        kit.truss(sd,.016,.914,s*1.265,3.875,.333,MT.steel,7);
         for(const x of [-1.34,1.34]) flange(sd,x,.217,s*1.273,.299);
         markers(sd,0,.729,s*1.306,3.94,10);
       }

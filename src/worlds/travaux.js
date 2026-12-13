@@ -1,8 +1,9 @@
+import * as kit from '../kit/machinery.js';
 // La Route — a village street being resurfaced, step by step, along one road that changes as you go:
 // old cracked asphalt → milled → swept → tack coat → fresh hot asphalt → rolled → new white lines.
 // Traffic still passes on the other lane, one way at a time, managed by two flaggers with their K10 paddles.
 import { extractor, fittings, flange, grille, locker, markers, steps } from '../kit/workshop.js';
-import { bolts } from '../kit/fittings.js';
+import { bolts, wipers } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
@@ -232,6 +233,8 @@ function planer(st, p) {
   rbox(d, 0.6, 0.35, 0.9, 0.05, K, 1.0, 0.95, 0, 0.02); // primary conveyor chute
   operator(d, 0.1, 1.64, 0.35).rotation.y = 0; // standing? seated driver on his stool
   for(const s of [-1,1]) {
+    kit.radiator(d, -2.643, 1.327, s*1.164, 1.25, .385);
+    kit.hatch(d, .348, 1.338, s*1.163, .911, .408, Cm);
     locker(d,-1.2,1.29,s*1.164,1.14,.42,MT.yel);
     markers(d,1.66,1.28,s*1.162,1.42);
   }
@@ -286,6 +289,8 @@ function sweeper(st, p) {
   // light bar at the back
   rbox(d, 0.2, 0.12, 1.8, 0.03, MT.dark, -3.0, 2.85, 0, 0.01);
   for(const s of [-1,1]) {
+    kit.ladder(d, -3.09, 1.958, s*1.125, .358, 1.632);
+    kit.hatch(d, -1.684, .865, s*1.118, .882, .284, TM.tank);
     grille(d,-2.65,2.08,s*1.113,.78,.62);
     rail(d,[[-2.15,2.73,s*.85],[-2.15,2.92,s*.85],[-.44,2.92,s*.85],[-.44,2.73,s*.85]],.032,MT.steel);
     flange(d,-2.78,.83,s*1.124,.142);
@@ -332,6 +337,11 @@ function sprayer(st, p) {
   for(const s of [-1,1]) {
     rail(d,[[-2.83,2,s*.91],[-2.78,1.42,s*.99],[.42,1.42,s*.99],[.49,2,s*.91]],.056,MT.dark);
     for(const x of [-2.46,-1.5,-.54,.21]) box(d,.071,.27,.11,MT.steel,x,1.53,s*.986);
+    kit.ladder(d, -2.785, 2.141, s*.966, .432, 1.951);
+    for (const x of [-2.471,.221]) {
+      box(d, .158, .237, .175, MT.steel, x, 1.284, s*.846);
+      cylZ(d,.053,.141,MT.dark,x,1.284,s*.941,6);
+    }
     markers(d,-1.19,2.24,s*.986,2.61,8);
   }
   bake(d);
@@ -358,7 +368,7 @@ function paver(st, p) {
   rbox(d, 0.1, 0.4, 2.2, 0.02, YD, 3.05, 0.95, 0, 0.01);
   [0.7, -0.7].forEach((z) => { cylZ(d, 0.14, 0.38, MT.black, 3.2, 0.55, z, 14); rbox(d, 0.25, 0.25, 0.1, 0.02, K, 3.08, 0.55, z + 0.24 * Math.sign(z), 0.01); });
   // engine hood with grilles, the platform, two driver consoles and the canopy
-  rbox(d, 1.4, 0.65, 1.9, 0.12, Y, 0.2, 1.6, 0, 0.03); [1, -1].forEach((s) => { for (let k = 0; k < 6; k++) box(d, 0.05, 0.4, 0.02, K, -0.25 + k * 0.18, 1.62, s * 0.96); });
+  kit.bonnet(d, .2, 1.6, 0, 1.4, .65, 1.9, Y);
   cylY(d, 0.07, 0.75, MT.steel, 0.6, 2.2, -0.6, 10); cylY(d, 0.09, 0.06, MT.black, 0.6, 2.58, -0.6, 10);
   rbox(d, 1.6, 0.08, 2.4, 0.02, K, -1.25, 1.32, 0, 0.01);
   [0.72, -0.72].forEach((z) => { rbox(d, 0.4, 0.55, 0.5, 0.05, K, -0.65, 1.62, z, 0.02); const sc = rbox(d, 0.04, 0.2, 0.3, 0.02, MT.glassD, -0.75, 1.95, z, 0.01); sc.rotation.z = 0.6; });
@@ -399,39 +409,85 @@ function paver(st, p) {
 }
 
 /** Articulated tandem roller. Returns { g, drums, sprays }. */
+function rollerCab(cab, length, width) {
+  kit.workLights(cab, length/2-.077, 1.527, 0, width*.833);
+  wipers(cab, length/2-.05, .786, width-.18, 1.11, 0);
+  rbox(cab,.643,.046,.621,.022,MT.dark,0,1.539,0);
+  rbox(cab,.526,.026,.528,.012,MT.glassD,0,1.572,0);
+  for (const s of [-1,1]) {
+    const z=s*(width/2-.027);
+    box(cab,length-.126,.243,.059,TM.hmD,0,.179,z);
+    box(cab,.061,1.184,.051,MT.black,-.208,.859,z);
+    box(cab,.176,.047,.045,MT.steel,-.06,.431,z+s*.03);
+    rail(cab,[[-.492,.325,z],[-.492,.347,z+s*.101],[-.492,1.24,z+s*.101],[-.492,1.26,z]],.023,MT.dark);
+  }
+  bake(cab);
+}
+
 function tandemRoller(st, p) {
   const g = grp(p), H = TM.hm, HD = TM.hmD, K = TM.ink, RR = 0.58;
   const drums = [1.45, -1.45].map((x) => { const dr = grp(g, x, RR, 0); cylZ(dr, RR, 1.7, TM.drum, 0, 0, 0, 30); [0.86, -0.86].forEach((z) => { cylZ(dr, RR + 0.01, 0.04, K, 0, 0, z, 30); cylZ(dr, 0.18, 0.06, HD, 0, 0, z * 1.04, 12); }); dr.userData.r = RR; return dr; });
+  for (const dr of drums) fittings(dr, body => {
+    for (const s of [-1,1]) {
+      cylZ(body,.562,.026,MT.steel,0,0,s*.888,32);
+      cylZ(body,.524,.028,MT.dark,0,0,s*.904,32);
+      bolts(body,0,0,s*.921,.422,MT.chrome,10);
+    }
+  });
   const d = grp(g);
   [1.45, -1.45].forEach((x) => {
     const sx = Math.sign(x);
-    [1, -1].forEach((s) => ext(d, [[-0.75, 0.25], [0.75, 0.25], [0.8, 1.05], [-0.8, 1.05]], 0.12, 0.12, H, x, 0.0, s * 0.95, 0.02)); // drum frame sides
+    for (const s of [-1,1]) {
+      const z = s*.96;
+      // The drum remains exposed between the bracket and the fixed scraper.
+      ext(d,[[-.798,.654],[-.753,.93],[-.546,1.249],[-.327,1.249],
+        [-.255,.835],[.256,.835],[.391,1.249],[.596,1.249],
+        [.814,.889],[.758,.632],[.296,.557],[0,.352],[-.346,.569]],.058,.114,H,x,0,z,.017);
+      rail(d,[[x-sx*.53,1.276,z],[x-sx*.392,.984,s*1.052],
+        [x-sx*.196,.964,s*1.067],[x,.817,s*1.068]],.031,K);
+      for (const dx of [-.66,.66]) {
+        cylZ(d,.055,.061,MT.chrome,x+dx,.733,s*1.023,6);
+      }
+    }
     for (const side of [-1, 1]) {
       cylZ(d, 0.27, 0.08, K, x, RR, side * 1.03, 20);
       cylZ(d, 0.14, 0.1, HD, x, RR, side * 1.055, 16);
       bolts(d, x, RR, side * 1.08, 0.205, MT.chrome);
-      box(d, 0.38, 0.12, 0.03, MT.stripes, x + sx * 0.51, 0.87, side * 1.02);
+      box(d, 0.38, 0.12, 0.03, MT.stripes, x + sx * 0.55, 0.878, side * 1.02);
     }
     rbox(d, 1.7, 0.3, 2.0, 0.08, H, x, 1.3, 0, 0.03); // frame top
-    rbox(d, 0.95, 0.42, 1.7, 0.12, H, x + sx * 0.05, 1.66, 0, 0.03); // water tank
+    ext(d, [[-.504,-.205],[.504,-.205],[.498,.021],[.325,.205],[-.325,.205],[-.498,.021]],
+      .052,1.7,H,x+sx*.05,1.66,0,.026); // chamfered water tank
+    for (const side of [-1,1]) {
+      kit.hatch(d, x+sx*.05, 1.66, side*.854, .681, .317, H);
+      rail(d, [[x-.318,1.84,side*.682],[x-.318,1.984,side*.682],
+        [x+.318,1.984,side*.682],[x+.318,1.84,side*.682]], .026, K);
+    }
     cylY(d, 0.12, 0.06, K, x + sx * 0.2, 1.9, 0.4, 12);
     rbox(d, 0.06, 0.06, 1.75, 0.02, K, x + sx * 0.66, 0.7, 0, 0.01); rbox(d, 0.06, 0.06, 1.75, 0.02, K, x - sx * 0.66, 0.7, 0, 0.01); // scrapers
     cylZ(d, 0.03, 1.75, MT.chrome, x + sx * 0.72, 1.12, 0, 6); for (let z = -0.75; z <= 0.76; z += 0.25) cylY(d, 0.02, 0.05, K, x + sx * 0.72, 1.08, z, 6); // sprinkler bar
     rbox(d, 0.06, 0.12, 0.22, 0.02, sx > 0 ? MT.lamp : MT.tail, x + sx * 0.82, 1.35, 0.7, 0.01); rbox(d, 0.06, 0.12, 0.22, 0.02, sx > 0 ? MT.lamp : MT.tail, x + sx * 0.82, 1.35, -0.7, 0.01);
-    rbox(d, 0.04, 0.2, 1.0, 0.02, MT.stripes, x + sx * 0.84, 1.05, 0, 0.01);
+    rbox(d,.102,.164,1.919,.028,HD,x+sx*.798,.943,0);
+    box(d,.032,.112,1.131,MT.stripes,x+sx*.851,.943,0);
   });
   rbox(d, 1.3, 0.75, 1.5, 0.1, HD, 0, 1.1, 0, 0.03); for (let k = 0; k < 5; k++) box(d, 0.05, 0.4, 0.02, K, -0.4 + k * 0.2, 1.1, 0.76);
+  for (const s of [-1,1]) {
+    cylX(d, .074, .664, MT.steel, 0, .852, s*.556, 10);
+    cylX(d, .104, .31, H, -.164, .852, s*.556, 12);
+  }
   cylY(d, 0.22, 0.25, K, 0, 0.6, 0, 14); // articulation
-  [1, -1].forEach((s) => { for (let i = 0; i < 2; i++) rbox(d, 0.35, 0.04, 0.2, 0.01, K, 0.0, 0.5 + i * 0.35, s * 0.85, 0.01); });
+  for (const s of [-1,1]) {
+    steps(d, 0, .427, s*.867, .559, 3, .329);
+    for (const x of [-.243,.243]) box(d,.054,.074,.214,K,x,1.235,s*.82);
+  }
   cylY(d, 0.06, 0.55, MT.steel, -0.5, 1.9, -0.55, 10);
   for(const x of [-1.45,1.45]) {
     for(const s of [-1,1]) {
-      rail(d,[[x-.35,1.83,s*.69],[x-.35,1.944,s*.69],[x+.35,1.944,s*.69],[x+.35,1.83,s*.69]],.024,K);
       markers(d,x,1.33,s*1.018,1.24);
     }
   }
   bake(d);
-  const cab = glassCab(g, 0, 1.48, 0, { len: 1.3, wid: 1.4, h: 1.45, mat: H, roof: HD, hat: MT.hat }); beacon(st, cab, -0.3, 1.55, 0.4); bake(cab);
+  const cab = glassCab(g, 0, 1.48, 0, { len: 1.3, wid: 1.4, h: 1.45, mat: H, roof: HD, hat: MT.hat }); beacon(st, cab, -0.3, 1.55, 0.4); rollerCab(cab,1.3,1.4);
   const sprays = [1.45 + 0.72, -1.45 - 0.72];
   shadows(g); return { g, drums, sprays, RR };
 }
@@ -451,15 +507,20 @@ function tyreRoller(st, p) {
   });
   [1.6, -1.6].forEach((x) => { rbox(d, 0.08, 0.35, 2.3, 0.02, TM.mat, x + Math.sign(x) * 0.6, 0.72, 0, 0.01); rbox(d, 0.08, 0.35, 2.3, 0.02, TM.mat, x - Math.sign(x) * 0.6, 0.72, 0, 0.01); cylZ(d, 0.03, 2.2, MT.chrome, x + Math.sign(x) * 0.68, 1.12, 0, 6); });
   rbox(d, 0.04, 0.2, 1.4, 0.02, MT.stripes, -2.37, 1.35, 0, 0.01);
-  rbox(d, 1.2, 0.5, 1.9, 0.1, HD, -1.55, 2.3, 0, 0.03); for (let k = 0; k < 5; k++) box(d, 0.05, 0.3, 0.02, K, -1.95 + k * 0.2, 2.3, 0.96); cylY(d, 0.06, 0.6, MT.steel, -1.9, 2.8, -0.6, 10);
+  kit.bonnet(d, -1.55, 2.3, 0, 1.2, .5, 1.9, HD, true);
+  cylY(d, 0.06, 0.6, MT.steel, -1.9, 2.8, -0.6, 10);
   for(const s of [-1,1]) {
+    kit.radiator(d,-1.47,1.583,s*1.16,1.148,.555);
+    kit.hatch(d,1.52,1.597,s*1.161,1.04,.584,H);
     steps(d,0,.47,s*1.18,.66);
+    for (const x of [-.289,.289]) box(d,.062,.088,.276,K,x,1.204,s*1.138);
+    rail(d,[[.488,1.49,s*1.16],[.488,1.65,s*1.327],[.488,2.273,s*1.327],[.488,2.273,s*.742]],.036,K);
     for(const x of [-1.6,1.6]) markers(d,x,1.083,s*1.156,1.08,4);
   }
   bake(d);
   const hatch = grp(g, 1.25, 2.1, 0.35); rbox(hatch, 0.7, 0.06, 0.7, 0.03, HD, 0.35, 0.03, 0, 0.01); box(hatch, 0.3, 0.05, 0.05, MT.chrome, 0.55, 0.08, 0);
   const sand = add(g, new THREE.CircleGeometry(0.3, 14), TM.sand, 1.6, 2.1, 0.35); sand.rotation.x = -Math.PI / 2;
-  const cab = glassCab(g, 0, 2.08, 0, { len: 1.4, wid: 1.5, h: 1.45, mat: H, roof: HD, hat: MT.hat }); beacon(st, cab, -0.4, 1.55, 0.4); bake(cab);
+  const cab = glassCab(g, 0, 2.08, 0, { len: 1.4, wid: 1.5, h: 1.45, mat: H, roof: HD, hat: MT.hat }); beacon(st, cab, -0.4, 1.55, 0.4); rollerCab(cab,1.4,1.5);
   shadows(g); return { g, wheels, hatch };
 }
 
@@ -469,7 +530,7 @@ function marker(st, p) {
   rbox(d, 2.9, 0.32, 1.4, 0.08, Wm, -0.1, 0.48, 0, 0.02); rbox(d, 2.92, 0.08, 1.42, 0.02, R, -0.1, 0.36, 0, 0.01);
   [0.35, -0.35].forEach((z) => { cylY(d, 0.28, 0.85, Wm, 0.05, 1.07, z, 20); cylY(d, 0.285, 0.08, R, 0.05, 1.2, z, 20); sph(d, 0.28, Wm, 0.05, 1.5, z).scale.y = 0.35; cylY(d, 0.06, 0.06, MT.chrome, 0.05, 1.62, z, 8); cylX(d, 0.06, 0.05, MT.white, 0.33, 1.3, z, 10); });
   cylY(d, 0.2, 0.55, std(0xe8f2ff, 0.2, 0.3), 0.85, 0.92, 0.35, 16); cylY(d, 0.21, 0.06, R, 0.85, 1.22, 0.35, 16); // glass-bead hopper
-  rbox(d, 0.8, 0.62, 1.3, 0.08, R, -1.15, 0.95, 0, 0.02); for (let k = 0; k < 5; k++) box(d, 0.04, 0.35, 0.02, K, -1.4 + k * 0.13, 0.95, 0.66); // engine + compressor
+  kit.bonnet(d, -1.15, .95, 0, .8, .62, 1.3, R, true);
   cylY(d, 0.05, 0.4, MT.steel, -1.4, 1.45, -0.45, 8);
   // driver's seat on the left (gun side), the wheel, a small dashboard
   rbox(d, 0.45, 0.1, 0.45, 0.04, MT.black, -0.55, 0.75, -0.25, 0.02); rbox(d, 0.1, 0.45, 0.45, 0.04, MT.black, -0.78, 0.98, -0.25, 0.02);
@@ -520,6 +581,10 @@ function arrowTruck(st, p) {
   rbox(pd, 0.14, 1.75, 2.15, 0.05, MT.black, 0.0, 0.9, 0, 0.02); rbox(pd, 0.16, 0.08, 2.2, 0.02, MT.yel, 0, 1.8, 0, 0.01); rbox(pd, 0.16, 0.08, 2.2, 0.02, MT.yel, 0, 0.02, 0, 0.01);
   [1, -1].forEach((s) => rbox(pd, 0.16, 1.85, 0.08, 0.02, MT.yel, 0, 0.9, s * 1.1, 0.01));
   rbox(pd, 0.2, 0.25, 1.6, 0.04, K, 0.12, 0.25, 0, 0.02);
+  const back = grp(pd,.094,.979,0);
+  back.rotation.y = Math.PI/2;
+  kit.truss(back,0,0,0,2.01,1.304,MT.steel,4);
+  kit.hatch(back,0,.033,.125,.863,.574,MT.yel);
   for(const s of [-1,1]) {
     flange(pd,0,.079,s*1.116,.123);
     box(pd,.077,1.68,.083,MT.steel,.088,.9,s*.92);
@@ -549,6 +614,11 @@ function flagger(p, x, z, ry) {
   const paddle = grp(pole, 0, 1.12, 0);
   cylX(paddle, 0.27, 0.025, TM.k10r, 0.015, 0, 0, 24); cylX(paddle, 0.27, 0.025, TM.k10g, -0.015, 0, 0, 24); cylX(paddle, 0.29, 0.02, MT.white, 0, 0, 0, 24);
   fittings(paddle,d=>{
+    for (let i=0; i<12; i++) {
+      const a=i*Math.PI/6;
+      cylX(d,.017,.089,MT.amber,0,.255*Math.cos(a),.255*Math.sin(a),8);
+    }
+    for (let i=0; i<5; i++) cylY(d,.042,.032,MT.yel,0,-.741-i*.054,0,8);
     for(const s of [-1,1]) {
       add(d,new THREE.TorusGeometry(.23,.015,5,24),MT.white,s*.03,0,0).rotation.y=Math.PI/2;
       for(const y of [-.178,.178]) cylX(d,.018,.02,MT.steel,s*.034,y,0,6);
