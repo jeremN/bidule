@@ -1,5 +1,6 @@
 // La Carrière — an open-pit stone quarry: the rock is drilled, broken, loaded, hauled to the crusher,
 // crushed, sorted into gravel by size, and leaves in a truck for the building sites. No explosives here.
+import { flange, grille, markers } from '../kit/workshop.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, lin } from '../kit/tween.js';
@@ -337,6 +338,11 @@ export default {
       for (let i = 0; i < 8; i++) rbox(d, 0.32, 0.04, 0.8, 0.01, QM.grate, 3.75 + i * 0.3, 2.3 - i * 0.3, 1.5, 0.01);
       rod(d, new V3(3.7, 3.2, 1.92), new V3(6.1, 0.85, 1.92), 0.03, MT.yel);
       rbox(d, 1.4, 1.6, 1.3, 0.06, RM.cabin, 3.3, 0.8, -1.4, 0.02); box(d, 0.9, 0.55, 0.04, MT.glassD, 3.3, 1.15, -0.74); rbox(d, 1.5, 0.12, 1.4, 0.03, QM.plantD, 3.3, 1.66, -1.4, 0.01);
+      for(const x of [-.95,1.15]) {
+        for(const y of [.819,2.122]) flange(d,x,y,.862,.135);
+        box(d,.137,.528,.042,MT.stripes,x,1.411,.848);
+      }
+      grille(d,.051,1.538,-.838,1.31,.74);
       bake(d);
       const hopperHeap = rockHeap(S, 0.1, 2.75, 0, 1.7, 0.9, 2.4, QM.stone, 10); hopperHeap.visible = false;
       SH.hopper = anchor(S, 0.1, 3.0, 0);
@@ -406,6 +412,10 @@ export default {
       for (let x = -2.0; x <= 2.0; x += 0.25) box(sd, 0.03, 0.03, 2.3, MT.dark, x, 0.63, 0); for (let z = -1.0; z <= 1.0; z += 0.25) box(sd, 4.3, 0.03, 0.03, MT.dark, 0, 0.63, z);
       rbox(sd, 0.9, 0.9, 2.5, 0.05, QM.plantD, -2.4, 0.55, 0, 0.02); // feed box
       cylZ(sd, 0.14, 2.6, MT.steel, 0.2, 1.15, 0, 12); [1.3, -1.3].forEach((z) => cylZ(sd, 0.45, 0.16, MT.yel, 0.2, 1.15, z, 20)); rbox(sd, 0.6, 0.5, 0.5, 0.05, MT.dark, -0.6, 1.1, 0.0, 0.02);
+      for(const s of [-1,1]) {
+        for(const x of [-1.34,1.34]) flange(sd,x,.217,s*1.273,.299);
+        markers(sd,0,.729,s*1.306,3.94,10);
+      }
       bake(sd);
       const onScreen = Array.from({ length: 14 }, (_, i) => { const r = add(scr, ICO, i % 2 ? QM.stone : QM.stoneD, rnd(-1.8, 1.8), 0.75, rnd(-0.9, 0.9)); r.scale.setScalar(rnd(0.08, 0.16)); r.visible = false; return r; });
       // three radial conveyors make three piles: sand, fine gravel, coarse gravel

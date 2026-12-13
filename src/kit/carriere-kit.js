@@ -1,6 +1,7 @@
 // Quarry machines built in code, all facing +x with the wheels / tracks on y = 0 (used by La Carrière):
 // big excavators (bucket or hydraulic hammer), the rigid haul truck, the wheel loader, the drill rig,
 // the water truck, the road tipper and belt conveyors.
+import { extractor, flange, grille, locker, markers } from './workshop.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd } from './util.js';
 import { MT, std, dummy, grp, add, box, rbox, ext, extY, cylX, cylY, cylZ, rod, rail, sph, anchor, arc, shadows, freeze, instanced } from './geo.js';
@@ -115,6 +116,10 @@ export function excavator(p, o = {}) {
   rbox(boom, 0.36, 0.2, 0.42, 0.04, MD, 2.15, 0.86, 0);
   [0.17, -0.17].forEach((z) => { rod(boom, new V3(0.4, 0.46, z), new V3(1.9, 0.94, z), 0.03, MT.black); rod(boom, new V3(1.9, 0.94, z), new V3(LB - 0.2, 0.36, z), 0.03, MT.black); });
   rbox(boom, 0.12, 0.14, 0.2, 0.02, MT.lamp, 1.5, 0.82, cs * 0.32, 0.01);
+  for(const s of [-1,1]){
+    rail(boom,[[.16,.33,s*.3],[1.92,.887,s*.3],[4.15,.297,s*.3]],.044,MT.black);
+    flange(boom,LB,0,s*.392,.241);
+  }
   bake(boom);
   const stick = grp(boom, LB, 0, 0);
   ext(stick, [[-0.8, 0.38], [-0.45, 0.5], [LS - 0.1, 0.2], [LS + 0.1, 0], [LS - 0.1, -0.2], [0, -0.26], [-0.65, -0.12]], 0.08, 0.46, M, 0, 0, 0, 0.03);
@@ -130,12 +135,21 @@ export function excavator(p, o = {}) {
     const ch = add(tool, new THREE.CylinderGeometry(0.05, 0.11, 0.75, 10), MT.steel, 3.0, 0, 0); ch.rotation.z = -Math.PI / 2;
     rod(tool, new V3(-0.1, 0.32, 0.12), new V3(0.9, 0.31, 0.2), 0.03, MT.black); rod(tool, new V3(-0.1, 0.32, -0.12), new V3(0.9, 0.31, -0.2), 0.03, MT.black);
     decal(tool, 'BRH', 0.8, 0.3, '#f2ae1c', 1.35, 0, 0.3);
+    for(const x of [.61,2.076]){
+      box(tool,.117,.657,.659,MT.steel,x,0,0);
+      for(const s of [-1,1]) for(const y of [-.221,.221]) cylZ(tool,.047,.045,MT.black,x,y,s*.349,6);
+    }
+    rail(tool,[[.65,.257,.16],[.52,.493,.16],[.15,.428,.16],[-.06,.22,.16]],.042,MT.black);
     tip = anchor(tool, 3.4, 0, 0);
   } else {
     const B = o.bucket || 1.35, c = [0.42 * B, -0.32 * B], R = 0.66 * B, W = 1.05 * B;
     const outer = arc(c[0], c[1], R, 118, -60, 14), inner = arc(c[0], c[1], R - 0.08 * B, -60, 118, 14);
     ext(tool, outer.concat(inner), 0, W, MD, 0, 0, 0, 0.015);
     [W / 2, -W / 2].forEach((z) => ext(tool, outer.concat([c]), 0, 0.07, MD, 0, 0, z, 0.01));
+    for(const s of [-1,1]) {
+      flange(tool,.56*B,.14*B,s*(W/2+.033),.156*B);
+      for(const a of [-.65,-.27,.1,.49]) cylZ(tool,.05*B,.067,MT.steel,c[0]+R*.88*Math.cos(a),c[1]+R*.88*Math.sin(a),s*(W/2+.05),6);
+    }
     const T = [c[0] + R * Math.cos(-Math.PI / 3), c[1] + R * Math.sin(-Math.PI / 3)];
     const TOOTH = new THREE.ConeGeometry(0.075 * B, 0.3 * B, 4); TOOTH.translate(0, 0.15 * B, 0);
     for (let i = -2; i <= 2; i++) { const t = add(tool, TOOTH, MT.steel, T[0], T[1], (i * W) / 5.4); t.rotation.z = (2 * Math.PI) / 3; }
@@ -205,6 +219,11 @@ export function haulTruck(p, o = {}) {
   // front suspension struts
   [1, -1].forEach((s) => { cylY(d, 0.16, 1.0, MT.dark, 2.3, 2.05, s * 1.75, 12); cylY(d, 0.1, 0.4, MT.chrome, 2.3, 1.45, s * 1.75, 10); });
   const cab = glassCab(d, 2.85, 3.36, -1.45, { len: 1.7, wid: 1.8, h: 1.25, mat: M, roof: M });
+  for(const s of [-1,1]) {
+    grille(d,2.89,2.05,s*.97,1.57,.79);
+    markers(d,3.864,1.218,s*2.466,.435,3);
+    cylX(d,.152,.108,MT.lamp,4.141,1.162,s*1.74,12);
+  }
   bake(d);
   // dump body with its canopy over the cab
   const bed = grp(g, -2.9, 2.3, 0), bd = grp(bed), BW = 5.3;
@@ -271,6 +290,11 @@ export function wheelLoader(p) {
   const LA = 3.25, arms = grp(front, 0.95, 2.4, 0);
   [0.6, -0.6].forEach((z) => ext(arms, [[-0.22, 0.2], [1.6, 0.27], [LA + 0.12, 0.12], [LA + 0.12, -0.16], [1.6, -0.26], [-0.22, -0.2]], 0.1, 0.22, M, 0, 0, z, 0.02));
   cylZ(arms, 0.13, 1.25, M, 1.45, 0, 0, 12); cylZ(arms, 0.1, 1.5, MT.chrome, 0, 0, 0, 10);
+  for(const s of [-1,1]) {
+    flange(arms,0,0,s*.734,.204);
+    flange(arms,1.61,.011,s*.723,.213);
+    rail(arms,[[.12,.182,s*.703],[1.59,.281,s*.703],[LA,.125,s*.703]],.032,MT.black);
+  }
   bake(arms);
   const bucket = grp(arms, LA, 0, 0), bk = grp(bucket), BW = 3.6;
   ext(bk, [[0.05, 1.45], [-0.12, 1.2], [-0.12, 0.0], [0.15, -0.3], [1.55, -0.3], [1.62, -0.2], [1.5, -0.18], [0.25, -0.18], [0.02, 0.05], [0.02, 1.2], [0.18, 1.4]], 0.04, BW, MT.yelD, 0, 0, 0, 0.02);
@@ -318,6 +342,11 @@ export function drillRig(p, o = {}) {
   rbox(d, 0.5, 0.06, 1.4, 0.02, MT.stripes, 2.0, 1.15, 0, 0.01);
   glassCab(d, 0.6, 1.13, 0.55, { len: 1.3, wid: 1.15, h: 1.6, mat: M, roof: M });
   decal(d, 'FORAGE', 1.5, 0.35, '#1d1f26', -1.1, 1.75, 1.17);
+  extractor(d,-1.21,2.403,.29,.56);
+  for(const s of [-1,1]) {
+    locker(d,-.478,1.755,s*1.16,.612,.87,M);
+    markers(d,-1.15,1.23,s*1.173,1.74);
+  }
   bake(d);
   // the mast (feed): a long box beam with slide rails, crown sheaves and a foot that rests on the rock
   const mast = grp(g, 2.3, 3.15, 0), md = grp(mast), X = 0.36;
@@ -387,6 +416,11 @@ export function waterTruck(p, cabM) {
   for (let i = 0; i < 5; i++) { cylX(d, 0.05, 0.16, MT.steel, -3.62, 0.6, -1.0 + i * 0.5, 8); nozzles.push(anchor(g, -3.72, 0.55, -1.0 + i * 0.5)); }
   cylZ(d, 0.35, 0.3, MT.red, 0.9, 1.35, 1.0, 16); cylZ(d, 0.2, 0.32, MT.dark, 0.9, 1.35, 1.0, 12);
   [1, -1].forEach((s) => { rbox(d, 0.05, 0.5, 0.55, 0.02, MT.black, -3.6, 0.62, s * 0.92, 0.01); rbox(d, 0.05, 0.14, 0.22, 0.02, MT.tail, -3.65, 0.95, s * 0.95, 0.01); });
+  for(const s of [-1,1]){
+    rail(d,[[-3.29,1.95,s*.87],[-3.36,1.33,s*1.01],[-1.85,1.31,s*1.01],[-1.52,1.74,s*.91]],.071,MT.blue);
+    for(const x of [-2.84,-2.08]) cylX(d,.091,.092,MT.steel,x,1.32,s*1.01,8);
+    flange(d,-2.47,2.23,s*.947,.205,MT.blue);
+  }
   bake(d);
   const cannon = grp(g, 0.95, 3.15, 0); cylY(cannon, 0.12, 0.3, MT.dark, 0, 0.15, 0, 12);
   const barrel = grp(cannon, 0, 0.32, 0); cylX(barrel, 0.07, 0.8, MT.red, 0.35, 0, 0, 10); cylX(barrel, 0.09, 0.12, MT.dark, 0.75, 0, 0, 10); barrel.rotation.z = 0.35;

@@ -1,6 +1,7 @@
 // Le Recyclage — from the street to the factory: the bins are collected, the glass banks emptied, everything is sorted,
 // the metal cans pulled out by a giant magnet, the plastic pressed into bales and loaded on a truck for the factory.
 // Around it: the scrap yard and its grab crane, and the garden-waste shredder that makes compost.
+import { extractor, fittings, flange, grille, handrail, locker, markers, steps } from '../kit/workshop.js';
 import { wipers } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { BufferGeometryUtils } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -248,6 +249,11 @@ function bomTruck(st, p) {
   });
   // bin lifter guides
   [0.55, -0.55].forEach((z) => box(d, 0.08, 1.05, 0.08, RM.dark, -4.74, 1.0, z)); box(d, 0.1, 0.1, 1.25, RM.dark, -4.74, 0.5, 0);
+  for(const s of [-1,1]) {
+    locker(d,1.177,.874,s*1.187,.938,.348,RM.greyL);
+    handrail(d,-.458,.887,s*1.119,1.726,.335,MT.steel);
+  }
+  extractor(d,3.42,2.999,.598,.32);
   bake(d);
   // moving parts: lifter, compaction blade, wheels, riders
   const lift = grp(g, -4.8, 1.05, 0);
@@ -278,6 +284,12 @@ function craneTruck(st, p) {
   [1, -1].forEach((s) => rbox(SK, 0.08, SH, SW, 0.02, SM, s * SL / 2, SH / 2, 0, 0.01));
   rbox(SK, 0.16, 0.16, SW + 0.1, 0.03, SM, SL / 2, SH, 0, 0.01); cylZ(SK, 0.12, SW - 0.2, RM.dark, -SL / 2 + 0.1, -0.05, 0, 10);
   [1, -1].forEach((s) => { const D = grp(SK); if (s < 0) D.rotation.y = PI; decal(D, 'VERRE', 1.6, 0.4, '#ffffff', 0.6, 1.05, SW / 2 + 0.09, null); });
+  fittings(SK,d=>{
+    for(const s of [-1,1]) {
+      markers(d,0,.201,s*(SW/2+.099),SL-.28,12);
+      for(const x of [-SL/2+.198,SL/2-.198]) flange(d,x,SH-.187,s*(SW/2+.071),.129);
+    }
+  });
   // crane pedestal, outrigger housing
   cylY(d, 0.42, 0.4, RM.greyD, 2.15, 1.35, 0, 16); rbox(d, 0.4, 0.34, 2.3, 0.04, Y, 2.15, 1.0, 0, 0.02);
   // rear: lights, under-run bar; side guards
@@ -322,6 +334,11 @@ function forklift(st, p) {
   [0.45, -0.45].forEach((z) => rod(d, new V3(0.55, 0.75, z), new V3(1.04, 1.1, z * 0.85), 0.05, MT.chrome, 8));
   cylY(d, 0.06, 1.8, MT.chrome, 1.12, 1.15, 0, 8);
   rbox(d, 0.06, 0.12, 0.2, 0.02, MT.tail, -1.43, 1.0, 0.45, 0.01); rbox(d, 0.06, 0.12, 0.2, 0.02, MT.tail, -1.43, 1.0, -0.45, 0.01);
+  for(const s of [-1,1]) {
+    grille(d,-1.16,1.014,s*.594,.401,.278);
+    box(d,.123,.116,.091,MT.tail,-1.367,1.155,s*.516);
+  }
+  extractor(d,-1.14,1.292,0,.198);
   bake(d);
   const inner = grp(g, 1.18, 0, 0); [0.26, -0.26].forEach((z) => box(inner, 0.08, 2.0, 0.09, RM.greyD, 0, 1.15, z)); box(inner, 0.08, 0.1, 0.6, RM.greyD, 0, 2.15, 0);
   const car = grp(g, 1.26, 0.1, 0);
@@ -380,6 +397,11 @@ function handler(p) {
   [1, -1].forEach((s) => rail(U, [[-2.0, 1.2, s * 0.98], [-2.0, 1.6, s * 0.98], [0.4, 1.6, s * 0.98], [0.4, 1.12, s * 0.98]], 0.025, RM.yel));
   [1, -1].forEach((s) => rbox(U, 0.08, 0.12, 0.25, 0.02, MT.lamp, 1.28, 0.9, s * 0.7, 0.01));
   cylY(U, 0.18, 1.3, RM.dark, 0.5, 0.9, 0.62, 12);
+  for(const s of [-1,1]) {
+    grille(U,-2.26,.591,s*1.071,.49,.59);
+    markers(U,-2.27,.214,s*1.075,.59,3);
+  }
+  extractor(U,-2.233,1.148,.309,.254);
   bake(U);
   // elevating cab on its column
   const riser = add(up, new THREE.CylinderGeometry(0.11, 0.11, 1, 10).translate(0, 0.5, 0), MT.chrome, 0.5, 1.5, 0.62);
@@ -420,6 +442,11 @@ function shredder(p) {
   rbox(d, 0.6, 0.15, 1.3, 0.04, O, -1.3, 1.92, 0, 0.02);
   rail(d, [[-2.9, 1.0, -1.0], [-2.9, 1.75, -1.0], [-2.9, 1.75, 1.0], [-2.9, 1.0, 1.0]], 0.035, RM.yel); rod(d, new V3(-2.9, 1.75, -0.4), new V3(-2.9, 1.75, 0.4), 0.05, RM.red);
   decal(d, 'ATTENTION', 0.9, 0.2, '#2a2f40', -0.55, 1.95, 0.76, '#f4c21c');
+  extractor(d,.874,2.077,0,.539);
+  for(const s of [-1,1]) {
+    locker(d,1.415,1.458,s*.819,.53,.754,O);
+    markers(d,.721,1.027,s*.829,1.19);
+  }
   bake(d);
   const fly = grp(g, -0.55, 1.5, 0.8); cylZ(fly, 0.48, 0.08, RM.dark, 0, 0, 0, 22); for (let i = 0; i < 4; i++) { const s = box(fly, 0.85, 0.08, 0.1, RM.yel, 0, 0, 0.04); s.rotation.z = (i * PI) / 4; } cylZ(fly, 0.1, 0.14, MT.steel, 0, 0, 0.04, 10);
   const roller = grp(g, -1.25, 1.22, 0); cylZ(roller, 0.22, 1.1, RM.yel, 0, 0, 0, 12); for (let i = 0; i < 6; i++) { const r = box(roller, 0.06, 0.5, 1.1, RM.yelD, 0, 0, 0); r.rotation.z = (i * PI) / 6; }
@@ -662,6 +689,11 @@ export default {
       for (let i = 0; i < 10; i++) box(B, 0.32, 0.06, 0.9, RM.yelD, 8.6 - i * 0.32, 0.3 + i * 0.3, -2.2); rod(B, new V3(8.9, 0, -2.6), new V3(5.4, 3.1, -2.6), 0.05, RM.yel); rail(B, [[8.9, 1.0, -2.65], [5.4, 4.1, -2.65]], 0.03, RM.yel);
       const C2 = conveyor(B, [3.2, 3.55], [10.9, 3.55], { w: 1.0, legs: false, frame: RM.greyL });
       rbox(B, 0.8, 0.06, 1.0, 0.02, MT.steel, 11.3, 3.3, 0, 0.01).rotation.z = -0.5;
+      for(const s of [-1,1]) {
+        markers(B,CX,CY,s*1.716,CL-.27,16);
+        steps(B,3.22,.19,s*1.776,.537,9,.315);
+        rail(B,[[3.5,2.141,s*1.76],[3.5,3.62,s*1.76],[3.33,3.86,s*1.66]],.034,MT.yel);
+      }
       bake(B);
       // the sorters
       const wk = [[4.4, RM.hiVis, 0x2f7de0], [6.8, RM.hiOr, 0x2f4a8a], [9.1, RM.hiVis, 0xe5452c]].map(([x, vm, c]) => {
@@ -742,6 +774,11 @@ export default {
       [1.15, -1.15].forEach((x) => box(SKP, 0.12, 0.12, 1.7, RM.blueD, x, 1.2, 0));
       const CG = grp(B, 5.5, 0, 0); rbox(CG, 1.8, 0.08, 1.8, 0.02, RM.greyD, 0, 0.04, 0, 0.01); [[0.9, 0.9], [0.9, -0.9], [-0.9, 0.9], [-0.9, -0.9]].forEach(([x, z]) => box(CG, 0.06, 1.4, 0.06, RM.greyD, x, 0.7, z));
       for (let y = 0.35; y <= 1.4; y += 0.35) { [0.9, -0.9].forEach((z) => box(CG, 1.8, 0.03, 0.03, RM.greyD, 0, y, z)); box(CG, 0.03, 0.03, 1.8, RM.greyD, 0.9, y, 0); }
+      for(const s of [-1,1]){
+        if(s>0) for (const z of [-.75,2.65]) cylX(B,.214,1.69,MT.steel,0,3.569,z,12);
+        for (const z of [-.75,2.65]) cylX(B,.112,.12,MT.dark,s*.863,3.569,z,6);
+      }
+      markers(B,0,4.8,4.018,2.28);
       bake(B);
       const canHeap = add(S, new THREE.SphereGeometry(1, 14, 7, 0, PI * 2, 0, PI / 2), BM.can, 0, 0.1, 3.4); canHeap.scale.set(1.0, 0.1, 0.7);
       const cartHeap = add(S, new THREE.SphereGeometry(1, 14, 7, 0, PI * 2, 0, PI / 2), RM.carton, 5.5, 0.08, 0); cartHeap.scale.set(0.8, 0.1, 0.8);
@@ -821,6 +858,11 @@ export default {
       rbox(B, 1.8, 0.9, 0.9, 0.06, RM.blueD, -3.6, 0.45, -1.7, 0.02); cylX(B, 0.25, 0.8, RM.dark, -3.4, 1.1, -1.7, 12); cylY(B, 0.1, 0.06, RM.red, -4.2, 0.93, -1.7, 10);
       [0.3, 0.6].forEach((dx) => { const tb = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new V3(-4.2 + dx, 0.9, -1.4), new V3(-4.4 + dx, 1.8, -1.3), new V3(-4.6 + dx, 1.4, -0.85)), 10, 0.04, 6); add(B, tb, MT.black); });
       { const cb = grp(B, 3.2, 0, 1.7); box(cb, 0.1, 1.1, 0.1, RM.greyD, 0, 0.55, 0); rbox(cb, 0.5, 0.6, 0.25, 0.05, RM.greyL, 0, 1.35, 0, 0.02); [[-0.12, RM.green], [0.12, RM.red]].forEach(([x, m]) => cylZ(cb, 0.06, 0.06, m, x, 1.4, 0.14, 10)); cylZ(cb, 0.07, 0.04, MT.amber, 0, 1.2, 0.14, 10); }
+      for(const s of [-1,1]){
+        for(const x of [-5.1,-4.5,-3.9,-3.3,-2.7]) flange(B,x,1.386,s*.871,.163);
+        rail(B,[[-5.71,.748,s*.899],[-5.6,.59,s*.94],[-1.85,.59,s*.94],[-1.74,.888,s*.891]],.047,MT.dark);
+      }
+      extractor(B,-4.03,1.819,0,.507);
       bake(B);
       // moving: the ram plate and its rod, the bottles in the chamber, the bale
       const plate = grp(S, -1.45, 1.05, 0); rbox(plate, 0.18, 1.2, 1.45, 0.03, RM.yel, 0, 0, 0, 0.01); cylX(plate, 0.16, 2.2, MT.chrome, -1.2, 0, 0, 12);

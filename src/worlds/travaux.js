@@ -1,6 +1,7 @@
 // La Route — a village street being resurfaced, step by step, along one road that changes as you go:
 // old cracked asphalt → milled → swept → tack coat → fresh hot asphalt → rolled → new white lines.
 // Traffic still passes on the other lane, one way at a time, managed by two flaggers with their K10 paddles.
+import { extractor, fittings, flange, grille, locker, markers, steps } from '../kit/workshop.js';
 import { bolts } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
@@ -230,6 +231,11 @@ function planer(st, p) {
   rbox(d, 1.9, 0.12, 2.24, 0.03, K, -0.42, 0.98, 0, 0.01); rbox(d, 0.1, 0.8, 2.24, 0.02, K, 0.55, 0.55, 0, 0.01); rbox(d, 0.1, 0.75, 2.24, 0.02, K, -1.38, 0.5, 0, 0.01);
   rbox(d, 0.6, 0.35, 0.9, 0.05, K, 1.0, 0.95, 0, 0.02); // primary conveyor chute
   operator(d, 0.1, 1.64, 0.35).rotation.y = 0; // standing? seated driver on his stool
+  for(const s of [-1,1]) {
+    locker(d,-1.2,1.29,s*1.164,1.14,.42,MT.yel);
+    markers(d,1.66,1.28,s*1.162,1.42);
+  }
+  extractor(d,-2.36,2.52,0,.54);
   bake(d);
   beacon(st, g, -0.12, 3.36, 0);
   // the cutting drum with its picks, spinning under the belly
@@ -279,6 +285,11 @@ function sweeper(st, p) {
   for (let i = 0; i <= 8; i++) { const t = i / 8; const r = add(d, new THREE.TorusGeometry(0.18, 0.03, 6, 14), TM.hose, -0.75 - 0.1 * t, 0.3 + 1.1 * t, 0.55 + 0.45 * t); r.rotation.x = Math.PI / 2 - 0.35; }
   // light bar at the back
   rbox(d, 0.2, 0.12, 1.8, 0.03, MT.dark, -3.0, 2.85, 0, 0.01);
+  for(const s of [-1,1]) {
+    grille(d,-2.65,2.08,s*1.113,.78,.62);
+    rail(d,[[-2.15,2.73,s*.85],[-2.15,2.92,s*.85],[-.44,2.92,s*.85],[-.44,2.73,s*.85]],.032,MT.steel);
+    flange(d,-2.78,.83,s*1.124,.142);
+  }
   bake(d);
   [0.7, -0.7].forEach((z) => beacon(st, g, -3.0, 2.9, z)); beacon(st, g, 1.9, 2.95, 0.6);
   // two round brushes on swinging arms, between the axles
@@ -318,6 +329,11 @@ function sprayer(st, p) {
   [0.6, -0.6].forEach((z) => rod(d, new V3(-3.2, 1.25, z), new V3(-3.85, 0.42, z), 0.05, TM.hose, 8));
   [1, -1].forEach((s) => { rbox(d, 0.06, 0.14, 0.22, 0.02, MT.tail, -4.0, 1.05, s * 0.95, 0.01); [0.55, 0.8].forEach((y) => rbox(d, 1.4, 0.06, 0.05, 0.01, MT.grey, -0.6, y, s * 1.12, 0.005)); });
   operator(d, -3.75, 0.93, 0.5).rotation.y = Math.PI; // the bar operator, standing at the back (on his seat)
+  for(const s of [-1,1]) {
+    rail(d,[[-2.83,2,s*.91],[-2.78,1.42,s*.99],[.42,1.42,s*.99],[.49,2,s*.91]],.056,MT.dark);
+    for(const x of [-2.46,-1.5,-.54,.21]) box(d,.071,.27,.11,MT.steel,x,1.53,s*.986);
+    markers(d,-1.19,2.24,s*.986,2.61,8);
+  }
   bake(d);
   beacon(st, g, 2.35, 2.95, -0.6);
   // spray bar with nozzles, two folding wings
@@ -354,6 +370,11 @@ function paver(st, p) {
   rbox(d, 0.5, 0.22, 2.0, 0.03, K, -1.85, 0.7, 0, 0.01);
   [1, -1].forEach((s) => rod(d, new V3(0.9, 0.62, s * 1.32), new V3(-2.35, 0.55, s * 1.32), 0.06, Y, 8));
   [1, -1].forEach((s) => cylZ(d, 0.09, 0.3, K, 0.9, 0.62, s * 1.25, 10));
+  for(const s of [-1,1]) {
+    steps(d,-1.33,.81,s*1.045,.58,2);
+    markers(d,.24,1.13,s*1.016,1.14);
+  }
+  extractor(d,-.135,1.935,.32,.334);
   bake(d);
   beacon(st, g, -1.22, 3.12, 0);
   // hopper wings: tip up to push the mix to the middle
@@ -403,6 +424,12 @@ function tandemRoller(st, p) {
   cylY(d, 0.22, 0.25, K, 0, 0.6, 0, 14); // articulation
   [1, -1].forEach((s) => { for (let i = 0; i < 2; i++) rbox(d, 0.35, 0.04, 0.2, 0.01, K, 0.0, 0.5 + i * 0.35, s * 0.85, 0.01); });
   cylY(d, 0.06, 0.55, MT.steel, -0.5, 1.9, -0.55, 10);
+  for(const x of [-1.45,1.45]) {
+    for(const s of [-1,1]) {
+      rail(d,[[x-.35,1.83,s*.69],[x-.35,1.944,s*.69],[x+.35,1.944,s*.69],[x+.35,1.83,s*.69]],.024,K);
+      markers(d,x,1.33,s*1.018,1.24);
+    }
+  }
   bake(d);
   const cab = glassCab(g, 0, 1.48, 0, { len: 1.3, wid: 1.4, h: 1.45, mat: H, roof: HD, hat: MT.hat }); beacon(st, cab, -0.3, 1.55, 0.4); bake(cab);
   const sprays = [1.45 + 0.72, -1.45 - 0.72];
@@ -425,6 +452,10 @@ function tyreRoller(st, p) {
   [1.6, -1.6].forEach((x) => { rbox(d, 0.08, 0.35, 2.3, 0.02, TM.mat, x + Math.sign(x) * 0.6, 0.72, 0, 0.01); rbox(d, 0.08, 0.35, 2.3, 0.02, TM.mat, x - Math.sign(x) * 0.6, 0.72, 0, 0.01); cylZ(d, 0.03, 2.2, MT.chrome, x + Math.sign(x) * 0.68, 1.12, 0, 6); });
   rbox(d, 0.04, 0.2, 1.4, 0.02, MT.stripes, -2.37, 1.35, 0, 0.01);
   rbox(d, 1.2, 0.5, 1.9, 0.1, HD, -1.55, 2.3, 0, 0.03); for (let k = 0; k < 5; k++) box(d, 0.05, 0.3, 0.02, K, -1.95 + k * 0.2, 2.3, 0.96); cylY(d, 0.06, 0.6, MT.steel, -1.9, 2.8, -0.6, 10);
+  for(const s of [-1,1]) {
+    steps(d,0,.47,s*1.18,.66);
+    for(const x of [-1.6,1.6]) markers(d,x,1.083,s*1.156,1.08,4);
+  }
   bake(d);
   const hatch = grp(g, 1.25, 2.1, 0.35); rbox(hatch, 0.7, 0.06, 0.7, 0.03, HD, 0.35, 0.03, 0, 0.01); box(hatch, 0.3, 0.05, 0.05, MT.chrome, 0.55, 0.08, 0);
   const sand = add(g, new THREE.CircleGeometry(0.3, 14), TM.sand, 1.6, 2.1, 0.35); sand.rotation.x = -Math.PI / 2;
@@ -451,6 +482,12 @@ function marker(st, p) {
   [0.45, -0.45].forEach((z) => rbox(d, 0.06, 0.1, 0.16, 0.02, MT.lamp, 1.35, 0.55, z, 0.01));
   // a stack of cones at the back
   for (let i = 0; i < 4; i++) add(d, new THREE.ConeGeometry(0.2, 0.55, 10), C.orange, -1.65, 0.6 + i * 0.12, 0.35);
+  for(const s of [-1,1]) {
+    rail(d,[[.05,1.54,s*.35],[.36,1.55,s*.48],[.45,1.23,s*.62],[.45,.54,s*.71]],.035,MT.steel);
+    cylZ(d,.092,.064,MT.dark,.05,1.18,s*.656,12);
+    cylZ(d,.071,.045,MT.white,.05,1.18,s*.701,12);
+    box(d,.017,.088,.021,R,.05,1.18,s*.73).rotation.z=.62;
+  }
   bake(d);
   const gun = grp(g, 0.75, 0.15, -1.15); cylY(gun, 0.05, 0.18, MT.chrome, 0.08, 0.05, 0, 8); cylY(gun, 0.05, 0.18, MT.chrome, -0.08, 0.05, 0, 8); cylY(gun, 0.04, 0.1, std(0xe8f2ff, 0.2, 0.3), -0.25, 0.08, 0, 8);
   const pole = grp(g, -0.95, 0.7, 0.4); cylY(pole, 0.03, 1.6, K, 0, 0.8, 0, 6); beacon(st, pole, 0, 1.62, 0);
@@ -483,6 +520,11 @@ function arrowTruck(st, p) {
   rbox(pd, 0.14, 1.75, 2.15, 0.05, MT.black, 0.0, 0.9, 0, 0.02); rbox(pd, 0.16, 0.08, 2.2, 0.02, MT.yel, 0, 1.8, 0, 0.01); rbox(pd, 0.16, 0.08, 2.2, 0.02, MT.yel, 0, 0.02, 0, 0.01);
   [1, -1].forEach((s) => rbox(pd, 0.16, 1.85, 0.08, 0.02, MT.yel, 0, 0.9, s * 1.1, 0.01));
   rbox(pd, 0.2, 0.25, 1.6, 0.04, K, 0.12, 0.25, 0, 0.02);
+  for(const s of [-1,1]) {
+    flange(pd,0,.079,s*1.116,.123);
+    box(pd,.077,1.68,.083,MT.steel,.088,.9,s*.92);
+    rail(pd,[[.108,.14,s*.9],[.108,.9,0],[.108,1.68,s*.9]],.032,MT.steel);
+  }
   bake(pd);
   const mk = () => std(0x6a4a20, 0.45, 0.1, { emissive: 0xff8a1a, emissiveIntensity: 0 });
   const lamps = { shaft: mk(), head: mk(), corner: mk() };
@@ -506,6 +548,13 @@ function flagger(p, x, z, ry) {
   rod(pole, new V3(0, -0.55, 0), new V3(0, 0.95, 0), 0.025, MT.dark, 6);
   const paddle = grp(pole, 0, 1.12, 0);
   cylX(paddle, 0.27, 0.025, TM.k10r, 0.015, 0, 0, 24); cylX(paddle, 0.27, 0.025, TM.k10g, -0.015, 0, 0, 24); cylX(paddle, 0.29, 0.02, MT.white, 0, 0, 0, 24);
+  fittings(paddle,d=>{
+    for(const s of [-1,1]) {
+      add(d,new THREE.TorusGeometry(.23,.015,5,24),MT.white,s*.03,0,0).rotation.y=Math.PI/2;
+      for(const y of [-.178,.178]) cylX(d,.018,.02,MT.steel,s*.034,y,0,6);
+    }
+    cylY(d,.041,.19,MT.black,0,-.339,0,8);
+  });
   // walkie-talkie in the other hand
   const radio = grp(armR, 0, -0.42, 0); rbox(radio, 0.06, 0.16, 0.09, 0.02, MT.black, 0.03, 0.04, -0.02, 0.01); rod(radio, new V3(0.03, 0.1, -0.04), new V3(0.03, 0.24, -0.04), 0.008, MT.black, 4);
   shadows(f); return { g: f, paddle, radioArm: armR };

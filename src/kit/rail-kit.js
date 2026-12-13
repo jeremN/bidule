@@ -1,5 +1,6 @@
 // Rail vehicles built in code for the railway world. Every vehicle faces +x, y = 0 is the top of the rails,
 // the wheels run on z = ±GA. Still details are baked into a few meshes; moving parts stay separate.
+import { extractor, flange, locker, markers, steps } from './workshop.js';
 import { bolts } from './fittings.js';
 import * as THREE from 'three';
 import { V3, clamp } from './util.js';
@@ -145,6 +146,10 @@ export function tgvPower(p, x, flip) {
   cylX(d, 0.07, 0.25, MT.chrome, 0.6, 3.82, -0.4, 8);
   // rear end: a dark gangway frame
   rbox(d, 0.12, 2.7, 2.2, 0.1, RM.anth, -6.1, 2.4, 0, 0.02);
+  for(const s of [-1,1]) {
+    for(const x of [-1.97,-.93,.11]) locker(d,x,.567,s*1.338,.898,.257,RM.anth);
+    rail(d,[[.64,.99,s*1.46],[.64,1.22,s*1.54],[.64,2.19,s*1.54],[.64,2.27,s*1.46]],.022,MT.steel);
+  }
   bake(d);
   const b1 = bogie(g, 3.0, { disc: true, sp: 2.5, flip }), b2 = bogie(g, -3.4, { disc: true, sp: 2.5, flip });
   const panto = pantograph(g, -3.4, 3.92);
@@ -204,6 +209,10 @@ export function terCar(p, x, flip) {
   });
   rbox(d, 2.6, 0.32, 1.7, 0.08, RM.grey, -2.2, 3.95, 0, 0.02); rbox(d, 1.6, 0.25, 1.4, 0.08, RM.greyD, 1.3, 3.92, 0, 0.02);
   rbox(d, 0.12, 2.4, 2.2, 0.1, RM.anth, -5.0, 2.3, 0, 0.02);
+  for(const s of [-1,1]) {
+    for(const x of [-3.35,-1.45,.45]) locker(d,x,1.291,s*1.474,1.64,.398,RM.white);
+    box(d,6.98,.046,.09,MT.steel,-1,3.022,s*1.431);
+  }
   bake(d);
   const b = bogie(g, 2.9, { disc: true, sp: 2.3, flip });
   const doors = [1, -1].flatMap((s) => [1, -1].map((k) => { const dg = grp(g, -1.6 + k * 0.34, 0, s * 1.48); rbox(dg, 0.66, 2.0, 0.04, 0.05, RM.skyT, 0, 2.2, 0, 0.01); rbox(dg, 0.42, 0.9, 0.045, 0.05, MT.glassD, 0, 2.55, 0, 0.01); dg.userData.k = k; return dg; }));
@@ -253,6 +262,10 @@ export function fretLoco(p) {
   [0.3, -0.3].forEach((z) => cylX(d, 0.06, 0.32, MT.chrome, 3.5, 4.0, z, 8));
   // under-frame: fuel tank, air reservoirs
   rbox(d, 2.3, 0.75, 2.4, 0.1, RM.frame, 0, 0.72, 0, 0.02); [0.9, -0.9].forEach((z) => cylX(d, 0.18, 2.0, RM.greyD, 0, 0.62, z * 1.25, 10));
+  for(const s of [-1,1]) {
+    for(const x of [-2.85,-.95,.95,2.85]) locker(d,x,1.934,s*1.468,1.54,.639,RM.greyD);
+    markers(d,0,1.19,s*1.465,6.44,16);
+  }
   bake(d);
   const b1 = bogie(g, 3.4, { n: 3, sp: 1.75, R: 0.5 }), b2 = bogie(g, -3.4, { n: 3, sp: 1.75, R: 0.5 });
   const exhaust = new V3(1.9, 4.35, 0.35);
@@ -354,6 +367,11 @@ export function shunter(p) {
     rbox(d, 0.18, 0.45, 2.8, 0.03, MT.stripes, e * 3.55, 1.12, 0, 0.01); buffers(d, 3.62, e);
     lampPair(d, e * 3.65, 1.42, 0.95, MT.lamp, 0.12); rbox(d, 0.05, 0.16, 0.2, 0.03, MT.lamp, e * (e > 0 ? 3.48 : 3.47), e > 0 ? 2.25 : 2.75, 0, 0.01);
   });
+  extractor(d,-2.48,2.978,0,.629);
+  for(const s of [-1,1]) {
+    markers(d,-1.61,1.41,s*1.417,3.25,8);
+    for(const x of [-1.79,-.76]) box(d,.26,.067,.066,MT.steel,x,2.45,s*.951);
+  }
   bake(d);
   const axles = [1.8, -1.8].map((ax) => axle(g, ax, 0.5));
   operator(g, 1.0, 1.55, 0.3).scale.setScalar(0.9);
@@ -403,6 +421,11 @@ export function steamLoco(p) {
   rbox(d, 0.9, 1.3, 2.6, 0.05, G, -3.5, 2.15, 0, 0.02);
   for (let i = 0; i < 9; i++) { const c = add(d, new THREE.IcosahedronGeometry(0.22, 0), RM.coal, -3.5 + ((i % 3) - 1) * 0.28, 2.85, (Math.floor(i / 3) - 1) * 0.7); c.rotation.set(i, i * 2, 0); }
   rbox(d, 0.05, 0.55, 0.7, 0.05, RM.fire, -1.0, 2.0, 0, 0.01);
+  for(const s of [-1,1]) {
+    rail(d,[[-.76,2.18,s*.747],[-.38,2.44,s*.744],[2.43,2.44,s*.744],[2.85,2.25,s*.713]],.045,RM.brass);
+    for(const x of [.18,1.43,2.37]) cylX(d,.066,.094,MT.dark,x,2.44,s*.747,8);
+    flange(d,.27,2.05,s*.734,.216,RM.brass);
+  }
   bake(d);
   // driving wheels, coupling rods, connecting rods, crossheads
   const xs = [1.6, 0, -1.6], wheels = [];
@@ -477,6 +500,11 @@ export function tamper(p) {
   [4.3, -1.8].forEach((xx) => { cylZ(d, 0.05, 1.7, RM.frame, xx, 0.2, 0, 8); [1, -1].forEach((s) => cylZ(d, 0.2, 0.06, RM.frame, xx, 0.2, s * GA, 12)); rod(d, new V3(xx, 0.25, 0), new V3(xx + 0.4, 0.92, 0), 0.04, RM.frame, 6); });
   // ends: stripes, buffers, steps
   [1, -1].forEach((e) => { rbox(d, 0.18, 0.5, 2.8, 0.03, MT.stripes, e * 8.4, 1.05, 0, 0.01); buffers(d, 8.5, e); [1, -1].forEach((s) => [0.45, 0.8].forEach((yy) => rbox(d, 0.45, 0.05, 0.3, 0.02, RM.frame, e * 7.6, yy, s * 1.25, 0.01))); });
+  for(const s of [-1,1]) {
+    steps(d,5.86,.579,s*1.405,.68,4);
+    markers(d,-6.49,1.83,s*1.424,3.08,8);
+    locker(d,6.93,2.085,s*1.42,1.52,.46,Y);
+  }
   bake(d);
   const b1 = bogie(g, 6.4, { sp: 1.9, R: 0.42 }), b2 = bogie(g, -6.6, { sp: 1.9, R: 0.42 });
   // tamping banks: one per rail, four tines each (two each side of the sleeper, both sides of the rail)
@@ -513,6 +541,11 @@ export function catenaryCar(p) {
   [1, -1].forEach((e) => { rbox(d, 0.18, 0.45, 2.8, 0.03, MT.stripes, e * 5.55, 1.08, 0, 0.01); buffers(d, 5.62, e); });
   [1, -1].forEach((s) => [0.55, 0.9].forEach((yy) => rbox(d, 0.45, 0.05, 0.3, 0.02, RM.frame, 2.6, yy, s * 1.25, 0.01)));
   rbox(d, 3.2, 0.2, 1.9, 0.04, RM.frame, -1.9, 1.55, 0, 0.01);
+  extractor(d,4.12,3.979,0,.678);
+  for(const s of [-1,1]) {
+    steps(d,3.19,.527,s*1.414,.616);
+    locker(d,4.38,1.921,s*1.427,1.24,.51,Y);
+  }
   bake(d);
   const axles = [3.3, -3.3].map((ax) => axle(g, ax, 0.5));
   // scissor lift and platform

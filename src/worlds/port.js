@@ -1,5 +1,6 @@
 // Le Port — a busy container port by the sea: a big ship pushed to the quay by tugs, the giant gantry crane that unloads it,
 // the straddle carrier and the reach stacker that move the boxes, a truck and a freight train that take them away, and the pilot boat.
+import { extractor, flange, grille, handrail, locker, markers } from '../kit/workshop.js';
 import * as THREE from 'three';
 import { V3, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, lin } from '../kit/tween.js';
@@ -132,6 +133,13 @@ function containerShip(p, o = {}) {
   // pilot ladder on the side, rolled down to the water (only used by the waiting ship)
   let ladder = null;
   if (o.ladder) { ladder = grp(g, -2, 0, 5.56); [0.3, -0.3].forEach((x) => rod(ladder, new V3(x, 0.4, 0), new V3(x, 4.4, 0), 0.03, PM.rope, 4)); for (let y = 0.6; y < 4.4; y += 0.4) box(ladder, 0.66, 0.06, 0.1, PM.wood, 0, y, 0.02); }
+  for (const s of [-1,1]) {
+    handrail(d,-17.4,4.4,s*5.19,6.45,.68,PM.white);
+    for(let i=0;i<8;i++) {
+      const link=add(d,new THREE.TorusGeometry(.126,.04,5,10),PM.black,18.86+i*.192,5.803,s*1.69);
+      link.rotation.x=i%2?Math.PI/2:0;
+    }
+  }
   bake(d);
   const radar = grp(g, -19.4, 14.5, 0); radar.userData.dynamic = true; rbox(radar, 0.3, 0.12, 2.2, 0.04, PM.white, 0, 0.1, 0, 0.01); cylY(radar, 0.1, 0.2, PM.dark, 0, -0.05, 0, 8);
   shadows(g);
@@ -168,6 +176,11 @@ function tugBoat(p, col = PM.red, name = 'HERCULE') {
   [-3.4, 3.0].forEach((x) => [0.35, -0.35].forEach((z) => cylY(d, 0.12, 0.45, PM.black, x, 1.95, z, 10)));
   [1, -1].forEach((s) => add(d, new THREE.TorusGeometry(0.22, 0.06, 6, 14), PM.orange, 0.4, 2.5, s * 1.52));
   decal2(d, name, 1.8, 0.4, '#ffffff', -2.6, 1.15, 2.04, null);
+  for(const s of [-1,1]) {
+    for(const x of [.24,.92,1.58]) box(d,.085,.67,.064,PM.white,x,3.55,s*1.338);
+    grille(d,.47,1.98,s*1.515,1.38,.309);
+  }
+  extractor(d,.29,4.122,0,.39);
   bake(d);
   const drum = cylZ(g, 0.38, 1.04, PM.rope, -2.2, 2.15, 0, 10); // the cable wound on the winch
   const towPt = anchor(g, -3.8, 2.9, 0), bowPt = anchor(g, 4.7, 1.1, 0);
@@ -192,6 +205,10 @@ function pilotBoat(p) {
   cylY(d, 0.28, 0.2, PM.white, 0.0, 2.8, 0, 14); sph(d, 0.22, PM.white, 0.0, 2.9, 0).scale.y = 0.7; // radar dome
   rail(d, [[1.6, 1.3, 1.2], [1.6, 1.85, 1.2], [3.0, 1.85, 0.75], [3.6, 1.85, 0], [3.0, 1.85, -0.75], [1.6, 1.85, -1.2], [1.6, 1.3, -1.2]], 0.03, PM.chrome); // boarding rail at the bow
   rail(d, [[-3.4, 1.3, 1.3], [-3.4, 1.85, 1.3], [-3.6, 1.85, 0], [-3.4, 1.85, -1.3], [-3.4, 1.3, -1.3]], 0.03, PM.chrome);
+  for(const s of [-1,1]) {
+    for(const x of [-.62,.02]) box(d,.054,.54,.07,PM.white,x,2.25,s*1.063);
+    rail(d,[[-1.71,2.72,s*.91],[-1.71,2.85,s*.91],[.53,2.85,s*.91],[.53,2.72,s*.91]],.03,MT.steel);
+  }
   bake(d); shadows(g); return { g };
 }
 
@@ -233,6 +250,11 @@ function stsCrane(S) {
   decal2(d, 'BIDULE PORT', 4.4, 0.7, '#2453b8', -11.6, GY + 4.2, GZ + 0.82, null);
   for (let y = 2.8; y < GY - 0.5; y += 2.2) { const s = Math.round(y) % 2 ? 1 : -1; rod(d, new V3(-LX - 0.7, y, LZ - 0.6 * s), new V3(-LX - 0.7, y + 2.2, LZ + 0.6 * s), 0.05, PM.yel, 4); }
   rail(d, [[-LX - 0.75, 2.8, LZ - 0.7], [-LX - 0.75, GY, LZ - 0.7]], 0.03, PM.yel);
+  for(const s of [-1,1]) {
+    for(let i=0;i<15;i++) box(d,.087,.76,.087,PM.yel,-14+i*2.7,GY+2.03,s*(GZ+.6));
+    markers(d,20.55,GY+.84,s*(GZ+.468),6.42,12);
+    grille(d,-8.84,GY+.8,s*(GZ+.464),3.1,.94);
+  }
   bake(d);
   // trolley riding on the girders, the driver's cab hanging under it
   const trolley = grp(G, -4, GY + 1.7, 0); const td = grp(trolley);
@@ -281,6 +303,11 @@ function straddleCarrier(p, st) {
   for (let y = 2.0; y < TOP - 0.3; y += 0.4) box(d, 0.04, 0.04, 0.45, K, -3.6, y, W + 0.35); rail(d, [[-3.6, 1.8, W + 0.12], [-3.6, TOP, W + 0.12]], 0.025, K); rail(d, [[-3.6, 1.8, W + 0.58], [-3.6, TOP, W + 0.58]], 0.025, K);
   [W, -W].forEach((z) => { rbox(d, 0.06, 0.14, 0.3, 0.03, PM.lamp, 4.33, 1.5, z, 0.01); rbox(d, 0.06, 0.14, 0.3, 0.03, PM.tail, -4.33, 1.5, z, 0.01); });
   decal2(d, 'BIDULE', 2.6, 0.45, '#1d1f26', 0, TOP, W + 0.31, null);
+  for(const s of [-1,1]) {
+    markers(d,0,1.46,s*(W+.317),7.8,14);
+    for(const x of [-2.74,2.74]) locker(d,x,TOP,s*(W+.317),1.63,.469,Y);
+    handrail(d,0,TOP+.32,s*W,7.63,.63);
+  }
   bake(d);
   beacon(st, g, 3.9, TOP + 0.55, 0.5);
   const wheels = [];
@@ -307,6 +334,11 @@ function reachStacker(p, st) {
   operator(cab, -0.1, 0.2, 0).scale.setScalar(0.85);
   [1, -1].forEach((s) => { rbox(d, 0.5, 0.06, 0.3, 0.02, K, -0.5, 1.2, s * 1.45, 0.01); rbox(d, 0.06, 0.12, 0.25, 0.03, PM.lamp, 3.28, 1.4, s * 1.1, 0.01); rbox(d, 0.06, 0.12, 0.2, 0.03, PM.tail, -4.66, 2.6, s * 1.2, 0.01); });
   decal2(d, 'BIDULE', 2.2, 0.38, '#ffffff', 0.9, 1.2, 1.41, null);
+  for(const s of [-1,1]) {
+    locker(d,-4,2.432,s*1.47,1.01,.71,PM.yel);
+    markers(d,-4,1.67,s*1.485,1.12);
+  }
+  extractor(d,-4,3.119,0,.51);
   bake(d);
   beacon(st, g, -0.6, 3.85, 0);
   const wheels = [];
@@ -350,6 +382,11 @@ function containerTruck(p, st, col = PM.blue) {
     rbox(e, 0.04, 0.5, 0.5, 0.02, PM.black, -7.45, 0.75, s * 0.85, 0.01); rbox(e, 0.06, 0.14, 0.3, 0.02, PM.tail, -7.62, 1.05, s * 0.8, 0.01); rbox(e, 0.06, 0.1, 0.12, 0.02, PM.amber, -7.62, 1.05, s * 1.1, 0.01);
     rbox(e, 2.3, 0.06, 0.08, 0.02, PM.steel, -6.3, 0.7, s * 1.15, 0.01); });
   rbox(e, 0.12, 0.2, 2.3, 0.04, MT.stripes, -7.6, 0.75, 0, 0.01);
+  for(const s of [-1,1]) {
+    for(const x of [-5.6,-4.6,-3.6,-2.6]) box(e,.062,.36,.078,PM.grey,x,1.07,s*1.07);
+    markers(e,-4.16,.94,s*1.092,3.44,10);
+    for(const x of [-7,-1.6]) flange(e,x,1.28,s*1.241,.128);
+  }
   bake(e);
   const tw1 = []; [-5.8, -7.0].forEach((x) => [1, -1].forEach((s) => { tw1.push(tire(R, 0.48, 0.3, x, 0.48, s * 0.82, PM.greyL, s)); tw1.push(tire(R, 0.48, 0.3, x, 0.48, s * 1.12, PM.greyL, s)); }));
   shadows(T); shadows(R);
@@ -376,6 +413,8 @@ function locomotive(p) {
   cylY(d, 0.12, 0.4, PM.dark, 2.0, 4.15, 0.3, 8); cylX(d, 0.07, 0.4, PM.chrome, 3.2, 4.05, -0.4, 8); // exhaust, horn
   [3.5, -3.5].forEach((x) => { rbox(d, 3.6, 0.7, 2.4, 0.08, PM.dark, x, 0.85, 0, 0.02); [1, -1].forEach((zs) => { for (let k = -1; k <= 1; k++) cylZ(d, 0.18, 0.08, PM.yel, x + k * 1.2, 0.95, zs * 1.22, 10); }); });
   rbox(d, 2.6, 0.5, 1.4, 0.05, PM.dark, 0, 0.95, 0, 0.02);
+  for (const x of [-2.58,0,2.58]) extractor(d,x,3.873,0,.79);
+  for(const s of [-1,1]) for(const x of [-2.83,2.83]) locker(d,x,2.016,s*1.392,1.45,.42,PM.grey);
   bake(d);
   const wheels = []; [3.5, -3.5].forEach((x) => [-1.2, 0, 1.2].forEach((k) => wheels.push(tire(g, 0.5, 0.2, x + k, 0.5, 0.72, PM.dark, 1, PM.steel), tire(g, 0.5, 0.2, x + k, 0.5, -0.72, PM.dark, -1, PM.steel))));
   shadows(g); return { g, wheels };
