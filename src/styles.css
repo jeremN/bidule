@@ -30,6 +30,13 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
   padding:5px 13px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .tag.name::after{content:"";position:absolute;left:50%;bottom:-6px;translate:-50% 0;border:6px solid transparent;border-bottom:0;border-top-color:var(--card)}
 .tag.name.show{pointer-events:auto}
+/* Keep the miniature visible. The button text also supplies its accessible name. */
+.tag.name.pin{width:26px;height:26px;padding:0;font-size:0;background:transparent;box-shadow:none}
+.tag.name.pin::after{display:none}
+.tag.name.pin::before{content:"+";display:grid;place-items:center;margin:auto;width:16px;height:16px;border:2px solid #fff9e9;border-radius:50%;
+  font:700 15px/1 var(--f-display);background:#17365b;color:white;box-shadow:0 2px 3px #16244573}
+.tag.name.pin:focus-visible,.tag.name.pin:hover{width:auto;padding:3px 10px;background:var(--card);font-size:14px;z-index:2}
+.tag.name.pin:focus-visible::before,.tag.name.pin:hover::before{display:none}
 .tag.part{width:0;height:0}
 .tag.part i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px rgba(11,18,34,.85)}
 .tag.part s{position:absolute;left:0;top:0;width:26px;height:2px;background:rgba(247,241,227,.85);transform-origin:0 50%;transform:rotate(-48deg)}

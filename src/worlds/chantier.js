@@ -1,3 +1,4 @@
+import { siteBoard } from '../kit/site-board.js';
 import { canopy, hopper, spreaders } from '../kit/paver.js';
 import { tandemRoller } from '../kit/tandem.js';
 import * as kit from '../kit/machinery.js';
@@ -125,14 +126,25 @@ const blob=(h,d,r,col)=>{const [x,z]=Q(h,d);GB.push([x,z,r,col]);};
 const path=(pts,w,col,al)=>GP.push({pts:pts.map(([h,d])=>Q(h,d)),w,col,al});
 
 // the main road (finished), the new street of the housing estate, the site tracks
-rect(0,4,92,5.6,'h','#3b3a52');rect(0,4,92,.18,'h','#f3efe2',.6);
+rect(0,4,96,5.6,'h','#3b3a52');rect(0,4,96,.18,'h','#f3efe2',.6);
 for(let h=-42;h<42;h+=3.2)rect(h,4,1.6,.16,'h','#f3efe2',.9);
-rect(0,.6,92,1.4,'h','#b6b2d6');rect(0,7.4,92,1.4,'h','#b6b2d6');
+rect(0,.6,96,1.4,'h','#b6b2d6');rect(0,7.4,96,1.4,'h','#b6b2d6');
 [-33,33].forEach(h=>rect(h,4,3,5.6,'h','#f3efe2',.95,'#3b3a52'));
 rect(-14,21.5,31,4.4,'d','#3b3a52');for(let d=8;d<35;d+=3.2)rect(-14,d,1.6,.16,'d','#f3efe2',.9);
 rect(0,38,104,5.2,'h','#8a6a52');rect(0,35,104,1.2,'h','#b6b2d6');
 path([[-34,-6],[-20,-12],[-4,-14],[12,-12],[28,-14],[36,-4]],4,'#c79a92',.55);
 path([[8,10],[14,18],[24,22],[34,20]],3.4,'#c79a92',.5);
+// Haul roads and parallel tyre marks from the gates to the working areas.
+for (const points of [
+  [[-12,-1],[-12,-9],[-22,-16],[-29,-16],[-32,-9]],
+  [[5,-1],[5,-11],[13,-20],[28,-20],[33,-12],[24,-2]],
+  [[10,9],[10,15],[19,19],[27,16],[32,11]],
+  [[33,10],[36,19],[34,29],[26,36]]
+]) {
+  path(points,5.6,'#ad773f',.58);
+  path(points,4.76,'#e1ae6d',.94);
+  for(const s of [-1,1]) path(points.map(([h,d])=>[h+s*.72,d+s*.52]),.24,'#976435',.37);
+}
 // site soil
 blob(-18,-20,15,'rgba(214,150,120,.55)');blob(20,-20,14,'rgba(214,150,120,.55)');blob(22,18,13,'rgba(214,150,120,.5)');
 blob(-27,38,7,'rgba(214,150,120,.5)');blob(-12,38,7,'rgba(214,150,120,.4)');blob(5,-11,8,'rgba(214,150,120,.45)');blob(24,-20,6,'rgba(120,70,46,.7)');
@@ -145,9 +157,9 @@ export default {
   hint:'Touche un engin pour le découvrir.', backLabel:'Tout le chantier',
   brandIcon:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 29V5M13 29V5M9 9l4 4-4 4 4 4-4 4M3 5h27M23 5v9"/><rect x="20" y="14" width="6" height="5" rx="1"/></svg>',
   data:DATA, order:ORDER, icons:ICONS, cfg:CFG,
-  radius:56, tufts:false,
-  overview:{w:88,h:60,focus:[0,3,3]},
-  ground:{ base:['#7c79c6','#6a68b6','#4a4a8a'], paths:GP, rects:GR, blobs:GB },
+  radius:66, tufts:false, forest:false, outerColor:0x688fba, sky:0x688fba,
+  overview:{w:110,h:60,focus:[2,1,2],az:YAW+.126,pins:true},
+  ground:{surface:siteBoard, floorY:-6.49, base:['#91ba57','#88b95b','#639a4e'], paths:GP, rects:GR, blobs:GB },
   build(ctx){
     const { scene, makeStation, part, roll, step, throwClod, onUpdate } = ctx;
     const fx=createFx(scene,140);onUpdate(dt=>fx.update(dt));
@@ -1415,7 +1427,8 @@ export default {
   };
 })();
 
-    buildLife(scene,onUpdate,ctx.stations);
+    // Route coordinates are local to the same grid as the painted streets.
+    buildLife(at(scene,0,0),onUpdate);
   }
 };
 
@@ -1507,14 +1520,23 @@ function workerAt(p,h,d,face){const [x,z]=Q(h,d);return worker(p,x,z,YAW+face);}
 function tuftField(p,spots){
   const TUFT=new THREE.ConeGeometry(.13,.85,4);TUFT.translate(0,.42,0);const pts=[];
   spots.forEach(([h,d,r,n])=>{for(let i=0;i<n;i++){const a=rnd(0,6.28),rr=Math.sqrt(Math.random())*r;pts.push(Q(h+Math.cos(a)*rr,d+Math.sin(a)*rr));}});
-  instanced(p,TUFT,pts.length,(i,dm)=>{dm.position.set(pts[i][0],0,pts[i][1]);dm.rotation.set(rnd(-.35,.35),rnd(0,3),rnd(-.35,.35));const s=rnd(.7,1.4);dm.scale.set(s,s*rnd(.8,1.4),s);return pick([0x4c78ff,0x355fe0,0x6a8fff,0x2c4fc4,0x82a2ff]);});
+  instanced(p,TUFT,pts.length,(i,dm)=>{dm.position.set(pts[i][0],0,pts[i][1]);dm.rotation.set(rnd(-.35,.35),rnd(0,3),rnd(-.35,.35));const s=rnd(.7,1.4);dm.scale.set(s,s*rnd(.8,1.4),s);return pick([0x88aa42,0x508946,0xb7dc56,0x628f3c,0xefd95c]);});
 }
 
 function buildScenery(scene){
+  // A low tree line frames the rear and leaves the front open to little hands.
+  for (const [h,d] of [[-43,-24],[-40,-28],[-37,-31],[-27,-34],[-12,-33],[1,-34],[24,-34],[32,-31],[39,-27],[42,-23],[-42,16],[-41,22],[-37,26],[41,19],[38,24]]) {
+    const tree=treeAt(scene,h,d);
+    tree.scale.setScalar(rnd(1.05,1.52));
+    for (const side of [-1,1]) {
+      const [x,z]=Q(h+side*1.67,d+1.24);
+      add(scene,ICO,side>0?0x4b913f:0x83b938,x,.47,z).scale.set(1.66,1.12,1.61);
+    }
+  }
   // main road curbs, sidewalks lamps and trees
-  { const g=at(scene,0,4);[-2.85,2.85].forEach(z=>rbox(g,92,.16,.25,.04,SM.curb,0,.08,z,.01)); }
+  { const g=at(scene,0,4);[-2.85,2.85].forEach(z=>rbox(g,96,.16,.25,.04,SM.curb,0,.08,z,.01)); }
   for(let h=-36;h<=36;h+=12){lampAt(scene,h,-.2,Math.PI/2);lampAt(scene,h+6,8.2,-Math.PI/2);}
-  [-20,-8,30,38].forEach(h=>treeAt(scene,h,-1));[-30,-22,-2,2,36].forEach(h=>treeAt(scene,h,9.6));
+  [-20,-8,19,40].forEach(h=>treeAt(scene,h,-1));[-30,-22,-2,2,36].forEach(h=>treeAt(scene,h,9.6));
   // zebra crossings are painted; site fences along the road with gates
   heras(scene,[-38,-2],[38,-2],[[.28,.42],[.52,.6],[.7,.82]]);
   heras(scene,[1,9.8],[34,9.8],[[.15,.42]]);
@@ -1545,7 +1567,7 @@ function buildScenery(scene){
   [0,1].forEach(k=>{const [x,z]=Q(6,26);const o=office(scene,x,z,YAW+Math.PI/2);o.position.y=k*2.75;});
   { const [x,z]=Q(9.5,22);office(scene,x,z,YAW); }
   toilet(scene,12.6,26.5);toilet(scene,12.6,28);
-  container(scene,30,8.8,YAW,SM.cont);container(scene,32,-2.5,YAWF,SM.contR);
+  container(scene,30,8.8,YAW,SM.cont);container(scene,39,-7.5,YAWF,SM.contR);
   [[16,27,'car'],[19,27.5,'van'],[22,27,'car']].forEach(([h,d,k],i)=>{const c=miniCar(scene,k);const [x,z]=Q(h,d);c.position.set(x,0,z);c.rotation.y=YAW+Math.PI/2+(i-1)*.05;});
   rebar(scene,26,25,YAWF);bricks(scene,29,22);bricks(scene,30.4,21.4);
   workerAt(scene,10,18.5,1.4);
@@ -1558,8 +1580,8 @@ function buildScenery(scene){
 /* ================= life ================= */
 function buildLife(scene,onUpdate){
   const all=[];
-  // traffic on the main road: two lanes, a U-turn hidden in the trees at each end
-  const road=route([[-43,2.8],[0,2.8],[43,2.8],[45.5,4],[43,5.2],[0,5.2],[-43,5.2],[-45.5,4]],true,.1);
+  // traffic on the main road: two lanes, a U-turn at each end
+  const road=route([[-43,2.8],[0,2.8],[41,2.8],[44,2.8],[45.4,4],[44,5.2],[41,5.2],[0,5.2],[-41,5.2],[-44,5.2],[-45.4,4],[-44,2.8]],true,.1);
   const cars=['truck','car','van','taxi','truck','car','kei','car'].map(k=>miniCar(scene,k));all.push(...cars);
   const tr=traffic(road,cars,4.2,{gap:4.2});
   // people on the sidewalks, crossing at the zebras

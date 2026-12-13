@@ -179,7 +179,8 @@ export function createStage(world, root, opts = {}) {
     }
     const t = new THREE.CanvasTexture(cv); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
   })();
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(RAD, 96), new THREE.MeshLambertMaterial({ map: gtex }));
+  const surface = G.surface ? G.surface(scene, RAD) : new THREE.CircleGeometry(RAD, 96);
+  const ground = new THREE.Mesh(surface, new THREE.MeshLambertMaterial({ map: gtex }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   if (world.floating) {
     // a floating island: rocky underside, stars all around
@@ -195,7 +196,7 @@ export function createStage(world, root, opts = {}) {
     const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false })); stars.layers.set(1); scene.add(stars);
   } else {
     const outer = new THREE.Mesh(new THREE.CircleGeometry(90 * SK, 48), mat(world.outerColor || 0x0e1d22));
-    outer.rotation.x = -Math.PI / 2; outer.position.y = -0.04; outer.receiveShadow = true; scene.add(outer);
+    outer.rotation.x = -Math.PI / 2; outer.position.y = G.floorY ?? -0.04; outer.receiveShadow = true; scene.add(outer);
   }
 
   const F = world.forest || {};
@@ -299,6 +300,7 @@ export function createStage(world, root, opts = {}) {
     } else {
       T = (captionEl.hidden ? topB : captionEl.getBoundingClientRect().bottom) + 6; B = dockT - 6;
       const fw = Math.max(80, R - L), fh = Math.max(80, B - T);
+      if (ov.pins && !userMoved) elT = rad(fh > fw ? 49 : 31);
       VT = Math.max((ov.h * SH) / fh, (ov.w * SH) / fw); focusT.set(...ov.focus);
     }
     fxT = (L + R) / 2 / SW; fyT = (T + B) / 2 / SH;
@@ -338,7 +340,7 @@ export function createStage(world, root, opts = {}) {
     b.style.setProperty('--panel-y', `${100 * index / Math.max(1, world.order.length - 1)}%`);
     b.innerHTML = `<span class="machine-art" aria-hidden="true"><svg class="ic" viewBox="0 0 120 80">${world.icons[id]}</svg></span><b>${st.short}</b>`;
     b.addEventListener('click', () => select(st)); dockEl.appendChild(b); st.card = b;
-    const t = document.createElement('button'); t.className = 'tag name'; t.textContent = st.short; t.addEventListener('click', () => select(st)); tagsEl.appendChild(t); st.nameTag = t;
+    const t = document.createElement('button'); t.className = ov.pins ? 'tag name pin' : 'tag name'; t.textContent = st.short; t.addEventListener('click', () => select(st)); tagsEl.appendChild(t); st.nameTag = t;
     st.partTags = st.parts.map((p) => {
       // a dot on the part, the label offset to the side with a short leader line, so the part stays visible
       const el = document.createElement('div'); el.className = 'tag part'; el.innerHTML = `<i></i><s></s><span>${p.label}</span>`;
@@ -369,7 +371,7 @@ export function createStage(world, root, opts = {}) {
     if (busy) return; current = null; activeKey = null;
     stations.forEach((s) => s.card.setAttribute('aria-pressed', 'false'));
     sheetEl.hidden = true; $('#back').hidden = true; $('#brand').hidden = false;
-    captionEl.textContent = world.hint || 'Touche un engin pour le découvrir.'; captionEl.hidden = false; resetView(); computeView();
+    captionEl.textContent = world.hint || 'Touche un engin pour le découvrir.'; captionEl.hidden = !!ov.pins; resetView(); computeView();
   }
   async function runAction() {
     if (!current || busy) return; initAudio();
@@ -397,7 +399,7 @@ export function createStage(world, root, opts = {}) {
     $('#muteX').setAttribute('opacity', audio.muted ? '1' : '0'); if (audio.muted) { stopVoice(); engineOff(); }
   });
   root.classList.add('at-start');
-  $('#play').addEventListener('click', () => { initAudio(); pickVoice(); startEl.hidden = true; root.classList.remove('at-start'); resetView(); computeView(); say(world.welcome); });
+  $('#play').addEventListener('click', () => { initAudio(); pickVoice(); startEl.hidden = true; if (ov.pins) captionEl.hidden = true; root.classList.remove('at-start'); resetView(); computeView(); say(world.welcome); });
 
   /* ---------- moving around: one finger turns (and tilts), two fingers move and zoom; mouse: drag turns, right-drag or shift moves, wheel zooms ---------- */
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let drag = null; const pts = new Map();
