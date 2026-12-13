@@ -117,6 +117,12 @@ function bridge(p, x, y, L, H, W, m, roof) {
   for (let i = 1; i < 5; i++) { const mm = box(p, 0.06, H * 0.4, 0.04, m, x + L / 2 + 0.16, y + H * 0.74, -W * 0.45 + (W * 0.9 * i) / 5); mm.rotation.z = fw.rotation.z; }
   [1, -1].forEach((s) => {
     rbox(p, L * 0.82, H * 0.34, 0.04, 0.015, MT.glassD, x + 0.05, y + H * 0.72, s * (W / 2 + 0.005), 0.01);
+    for (const offset of [-0.21, 0, 0.21]) {
+      box(p, 0.046, H * 0.36, 0.06, m, x + 0.05 + offset * L, y + H * 0.72, s * (W / 2 + 0.01));
+      const px = x + (offset - 0.1) * L;
+      cylZ(p, H * 0.092, 0.065, MT.chrome, px, y + H * 0.29, s * (W / 2), 12);
+      cylZ(p, H * 0.069, 0.04, MT.glassD, px, y + H * 0.29, s * (W / 2 + 0.03), 12);
+    }
     rbox(p, 0.7, 0.1, 0.9, 0.03, m, x + L / 2 - 0.4, y + H * 0.42, s * (W / 2 + 0.4), 0.02);
     rbox(p, 0.7, 0.32, 0.04, 0.02, m, x + L / 2 - 0.4, y + H * 0.6, s * (W / 2 + 0.83), 0.01);
     sph(p, 0.07, s > 0 ? AM.navG : AM.navR, x + L / 2 - 0.4, y + H * 0.82, s * (W / 2 + 0.83));

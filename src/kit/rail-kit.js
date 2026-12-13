@@ -1,5 +1,6 @@
 // Rail vehicles built in code for the railway world. Every vehicle faces +x, y = 0 is the top of the rails,
 // the wheels run on z = ±GA. Still details are baked into a few meshes; moving parts stay separate.
+import { bolts } from './fittings.js';
 import * as THREE from 'three';
 import { V3, clamp } from './util.js';
 import { MT, std, toonMat, grp, add, box, rbox, cylX, cylY, cylZ, rod, rail, sph, ext, freeze, shadows } from './geo.js';
@@ -61,6 +62,7 @@ export function bogie(p, x, o = {}) {
     rbox(d, len, 0.3, 0.14, 0.1, F, 0, R + 0.1, s * 1.0, 0.02);
     rbox(d, len * 0.5, 0.18, 0.12, 0.06, F, 0, R + 0.32, s * 1.0, 0.02);
     xs.forEach((ax) => {
+      bolts(d, ax, R, s * 1.205, 0.09, RM.spring, 4);
       rbox(d, 0.42, 0.32, 0.2, 0.06, F, ax, R, s * 1.04, 0.02); cylZ(d, 0.13, 0.08, RM.greyD, ax, R, s * 1.16, 12);
       for (let k = 0; k < 4; k++) cylY(d, 0.12, 0.05, RM.spring, ax + 0.0, R + 0.22 + k * 0.07, s * 0.98, 10);
     });

@@ -772,12 +772,25 @@ function turbine(p, detail) {
   add(d, new THREE.LatheGeometry([V2(0.001, 0), V2(0.52, 0), V2(0.5, TH / 3), V2(0.42, (TH * 2) / 3), V2(0.32, TH), V2(0.001, TH)], 24), EM.white);
   [[TH / 3, 0.505], [(TH * 2) / 3, 0.425]].forEach(([y, r]) => cylY(d, r, 0.06, EM.greyL, 0, y, 0, 24));
   [[0.45, 0x3aa46a], [0.8, 0x5ab874], [1.15, 0x8ccf9a]].forEach(([y, c]) => cylY(d, 0.53, 0.32, std(c, 0.5, 0), 0, y, 0, 24));
+  if (detail) {
+    cylY(d, 0.71, 0.07, EM.greyL, 0, 0.27, 0, 24);
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6;
+      cylY(d, 0.043, 0.06, EM.galva, 0.61 * Math.cos(a), 0.33, 0.61 * Math.sin(a), 6);
+    }
+  }
   if (detail) { rbox(d, 0.46, 0.95, 0.12, 0.05, EM.greyL, 0, 0.85, 0.5, 0.02); for (let i = 0; i < 3; i++) rbox(d, 0.7, 0.06, 0.3, 0.02, EM.galva, 0, 0.12 + i * 0.12, 0.75 + i * 0.12 * 0, 0.01); rail(d, [[-0.4, 0.4, 0.85], [-0.4, 1.0, 0.85]], 0.02, EM.galva); }
   freeze(d);
   const yaw = grp(g, 0, TH, 0); yaw.userData.dynamic = true;
   const n = grp(yaw);
   cylY(n, 0.36, 0.2, EM.greyL, 0, 0.0, 0, 18);
   ext(n, [[-2.0, 0.05], [1.25, 0.05], [1.25, 0.62], [-2.0, 0.62]], 0.08, 1.4, EM.white, 0, 0, 0, 0.04);
+  for (const side of [-1, 1]) {
+    box(n, 1.1, 0.36, 0.045, EM.dark, -1.26, 0.34, side * 0.7);
+    for (let i = 0; i < 4; i++) box(n, 1, 0.034, 0.065, EM.greyL, -1.26, 0.22 + i * 0.08, side * 0.72);
+    box(n, 0.82, 0.39, 0.04, EM.greyL, 0.37, 0.34, side * 0.7);
+    box(n, 0.17, 0.046, 0.06, EM.dark, 0.57, 0.42, side * 0.72);
+  }
   const slow = grp(yaw, 0.55, 0.85, 0), fast = []; slow.userData.dynamic = true;
   if (detail) {
     rbox(n, 0.5, 0.4, 0.6, 0.06, EM.grey, 0.75, 0.75, 0, 0.02);           // main bearing

@@ -32,7 +32,7 @@ export function mat(c) {
 
 /* ---------- PBR materials (machines) ---------- */
 export function std(c, r, m, o) {
-  return new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, metalness: m * 0.45 }, o || {}));
+  return new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, metalness: m * 0.45, envMapIntensity: .28 }, o || {}));
 }
 function canvasTex(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -103,7 +103,7 @@ export function rod(p, a, b, r, m, seg) {
   mm.quaternion.setFromUnitVectors(new V3(0, 1, 0), d.normalize()); return mm;
 }
 export function rail(p, pts, r, m) { for (let i = 0; i < pts.length - 1; i++) rod(p, new V3(...pts[i]), new V3(...pts[i + 1]), r || 0.025, m || MT.yel); }
-export function sph(p, r, m, x, y, z) { const s = add(p, new THREE.SphereGeometry(1, 14, 10), m, x, y, z); s.scale.setScalar(r); return s; }
+export function sph(p, r, m, x, y, z) { const s = add(p, new THREE.SphereGeometry(1, r < 0.09 ? 10 : 14, r < 0.09 ? 7 : 10), m, x, y, z); s.scale.setScalar(r); return s; }
 export function anchor(p, x, y, z) { const o = new THREE.Object3D(); o.position.set(x, y, z); p.add(o); return o; }
 export const arc = (cx, cy, R, a0, a1, n) => {
   const o = []; for (let i = 0; i <= n; i++) { const a = rad(a0 + ((a1 - a0) * i) / n); o.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]); } return o;
@@ -127,7 +127,7 @@ export function rshape(pts, r) {
 export function ext(p, pts, r, depth, m, x, y, z, bev) {
   const b = bev == null ? 0.025 : bev;
   const g = new THREE.ExtrudeGeometry(rshape(pts, r), {
-    depth: Math.max(0.002, depth - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: 5
+    depth: Math.max(0.002, depth - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: b <= 0.02 ? 1 : 2, curveSegments: typeof r === 'number' && r <= 0.065 ? 2 : 5
   });
   g.translate(0, 0, -Math.max(0.002, depth - 2 * b) / 2);
   return add(p, g, m, x, y, z);
@@ -142,7 +142,7 @@ export function rbox(p, w, h, d, r, m, x, y, z, bev) {
 export function extY(p, pts, r, h, m, x, y, z, bev) {
   const b = bev == null ? 0.03 : bev;
   const g = new THREE.ExtrudeGeometry(rshape(pts.map((q) => [q[0], -q[1]]), r), {
-    depth: h - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: 6
+    depth: h - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: b <= 0.02 ? 1 : 2, curveSegments: typeof r === 'number' && r <= 0.065 ? 2 : 6
   });
   g.translate(0, 0, -(h - 2 * b) / 2); g.rotateX(-Math.PI / 2);
   return add(p, g, m, x, y, z);
@@ -168,7 +168,19 @@ export function instanced(parent, geo, count, place) {
   }
   m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
 }
-const PILE = new THREE.ConeGeometry(1.5, 1.2, 9, 1); PILE.translate(0, 0.6, 0);
+// Shared irregular mound with loose stones, still one mesh as it fills or empties.
+const mound = new THREE.CylinderGeometry(.24, 1.42, 1.14, 11, 1);
+mound.translate(0, .57, 0);
+const stones = Array.from({ length: 28 }, (_, i) => {
+  const angle = i * 2.4, radius = .14 + (i % 9) * .17;
+  const size = .16 + (i % 5) * .035;
+  const stone = ICO.clone();
+  stone.scale(size, size * .72, size * 1.23);
+  stone.rotateY(angle);
+  stone.translate(Math.cos(angle) * radius, Math.min(1.09, 1.37 - radius * .9), Math.sin(angle) * radius);
+  return stone;
+});
+const PILE = BufferGeometryUtils.mergeBufferGeometries([mound.toNonIndexed(), ...stones]);
 export function pile(p, x, z, s, color) { const m = add(p, PILE, color || C.dirt, x, 0, z); m.scale.setScalar(s); return m; }
 export const wp = (o, y) => { const v = o.getWorldPosition(new V3()); if (y) v.y += y; return v; };
 

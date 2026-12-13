@@ -221,6 +221,17 @@ export function haulTruck(p, o = {}) {
   slab(bd, [7.4, 2.55], [7.5, 2.8], 0.3, BW + 0.1, MT.yelD);
   cylZ(bd, 0.16, 2.0, MT.dark, 0, 0, 0, 12);
   [1, -1].forEach((s) => { const n = decal(bd, '12', 0.9, 0.75, '#1d1f26', 2.4, 1.4, s * (BW / 2 + 0.16)); if (s < 0) n.rotation.y = Math.PI; });
+  for (const side of [-1, 1]) {
+    for (const x of [0.1, 1.3, 2.5, 3.7]) {
+      ext(bd, [[-0.23, 0], [0.23, 0], [0.08, 0.42], [-0.08, 0.42]], 0.02, 0.09, MT.yelD, x, 0.34, side * 2.78, 0.01);
+      cylZ(bd, 0.061, 0.05, MT.steel, x, 0.5, side * 2.84, 6);
+    }
+    for (let i = 0; i < 5; i++) {
+      const x = -0.5 + i * 1.2;
+      box(bd, 0.74, 0.13, 0.045, MT.white, x, 0.53, side * 2.73);
+      box(bd, 0.37, 0.13, 0.055, MT.red, x - 0.185, 0.53, side * 2.74);
+    }
+  }
   bake(bd);
   // the load fits inside the body: floor from x -0.85 to the headboard (4.77), sides at ±2.58, sides 2.2 high
   const load = rockHeap(bed, 1.9, 0.3, 0, 2.4, 1.2, 2.0, QM.stone, 10); load.visible = false;

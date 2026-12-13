@@ -1,7 +1,7 @@
 // Aircraft built in code, all facing +x with the wheels on y = 0. Shared by the airport and the air base.
 import * as THREE from 'three';
 import { V3 } from './util.js';
-import { MT, std, toonMat, grp, add, box, rbox, cylX, cylY, cylZ, rod, sph, ext, shadows, instanced } from './geo.js';
+import { MT, std, toonMat, grp, add, box, rbox, cylX, cylY, cylZ, rod, sph, ext, shadows, instanced, freeze } from './geo.js';
 import { tire } from './parts.js';
 
 export const AM = {
@@ -76,9 +76,21 @@ function nacelle(p, x, y, z, R, L, m) {
   body(fan, [[0.32, 0], [0.2, R * 0.2], [0, R * 0.3], [-0.05, R * 0.3]], AM.metal, 0, 14);
   box(fan, 0.04, 0.05, R * 0.2, AM.white, 0.16, R * 0.16, 0);
   for (let k = 0; k < 14; k++) { const b = grp(fan); b.rotation.x = (k / 14) * Math.PI * 2; const bl = box(b, 0.05, R * 0.55, 0.16, AM.fan, 0, R * 0.55, 0); bl.rotation.y = 0.5; }
+  // Split cowl, polished retaining bands and paired service catches.
+  for (const [pos, radius] of [[0.25, 1.05], [-0.2, 0.96]]) {
+    cylX(n, R * radius, L * 0.018, AM.metal, L * pos, 0, 0, 28);
+  }
+  for (const side of [-1, 1]) {
+    const seam = grp(n, L * 0.025, 0, side * R);
+    seam.rotation.y = -side * Math.atan(0.2 * R / L);
+    box(seam, L * 0.45, R * 0.025, R * 0.025, AM.dark, 0, 0, 0);
+    for (const x of [-0.14, 0.14]) box(seam, L * 0.06, R * 0.13, R * 0.04, AM.metal, x * L, 0, 0);
+  }
+  freeze(fan);
+  fan.userData.dynamic = true;
   // hot exhaust cone at the back
   body(n, [[-L * 0.5, R * 0.6], [-L * 0.6, R * 0.5], [-L * 0.8, R * 0.08]], AM.metal, 0, 18);
-  return { g: n, fan };
+  return { g: freeze(n), fan };
 }
 
 /**

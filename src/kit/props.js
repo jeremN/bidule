@@ -7,8 +7,16 @@ const WARM = new THREE.MeshBasicMaterial({ color: 0xffc06a });
 
 export function autumnTree(scene, x, z, cols) {
   const g = grp(scene, x, 0, z); cylY(g, 0.2, 2.4, 0x5b3626, 0, 1.2, 0, 8);
+  for (const side of [-1, 1]) {
+    const branch = cylY(g, .105, 1.3, 0x5b3626, side * .34, 1.95, side * .12, 6);
+    branch.rotation.z = -side * .62;
+  }
   for (let i = 0; i < 5; i++) {
     const m = add(g, ICO, pick(cols), rnd(-0.9, 0.9), rnd(2.4, 3.6), rnd(-0.9, 0.9));
+    if (i < 3) {
+      const tuft = add(g, ICO, cols[cols.length - 1], m.position.x * 1.28, m.position.y + .75, m.position.z * 1.28);
+      tuft.scale.set(.63, .52, .66);
+    }
     m.scale.setScalar(rnd(0.8, 1.3)); m.rotation.set(rnd(0, 3), rnd(0, 3), 0);
   }
   shadows(g); return g;

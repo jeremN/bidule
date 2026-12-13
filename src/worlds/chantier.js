@@ -1,5 +1,7 @@
 // Le Chantier — a whole neighbourhood being built: the earthworks, a block of flats going up with the crane,
 // a new street with its houses, and the site base. Each machine works where it would on a real site.
+import { bucketLinkage, excavatorDetails } from '../kit/details.js';
+import { roof, tipperDetails } from '../kit/finish.js';
 import * as THREE from 'three';
 import { V3, rad, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
@@ -155,7 +157,7 @@ export default {
   rbox(tur,3.45,.26,2.42,.06,MT.dark,-.47,.29,0);
   extY(tur,[[-1.38,-1.2],[-1.38,1.2],[-2.0,1.2],[-2.42,.75],[-2.5,0],[-2.42,-.75],[-2.0,-1.2]],.32,1.05,MT.yel,0,.95,0);
   rbox(tur,.04,.22,1.2,.02,MT.stripes,-2.52,.75,0,.01);
-  [.62,-.62].forEach(z=>rbox(tur,.04,.1,.2,.02,MT.tail,-2.48,1.2,z,.01));
+  [.62,-.62].forEach(z=>{rbox(tur,.12,.15,.265,.03,MT.dark,-2.43,1.2,z);rbox(tur,.04,.1,.2,.02,MT.tail,-2.503,1.2,z,.01);});
   rbox(tur,1.6,.64,2.3,.14,MT.yel,-.58,.74,0);
   [1,-1].forEach(s=>{for(let k=0;k<7;k++)box(tur,.045,.36,.02,MT.black,-1.18+k*.13,.72,s*1.155);});
   rbox(tur,.9,.04,.9,.02,MT.black,-.75,1.07,-.4,.01);
@@ -171,9 +173,8 @@ export default {
   box(cab,1.1,1.22,.02,MT.glass,0,.85,.48);box(cab,1.1,1.22,.02,MT.glass,0,.85,-.48);
   rod(cab,new V3(.6,.35,.1),new V3(.55,.95,-.18),.012,MT.black);
   rbox(cab,.1,.03,.03,.01,MT.chrome,-.15,.78,.5,.008);
-  rod(cab,new V3(.5,1.25,.48),new V3(.78,1.38,.62),.02,MT.black);rbox(cab,.04,.24,.15,.03,MT.black,.8,1.36,.64);
-  [.32,-.32].forEach(z=>rbox(cab,.08,.09,.14,.02,MT.lamp,.62,1.6,z,.01));
-  beacon(st,cab,-.42,1.57,.28);
+  roof(cab,-.02,1.565,1.36,1.08,MT.yel);
+  beacon(st,cab,-.53,1.685,.31);
   operator(cab,-.15,.12,0);cylY(cab,.025,.25,MT.black,.18,.35,.3,6);cylY(cab,.025,.25,MT.black,.18,.35,-.3,6);
   const boom=grp(tur,1.05,.84,-.02);
   ext(boom,[[-.06,.22],[1.71,.69],[3.3,.19],[3.2,-.19],[1.69,.2],[.06,-.22]],[.15,.25,.15,.15,.25,.15],.44,MT.yel,0,0,0,.03);
@@ -195,11 +196,13 @@ export default {
   cylZ(bucket,.06,.56,MT.chrome,-.14,.32,0,10);cylZ(bucket,.07,.56,MT.chrome,0,0,0,10);
   const ball=add(bucket,ICO,C.dirt,.42,-.32,0);ball.scale.setScalar(.4);ball.visible=false;
   Object.assign(st,{boom,stick,bucket,ball});
+  const linkage = bucketLinkage(stick,bucket);
   st.links=[
     hydraulic(tur,anchor(tur,1.0,.42,.15),anchor(boom,1.35,-.08,.17),{barrel:1.0,rb:.1}),
     hydraulic(tur,anchor(tur,1.0,.42,-.19),anchor(boom,1.35,-.08,-.17),{barrel:1.0,rb:.1}),
     hydraulic(boom,anchor(boom,1.95,.78,0),anchor(stick,-.55,.32,0),{barrel:1.15,rb:.1}),
-    hydraulic(stick,anchor(stick,.25,.38,0),anchor(bucket,-.14,.32,0),{barrel:1.3,rb:.085})];
+    linkage, hydraulic(stick,anchor(stick,.25,.38,0),linkage.joint,{barrel:1.3,rb:.085})];
+  st.links.push(excavatorDetails(tur, cab, boom, stick, bucket));
   const REST={boom:35,stick:-105,bucket:-50};
   const setPose=p=>{boom.rotation.z=rad(p.boom);stick.rotation.z=rad(p.stick);bucket.rotation.z=rad(p.bucket);};
   const poseTo=(p,dur)=>{const f={b:boom.rotation.z,s:stick.rotation.z,k:bucket.rotation.z};const t={b:p.boom!=null?rad(p.boom):f.b,s:p.stick!=null?rad(p.stick):f.s,k:p.bucket!=null?rad(p.bucket):f.k};
@@ -215,7 +218,7 @@ export default {
   part(st,'godet','le godet',anchor(bucket,.5,-.2,0),true);
   part(st,'cabine','la cabine',anchor(cab,0,1.75,0),true);
   part(st,'chenilles','les chenilles',anchor(st.tracks[0].g,0,.5,.5),true);
-  st.focus=new V3(2.2,1.7,-1.4);st.size={w:12,h:7.5};st.tagAt=anchor(S,0,5,0);
+  st.az=S.rotation.y+.37;st.el=rad(24);st.focus=new V3(1.65,2,-.55);st.size={w:10.4,h:6.8};st.tagAt=anchor(S,0,5,0);
   st.update=dt=>roll(st,dt);
   st.action=async function(){
     engineOn(52);
@@ -244,6 +247,7 @@ export default {
   cylX(m,.17,.8,MT.dark,.55,.72,-.72,14);rbox(m,.5,.4,.35,.04,MT.black,.0,.75,-.72);
   [1,-1].forEach(s=>{rail(m,[[-.55,.45,s*1.1],[.05,.45,s*1.1]],.03,MT.grey);rail(m,[[-.55,.7,s*1.1],[.05,.7,s*1.1]],.03,MT.grey);
     rbox(m,.06,.45,.6,.02,MT.black,-2.65,.6,s*.95);rbox(m,.9,.05,.62,.02,MT.black,-1.5,1.17,s*.92);});
+  rbox(m,.13,.22,2.1,.03,MT.dark,-2.9,.917,0,.01);
   rbox(m,.12,.22,2.1,.03,MT.stripes,-2.9,.72,0,.01);[.85,-.85].forEach(z=>rbox(m,.05,.12,.22,.02,MT.tail,-2.97,.92,z,.01));
   st.wheels=[];
   [1,-1].forEach(s=>{st.wheels.push(tire(m,.55,.4,2.3,.55,s*.9,MT.grey));st.wheels.push(tire(m,.55,.3,-1.0,.55,s*.82,MT.grey,s),tire(m,.55,.3,-1.0,.55,s*1.13,MT.grey,s));
@@ -259,9 +263,20 @@ export default {
   rbox(bed,.3,.25,.4,.04,MT.dark,3.85,1.05,0);
   const gate=grp(bed,-.02,1.08,0);rbox(gate,.1,1.02,2.12,.03,MT.orange,-.04,-.52,0);[.6,0,-.6].forEach(z=>rbox(gate,.05,.95,.07,.01,MT.orangeD,-.1,-.5,z,.01));
   cylZ(bed,.05,2.3,MT.chrome,-.02,1.08,0,8);
+  tipperDetails(m,bed,gate);
+  st.az=S.rotation.y+.53; st.el=rad(22);
   const dirt=grp(bed,0,0,0);
   box(dirt,3.3,.55,1.85,C.dirt,1.9,.36,0);
   [[1.1,.72,.35,.55],[2.1,.78,-.3,.6],[2.9,.7,.25,.45]].forEach(([x,y,z,s])=>{const l=add(dirt,ICO,C.dirtD,x,y,z);l.scale.set(s,s*.6,s);});
+  // Small loose stones share the tipping body's motion.
+  instanced(dirt,ICO,96,(i,o)=>{
+    const x=(i%12+.5)/12, z=(Math.floor(i/12)+.5)/8;
+    const r=.103+.067*(1+Math.sin(i*13.4));
+    o.position.set(.25+x*3.3,.615+.3*Math.sin(x*Math.PI)*Math.sin(z*Math.PI),z*1.8-.9);
+    o.scale.set(r*1.19,r*.84,r);
+    o.rotation.set(i*.3,i*1.9,0);
+    return [C.dirtD,C.dirt,0x965c39,0xb57443][i%4];
+  });
   st.links=[telescopic(m,anchor(m,1.28,1.05,0),anchor(bed,3.88,1.05,0),{n:5,stage:1.1,r:.15})];
   const pl=pile(S,-5.9,0,.35);
   part(st,'cabine','la cabine',anchor(cab,.8,2.05,0),true);

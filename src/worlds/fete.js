@@ -241,6 +241,12 @@ export default {
         rbox(cb, 0.06, 0.6, 1.36, 0.03, cm, 0.66, -1.6, 0, 0.01); rbox(cb, 0.06, 0.6, 0.6, 0.03, cm, -0.66, -1.6, 0.38, 0.01);
         rbox(cb, 1.38, 0.06, 0.08, 0.02, FM.white, 0, -1.28, 0.67, 0.01); rbox(cb, 1.38, 0.06, 0.08, 0.02, FM.white, 0, -1.28, -0.67, 0.01);
         [0.4, -0.4].forEach((x) => rbox(cb, 0.35, 0.3, 1.2, 0.04, FM.woodD, x, -1.72, 0, 0.01));
+        for (const side of [-1, 1]) {
+          box(cb, 1.34, 0.052, 0.06, FM.gold, 0, -1.07, side * 0.65);
+          box(cb, 1.32, 0.055, 0.035, FM.gold, 0, -1.61, side * 0.7);
+          box(cb, 0.35, 0.35, 0.05, FM.gold, 0, -1.61, side * 0.72).rotation.z = Math.PI / 4;
+          cylZ(cb, 0.116, 0.04, FM.white, 0, -1.61, side * 0.76, 12);
+        }
         bake(cb);
         const r = [sitter(c, -0.42, -1.58, 0.25, { s: 0.75 }), sitter(c, -0.42, -1.58, -0.25, { s: 0.75 })]; if (i % 3 !== 1) r.forEach((x) => (x.visible = false)); riders.push(r);
         gond.push(pv);

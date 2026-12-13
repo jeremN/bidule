@@ -205,7 +205,16 @@ export default {
       const TK = armyTruck(S); const m = TK.g; m.position.x = -6; st.m = m; st.lastX = -6; st.wheels = TK.wheels; const flap = TK.flap, tarp = TK.tarp;
       operator(m, 2.3, 1.45, 0.5).scale.setScalar(0.85);
       // crates waiting on the right, to be loaded
-      const crates = [0, 1, 2].map((i) => rbox(S, 0.9, 0.7, 0.9, 0.05, KM.sand, 3 + i * 1.1, 0.35, 3.2, 0.02));
+      const crates = [0, 1, 2].map((i) => {
+        const crate = grp(S, 3 + i * 1.1, 0.35, 3.2);
+        rbox(crate, 0.9, 0.69, 0.9, 0.05, KM.sand, 0, 0, 0, 0.02);
+        box(crate, 0.91, 0.025, 0.91, MT.dark, 0, 0.22, 0);
+        for (const side of [-1, 1]) {
+          box(crate, 0.074, 0.7, 0.92, MT.steel, side * 0.31, 0, 0);
+          box(crate, 0.25, 0.08, 0.04, MT.dark, 0, 0.08, side * 0.45);
+        }
+        return freeze(crate);
+      });
       const home = crates.map((c) => c.position.clone());
       const sold = [0, 1].map((i) => { const p = walker(S, 2.5 + i * 2, 4.4, { top: 0x5f6e3a, bottom: 0x46522a, hat: KM.oliveD }); p.rotation.y = Math.PI / 2; return p; });
       part(st, 'roues', 'les six roues', anchor(m, -1.8, 0.7, 1.5), true);

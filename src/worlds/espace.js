@@ -1,4 +1,5 @@
 // L'Espace — a floating spaceport island with a Moon corner and a Mars corner.
+import { pilot } from '../kit/pilot.js';
 import * as THREE from 'three';
 import { V3, rad, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
@@ -101,12 +102,23 @@ function buildRocket(p, s = 1) {
   const g = grp(p); g.scale.setScalar(s);
   const core = grp(g);
   cylY(core, 0.9, 8, SM.white, 0, 4, 0, 28); [1.2, 6.6].forEach((y) => cylY(core, 0.915, 0.35, SM.black, 0, y, 0, 28));
+  for (const y of [1.43, 4.1, 6.36, 7.88]) cylY(core, 0.928, 0.055, SM.silver, 0, y, 0, 28);
+  for (const side of [-1, 1]) {
+    box(core, 0.085, 6.45, 0.13, SM.off, side * 0.91, 4.64, 0);
+    for (const y of [2, 4, 6]) box(core, 0.1, 0.18, 0.18, SM.gold, side * 0.92, y, 0);
+  }
+  freeze(core);
   const cb = add(core, bell(0.75, 1.0), SM.grey, 0, 0.05, 0);
   const upper = grp(g, 0, 8, 0);
   cylY(upper, 0.92, 0.3, SM.black, 0, 0.15, 0, 28); cylY(upper, 0.9, 2.0, SM.off, 0, 1.3, 0, 28);
   const sat = grp(upper, 0, 2.4, 0);
   rbox(sat, 0.9, 1.1, 0.9, 0.05, SM.gold, 0, 0.55, 0, 0.02); cylY(sat, 0.15, 0.4, SM.silver, 0, 1.25, 0, 10);
   const panels = [1, -1].map((sd) => { const h = grp(sat, 0, 1.0, sd * 0.47); const pnl = rbox(h, 0.8, 1.0, 0.04, 0.02, SM.panel, 0, -0.5, sd * 0.03, 0.01); return h; });
+  for (const panel of panels) {
+    for (let i = 1; i < 5; i++) box(panel, 0.79, 0.014, 0.108, SM.silver, 0, -i / 5, 0);
+    box(panel, 0.015, 0.99, 0.11, SM.silver, 0, -0.5, 0);
+    freeze(panel);
+  }
   const fair = [0, 1].map((k) => {
     const h = grp(upper, 0, 2.3, 0);
     const geo = new THREE.LatheGeometry([0, 0.1, 0.3, 0.55, 0.75, 0.9, 1].map((t) => new THREE.Vector2(Math.max(0.001, 0.95 * Math.sqrt(1 - Math.pow(Math.max(0, t - 0.35) / 0.65, 2) * 0.99)), t * 3.0)), 24, k * Math.PI, Math.PI);
@@ -325,6 +337,7 @@ export default {
       const st = makeStation('rover'), S = st.g, START = -4.5, END = 4;
       const m = grp(S, START, 0, 0); st.m = m; st.lastX = START;
       const body = grp(m, 0, 1.0, 0);
+      pilot(body, onUpdate, -.17, .3, .27, .65);
       rbox(body, 1.9, 0.45, 1.25, 0.06, SM.white, 0, 0, 0); rbox(body, 1.95, 0.08, 1.3, 0.03, SM.gold, 0, 0.26, 0, 0.01);
       rbox(body, 0.7, 0.12, 0.5, 0.03, SM.grey, -0.4, 0.36, -0.3, 0.01);
       const rtg = grp(body, -1.15, 0.05, 0); cylX(rtg, 0.18, 0.6, SM.black, 0, 0, 0, 12); for (let k = 0; k < 6; k++) { const f = box(rtg, 0.5, 0.36, 0.02, SM.grey, 0, 0, 0); f.rotation.x = (k * Math.PI) / 6; }

@@ -1,3 +1,4 @@
+@import '@fontsource-variable/fredoka';
 /* Shared look for every Bidule world. Single dark theme on purpose: the 3D scene is a dusk scene. */
 /* Layout: full-bleed isometric 3D site at dusk (painterly "technicolour" grade), light sticker-card UI floating on top: top bar, caption, machine sheet, machine dock */
 :root{
@@ -7,7 +8,7 @@
   --sun:#ffb547; --sun-d:#c9781f; --sun-ink:#2a1704;
   --m-yel:#f4b42a; --m-yeld:#d88f14; --m-dark:#2b3040; --m-steel:#9aa4b6; --m-glass:#7fcdee; --m-blue:#4f72f2;
   --m-orange:#f06a2a; --m-red:#e5452c; --m-white:#ffffff; --m-dirt:#a8653a; --m-brick:#d2593a; --m-concrete:#b4b6c2;
-  --f-display:'Fredoka','Baloo 2','Trebuchet MS',system-ui,sans-serif;
+  --f-display:'Fredoka Variable','Baloo 2','Trebuchet MS',system-ui,sans-serif;
   --f-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 html,body{min-height:100%}
@@ -37,6 +38,9 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
   padding:5px 10px;border-radius:999px;border:1.5px solid var(--hud-line);white-space:nowrap;transition:background-color .25s,color .25s,scale .25s;transform-origin:0 100%}
 .tag.part.left s{transform:rotate(-132deg)}
 .tag.part.left span{left:auto;right:16px;transform-origin:100% 100%}
+.tag.part.below span{top:16px;bottom:auto}
+.tag.part.below s{transform:rotate(48deg)}
+.tag.part.below.left s{transform:rotate(132deg)}
 .tag.part.show{opacity:.92}
 .tag.part.on{opacity:1}
 .tag.part.on span{background:var(--sun);color:var(--sun-ink);border-color:var(--sun);scale:1.12}
@@ -116,31 +120,38 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 
 @media (min-width:760px) and (orientation:landscape){
   .sheet{max-width:400px;align-self:flex-start}
-  .dock{justify-content:center}
+  .dock{justify-content:safe center}
 }
 @media (max-width:380px){ .brand span{display:none} .sheet h2{font-size:24px} .go{font-size:21px} }
 @media (prefers-reduced-motion:reduce){ .play .disc{animation:none} }
 
-/* ---------- home ---------- */
-.hub{max-width:880px;margin:0 auto;padding-block:calc(env(safe-area-inset-top,0px) + 48px) 48px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
-html:not(.in-world) body{background:radial-gradient(ellipse at 50% 0%,#24306a 0%,var(--night) 60%) var(--night)}
-.hub h1{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(56px,14vw,112px);line-height:.9;letter-spacing:-.02em}
-.hub h1 span{color:var(--sun)}
-.hub .lead{margin:0;font-size:18px;font-weight:700;color:#c9d0e8;max-width:34ch;text-wrap:balance}
-.hub .worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.hub a.world{display:flex;flex-direction:column;gap:6px;background:var(--card);color:var(--card-ink);text-decoration:none;border-radius:24px;padding:16px 18px 20px;
-  box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .15s}
-.hub a.world:hover,.hub a.world:focus-visible{transform:translateY(-4px)}
-.hub a.world:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.hub .world .art{display:block;margin:-16px -18px 8px;border-radius:24px 24px 0 0;overflow:hidden;line-height:0;border-bottom:3px solid #2a2440}
-.hub .world svg{display:block;width:100%;height:auto}
-.hub .world .bob{transform-box:fill-box;transform-origin:50% 100%}
-.hub a.world:hover .bob,.hub a.world:focus-visible .bob{animation:bob .45s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateY(0) rotate(0)}to{transform:translateY(-3px) rotate(-1.5deg)}}
-@media (prefers-reduced-motion:reduce){.hub a.world .bob{animation:none!important}}
-.hub .world h2{margin:0;font-family:var(--f-display);font-weight:700;font-size:28px}
-.hub .world p{margin:0;font-weight:600;color:var(--card-muted);line-height:1.4}
-.hub .world b{margin-top:8px;align-self:flex-start;background:var(--sun);color:var(--sun-ink);font-family:var(--f-display);font-weight:700;font-size:18px;padding:8px 18px;border-radius:999px;box-shadow:0 4px 0 var(--sun-d)}
-.hub footer{font-size:13px;color:#8d96b8}
+/* Illustrated world picker */
+html:not(.in-world) body{
+  background:radial-gradient(#91c9df55 1.4px,transparent 1.6px) 0 0/24px 24px,
+    linear-gradient(#bcecff,#f1fbff 720px) #f1fbff fixed;
+}
+.hub{--ink:#282443;color:var(--ink);max-width:1160px;margin:auto;padding:32px 20px 48px}
+.hub header{text-align:center;margin-bottom:32px}
+.hub h1{display:inline-flex;align-items:center;margin:0;padding-right:.42em;transform:rotate(-3deg);
+  font:700 clamp(58px,15vw,108px)/1 var(--f-display);letter-spacing:-.055em;color:#ff6958;
+  -webkit-text-stroke:.08em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 5px var(--ink)) drop-shadow(0 4px white)}
+.hub h1 svg{width:1.55em;margin-right:-.04em}
+.hub h1 span{color:#ffda3b}
+.hub .lead{margin:18px auto 0;font:500 clamp(18px,3vw,23px)/1.2 var(--f-display);text-wrap:balance}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:28px 22px}
+.hub a.world{display:block;background:#fffdf6;color:inherit;text-decoration:none;border:3px solid var(--ink);border-radius:26px;
+  overflow:hidden;box-shadow:0 6px var(--ink);transition:transform .18s}
+.hub a.world:focus-visible{outline:4px solid #1979da;outline-offset:7px}
+.world .art{display:block;position:relative;aspect-ratio:3/2;border-bottom:3px solid var(--ink);overflow:hidden}
+.world .art img{position:absolute;width:201%;height:201%;max-width:none}
+.world-title{display:flex;align-items:center;justify-content:space-between;margin:13px 17px 6px;gap:6px}
+.world h2{margin:0;font:600 28px/1 var(--f-display)}
+.world p{margin:0 18px 20px;font-size:15px;font-weight:600;color:#54516a;line-height:1.4}
+.world b::after{content:"";border-left:14px solid var(--ink);border-block:9px solid transparent}
+.world b{background:#ffda3b;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;
+  border:2.5px solid var(--ink);box-shadow:0 3px var(--ink);padding-left:3px;font-size:17px}
+@media (prefers-reduced-motion:no-preference){
+  .hub a.world:is(:hover,:focus-visible){transform:translateY(-5px) rotate(-.6deg)}
+}
+.hub footer{text-align:center;margin-top:38px;font-size:14px}
 .hub footer a{color:inherit}

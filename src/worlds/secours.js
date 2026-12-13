@@ -1,6 +1,7 @@
 // Les Secours — a small French town with its fire station, police station and hospital.
 // Everybody here helps: the big ladder saves a cat, the pump truck puts out a bin fire, the ambulances take care of people,
 // the police help children cross and guide the traffic, the helicopter lands at the hospital and the boat fishes a ball out of the river.
+import { wipers } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, lin } from '../kit/tween.js';
@@ -122,6 +123,7 @@ function fireCab(p, x0, L, label = 'POMPIERS') {
   rbox(g, 2.1, 0.07, W - 0.12, 0.04, SM.white, 1.02, 2.19, 0, 0.02); // white roof
   const ws = box(g, 0.04, 0.9, W - 0.28, SM.glass, 2.435, 1.53, 0); ws.rotation.z = 0.185;
   box(g, 0.05, 0.06, W - 0.2, SM.black, 2.33, 2.0, 0);
+  wipers(g, 2.435, 1.53, W - 0.28, 0.9, ws.rotation.z);
   [1, -1].forEach((s) => {
     const Z = s * (W / 2 + 0.006);
     rbox(g, 0.92, 0.66, 0.03, 0.06, SM.glass, 1.76, 1.5, Z, 0.01); rbox(g, 0.82, 0.6, 0.03, 0.06, SM.glass, 0.62, 1.5, Z, 0.01);
@@ -129,6 +131,11 @@ function fireCab(p, x0, L, label = 'POMPIERS') {
     [1.3, 0.18].forEach((x) => box(g, 0.14, 0.035, 0.04, SM.chrome, x, 1.08, s * (W / 2 + 0.03)));
     rod(g, new V3(2.3, 1.75, s * 1.2), new V3(2.62, 1.86, s * 1.48), 0.025, SM.black); rbox(g, 0.07, 0.44, 0.2, 0.03, SM.black, 2.64, 1.7, s * 1.5, 0.01); rbox(g, 0.06, 0.16, 0.16, 0.03, SM.black, 2.64, 1.36, s * 1.46, 0.01);
     rbox(g, 0.5, 0.06, 0.3, 0.02, SM.black, 0.5, -0.2, s * 1.1, 0.01); rbox(g, 0.5, 0.06, 0.3, 0.02, SM.black, 0.5, -0.55, s * 1.1, 0.01); // crew steps
+    box(g, 0.016, 0.39, 0.155, SM.chrome, 2.6, 1.7, s * 1.5);
+    for (const y of [-0.16, -0.51]) {
+      for (let i = 0; i < 5; i++) box(g, 0.044, 0.022, 0.25, SM.chrome, 0.32 + i * 0.09, y, s * 1.1);
+    }
+    for (const y of [0.48, 0.92]) box(g, 0.08, 0.14, 0.055, SM.chrome, 1.2, y, s * 1.24);
     rbox(g, 0.06, 0.18, 0.36, 0.04, MT.lamp, 2.57, 0.36, s * 0.8, 0.01); rbox(g, 0.06, 0.12, 0.14, 0.03, MT.amber, 2.57, 0.36, s * 1.07, 0.01);
     box(g, 2.5, 0.13, 0.02, SM.yel, 1.24, 0.2, s * (W / 2 + 0.008)); // reflective band
     const D = grp(g); if (s < 0) D.rotation.y = Math.PI; decal(D, label, 0.95, 0.19, '#ffffff', s * 1.76, 0.62, W / 2 + 0.012, null);

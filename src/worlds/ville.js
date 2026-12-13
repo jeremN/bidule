@@ -125,6 +125,17 @@ function railcar(p, x, L, o) {
   if (o.ends === 'flat' || o.ends === 'round') { if (o.front) { rbox(g, 0.05, (H - b) * 0.38, W * 0.8, 0.08, MT.glassD, half + 0.01, winY, 0, 0.01); [0.45, -0.45].forEach((zz) => rbox(g, 0.05, 0.12, 0.22, 0.03, MT.lamp, half + 0.02, b + 0.3, zz * W / 1.5, 0.01)); } }
   const doors = (o.doors || []).map((dx) => [1, -1].map((s) => { const d = grp(g, dx, 0, s * (W / 2 + 0.025)); rbox(d, o.doorW || 0.9, (H - b) * 0.82, 0.03, 0.04, o.doorM || VM.grey, 0, b + (H - b) * 0.45, 0, 0.01); rbox(d, (o.doorW || 0.9) * 0.6, (H - b) * 0.32, 0.035, 0.04, MT.glassD, 0, b + (H - b) * 0.6, 0, 0.01); return d; })).flat();
   if (o.bogies !== false) [-(half - 1.3), half - 1.3].forEach((bx) => { rbox(g, 1.6, 0.25, W * 0.8, 0.05, MT.dark, bx, 0.3, 0, 0.02); [-0.45, 0.45].forEach((wx) => [1, -1].forEach((s) => cylZ(g, 0.2, 0.08, MT.black, bx + wx, 0.22, s * 0.68, 12))); });
+  if (o.bogies !== false) {
+    for (const side of [-1, 1]) {
+      for (let i = -3; i <= 3; i++) box(g, 0.082, 0.025, W * 0.45, MT.dark, side * L / 4 + i * 0.15, H + 0.195, 0);
+      for (const offset of [-0.45, 0.45]) {
+        const x = side * (half - 1.3) + offset;
+        cylZ(g, 0.103, 1.48, MT.steel, x, 0.22, 0, 10);
+      }
+    }
+  }
+  for (const door of doors) door.userData.dynamic = true;
+  freeze(g);
   return { g, doors };
 }
 

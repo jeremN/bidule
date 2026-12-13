@@ -182,6 +182,12 @@ function car(p, o = {}) {
     cylY(R.cover, 0.055, 0.04, GM.yel, 0.08, 0.03, 0.26, 12); R.cap = anchor(R.cover, 0.08, 0.1, 0.26);
     R.pistons = [-0.3, -0.1, 0.1, 0.3].map((z) => { const pg = grp(m, 1.5, 0.66, z); cylY(pg, 0.075, 0.12, GM.chrome, 0, 0.06, 0, 12); return pg; });
   }
+  if (!o.lite) {
+    cylZ(d, 0.114, 0.024, GM.dark, -1.65, 0.85, CW / 2, 16);
+    cylZ(d, 0.098, 0.018, B, -1.65, 0.85, CW / 2 + 0.012, 16);
+    for (const z of [-0.65, -0.3, 0.3, 0.65]) cylX(d, 0.029, 0.025, GM.chrome, -2.13, 0.41, z, 8);
+    for (const s of [-1, 1]) box(d, 0.014, 0.083, 0.15, GM.chrome, 0.707, 1.03, s * 1.05);
+  }
   if (!o.lite) bake(d);
   // wheels in hubs (a hub can droop, or be squashed for a flat tyre)
   R.hubs = []; R.wheels = [];

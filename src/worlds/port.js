@@ -93,6 +93,15 @@ function containerShip(p, o = {}) {
   [[20.8, 1.6], [20.8, -1.6], [15, 4.6], [15, -4.6]].forEach(([x, z]) => { cylY(d, 0.16, 0.45, PM.black, x, 5.95, z - 0.25, 10); cylY(d, 0.16, 0.45, PM.black, x, 5.95, z + 0.25, 10); });
   rod(d, new V3(21.4, 5.7, 0), new V3(21.4, 9.6, 0), 0.08, PM.greyL, 8); sph(d, 0.14, PM.lamp, 21.4, 9.7, 0);
   rail(d, fc.slice(1, 6).map(([x, z]) => [x * 0.98, 6.3, z * 0.93]), 0.03, PM.greyL);
+  for (const side of [-1, 1]) {
+    const z = side * 5.53;
+    add(d, new THREE.TorusGeometry(0.39, 0.043, 5, 24), PM.white, 0, 1.32, z);
+    box(d, 1.4, 0.08, 0.05, PM.white, 0, 1.32, z);
+    for (const x of [-18, -12, -6, 6, 12]) {
+      rbox(d, 1.14, 0.42, 0.08, 0.18, PM.greyL, x, 3.87, z, 0.02);
+      rbox(d, 0.92, 0.26, 0.09, 0.12, PM.black, x, 3.87, z + side * 0.02, 0.02);
+    }
+  }
   // stern mooring deck
   [[-21.8, 4.2], [-21.8, -4.2], [-14, 4.8], [-14, -4.8]].forEach(([x, z]) => { cylY(d, 0.15, 0.4, PM.black, x - 0.25, 4.65, z, 10); cylY(d, 0.15, 0.4, PM.black, x + 0.25, 4.65, z, 10); });
   rail(d, [[-22.6, 4.45, 5.2], [-22.6, 5.0, 5.2], [-22.8, 5.0, 0], [-22.6, 5.0, -5.2], [-22.6, 4.45, -5.2]], 0.03, PM.greyL);

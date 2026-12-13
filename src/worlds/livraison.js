@@ -1,6 +1,7 @@
 // Le Colis — follow a present (a teddy bear!) from the big warehouse to a child's front door:
 // the truck at the loading dock, the pallet truck, the shelf robots, the parcel sorter, the van and its parcel lockers,
 // the electric cargo bike, the delivery drone and the little sidewalk robot.
+import { wipers } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { V3, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, lin } from '../kit/tween.js';
@@ -322,6 +323,12 @@ function deliveryVan(p) {
   const m = grp(p), d = grp(m), B = LM.white, W = 2.0;
   ext(d, [[-2.8, 0.42], [2.6, 0.42], [2.82, 0.62], [2.8, 0.98], [2.5, 1.18], [1.8, 1.36], [1.1, 2.38], [0.85, 2.55], [-2.8, 2.55]], [0.05, 0.1, 0.12, 0.2, 0.25, 0.12, 0.25, 0.15, 0.05], W, B, 0, 0, 0, 0.04);
   const ws = box(d, 0.03, 1.12, W - 0.2, MT.glassD, 1.525, 1.92, 0); ws.rotation.z = 0.6;
+  wipers(d, 1.525, 1.92, W - 0.2, 1.12, ws.rotation.z);
+  for (const z of [-0.6, -0.3, 0, 0.3, 0.6]) rbox(d, 3.1, 0.044, 0.08, 0.02, B, -0.92, 2.56, z, 0.01);
+  box(d, 2.46, 0.063, 0.04, LM.dark, -1.37, 2.23, 1.012);
+  box(d, 2.28, 0.026, 0.052, MT.chrome, -1.37, 2.23, 1.023);
+  rbox(d, 0.15, 0.32, 0.04, 0.04, LM.dark, -0.44, 1.37, 1.016, 0.01);
+  box(d, 0.04, 0.25, 0.05, MT.chrome, -0.44, 1.37, 1.05);
   [1, -1].forEach((s) => {
     const Z = s * (W / 2 + 0.006);
     rbox(d, 0.7, 0.55, 0.03, 0.06, MT.glassD, 1.12, 1.8, Z, 0.01);

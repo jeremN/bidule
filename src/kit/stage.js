@@ -1,6 +1,7 @@
 // The stage: DOM shell, renderer + "technicolour" post pass, painterly island, camera, UI and main loop.
 // A world module describes its machines; createStage() does everything else.
 import * as THREE from 'three';
+import { studioMap } from './finish.js';
 import { lampBudget } from './props.js';
 import { V3, rad, clamp, rnd, pick, reduceMotion } from './util.js';
 import { updateTweens, clearTweens, tw, lin } from './tween.js';
@@ -46,19 +47,22 @@ function shell(world, root, homeHref) {
 </div>`;
 }
 
-const POST_FRAG = `precision highp float;uniform sampler2D tDiffuse;uniform sampler2D tNormal;uniform sampler2D tDepth;uniform vec2 uTexel;uniform float uInk;uniform float uDpr;uniform float uTime;varying vec2 vUv;
+const POST_FRAG = `precision highp float;uniform sampler2D tDiffuse;uniform sampler2D tNormal;uniform sampler2D tDepth;uniform vec2 uTexel;uniform float uInk;uniform float uDpr;uniform float uTime;uniform float uStudio;varying vec2 vUv;
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
   vec3 c=texture2D(tDiffuse,vUv).rgb;
   // cartoon ink lines: where the surface direction or the distance jumps
-  vec2 o=uTexel*max(1.6,uDpr*1.4);
-  vec3 n0=texture2D(tNormal,vUv).rgb;float d0=texture2D(tDepth,vUv).r;
-  float nd=0.,dd=0.;
-  for(int i=0;i<4;i++){vec2 off=i==0?vec2(o.x,0.):i==1?vec2(-o.x,0.):i==2?vec2(0.,o.y):vec2(0.,-o.y);
-    nd+=length(texture2D(tNormal,vUv+off).rgb-n0);dd=max(dd,abs(texture2D(tDepth,vUv+off).r-d0));}
-  float ink=max(smoothstep(.95,1.5,nd)*.8,smoothstep(.0025,.006,dd))*uInk;
+  float ink=0.;
+  if (uInk>0.) {
+    vec2 o=uTexel*max(1.6,uDpr*1.4);
+    vec3 n0=texture2D(tNormal,vUv).rgb;float d0=texture2D(tDepth,vUv).r;
+    float nd=0.,dd=0.;
+    for(int i=0;i<4;i++){vec2 off=i==0?vec2(o.x,0.):i==1?vec2(-o.x,0.):i==2?vec2(0.,o.y):vec2(0.,-o.y);
+      nd+=length(texture2D(tNormal,vUv+off).rgb-n0);dd=max(dd,abs(texture2D(tDepth,vUv+off).r-d0));}
+    ink=max(smoothstep(.95,1.5,nd)*.8,smoothstep(.0025,.006,dd));
+  }
   float l=dot(c,vec3(.299,.587,.114));
-  c=mix(vec3(l),c,1.32);
+  c=mix(vec3(l),c,1.32-.22*uStudio);
   float sh=1.-smoothstep(.12,.55,l);
   c=mix(c,c*vec3(.76,.9,1.24)+vec3(0.,.012,.035),sh*.65);
   c=mix(c,c*vec3(1.08,1.,.86),smoothstep(.55,.95,l)*.45);
@@ -66,8 +70,8 @@ void main(){
   vec2 g=fract(p/3.4)-.5;
   float r=sqrt(clamp(1.-l*1.2,0.,1.))*.46;
   float dm=1.-smoothstep(r-.12,r+.12,length(g));
-  c*=1.-dm*.22*sh;
-  c+=(hash(gl_FragCoord.xy+fract(uTime)*91.)-.5)*.03;
+  c*=1.-dm*(.22-.19*uStudio)*sh;
+  c+=(hash(gl_FragCoord.xy+fract(uTime)*91.)-.5)*(.03-.024*uStudio);
   c=mix(c,c*vec3(.22,.2,.32),min(ink,1.));
   vec2 q=vUv-.5;float v=length(q*vec2(1.15,1.));
   c=mix(c,vec3(.03,.045,.09),smoothstep(.42,.95,v)*.8);
@@ -95,19 +99,21 @@ export function createStage(world, root, opts = {}) {
     d.textContent = "Le monde en 3D ne peut pas s'afficher sur cet appareil. Essaie avec un autre navigateur.";
     root.appendChild(d); $('#start').hidden = true; $('#hud').hidden = true; return () => { root.innerHTML = ''; };
   }
-  const DPR = Math.min(2, window.devicePixelRatio || 1);
+  const touch = window.matchMedia('(pointer: coarse)').matches;
+  const maxDpr = Math.min(touch ? 1.5 : 2, window.devicePixelRatio || 1);
+  let DPR = maxDpr;
   renderer.setPixelRatio(DPR);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const rt = renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget
     ? new THREE.WebGLMultisampleRenderTarget(4, 4) : new THREE.WebGLRenderTarget(4, 4);
+  if (touch && rt.isWebGLMultisampleRenderTarget) rt.samples = 2;
   const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   // second pass with surface normals + depth, for the cartoon outlines
   const nrt = new THREE.WebGLRenderTarget(4, 4); nrt.depthTexture = new THREE.DepthTexture(4, 4); nrt.depthTexture.type = THREE.UnsignedIntType;
   const normalMat = new THREE.MeshNormalMaterial();
   const INK = /[?&]ink/.test(location.search); // cartoon outlines, off by default (the painterly look reads better)
-  let shadowTick = false;
   const postMat = new THREE.ShaderMaterial({
-    uniforms: { tDiffuse: { value: rt.texture }, tNormal: { value: nrt.texture }, tDepth: { value: nrt.depthTexture }, uTexel: { value: new THREE.Vector2(1, 1) }, uInk: { value: INK ? 1 : 0 }, uDpr: { value: DPR }, uTime: { value: 0 } },
+    uniforms: { tDiffuse: { value: rt.texture }, tNormal: { value: nrt.texture }, tDepth: { value: nrt.depthTexture }, uTexel: { value: new THREE.Vector2(1, 1) }, uInk: { value: INK ? 1 : 0 }, uDpr: { value: DPR }, uTime: { value: 0 }, uStudio: { value: world.studio !== false ? 1 : 0 } },
     depthTest: false, depthWrite: false,
     vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader: POST_FRAG
@@ -115,12 +121,20 @@ export function createStage(world, root, opts = {}) {
   postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
 
   /* ---------- scene ---------- */
+  const studio = world.studio !== false ? studioMap(renderer) : null;
   const RAD = world.radius || 26, SK = RAD / 26; // island radius; SK scales the scenery
   const L = world.lights || {};
   const scene = new THREE.Scene(); scene.background = new THREE.Color(world.sky || 0x0b1222);
+  if (studio) scene.environment = studio.texture;
   scene.add(new THREE.HemisphereLight(...(L.hemi || [0x9fb6ff, 0x3b2d60, 0.9])));
+  if (studio) {
+    // Lift shadowed faces without a second shadow map.
+    const fill = new THREE.DirectionalLight(0xfff4df, world.lights ? 0.26 : 0.58);
+    fill.position.set(6, 3, 4);
+    scene.add(fill);
+  }
   const sun = new THREE.DirectionalLight(...(L.sun || [0xffd29a, 1.1])); sun.position.set(-24 * SK, 30 * SK, 16 * SK); sun.castShadow = true;
-  sun.shadow.mapSize.set(RAD > 30 ? 4096 : 2048, RAD > 30 ? 4096 : 2048);
+  sun.shadow.mapSize.setScalar(!touch && RAD > 30 ? 4096 : 2048);
   const SC = RAD + 8;
   Object.assign(sun.shadow.camera, { left: -SC, right: SC, top: SC, bottom: -SC, near: 1, far: 100 * SK + 40 });
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; scene.add(sun); scene.add(sun.target);
@@ -283,6 +297,9 @@ export function createStage(world, root, opts = {}) {
   }
   function resize() {
     SW = stageEl.clientWidth; SH = stageEl.clientHeight; if (!SW || !SH) return;
+    DPR = touch ? Math.min(maxDpr, Math.sqrt(2000000 / (SW * SH))) : maxDpr;
+    if (renderer.getPixelRatio() !== DPR) renderer.setPixelRatio(DPR);
+    postMat.uniforms.uDpr.value = DPR;
     renderer.setSize(SW, SH, false); rt.setSize(Math.round(SW * DPR), Math.round(SH * DPR)); nrt.setSize(Math.round(SW * DPR), Math.round(SH * DPR)); postMat.uniforms.uTexel.value.set(1 / Math.round(SW * DPR), 1 / Math.round(SH * DPR)); computeView();
   }
   const tmpF = new V3();
@@ -325,6 +342,11 @@ export function createStage(world, root, opts = {}) {
     if (busy || !startEl.hidden) return;
     if (current === st) { say(`${st.full}. ${st.use}`); hop(st); return; }
     current = st; activeKey = null;
+    // Measure once per selection to avoid forcing layout during camera movement.
+    st.partTags.forEach(tag => {
+      tag.width = tag.el.lastElementChild.offsetWidth;
+      tag.height = tag.el.lastElementChild.offsetHeight;
+    });
     stations.forEach((s) => s.card.setAttribute('aria-pressed', String(s === st)));
     try { st.card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); } catch (e) { /* */ }
     $('#sName').textContent = st.full; $('#sUse').textContent = st.use; $('#sHow').textContent = st.how; $('#goTxt').textContent = st.verb + ' !';
@@ -426,14 +448,36 @@ export function createStage(world, root, opts = {}) {
       if (showName) { st.tagAt.getWorldPosition(pv).project(cam); st.nameTag.style.transform = `translate(${((pv.x + 1) / 2) * SW}px,${((1 - pv.y) / 2) * SH}px)`; }
       let cx = SW * fx;
       if (current === st) { (st.focusAt || st.tagAt).getWorldPosition(pv).project(cam); cx = ((pv.x + 1) / 2) * SW; }
-      st.partTags.forEach(({ p, el }) => {
+      const occupied = [];
+      const visible = [];
+      st.partTags.forEach(tag => {
+        const { p, el } = tag;
         const on = current === st && activeKey === p.key, show = current === st && (on || (p.idle && !activeKey));
         el.classList.toggle('show', show); el.classList.toggle('on', on);
         if (show) {
           p.obj.getWorldPosition(pv).project(cam); const x = ((pv.x + 1) / 2) * SW, y = ((1 - pv.y) / 2) * SH;
-          el.style.transform = `translate(${x}px,${y}px)`; el.classList.toggle('left', x < cx);
+          occupied.push({ left: x - 7, right: x + 7, top: y - 7, bottom: y + 7 });
+          visible.push({ tag, x, y, on });
         }
       });
+      for (const { tag: { el, width, height }, x, y, on } of visible) {
+        // Try the four corners around the anchor, keeping the dot on the part.
+        const w = width * (on ? 1.12 : 1), h = height * (on ? 1.12 : 1);
+        const outward = x < cx;
+        let left = outward, below = false;
+        for (const [l, b] of [[outward, false], [!outward, false], [outward, true], [!outward, true]]) {
+          const u = l ? x - 16 - w : x + 16, v = b ? y + 16 : y - 16 - h;
+          if (u < 4 || u + w > SW - 4 || v < 4 || v + h > SH - 4) continue;
+          if (occupied.some(r => u < r.right && u + w > r.left && v < r.bottom && v + h > r.top)) continue;
+          left = l; below = b;
+          break;
+        }
+        const u = left ? x - 16 - w : x + 16, v = below ? y + 16 : y - 16 - h;
+        occupied.push({ left: u - 4, right: u + w + 4, top: v - 4, bottom: v + h + 4 });
+        el.style.transform = `translate(${x}px,${y}px)`;
+        el.classList.toggle('left', left);
+        el.classList.toggle('below', below);
+      }
     });
   }
 
@@ -484,6 +528,7 @@ export function createStage(world, root, opts = {}) {
       const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
       ms.forEach((m) => { if (m.map) m.map.dispose(); m.dispose?.(); });
     });
+    studio?.dispose();
     rt.dispose(); nrt.dispose(); normalMat.dispose(); postMat.dispose(); renderer.dispose(); renderer.forceContextLoss();
     root.innerHTML = '';
   };

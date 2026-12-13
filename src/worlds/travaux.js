@@ -1,6 +1,7 @@
 // La Route — a village street being resurfaced, step by step, along one road that changes as you go:
 // old cracked asphalt → milled → swept → tack coat → fresh hot asphalt → rolled → new white lines.
 // Traffic still passes on the other lane, one way at a time, managed by two flaggers with their K10 paddles.
+import { bolts } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
@@ -384,6 +385,12 @@ function tandemRoller(st, p) {
   [1.45, -1.45].forEach((x) => {
     const sx = Math.sign(x);
     [1, -1].forEach((s) => ext(d, [[-0.75, 0.25], [0.75, 0.25], [0.8, 1.05], [-0.8, 1.05]], 0.12, 0.12, H, x, 0.0, s * 0.95, 0.02)); // drum frame sides
+    for (const side of [-1, 1]) {
+      cylZ(d, 0.27, 0.08, K, x, RR, side * 1.03, 20);
+      cylZ(d, 0.14, 0.1, HD, x, RR, side * 1.055, 16);
+      bolts(d, x, RR, side * 1.08, 0.205, MT.chrome);
+      box(d, 0.38, 0.12, 0.03, MT.stripes, x + sx * 0.51, 0.87, side * 1.02);
+    }
     rbox(d, 1.7, 0.3, 2.0, 0.08, H, x, 1.3, 0, 0.03); // frame top
     rbox(d, 0.95, 0.42, 1.7, 0.12, H, x + sx * 0.05, 1.66, 0, 0.03); // water tank
     cylY(d, 0.12, 0.06, K, x + sx * 0.2, 1.9, 0.4, 12);

@@ -582,6 +582,12 @@ function groomer(st, p) {
   [1, -1].forEach((s) => { rbox(d, 2.3, 0.18, 0.04, 0.02, PM.white, -1.05, 1.62, s * 1.2, 0.01); for (let i = 0; i < 6; i++) box(d, 0.05, 0.38, 0.04, PM.dark, -1.9 + i * 0.16, 1.85, s * 1.2); });
   for (let i = 0; i < 7; i++) box(d, 0.05, 0.04, 1.9, PM.dark, -1.9 + i * 0.28, 2.16, 0); // engine grille
   cylY(d, 0.08, 1.1, PM.chrome, -0.3, 2.55, -0.85, 10); cylY(d, 0.1, 0.08, PM.black, -0.3, 3.1, -0.85, 10); // exhaust
+  cylY(d, 0.125, 0.44, PM.dark, -0.3, 2.4, -0.85, 12);
+  for (const side of [-1, 1]) {
+    box(d, 2.34, 0.04, 0.5, PM.dark, -1.06, 1.27, side * 1.59);
+    for (let i = 0; i < 13; i++) box(d, 0.05, 0.036, 0.43, PM.chrome, -2.13 + i * 0.18, 1.3, side * 1.59);
+    for (const x of [-2, 0, 2]) box(d, 0.28, 0.09, 0.03, MT.amber, x, 1.1, side * 1.965);
+  }
   rbox(d, 0.12, 0.5, 2.2, 0.04, PM.dark, -2.4, 1.6, 0, 0.02); [0.85, -0.85].forEach((z) => rbox(d, 0.06, 0.12, 0.25, 0.02, PM.tail, -2.47, 1.95, z, 0.01));
   // the cab: glazed all around, red posts, roof with a light bar and beacons, mirrors, steps
   const cab = grp(g, 1.1, 1.2, 0), c = grp(cab);

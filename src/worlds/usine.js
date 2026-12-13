@@ -1,5 +1,6 @@
 // L'Usine — a car factory: a car is built step by step, from a steel coil to the truck that takes it to the garages.
 // Cut-away hall (no roof over the machines), yellow floor markings, robots, workers, and a parking of new cars outside.
+import { bolts } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, lin } from '../kit/tween.js';
@@ -662,6 +663,9 @@ function robot(p, x, z, o = {}) {
   ext(d, [[-0.24, -0.05], [0.24, -0.05], [0.18, L1], [-0.18, L1]], 0.12, 0.44, M, 0, 0, 0, 0.03);
   rod(d, new V3(-0.26, 0.05, -0.36), new V3(-0.12, 0.95, -0.36), 0.08, D, 10); rod(d, new V3(-0.12, 0.95, -0.36), new V3(-0.08, 1.2, -0.36), 0.04, MT.chrome, 8);
   rod(d, new V3(0.1, 0.1, 0.25), new V3(0.08, L1 - 0.1, 0.25), 0.035, MT.black, 6);
+  bolts(d, 0, 0, 0.766, 0.083, D);
+  bolts(d, 0, 0, -0.425, 0.24, MT.steel);
+  for (const y of [0.43, L1 - 0.38]) box(d, 0.16, 0.065, 0.085, MT.steel, 0.09, y, 0.255);
   bake(d);
   const a3 = grp(a2, 0, L1, 0); d = grp(a3);
   cylZ(d, 0.22, 0.58, D, 0, 0, 0, 18); cylZ(d, 0.12, 0.62, M, 0, 0, 0, 12);

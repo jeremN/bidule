@@ -1,4 +1,6 @@
 // La Ferme — a big farm: the yard with its animals, and fields at every stage, each with the machine that works it.
+import { tractorDetails } from '../kit/details.js';
+import { roof } from '../kit/finish.js';
 import * as THREE from 'three';
 import { V3, rad, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
@@ -139,7 +141,6 @@ function tractor(st, parent, bodyM, rimM) {
     W.push(agriTire(g, 0.56, 0.34, 2.3, 0.56, s * 0.78, rimM || MT.yel, s));
     fender(g, 1.05, 0.6, 0, 0.92, s * 0.9, bodyM, Math.PI * 0.6);
     fender(g, 0.66, 0.4, 2.3, 0.56, s * 0.8, bodyM, Math.PI * 0.45);
-    rbox(g, 0.3, 0.05, 0.22, 0.02, MT.black, 0.62, 0.6, s * 0.62); rbox(g, 0.3, 0.05, 0.22, 0.02, MT.black, 0.62, 0.95, s * 0.62);
     for (let k = 0; k < 5; k++) box(g, 0.05, 0.3, 0.02, MT.black, 1.3 + k * 0.18, 1.3, s * 0.455);
   });
   rbox(g, 1.2, 0.6, 1.1, 0.08, MT.dark, -0.05, 0.95, 0);
@@ -147,12 +148,13 @@ function tractor(st, parent, bodyM, rimM) {
   rbox(g, 0.2, 0.2, 1.45, 0.03, MT.dark, 2.3, 0.56, 0);
   ext(g, [[0.55, 0.98], [2.8, 0.98], [2.9, 1.3], [2.78, 1.65], [0.55, 1.72]], [0.04, 0.08, 0.12, 0.1, 0.04], 0.88, bodyM, 0, 0, 0, 0.03);
   rbox(g, 0.06, 0.52, 0.66, 0.03, MT.black, 2.9, 1.3, 0); for (let i = 0; i < 5; i++) box(g, 0.02, 0.025, 0.6, MT.chrome, 2.94, 1.1 + i * 0.09, 0);
-  [0.26, -0.26].forEach((z) => rbox(g, 0.05, 0.1, 0.16, 0.02, MT.lamp, 2.92, 1.52, z, 0.01));
   rbox(g, 0.45, 0.28, 0.62, 0.04, MT.dark, 3.05, 0.8, 0); for (let i = 0; i < 4; i++) rbox(g, 0.09, 0.46, 0.82, 0.02, MT.dark, 3.2 + i * 0.1, 0.92, 0, 0.01);
   cylY(g, 0.065, 1.25, MT.black, 0.8, 2.3, -0.34, 10); const cp = cylY(g, 0.075, 0.03, MT.black, 0.82, 2.94, -0.34, 10); cp.rotation.z = 0.4;
   cylY(g, 0.08, 0.75, MT.dark, 0.8, 2.05, 0.34, 12); sph(g, 0.1, MT.black, 0.8, 2.45, 0.34);
+  tractorDetails(g, bodyM);
   const cab = glassCab(g, -0.12, 1.25, 0, { len: 1.4, wid: 1.32, h: 1.55, mat: MT.black, roof: bodyM, hat: FM.cap });
-  beacon(st, cab, -0.35, 1.6, 0.35);
+  roof(cab,0,1.63,1.52,1.46,bodyM);
+  beacon(st, cab, -.58, 1.75, .48);
   rbox(g, 0.3, 0.4, 0.5, 0.04, MT.dark, -0.95, 0.75, 0);
   const imp = grp(g, -1.05, 0.55, 0);
   const links = [
@@ -219,18 +221,36 @@ export default {
       for (let i = 0; i < 4; i++) {
         const q = A.clone().lerp(B, (i + 0.7) / 4.3);
         rbox(p, 0.12, 1.1, 0.1, 0.02, colP, q.x, 0.06, q.z);
-        const mb = ext(p, [[0.3, -0.05], [-0.35, -0.05], [-0.55, 0.32], [-0.15, 0.4]], 0.06, 0.05, MT.steel, q.x, -0.5, q.z + 0.18, 0.01); mb.rotation.y = -0.6;
-        const sh = add(p, new THREE.ConeGeometry(0.07, 0.3, 4), MT.steel, q.x + 0.35, -0.5, q.z); sh.rotation.z = -Math.PI / 2;
+        // A mouldboard curls the soil up and to the side. The share and
+        // the mounting shoe meet at the base of each shank.
+        const shoe = grp(p, q.x, -.47, q.z);
+        rbox(shoe, .43,.14,.21,.03,MT.dark,.08,0,.03);
+        const board = grp(shoe,0,0,.11);
+        board.rotation.y = .48;
+        const surface = new THREE.CylinderGeometry(.39,.39,.82,14,1,true,Math.PI*.72,Math.PI*.52);
+        const blade = add(board,surface,MT.chrome,0,.25,.35);
+        blade.material = MT.chrome.clone();
+        blade.material.side = THREE.DoubleSide;
+        blade.rotation.z = Math.PI / 2;
+        rbox(board,.88,.085,.17,.025,MT.steel,0,-.015,.066);
+        for (const x of [-.29,0,.29]) cylZ(board,.025,.04,MT.black,x,.055,.032,6);
+        const sh = add(shoe,new THREE.ConeGeometry(.085,.29,4),MT.steel,.4,-.02,0);
+        sh.rotation.z = -Math.PI / 2;
+        rbox(p,.23,.27,.25,.025,colP,q.x,.54,q.z);
+        cylZ(p,.053,.29,MT.chrome,q.x,.5,q.z,6);
         bodies.push(anchor(p, q.x - 0.2, -0.35, q.z + 0.5));
       }
-      rbox(p, 0.5, 0.1, 0.1, 0.02, colP, -3.3, 0.45, -1.3); tire(p, 0.3, 0.16, -3.55, -0.25, -1.55, MT.grey, -1);
+      beam(p,new V3(-3.34,.62,-1.24),new V3(-3.55,-.25,-1.33),.13,colP);
+      cylZ(p,.068,.36,MT.steel,-3.55,-.25,-1.43);
+      tire(p, 0.3, 0.16, -3.55, -0.25, -1.55, MT.grey, -1);
       T.imp.position.y = 0.85; T.imp.rotation.z = -0.12;
       part(st, 'roues', 'les grandes roues', anchor(m, 0, 2.05, 1.15), true);
       part(st, 'relevage', 'le relevage', anchor(m, -1.05, 1.45, 0.5), true);
       part(st, 'charrue', 'la charrue', anchor(p, -1.8, 0.5, -0.6), true);
       part(st, 'cabine', 'la cabine', anchor(T.cab, 0, 1.9, 0), true);
       part(st, 'sol', 'la terre retournée', anchor(S, -2, 0.3, 0), false);
-      st.focusAt = anchor(m, -1.4, 1.4, 0); st.size = { w: 11.5, h: 6.5 }; st.tagAt = anchor(m, 0.5, 3.6, 0);
+      st.az = S.rotation.y + .56; st.el = rad(22);
+      st.focusAt = anchor(m, -1.4, 1.4, 0); st.size = { w: 10.1, h: 6.1 }; st.tagAt = anchor(m, 0.5, 3.6, 0);
       let ct = 0;
       st.update = (dt) => {
         roll(st, dt);

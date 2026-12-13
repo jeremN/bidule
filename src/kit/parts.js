@@ -1,8 +1,9 @@
 // Mechanical parts: tracks, tyres, hydraulic rams, cabs, people.
 import * as THREE from 'three';
+import { truckTrim } from './finish.js';
 import { V3 } from './util.js';
 import {
-  MT, UB, dummy, add, box, grp, cylGeo, cylY, cylZ, cylX, rod, rail, sph, rbox, ext, gearShape, shadows
+  MT, UB, dummy, add, box, grp, cylGeo, cylY, cylZ, cylX, rod, rail, sph, rbox, ext, gearShape, shadows, freeze
 } from './geo.js';
 
 const _a = new V3(), _b = new V3(), _d = new V3(), YAX = new V3(0, 1, 0);
@@ -23,6 +24,11 @@ export function hydraulic(parent, A, B, o) {
   const gland = add(g, cylGeo(14), MT.dark); gland.scale.set(rb * 1.12, 0.07, rb * 1.12); gland.position.y = o.barrel;
   const base = add(g, cylGeo(14), MT.dark); base.scale.set(rb * 1.05, 0.06, rb * 1.05); base.position.y = 0.03;
   rod(g, new V3(rb, 0.12, 0), new V3(rb, o.barrel * 0.9, 0), 0.018, MT.black, 6);
+  for (const y of [0.12, o.barrel * 0.9]) {
+    cylX(g, rb * 0.39, rb * 0.55, MT.steel, rb, y, 0, 6);
+  }
+  cylY(g, rb * 1.06, 0.025, MT.chrome, 0, o.barrel - 0.05, 0, 14);
+  freeze(g);
   const rodM = add(g, cylGeo(12), MT.chrome);
   const eye = grp(g); cylZ(eye, rr * 1.5, rr * 3.2, MT.dark, 0, 0, 0, 10);
   return {
@@ -92,16 +98,45 @@ export function trackUnit(p, o) {
   write();
   const idler = grp(g, c, r, 0);
   cylZ(idler, r * 0.86, o.w * 0.62, MT.dark, 0, 0, 0, 24); cylZ(idler, r * 0.5, o.w * 0.7, MT.steel, 0, 0, 0, 16);
-  box(idler, r * 1.1, 0.06, o.w * 0.72, MT.black, 0, 0, 0);
+
   const spr = grp(g, -c, r, 0);
   const sg = new THREE.ExtrudeGeometry(gearShape(r * 0.95, r * 0.78, 10), { depth: o.w * 0.35, bevelEnabled: false });
   sg.translate(0, 0, -o.w * 0.175); add(spr, sg, MT.dark);
   cylZ(spr, r * 0.55, o.w * 0.55, MT.steel, 0, 0, 0, 16); cylZ(spr, r * 0.62, 0.3, MT.dark, 0, 0, Math.sign(o.z) * o.w * 0.4, 16);
+  const side = Math.sign(o.z) || 1;
+  const hub = grp(spr, 0, 0, side * (o.w * .4 + .15));
+  cylZ(hub, r*.47, .038, MT.steel, 0, 0, 0, 18);
+  cylZ(hub, r*.24, .085, MT.dark, 0, 0, 0, 12);
+  for (let i=0;i<8;i++) {
+    const a = i * Math.PI / 4;
+    cylZ(hub,r*.045,.065,MT.chrome,r*.355*Math.cos(a),r*.355*Math.sin(a),0,6);
+  }
+  freeze(hub);
   const nb = Math.max(3, Math.round((c * 2) / 0.55));
   for (let k = 1; k < nb; k++) cylZ(g, 0.12, o.w * 0.62, MT.dark, -c + (k * (2 * c)) / nb, 0.13, 0, 12);
   cylZ(g, 0.09, o.w * 0.45, MT.dark, 0, 2 * r - 0.1, 0, 10);
   rbox(g, 2 * c, r * 0.95, o.w * 0.5, 0.08, o.frame || MT.dark, 0, r, 0);
   if (o.guard) rbox(g, 2 * c * 0.9, 0.12, o.w * 0.25, 0.04, o.frame || MT.dark, 0, r * 1.55, Math.sign(o.z) * o.w * 0.3);
+  // Recesses in the cast track frame and exposed lower roller caps.
+  const casting = grp(g,0,0,side*o.w*.25);
+  for (let k=1; k<nb; k++) {
+    const x = -c + k*2*c/nb;
+    cylZ(casting,.084,.11,MT.steel,x,.13,side*o.w*.045,14);
+    cylZ(casting,.041,.045,MT.black,x,.13,side*(o.w*.045+.058),6);
+    rbox(casting,.39*r,.48*r,.06,.055,MT.black,x,r,side*.018);
+    cylZ(casting,.105*r,.055,MT.steel,x,r,side*.044,6);
+    box(casting,.042,r*.81,.095,MT.shoe,x+c/nb,r,side*.034).rotation.z=.22;
+  }
+  freeze(casting);
+  const cap = grp(idler,0,0,side*o.w*.36);
+  cylZ(cap,r*.31,.11,MT.dark,0,0,0,20);
+  cylZ(cap,r*.18,.143,MT.chrome,0,0,0,8);
+  add(cap,new THREE.TorusGeometry(r*.68,.022,6,26),MT.steel,0,0,0);
+  for (let i=0;i<6;i++) {
+    const a=i*Math.PI/3;
+    cylZ(cap,r*.051,.089,MT.chrome,r*.41*Math.cos(a),r*.41*Math.sin(a),0,6);
+  }
+  freeze(cap);
   return { g, update(dx) { off -= dx; write(); idler.rotation.z -= dx / (r * 0.86); spr.rotation.z -= dx / r; } };
 }
 
@@ -125,29 +160,69 @@ export function tire(p, R, w, x, y, z, rimM, side, rubber) {
     const h = add(g, cylGeo(8), MT.black, Math.cos(a) * ri * 0.58, Math.sin(a) * ri * 0.58, s * w * 0.44);
     h.rotation.x = Math.PI / 2; h.scale.set(ri * 0.11, 0.02, ri * 0.11);
   }
+  // Raised shoulder blocks, with a small amber balance mark.
+  if (!rubber && R >= 0.32) {
+    const blocks = new THREE.InstancedMesh(UB, MT.shoe, 32);
+    for (let i = 0; i < 32; i++) {
+      const a = i * Math.PI / 16;
+      dummy.position.set(Math.cos(a) * R * .965, Math.sin(a) * R * .965, 0);
+      dummy.rotation.set(0, 0, a);
+      dummy.scale.set(.08 * R, .105 * R, .81 * w);
+      dummy.updateMatrix();
+      blocks.setMatrixAt(i, dummy.matrix);
+    }
+    g.add(blocks);
+    cylZ(g, .046 * R, .02, MT.hat, .77 * R, 0, s * w * .5, 8);
+  }
+  // Raised rim lip and moulded concentric sidewall bead.
+  if (R > .32) {
+    add(g, new THREE.TorusGeometry(ri*.94, R*.029, 6, 32), rimM || MT.grey, 0, 0, s*w*.453);
+    add(g, new THREE.TorusGeometry(R*.84, R*.014, 5, 32), MT.dark, 0, 0, s*w*.5);
+  }
+  if (rubber === MT.rubberS) {
+    // Dish with a raised flange. All screw heads turn with the rim.
+    const dish = [[.22,.58],[.45,.57],[.67,.49],[.77,.49],[.8,.52],[.94,.52],[.96,.435]]
+      .map(([r,d])=>new THREE.Vector2(ri*r,w*d));
+    const rim = new THREE.LatheGeometry(dish.reverse(),32);
+    rim.rotateX(s*Math.PI/2);
+    add(g,rim,rimM || MT.grey);
+    for (let i=0;i<8;i++) {
+      const a=i*Math.PI/4;
+      cylZ(g,ri*.059,.045,MT.chrome,ri*.35*Math.cos(a),ri*.35*Math.sin(a),s*w*.59,6);
+      cylZ(g,ri*.085,.028,MT.black,ri*.625*Math.cos(a),ri*.625*Math.sin(a),s*w*.52,12);
+    }
+    cylZ(g,ri*.225,w*.18,MT.dark,0,0,s*w*.555,16);
+    cylZ(g,ri*.138,w*.09,MT.steel,0,0,s*w*.625,8);
+  }
+  if (!rubber || rubber === MT.rubberS) freeze(g);
   g.userData.r = R; return g;
 }
 
 /** Big agricultural tyre with chevron lugs (instanced). */
 export function agriTire(p, R, w, x, y, z, rimM, side) {
   const g = tire(p, R * 0.94, w, x, y, z, rimM, side, MT.rubberS);
-  const n = Math.round(R * 22), lug = new THREE.BoxGeometry(R * 0.16, R * 0.09, w * 0.5);
+  const n = Math.max(14,Math.round(R * 24)), lug = new THREE.BoxGeometry(R * .112, R * .105, w * .615);
   const im = new THREE.InstancedMesh(lug, MT.rubberS, n * 2);
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2;
     [1, -1].forEach((sd, j) => {
       dummy.position.set(Math.cos(a) * R * 0.95, Math.sin(a) * R * 0.95, sd * w * 0.24);
-      dummy.rotation.set(sd * 0.5, 0, a + Math.PI / 2); dummy.scale.set(1, 1, 1); dummy.updateMatrix();
+      dummy.rotation.set(0, sd * .64, a + Math.PI / 2, 'ZYX'); dummy.scale.set(1, 1, 1); dummy.updateMatrix();
       im.setMatrixAt(i * 2 + j, dummy.matrix);
     });
   }
+  dummy.rotation.set(0,0,0,'XYZ');
   im.castShadow = true; g.add(im); g.userData.r = R; return g;
 }
 
 export function fender(p, R, w, x, y, z, m, arcLen) {
-  const geo = new THREE.CylinderGeometry(R, R, w, 20, 1, true, -Math.PI / 2 + (Math.PI - (arcLen || Math.PI)) / 2, arcLen || Math.PI);
-  geo.rotateX(-Math.PI / 2); // arc centred on top of the wheel
-  const f = add(p, geo, m, x, y, z); f.material = m.clone(); f.material.side = THREE.DoubleSide; return f;
+  // Rolled edges with a thick return lip instead of an open single surface.
+  const arc = arcLen || Math.PI, t = Math.min(.045,w*.105,R*.055);
+  const section = [[-w/2,-t],[-w/2,t],[-w/2+t,1.42*t],[w/2-t,1.42*t],
+    [w/2,t],[w/2,-t],[w/2-t,-t],[w/2-t,0],[-w/2+t,0],[-w/2+t,-t],[-w/2,-t]];
+  const geo = new THREE.LatheGeometry(section.map(([z,h])=>new THREE.Vector2(R+h,z)),24,-arc/2,arc);
+  geo.rotateX(-Math.PI/2);
+  return add(p,geo,m,x,y,z);
 }
 
 /** Flashing beacon; registered on the station so the stage can blink it while working. */
@@ -155,6 +230,16 @@ export function beacon(st, p, x, y, z) {
   const g = grp(p, x, y, z); cylY(g, 0.07, 0.05, MT.black, 0, 0.025, 0, 12);
   const m = MT.amber.clone(); cylY(g, 0.06, 0.13, m, 0, 0.11, 0, 12); sph(g, 0.06, m, 0, 0.175, 0);
   (st.beacons = st.beacons || []).push(m); return g;
+}
+
+function workerFace(g, x, y, r) {
+  sph(g, r, MT.skin, x, y, 0);
+  for (const s of [-1, 1]) {
+    const eye = sph(g, .016, MT.black, x + .89 * r, y - .012, s * .43 * r);
+    eye.scale.y = .022;
+    sph(g, .026, MT.skin, x, y - .02, s * r);
+  }
+  sph(g, .02, MT.skin, x + r, y - .038, 0);
 }
 
 /** Seated driver facing +x (hi-vis vest, hard hat). */
@@ -166,10 +251,10 @@ export function operator(p, x, y, z, hatM) {
   rbox(g, 0.26, 0.42, 0.38, 0.1, MT.vest, -0.06, 0.42, 0); rbox(g, 0.27, 0.05, 0.39, 0.02, MT.refl, -0.06, 0.36, 0);
   rod(g, new V3(-0.04, 0.58, 0.2), new V3(0.24, 0.34, 0.24), 0.055, MT.vest); rod(g, new V3(-0.04, 0.58, -0.2), new V3(0.24, 0.34, -0.24), 0.055, MT.vest);
   sph(g, 0.035, MT.black, 0.26, 0.34, 0.24); sph(g, 0.035, MT.black, 0.26, 0.34, -0.24);
-  sph(g, 0.11, MT.skin, -0.04, 0.75, 0);
+  workerFace(g, -.04, .75, .11);
   add(g, new THREE.SphereGeometry(0.125, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), hatM || MT.hat, -0.04, 0.78, 0);
   cylY(g, 0.15, 0.02, hatM || MT.hat, -0.02, 0.78, 0, 16);
-  return g;
+  return freeze(g);
 }
 
 /** Standing worker. */
@@ -178,33 +263,58 @@ export function worker(scene, x, z, ry, hatM) {
   [0.09, -0.09].forEach((s) => { rbox(g, 0.13, 0.58, 0.13, 0.05, MT.pants, 0, 0.33, s); rbox(g, 0.22, 0.09, 0.14, 0.04, MT.black, 0.03, 0.045, s); });
   rbox(g, 0.24, 0.48, 0.4, 0.1, MT.vest, 0, 0.86, 0); rbox(g, 0.25, 0.05, 0.41, 0.02, MT.refl, 0, 0.8, 0); rbox(g, 0.25, 0.05, 0.41, 0.02, MT.refl, 0, 0.95, 0);
   rod(g, new V3(0, 1.04, 0.24), new V3(0.05, 0.64, 0.27), 0.055, MT.vest); rod(g, new V3(0, 1.04, -0.24), new V3(0.18, 0.7, -0.3), 0.055, MT.vest);
-  sph(g, 0.12, MT.skin, 0, 1.22, 0);
+  workerFace(g, 0, 1.22, .12);
   add(g, new THREE.SphereGeometry(0.135, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), hatM || MT.hat, 0, 1.25, 0);
   cylY(g, 0.165, 0.02, hatM || MT.hat, 0.02, 1.25, 0, 16);
-  shadows(g); return g;
+  shadows(g); return freeze(g);
 }
 
 /** Cab-over truck cab. Origin = rear-bottom of the cab, sitting on the chassis. */
 export function truckCab(p, bodyM, x0) {
   const g = grp(p, x0, 1.12, 0);
+  truckTrim(g);
   ext(g, [[0, 0], [1.62, 0], [1.68, 0.55], [1.62, 0.92], [1.47, 1.62], [1.26, 1.8], [0, 1.8]], [0.04, 0.08, 0.1, 0.1, 0.18, 0.2, 0.06], 2.2, bodyM, 0, 0, 0, 0.04);
-  const ws = rod(g, new V3(1.635, 0.96, 0), new V3(1.49, 1.6, 0), 1, MT.glassD); ws.scale.x = 0.02; ws.scale.z = 1.85; ws.geometry = UB;
+  // The pane sits outside the bevel of the sloped casting.
+  const windscreen = grp(g,1.606,1.275,0);
+  windscreen.rotation.z = .211;
+  rbox(windscreen,.051,.747,1.97,.022,MT.black,0,0,0);
+  rbox(windscreen,.028,.668,1.875,.012,MT.glassD,.033,0,0);
+  box(windscreen,.023,.668,.042,MT.black,.05,0,0);
+  for (const z of [-.46,.46]) {
+    rod(windscreen,new V3(.058,-.35,z-.17),new V3(.077,-.064,z),.018,MT.black);
+    box(windscreen,.038,.034,.59,MT.black,.077,-.064,z);
+  }
+  freeze(windscreen);
   [1, -1].forEach((s) => {
     rbox(g, 0.95, 0.62, 0.03, 0.06, MT.glassD, 1.0, 1.28, s * 1.1, 0.01); rbox(g, 0.28, 0.45, 0.03, 0.05, MT.glassD, 0.3, 1.36, s * 1.1, 0.01);
     box(g, 0.02, 1.05, 0.02, MT.black, 1.5, 0.55, s * 1.105); box(g, 0.02, 1.05, 0.02, MT.black, 0.48, 0.55, s * 1.105);
     rbox(g, 0.12, 0.035, 0.03, 0.01, MT.chrome, 0.62, 0.78, s * 1.12, 0.008);
     rod(g, new V3(1.42, 1.38, s * 1.1), new V3(1.7, 1.46, s * 1.36), 0.025, MT.black);
     rbox(g, 0.08, 0.4, 0.17, 0.03, MT.black, 1.72, 1.3, s * 1.38); rbox(g, 0.06, 0.15, 0.14, 0.03, MT.black, 1.72, 1.02, s * 1.33);
-    rbox(g, 0.5, 0.06, 0.3, 0.02, MT.black, 1.15, -0.25, s * 0.98); rbox(g, 0.5, 0.06, 0.3, 0.02, MT.black, 1.15, -0.6, s * 0.98);
-    box(g, 0.04, 0.62, 0.04, MT.black, 0.92, -0.4, s * 1.12);
     rbox(g, 0.06, 0.15, 0.34, 0.04, MT.lamp, 1.7, 0.32, s * 0.78); rbox(g, 0.06, 0.1, 0.14, 0.03, MT.amber, 1.7, 0.32, s * 1.02);
   });
   rbox(g, 0.07, 0.4, 1.25, 0.04, MT.black, 1.68, 0.6, 0);
   for (let i = 0; i < 4; i++) box(g, 0.02, 0.03, 1.15, MT.chrome, 1.72, 0.47 + i * 0.09, 0);
   rbox(g, 0.26, 0.3, 2.26, 0.06, MT.dark, 1.7, 0.05, 0);
+  const trim = grp(g);
+  for (const s of [-1,1]) {
+    rail(trim,[[.36,.37,1.1*s],[.36,.37,1.2*s],[.36,1.08,1.2*s],[.36,1.08,1.1*s]],.025,MT.chrome);
+    rbox(trim,.245,.54,.236,.05,MT.dark,1.665,-.348,s*.924);
+    for (const y of [-.237,-.532]) {
+      rbox(trim,.29,.061,.282,.02,MT.black,1.665,y,s*1.028);
+      for (let i=0;i<4;i++) box(trim,.031,.023,.139,MT.steel,1.574+.061*i,y+.035,s*1.101);
+    }
+    rbox(trim,.89,.12,.026,.025,MT.dark,1,.45,1.114*s);
+    rbox(trim,.28,.063,.034,.018,MT.amber,1.24,.45,1.13*s);
+    rbox(trim,.045,.31,.14,.02,MT.chrome,1.67,1.32,1.38*s);
+  }
+  freeze(trim);
+  for (const z of [-.74, 0, .74]) {
+    rbox(g, .16, .08, .24, .035, MT.amber, 1.15, 1.85, z);
+  }
   const sv = rbox(g, 0.34, 0.06, 2.1, 0.02, bodyM, 1.4, 1.78, 0); sv.rotation.z = -0.25;
   cylX(g, 0.035, 0.4, MT.chrome, 0.6, 1.86, 0.3, 10); cylX(g, 0.03, 0.32, MT.chrome, 0.6, 1.86, 0.4, 10);
-  return g;
+  return freeze(g);
 }
 
 /** Glazed cab frame (4 posts + roof + glass) with a seated operator. Origin at floor centre. */
@@ -224,7 +334,9 @@ export function glassCab(p, x, y, z, o) {
   operator(g, -0.12, 0.08, 0, o.hat);
   const swh = add(g, new THREE.TorusGeometry(0.17, 0.025, 6, 16), MT.black, L / 2 - 0.32, 0.62, 0);
   swh.rotation.y = Math.PI / 2; swh.rotation.z = 0.6;
-  return g;
+  box(g, 0.018, H * 0.48, 0.026, MT.black, L / 2 - 0.019, H * 0.45, 0).rotation.x = -0.38;
+  box(g, 0.018, H * 0.38, 0.026, MT.black, L / 2 - 0.014, H * 0.32, W * 0.12).rotation.x = -0.54;
+  return freeze(g);
 }
 
 export { rail };

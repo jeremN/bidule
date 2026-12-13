@@ -1,6 +1,7 @@
 // Le Recyclage — from the street to the factory: the bins are collected, the glass banks emptied, everything is sorted,
 // the metal cans pulled out by a giant magnet, the plastic pressed into bales and loaded on a truck for the factory.
 // Around it: the scrap yard and its grab crane, and the garden-waste shredder that makes compost.
+import { wipers } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { BufferGeometryUtils } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
@@ -217,6 +218,13 @@ function bomTruck(st, p) {
   rbox(d, 5.32, 0.5, 2.52, 0.05, G, -0.72, 1.45, 0, 0.02); rbox(d, 5.32, 0.08, 2.52, 0.02, G, -0.72, 1.84, 0, 0.01);
   for (let x = -3.05; x < 1.8; x += 0.95) box(d, 0.07, 1.5, 2.54, RM.whiteD, x, 2.65, 0);
   [1, -1].forEach((s) => { const D = grp(d, -0.72, 0, 0); if (s < 0) D.rotation.y = PI; decal(D, 'TRI SÉLECTIF', 3.0, 0.5, '#1f8a44', 0.2, 2.7, 1.275, null); });
+  wipers(d, 4.41, 2.14, 2.24, 1.3, 0.09);
+  rbox(d, 1.44, 0.1, 1.55, 0.045, RM.dark, 0.82, 3.5, 0, 0.02);
+  for (let i = 0; i < 8; i++) box(d, 0.075, 0.055, 1.38, RM.whiteD, 0.26 + 0.16 * i, 3.56, 0);
+  for (const side of [-1, 1]) {
+    rail(d, [[-2.85, 3.44, side], [-2.85, 3.63, side], [-0.25, 3.63, side], [-0.25, 3.44, side]], 0.038, G);
+    for (let i = 0; i < 5; i++) box(d, 0.45, 0.09, 0.035, MT.amber, -2.55 + i * 0.95, 1.42, side * 1.27);
+  }
   cylY(d, 0.07, 1.0, MT.steel, 1.95, 3.35, -0.95, 10); cylY(d, 0.09, 0.08, MT.black, 1.95, 3.88, -0.95, 10); // exhaust
   // side lockers, fuel tank, under-run guards
   rbox(d, 1.2, 0.5, 0.35, 0.05, RM.greyL, 1.2, 0.85, 1.0, 0.02); cylX(d, 0.3, 1.1, RM.greyL, 1.2, 0.8, -0.95, 14);

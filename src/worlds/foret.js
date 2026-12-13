@@ -542,6 +542,12 @@ function forestCab(p, x, y, z, o) {
   [1, -1].forEach((s) => box(g, L - 0.14, H - 0.48, 0.02, MT.glass, 0, H / 2 + 0.2, s * (W / 2 - 0.04)));
   rbox(g, L + 0.18, 0.14, W + 0.14, 0.05, M, 0, H + 0.05, 0); box(g, L * 0.45, 0.02, W * 0.5, MT.glassD, 0.15, H + 0.13, 0);
   for (let i = 0; i < 4; i++) { const zz = -W / 2 + 0.22 + (i * (W - 0.44)) / 3; rbox(g, 0.1, 0.1, 0.15, 0.02, MT.lamp, L / 2 + 0.08, H + 0.04, zz, 0.01); rbox(g, 0.1, 0.1, 0.15, 0.02, MT.lamp, -L / 2 - 0.08, H + 0.04, zz, 0.01); }
+  // Branch guard wrapping over the roof.
+  for (const offset of [-0.36, -0.18, 0, 0.18, 0.36]) {
+    rail(g, [[L / 2, 0.38, W * offset], [L / 2 + 0.075, H + 0.16, W * offset],
+      [-L / 2, H + 0.16, W * offset]], 0.021, MT.dark);
+  }
+  box(g, 0.08, 0.075, W, MT.dark, L / 2 + 0.075, H + 0.16, 0);
   rod(g, new V3(L / 2 + 0.01, 0.5, 0.35), new V3(L / 2 + 0.01, 1.15, 0.05), 0.012, MT.black, 4);
   [1, -1].forEach((s) => { rod(g, new V3(L / 2 - 0.05, H * 0.8, s * W / 2), new V3(L / 2 + 0.16, H * 0.86, s * (W / 2 + 0.16)), 0.018, MT.black, 4); rbox(g, 0.04, 0.26, 0.16, 0.03, MT.black, L / 2 + 0.18, H * 0.86, s * (W / 2 + 0.18), 0.01); });
   box(g, 0.14, 0.03, 0.03, MT.chrome, -0.25, 0.85, W / 2 + 0.01); rail(g, [[-L / 2 + 0.12, 0.45, W / 2 + 0.06], [-L / 2 + 0.12, 1.4, W / 2 + 0.06]], 0.02, MT.black);
