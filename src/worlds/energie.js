@@ -3,6 +3,7 @@
 // in the village a bucket truck repairs a line, an electric car charges, and a lamp lights up at home.
 // Electricity is drawn as friendly glowing pulses running along the cables. Safety message: we never touch,
 // only the grown-up technicians do.
+import { grille, markers } from '../kit/workshop.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, lin } from '../kit/tween.js';
@@ -286,6 +287,10 @@ export default {
       const boat = grp(S, -9, WL + 0.02, 1.5); boat.userData.dynamic = true;
       ext(boat, [[-0.9, 0], [0.7, 0], [1.1, 0.35], [-1.0, 0.35]], 0.08, 0.8, EM.red, 0, 0, 0, 0.03); rbox(boat, 0.2, 0.06, 0.78, 0.02, EM.woodL, 0, 0.3, 0);
       const fisher = walker(boat, -0.2, 0, { top: 0x3aa46a, hat: EM.yel }); fisher.position.y = -0.25; fisher.scale.setScalar(0.85); rod(boat, V(0, 0.8, 0.2), V(1.6, 1.6, 0.9), 0.012, EM.dark);
+      for (const x of [5, 6.4]) {
+        for (const z of [PZ-.46, PZ+.46]) box(d, .58, .12, .08, MT.steel, x, .5, z);
+        for (const dx of [-.18,.18]) box(d, .06, .08, .045, MT.chrome, x+dx, .5, PZ+.51);
+      }
       freeze(d);
       const zoomA = anchor(S, TX - 0.2, 2.0, TZ), SZ = { w: 27, h: 12.5 };
       part(st, 'lac', 'le lac', anchor(S, -8, WL + 0.6, 4), true);
@@ -709,6 +714,11 @@ function pylonCat(p, H = 13, detail = false) {
   const R = (a, b, r = 0.045) => rod(g, a, b, r, M, 5);
   const b = 1.55, w = 0.45, Hw = H * 0.6, Yb = H - 1.1, hw = (y) => b + ((w - b) * y) / Hw;
   const C = [[1, 1], [1, -1], [-1, -1], [-1, 1]];
+  if (detail) for (const [x,z] of C) {
+    box(g, .72, .17, .72, EM.concD, x*b, .09, z*b);
+    box(g, .48, .07, .48, EM.galva, x*b, .2, z*b);
+    for (const [i,j] of C) cylY(g, .046, .08, MT.steel, x*b+i*.18, .24, z*b+j*.18, 6);
+  }
   C.forEach(([sx, sz]) => { R(V(sx * b, 0, sz * b), V(sx * w, Hw, sz * w), 0.085); rbox(g, 0.6, 0.3, 0.6, 0.05, EM.conc, sx * b, 0.1, sz * b, 0.02); });
   const N = 6;
   for (let i = 0; i < N; i++) {
@@ -802,6 +812,7 @@ function turbine(p, detail) {
     const big = grp(slow, -0.45, 0, 0); add(big, gear, EM.yel); box(big, 0.12, 0.6, 0.06, EM.dark, 0.02, 0, 0);
     const f1 = grp(yaw, -0.85, 0.92, 0); f1.userData.dynamic = true; cylX(f1, 0.05, 0.5, EM.steel, 0, 0, 0, 8); cylX(f1, 0.26, 0.04, EM.red, -0.1, 0, 0, 18); box(f1, 0.05, 0.5, 0.06, EM.white, -0.1, 0, 0); fast.push(f1);
   }
+  for (const s of [-1, 1]) grille(n, -1.26, .33, s*.7, 1, .37, EM.greyL);
   freeze(n);
   // the cover, hinged along its back top edge (opens like a car bonnet)
   const cover = grp(yaw, 0, 0.62, -0.7); cover.userData.dynamic = true;
@@ -829,6 +840,10 @@ function trackerTable(p, x, z, n = 8) {
   const tab = grp(g, 0, 1.55, 0); tab.userData.dynamic = true;
   cylX(tab, 0.07, n * 1.04 + 0.2, EM.galva, 0, 0, 0, 10);
   for (let i = 0; i < n; i++) { const px = (i - (n - 1) / 2) * 1.04; box(tab, 0.05, 0.06, 1.9, EM.galva, px - 0.4, 0.06, 0); rbox(tab, 1.0, 0.05, 2.0, 0.02, EM.greyL, px, 0.12, 0, 0.01); box(tab, 0.94, 0.02, 1.94, PANEL, px, 0.15, 0); }
+  for (const s of [-1, 1]) {
+    box(tab, n*1.04, .072, .065, EM.galva, 0, .117, s);
+    cylX(tab, .13, .11, EM.dark, s*n*.52, 0, 0, 10);
+  }
   freeze(tab); return tab;
 }
 /** Battery storage container with a gauge (4 cells that light up). Returns the cell materials. */
@@ -863,6 +878,8 @@ function transformerM(T) {
   [-0.9, 0, 0.9].forEach((x) => { add(d, INS, EM.porc, x, 3.1, -0.45).scale.set(0.95, 1.4, 0.95); cylY(d, 0.1, 0.14, EM.galva, x, 4.55, -0.45, 10); add(d, INS, EM.porc, x, 3.1, 0.55).scale.set(0.7, 0.8, 0.7); cylY(d, 0.08, 0.1, EM.galva, x, 3.93, 0.55, 10); });
   rbox(d, 0.8, 1.0, 0.3, 0.04, EM.greyL, 1.0, 1.4, 1.2, 0.02); box(d, 0.02, 0.9, 0.02, EM.dark, 1.0, 1.4, 1.36); rbox(d, 0.5, 0.3, 0.03, 0.02, EM.white, -0.7, 1.6, 1.07, 0.01);
   danger(d, -0.7, 2.3, 1.08, 0.7);
+  for (const x of [-.82,.82]) grille(d, x, 1.49, 1.05, 1.04, .78, EM.tank);
+  for (const x of [-.91,.51]) cylX(d, .36, .061, EM.galva, x, 3.95, -.8, 18);
   freeze(d);
 }
 /** Articulated bucket truck: cab, lockers, outriggers, turret, two booms, insulated bucket with a technician. */
@@ -879,6 +896,11 @@ function bucketTruck(st, p) {
   rbox(d, 0.9, 0.5, 0.5, 0.05, EM.greyL, -0.4, 0.75, 0.95, 0.02); cylY(d, 0.25, 0.9, EM.greyL, -0.2, 0.75, -0.95, 12).rotation.z = Math.PI / 2;
   const legs = [];
   [[0.75, 1], [0.75, -1], [-3.3, 1], [-3.3, -1]].forEach(([x, s]) => { rbox(d, 0.28, 0.7, 0.28, 0.03, EM.yel, x, 1.05, s * 1.25, 0.01); const l = grp(g, x, 0, s * 1.25); l.userData.dynamic = true; cylY(l, 0.08, 0.7, EM.steel, 0, 0.98, 0, 8); cylY(l, 0.24, 0.06, EM.dark, 0, 0.66, 0, 12); legs.push(l); });
+  for (const s of [-1, 1]) {
+    markers(d, -1.2, 1.24, s*1.17, 4.52, 9);
+    for (let i=0; i<4; i++) for (const y of [1.52, 1.9])
+      box(d, .097, .061, .041, MT.steel, -3.64+i*1.12, y, s*1.18);
+  }
   freeze(d);
   const wheels = [];
   [[2.2, 0.36], [-1.7, 0.42]].forEach(([x, w]) => [1, -1].forEach((s) => { wheels.push(tire(g, 0.5, w, x, 0.5, s * 0.98, EM.greyL, s)); fender(g, 0.6, w + 0.06, x, 0.5, s * 0.98, MT.black, Math.PI * 0.5); }));
@@ -903,6 +925,8 @@ function borneM(p, x, z) {
   rbox(g, 0.7, 0.15, 0.6, 0.04, EM.conc, 0, 0.07, 0, 0.02); rbox(g, 0.45, 1.6, 0.34, 0.08, EM.white, 0, 0.95, 0, 0.02); rbox(g, 0.47, 0.18, 0.36, 0.05, EM.green, 0, 1.68, 0, 0.02);
   const ring = lit(0x3aa46a, 0x4cff7a); ring.emissiveIntensity = 0.8; box(g, 0.02, 0.9, 0.04, ring, -0.23, 0.95, 0.12);
   rbox(g, 0.03, 0.42, 0.26, 0.03, EM.dark, -0.235, 1.3, 0, 0.01);
+  grille(g, 0, .45, .17, .31, .23);
+  for (const z of [-.17,.17]) box(g, .35, .051, .027, MT.amber, 0, 1.63, z);
   const screen = [0, 1, 2, 3].map((i) => { const m = lit(0x1e3a2a, 0x4cff7a); box(g, 0.02, 0.07, 0.18, m, -0.25, 1.17 + i * 0.085, 0); return m; });
   rbox(g, 0.12, 0.18, 0.16, 0.03, EM.dark, -0.1, 1.15, 0.2, 0.01); // holster
   ext(g, [[0.04, 0.09], [-0.05, -0.01], [0.0, -0.01], [-0.04, -0.09], [0.06, 0.02], [0.01, 0.02]], 0.005, 0.02, EM.yel, 0, 1.55, 0.18, 0.003);
@@ -952,6 +976,11 @@ function houseCut(S) {
   [-1.5, 1.9].forEach((x) => rbox(d, 0.16, 3.0, 4.6, 0.02, EM.wall, x, 1.7, -0.8, 0.01));
   [[-3.3, 3.4, EM.paperY], [0.2, 3.2, EM.paperB], [3.55, 3.1, EM.paperP]].forEach(([x, w, m]) => box(d, w, 2.95, 0.02, m, x, 1.7, -2.98));
   const CEIL = std(0xf6f2ea, 0.8, 0), ROOFC = std(0xc0583a, 0.75, 0); o.noShadow = [CEIL, ROOFC];
+  for (const x of [-4.47, -.95, 4.57]) {
+    box(d, .24, .26, .06, MT.white, x, .59, -2.94);
+    for (const dx of [-.05,.05]) box(d, .035, .06, .024, MT.dark, x+dx, .59, -2.9);
+    box(d, .041, .22, .04, MT.grey, x, .36, -2.94);
+  }
   rbox(d, 10.6, 0.16, 4.0, 0.02, CEIL, 0, 3.26, -1.1, 0.01);
   { const al = Math.atan2(2.1, 3.7), r = box(d, 11.4, 0.2, Math.hypot(3.7, 2.1) + 0.3, ROOFC, 0, 4.25 + Math.cos(al) * 0.1, -1.85 - Math.sin(al) * 0.1); r.rotation.x = -al; box(d, 11.4, 0.18, 0.24, std(0x8a3a2a, 0.8, 0), 0, 5.3, 0.0); }
   [-5.2, 5.2].forEach((x) => { const gb = ext(d, [[0, 0], [3.3, 0], [0, 2.05]], 0.02, 0.22, EM.wall, x, 3.2, 0, 0.01); gb.rotation.y = Math.PI / 2; });

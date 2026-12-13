@@ -1,6 +1,7 @@
 // La Fête foraine — a fairground seen as a collection of machines: the big wheel and its drive tyres, the merry-go-round
 // and its gears and cranks, the bumper cars and their electric ceiling, the caterpillar, the roller coaster with its chain
 // lift and brakes, the swing ride, the showman's truck that unfolds into a swinging boat, and the candy-floss machine.
+import { grille, markers } from '../kit/workshop.js';
 import * as THREE from 'three';
 import { V3, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeIO, lin } from '../kit/tween.js';
@@ -247,6 +248,8 @@ export default {
           box(cb, 0.35, 0.35, 0.05, FM.gold, 0, -1.61, side * 0.72).rotation.z = Math.PI / 4;
           cylZ(cb, 0.116, 0.04, FM.white, 0, -1.61, side * 0.76, 12);
         }
+        for (const s of [-1, 1]) for (let i=0; i<5; i++)
+          ball(cb, .046, i%2 ? FM.gold : FM.white, -.52+i*.26, -1.07, s*.689);
         bake(cb);
         const r = [sitter(c, -0.42, -1.58, 0.25, { s: 0.75 }), sitter(c, -0.42, -1.58, -0.25, { s: 0.75 })]; if (i % 3 !== 1) r.forEach((x) => (x.visible = false)); riders.push(r);
         gond.push(pv);
@@ -332,6 +335,10 @@ export default {
         rbox(d, 0.5, 0.05, 0.58, 0.04, FM.gold, -0.02, 1.73, 0, 0.01); rbox(d, 0.38, 0.12, 0.5, 0.05, sad, -0.02, 1.8, 0, 0.02); rbox(d, 0.08, 0.16, 0.4, 0.03, sad, -0.2, 1.86, 0, 0.01);
         [0.29, -0.29].forEach((z) => { rod(d, V(0, 1.75, z), V(0, 1.32, z), 0.012, FM.dark, 4); box(d, 0.12, 0.03, 0.08, FM.gold, 0, 1.3, z); });
         rod(d, V(0.98, 1.98, 0.08), V(0.25, 1.82, 0.08), 0.012, FM.gold, 4); rod(d, V(0.98, 1.98, -0.08), V(0.25, 1.82, -0.08), 0.012, FM.gold, 4);
+        for (const s of [-1, 1]) {
+          rail(d, [[.05,1.76,s*.25],[.05,1.37,s*.31],[-.12,1.37,s*.31],[-.12,1.51,s*.3]], .021, FM.gold);
+          ball(d, .046, FM.gold, -.15, 1.8, s*.25);
+        }
         bake(d);
         if (i === 0 || i === 3 || i === 9 || i === 5) sitter(g, -0.08, 1.82, 0, { s: 0.7 });
         // crank on the radial shaft, just under the canopy
@@ -406,6 +413,10 @@ export default {
         [0.4, -0.4].forEach((z) => ball(d, 0.07, FM.lamp, 0.98, 0.56, z));
         rod(d, V(-0.88, 1.0, 0), V(-0.88, RH - 0.1, 0), 0.03, FM.steel, 6); for (let k = 0; k < 5; k++) cylY(d, 0.06, 0.03, FM.dark, -0.88, 1.3 + k * 0.06, 0, 8);
         box(d, 0.08, 0.06, 0.3, FM.gold, -0.88, RH - 0.06, 0); box(d, 0.02, 0.4, 0.02, MT.chrome, -0.88, RH - 0.25, 0.08); ball(d, 0.06, FM.red, -0.88, 1.08, 0);
+        for (const s of [-1, 1]) {
+          for (const x of [-.52,0,.52]) box(d, .18, .057, .045, FM.gold, x, .31, s*(x ? .68 : .81));
+          box(d, .041, .084, .19, MT.tail, -1.046, .33, s*.31);
+        }
         bake(d);
         sitter(g, -0.35, 0.9, 0, { s: 0.8 });
         return g;
@@ -484,6 +495,11 @@ export default {
         if (i === 0) { ball(d, 0.55, FM.green, 1.7, 0.55, 0); [0.2, -0.2].forEach((z) => { ball(d, 0.16, FM.white, 2.12, 0.78, z); ball(d, 0.08, MT.black, 2.24, 0.8, z); ball(d, 0.09, FM.pink, 2.12, 0.45, z * 1.9); rod(d, V(1.8, 1.0, z), V(1.9, 1.55, z * 1.8), 0.025, FM.dark, 4); ball(d, 0.09, FM.pink, 1.9, 1.58, z * 1.8); });
           const sm = add(d, new THREE.TorusGeometry(0.18, 0.03, 6, 12, Math.PI), FM.redD, 2.2, 0.48, 0); sm.rotation.set(Math.PI, Math.PI / 2, 0); sm.rotation.order = 'YXZ'; }
         if (i === NC - 1) add(d, new THREE.ConeGeometry(0.3, 0.7, 12), FM.green, -1.6, 0.35, 0).rotation.z = Math.PI / 2;
+        for (const s of [-1, 1]) for (let k=0; k<5; k++) {
+          const x = -.94+k*.47;
+          ball(d, .09, FM.gold, x, .09, s*.51);
+          ball(d, .048, FM.red, x, .09, s*.581);
+        }
         bake(d);
         const hood = grp(c, 0, 0.36, 0.52); const hs = new THREE.CylinderGeometry(0.52, 0.52, 2.5, 18, 1, true, 0, Math.PI); hs.rotateZ(Math.PI / 2); add(hood, hs, FM.hood, 0, 0, -0.52);
         hood.rotation.x = Math.PI / 2;
@@ -562,6 +578,10 @@ export default {
         ext(d, prof, 0.08, 1.0, col, 0, 0, 0, 0.03); rbox(d, 1.5, 0.06, 1.03, 0.02, FM.red, -0.02, 0.55, 0, 0.01);
         rbox(d, 0.12, 0.55, 0.92, 0.05, MT.black, -0.66, 1.0, 0, 0.02); rail(d, [[0.2, 0.76, 0.45], [0.2, 1.0, 0.45], [0.2, 1.0, -0.45], [0.2, 0.76, -0.45]], 0.03, FM.gold);
         if (i === 0) [0.3, -0.3].forEach((z) => ball(d, 0.07, FM.lamp, 1.0, 0.62, z));
+        for (const s of [-1, 1]) {
+          for (const x of [-.5,.5]) cylZ(d, .067, .055, FM.gold, x, .18, s*.479, 10);
+          box(d, 1.3, .054, .05, FM.gold, 0, .26, s*.46);
+        }
         bake(d);
         [0.24, -0.24].forEach((z) => sitter(g, -0.32, 0.76, z, { s: 0.68, up: true }));
         return g;
@@ -631,6 +651,10 @@ export default {
         [0.24, -0.24].forEach((x) => rod(sdg, V(x * 0.8, 0, 0), V(x, -LC, 0), 0.015, FM.steel, 4));
         rbox(sdg, 0.56, 0.07, 0.5, 0.04, seatCols[i % 6], 0, -LC - 0.03, 0, 0.02); rbox(sdg, 0.56, 0.5, 0.06, 0.04, seatCols[i % 6], 0, -LC + 0.22, 0.24, 0.02);
         rail(sdg, [[0.26, -LC + 0.2, -0.25], [-0.26, -LC + 0.2, -0.25]], 0.02, FM.gold); rail(sdg, [[0.2, -LC - 0.03, -0.25], [0.2, -LC - 0.4, -0.32], [-0.2, -LC - 0.4, -0.32], [-0.2, -LC - 0.03, -0.25]], 0.02, FM.gold);
+        for (const x of [-.235,.235]) {
+          ball(sdg, .056, FM.gold, x, -LC+.013, 0);
+          box(sdg, .052, .33, .045, FM.gold, x, -LC+.22, .27);
+        }
         bake(sdg);
         const kid = sitter(w, 0, -LC + 0.02, 0.04, { s: 0.72, up: i % 3 === 0 }); kid.rotation.y = Math.PI / 2; kid.visible = false;
         swings.push({ w, kid });
@@ -678,6 +702,7 @@ export default {
       // the leg hinges, the drive tyres' motor, the folded-arm rests
       [4.4, -4.4].forEach((x) => [1.5, -1.5].forEach((z) => { rbox(td, 0.4, 0.3, 0.3, 0.04, FM.dark, x, 1.45, z, 0.02); }));
       rbox(td, 0.6, 0.3, 0.6, 0.04, FM.blue, 0, 1.5, 0, 0.02); [0.7, -0.7].forEach((x) => { rbox(td, 0.12, 0.3, 0.2, 0.02, FM.dark, x, 1.5, 0.22, 0.01); rbox(td, 0.12, 0.3, 0.2, 0.02, FM.dark, x, 1.5, -0.22, 0.01); });
+      for (const s of [-1, 1]) markers(td, 0, 1.26, s*1.262, 11.84, 16);
       bake(td);
       [-3.4, -4.45, -5.5].forEach((x) => [1, -1].forEach((s) => wheels.push(tire(M, 0.5, 0.36, x, 0.5, s * 0.98, FM.chrome, s))));
       // tractor (origin at its fifth wheel, under the king pin)
@@ -772,6 +797,8 @@ export default {
       const bowl = add(K, new THREE.CylinderGeometry(0.62, 0.42, 0.42, 32, 1, true), std(0xe2e8f0, 0.35, 0.5, DBL), 0.3, 1.58, 0.55); void bowl;
       add(K, new THREE.TorusGeometry(0.62, 0.03, 6, 32), FM.chrome, 0.3, 1.79, 0.55).rotation.x = Math.PI / 2;
       cylY(K, 0.42, 0.03, FM.plate, 0.3, 1.38, 0.55, 28); cylY(K, 0.05, 0.12, FM.dark, 0.3, 1.44, 0.55, 8);
+      grille(K, -.035, 1.171, 1, .21, .22);
+      add(K, new THREE.TorusGeometry(.62, .036, 6, 32), FM.gold, .3, 1.79, .55).rotation.x = Math.PI/2;
       bake(K);
       const HD = grp(K, 0.3, 1.52, 0.55); cylY(HD, 0.14, 0.12, FM.head, 0, 0, 0, 16); for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; ball(HD, 0.018, MT.black, 0.142 * Math.sin(a), 0, 0.142 * Math.cos(a)); } cylY(HD, 0.15, 0.03, FM.dark, 0, 0.07, 0, 16); box(HD, 0.06, 0.04, 0.3, FM.dark, 0, 0.09, 0);
       const FIL = new THREE.TorusGeometry(1, 0.012, 4, 40); const fils = [0, 1, 2].map(() => { const f = add(K, FIL, FM.fil, 0.3, 1.55, 0.55); f.rotation.x = Math.PI / 2; f.visible = false; return f; });

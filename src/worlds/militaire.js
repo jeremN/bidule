@@ -1,5 +1,6 @@
 // La Base militaire — tanks, a bridge-laying tank, an amphibious vehicle, a helicopter, a drone, a fighter and a big transport plane.
 // No fighting here: the machines show how they move, cross obstacles, fly and carry things.
+import { fittings, flange, markers, steps } from '../kit/workshop.js';
 import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, easeBack, lin } from '../kit/tween.js';
@@ -203,6 +204,13 @@ export default {
     (function () {
       const st = makeStation('camion'), S = st.g;
       const TK = armyTruck(S); const m = TK.g; m.position.x = -6; st.m = m; st.lastX = -6; st.wheels = TK.wheels; const flap = TK.flap, tarp = TK.tarp;
+      fittings(m, d => {
+        for (const s of [-1, 1]) {
+          steps(d, 1.86, .62, s*1.04, .59, 3, .24);
+          markers(d, -1.6, 1.35, s*1.16, 4.69, 10);
+          for (let i=0; i<4; i++) box(d, .23, .07, .05, MT.chrome, -3.25+i*1.1, 1.53, s*1.205);
+        }
+      });
       operator(m, 2.3, 1.45, 0.5).scale.setScalar(0.85);
       // crates waiting on the right, to be loaded
       const crates = [0, 1, 2].map((i) => {
@@ -329,6 +337,12 @@ export default {
     (function () {
       const st = makeStation('transport'), S = st.g;
       const P = transport(S); st.m = P; const ramp = P.userData.ramp;
+      fittings(ramp, d => {
+        for (const s of [-1, 1]) {
+          markers(d, -2.19, .12, s*1.37, 4.13, 9);
+          flange(d, -.21, .15, s*1.37, .19);
+        }
+      });
       // a small vehicle inside, that drives out down the ramp
       const jeep = grp(S); rbox(jeep, 2.6, 0.7, 1.5, 0.15, KM.olive, 0, 0.75, 0, 0.02); rbox(jeep, 1.0, 0.6, 1.4, 0.1, KM.oliveD, -0.4, 1.35, 0, 0.02); box(jeep, 0.05, 0.4, 1.2, KM.glass, 0.4, 1.4, 0);
       const jw = []; [[0.9, 1], [0.9, -1], [-0.9, 1], [-0.9, -1]].forEach(([x, s]) => jw.push(tire(jeep, 0.36, 0.26, x, 0.36, s * 0.75, KM.oliveD, s))); operator(jeep, 0, 0.9, 0.35).scale.setScalar(0.75);

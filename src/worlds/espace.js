@@ -1,4 +1,5 @@
 // L'Espace — a floating spaceport island with a Moon corner and a Mars corner.
+import { extractor, fittings, grille, locker, markers } from '../kit/workshop.js';
 import { pilot } from '../kit/pilot.js';
 import * as THREE from 'three';
 import { V3, rad, clamp, rnd, pick } from '../kit/util.js';
@@ -106,6 +107,10 @@ function buildRocket(p, s = 1) {
   for (const side of [-1, 1]) {
     box(core, 0.085, 6.45, 0.13, SM.off, side * 0.91, 4.64, 0);
     for (const y of [2, 4, 6]) box(core, 0.1, 0.18, 0.18, SM.gold, side * 0.92, y, 0);
+  }
+  for (const s of [-1, 1]) {
+    for (const y of [1.2, 4.8, 7.4]) box(core, .2, .14, .11, SM.silver, 0, y, s*.912);
+    cylY(core, .048, 6.34, SM.off, 0, 4.3, s*.94, 8);
   }
   freeze(core);
   const cb = add(core, bell(0.75, 1.0), SM.grey, 0, 0.05, 0);
@@ -232,6 +237,12 @@ export default {
       const orb = grp(stack, -1.75, 1.2, 0); orb.rotation.z = Math.PI / 2;
       const ob = grp(orb, 0, -0.65, 0);
       ext(ob, [[0, 0.15], [5.6, 0.12], [6.4, 0.35], [6.9, 0.7], [6.6, 1.1], [5.8, 1.3], [0.4, 1.3], [0, 1.1]], [0.05, 0.1, 0.3, 0.3, 0.2, 0.1, 0.05, 0.05], 1.4, SM.white, 0, 0, 0, 0.04);
+      fittings(ob, d => {
+        for (const s of [-1, 1]) {
+          for (let i=0; i<8; i++) box(d, .037, .51, .025, SM.grey, .73+i*.52, 1, s*.701);
+          box(d, 4.48, .057, .043, SM.silver, 2.6, 1.22, s*.71);
+        }
+      });
       rbox(ob, 6.6, 0.1, 1.42, 0.03, SM.black, 3.3, 0.14, 0, 0.01);
       [1, -1].forEach((sd) => { const w = extY(ob, [[0.6, 0.6 * sd], [4.6, 0.6 * sd], [1.9, 3.0 * sd], [0.4, 3.0 * sd]].map(([x, z]) => [x, z]), 0.08, 0.12, SM.white, 0, 0.3, 0, 0.02); box(ob, 3.0, 0.06, 0.25, SM.black, 1.6, 0.24, sd * 1.9).rotation.y = sd * 0.6; });
       ext(ob, [[0.2, 1.3], [1.6, 1.3], [0.9, 3.0], [0.3, 3.0]], 0.05, 0.16, SM.white, 0, 0, 0, 0.02);
@@ -306,6 +317,12 @@ export default {
       const plat = grp(m, 0, 1.35, 0);
       rbox(plat, 6.4, 0.6, 6.4, 0.1, SM.grey, 0, 0.3, 0); rbox(plat, 1.2, 1.0, 1.4, 0.08, SM.off, -2.4, 1.1, 2.4); rbox(plat, 1.2, 1.0, 1.4, 0.08, SM.off, 2.4, 1.1, -2.4);
       rail(plat, [[-3.1, 0.6, -3.1], [-3.1, 1.1, -3.1], [3.1, 1.1, -3.1]], 0.03, MT.yel);
+      fittings(plat, d => {
+        for (const s of [-1, 1]) {
+          markers(d, 0, .46, s*3.202, 6, 11);
+          for (const x of [-2,0,2]) grille(d, x, .21, s*3.2, 1.5, .26);
+        }
+      });
       const mlp = grp(plat, 0, 0.6, 0); rbox(mlp, 5, 1.0, 4.6, 0.08, SM.black, 0, 0.5, 0);
       const twr = grp(mlp, -1.9, 1, -1.5); [[0.35, 0.35], [0.35, -0.35], [-0.35, 0.35], [-0.35, -0.35]].forEach(([x, z]) => rod(twr, new V3(x, 0, z), new V3(x, 10, z), 0.06, SM.red, 6)); for (let y = 0; y < 10; y += 1) rod(twr, new V3(-0.35, y, 0.35), new V3(0.35, y + 1, 0.35), 0.035, SM.red, 5);
       const R = buildRocket(mlp, 0.72); R.g.position.y = 1.0;
@@ -339,6 +356,12 @@ export default {
       const body = grp(m, 0, 1.0, 0);
       pilot(body, onUpdate, -.17, .3, .27, .65);
       rbox(body, 1.9, 0.45, 1.25, 0.06, SM.white, 0, 0, 0); rbox(body, 1.95, 0.08, 1.3, 0.03, SM.gold, 0, 0.26, 0, 0.01);
+      fittings(body, d => {
+        for (const s of [-1, 1]) {
+          locker(d, -.41, 0, s*.627, .71, .35, SM.gold);
+          grille(d, .46, 0, s*.627, .68, .28);
+        }
+      });
       rbox(body, 0.7, 0.12, 0.5, 0.03, SM.grey, -0.4, 0.36, -0.3, 0.01);
       const rtg = grp(body, -1.15, 0.05, 0); cylX(rtg, 0.18, 0.6, SM.black, 0, 0, 0, 12); for (let k = 0; k < 6; k++) { const f = box(rtg, 0.5, 0.36, 0.02, SM.grey, 0, 0, 0); f.rotation.x = (k * Math.PI) / 6; }
       const wheels = [];
@@ -394,6 +417,10 @@ export default {
       const wings = [-4.9, -3.6, 3.6, 4.9].map((x) => {
         const w = grp(iss, x, 0, 0); cylX(w, 0.22, 0.4, SM.silver, 0, 0, 0, 12);
         [1, -1].forEach((sd) => { rod(w, new V3(0, 0, sd * 0.2), new V3(0, 0, sd * 3.6), 0.03, SM.silver, 4); rbox(w, 0.95, 0.04, 3.2, 0.01, SM.panel, 0, 0, sd * 2.0, 0.005); box(w, 0.97, 0.05, 0.04, SM.gold, 0, 0, sd * 0.4); box(w, 0.97, 0.05, 0.04, SM.gold, 0, 0, sd * 3.6); });
+        fittings(w, d => {
+          for (const s of [-1, 1]) for (let i=1; i<8; i++)
+            box(d, .95, .056, .031, SM.silver, 0, 0, s*(.4+i*.4));
+        });
         return w;
       });
       // radiators
@@ -474,6 +501,12 @@ export default {
       const m = grp(S, 0, 0.02, 0); st.m = m;
       const desc = grp(m, 0, 1.2, 0);
       cylY(desc, 1.15, 0.9, SM.gold, 0, 0, 0, 8); cylY(desc, 1.18, 0.08, SM.black, 0, 0.46, 0, 8);
+      fittings(desc, d => {
+        for (let i=0; i<12; i++) {
+          const a = i*Math.PI/6;
+          box(d, .081, .79, .084, SM.silver, Math.sin(a)*1.14, 0, Math.cos(a)*1.14).rotation.y = a;
+        }
+      });
       add(desc, bell(0.35, 0.5), SM.grey, 0, -0.45, 0);
       const legs = [0, 1, 2, 3].map((k) => { const a = (k * Math.PI) / 2 + Math.PI / 4, c = Math.cos(a), s = Math.sin(a); const lg = grp(desc);
         rod(lg, new V3(c * 0.95, 0.2, s * 0.95), new V3(c * 1.9, -1.05, s * 1.9), 0.05, SM.silver); rod(lg, new V3(c * 1.1, -0.35, s * 1.1), new V3(c * 1.8, -0.95, s * 1.8), 0.035, SM.silver);
@@ -531,6 +564,13 @@ export default {
       const m = grp(S, 0, 0, 0); st.m = m; st.lastX = 0;
       ext(m, [[-2.3, 0.45], [2.2, 0.45], [2.36, 0.7], [2.32, 1.3], [1.95, 2.12], [-2.25, 2.22], [-2.35, 1.6]], [0.08, 0.12, 0.12, 0.25, 0.3, 0.25, 0.12], 1.85, SM.silver, 0, 0, 0, 0.04);
       { const ws = rbox(m, 0.04, 0.72, 1.55, 0.1, MT.glassD, 2.16, 1.72, 0, 0.01); ws.rotation.z = -0.62; }
+      fittings(m, d => {
+        extractor(d, -1.14, 2.21, 0, .39);
+        for (const s of [-1, 1]) {
+          grille(d, -1.75, .88, s*.93, .66, .35);
+          box(d, 1.96, .08, .17, SM.silver, .05, .46, s*.95);
+        }
+      });
       [1, -1].forEach((s) => {
         rbox(m, 3.3, 0.48, 0.04, 0.1, MT.glassD, -0.45, 1.68, s * 0.93, 0.01); for (let x = -1.65; x <= 0.8; x += 0.82) box(m, 0.08, 0.5, 0.05, SM.silver, x, 1.68, s * 0.94); // windows + pillars
         rbox(m, 0.5, 0.45, 0.04, 0.08, MT.glassD, 1.65, 1.62, s * 0.93, 0.01);
@@ -579,6 +619,12 @@ export default {
       const body = grp(m);
       add(body, new THREE.CylinderGeometry(0.75, 1.45, 1.7, 24), SM.white, 0, 1.0, 0); cylY(body, 1.48, 0.25, SM.black, 0, 0.1, 0, 24);
       cylY(body, 0.55, 0.3, SM.grey, 0, 1.95, 0, 18);
+      fittings(body, d => {
+        for (let i=0; i<18; i++) {
+          const a = i*Math.PI/9;
+          box(d, .124, .102, .066, i%3 ? SM.silver : SM.gold, Math.sin(a)*1.47, .124, Math.cos(a)*1.47).rotation.y = a;
+        }
+      });
       const hotM = std(0x3a2a2a, 0.6, 0, { emissive: 0xff5a1a, emissiveIntensity: 0 }); const shield = cylY(body, 1.46, 0.1, hotM, 0, -0.04, 0, 24);
       const hatch = grp(body, 0, 1.2, 0.9); hatch.rotation.x = -0.45; const hd = cylZ(hatch, 0.35, 0.08, SM.off, 0, 0, 0.05, 16);
       [[0.5, 1.5], [-0.5, 1.5]].forEach(([x, y]) => { const w = cylZ(body, 0.13, 0.05, MT.glassD, x, y, 0.85, 12); w.rotation.x = -0.4; });
