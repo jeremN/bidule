@@ -455,11 +455,41 @@ export function createStage(world, root, opts = {}) {
   $('#recenter').addEventListener('click', () => resetView());
 
   const pv = new V3();
+  const labels = stations.map(() => new THREE.Vector2());
+  function placeNames() {
+    stations.forEach((st,i) => {
+      st.tagAt.getWorldPosition(pv).project(cam);
+      labels[i].set((pv.x+1)*SW/2, (1-pv.y)*SH/2);
+    });
+    // Share any overlap between neighbours. Pin hit areas are 26px square.
+    if (ov.pins) {
+      for (let pass=0; pass<6; pass++) {
+        let changed=false;
+        for (let i=0; i<labels.length; i++) {
+          const a=labels[i];
+          for (let j=0; j<i; j++) {
+            const b=labels[j], dx=a.x-b.x, dy=a.y-b.y;
+            const distance=Math.max(Math.abs(dx),Math.abs(dy));
+            if (distance>=28) continue;
+            const axis=Math.abs(dx)>Math.abs(dy) ? 'x' : 'y';
+            const push=(a[axis]<b[axis] ? -1 : 1)*(28-distance)/2;
+            a[axis]+=push;
+            b[axis]-=push;
+            changed=true;
+          }
+        }
+        if (!changed) break;
+      }
+    }
+    stations.forEach((st,i) => {
+      st.nameTag.style.transform = `translate(${labels[i].x}px,${labels[i].y}px)`;
+    });
+  }
   function placeTags() {
+    const showName = !current && startEl.hidden;
+    if (showName) placeNames();
     stations.forEach((st) => {
-      const showName = !current && startEl.hidden;
       st.nameTag.classList.toggle('show', showName);
-      if (showName) { st.tagAt.getWorldPosition(pv).project(cam); st.nameTag.style.transform = `translate(${((pv.x + 1) / 2) * SW}px,${((1 - pv.y) / 2) * SH}px)`; }
       let cx = SW * fx;
       if (current === st) { (st.focusAt || st.tagAt).getWorldPosition(pv).project(cam); cx = ((pv.x + 1) / 2) * SW; }
       const occupied = [];

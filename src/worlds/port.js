@@ -1,3 +1,4 @@
+import { board, paintedSurface } from '../kit/diorama.js';
 import * as kit from '../kit/machinery.js';
 // Le Port — a busy container port by the sea: a big ship pushed to the quay by tugs, the giant gantry crane that unloads it,
 // the straddle carrier and the reach stacker that move the boxes, a truck and a freight train that take them away, and the pilot boat.
@@ -16,7 +17,7 @@ import { decal } from '../kit/aircraft.js';
 const S2 = Math.SQRT1_2, YAW = Math.PI / 4, PI = Math.PI;
 const Q = (h, d) => [(h + d) * S2, (d - h) * S2];
 const CF = (h, d, yaw = YAW) => { const [x, z] = Q(h, d); return { x, z, yaw }; };
-const RAD = 58, SEA = -1.8, DQ = -14; // island radius, water level, quay edge (d)
+const RAD = 96, SEA = -1.8, DQ = -14; // paint radius, water level, quay edge (d)
 
 /* ================= palette (made once, shared by everything) ================= */
 const PM = {
@@ -671,9 +672,9 @@ export default {
   hint: 'Touche un bateau ou une machine.', backLabel: 'Tout le port',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h26l-4 6H7z"/><path d="M7 20v-5h6v5M13 20v-5h6v5M19 20v-8h6v8"/><path d="M2 29q3-2 6 0t6 0 6 0 6 0"/></svg>',
   data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
-  radius: RAD, tufts: false, forest: false, outerColor: 0x2f7fd0,
-  overview: { w: 104, h: 74, focus: [Q(2, -4)[0], 3, Q(2, -4)[1]] },
-  ground: { base: ['#b3b6c4', '#a5a8b8', '#9a9db0'], rects: GR, blobs: GB, paths: GP },
+  radius: RAD, tufts: false, forest: false, outerColor: 0x829dc0, sky: 0x829dc0,
+  overview: { w: 181, h: 102, focus: [-4, 1, -4], az: YAW + PI - .15, pins: true },
+  ground: { surface: quaySurface, floorY: -12.02, base: ['#b3b6c4', '#a5a8b8', '#9a9db0'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
     const { scene, makeStation, part, roll, step, onUpdate } = ctx;
@@ -717,8 +718,8 @@ export default {
       const sail = (t, pts, dur, ease = easeSine) => { const r = route(pts, false, 0.35); return along(t.g, r, 0, r.len, dur, ease); };
       st.action = async function () {
         lines.forEach((l) => setLine(l, 0)); sailor.visible = false;
-        ship.position.set(-80, 0, -10); st.moving = true; engineOn(38);
-        await Promise.all([step("Le grand porte-conteneurs arrive de l'autre bout du monde.", 'conteneurs'), to(ship.position, 'x', 0, 9, (k) => 1 - (1 - k) * (1 - k))]);
+        ship.position.set(-49, 0, -10); st.moving = true; engineOn(38);
+        await Promise.all([step("Le grand porte-conteneurs arrive de l'autre bout du monde.", 'conteneurs'), to(ship.position, 'x', 0, 6, (k) => 1 - (1 - k) * (1 - k))]);
         shipHorn();
         await Promise.all([step('Il est trop gros pour se garer tout seul. Deux remorqueurs viennent l’aider !', 'remorqueurs'),
           sail(tugs[0], [homes[0], [homes[0][0] + 5, homes[0][1] - 2], [-29, -12], [-24, -24], [0, -26.5], [12, -24], [12, -20.6]], 7), sail(tugs[1], [homes[1], [homes[1][0] + 5, homes[1][1] - 2], [-33, -14], [-26, -25], [-12, -24.5], [-12, -20.6]], 7)]);
@@ -796,7 +797,7 @@ export default {
       const IDLE = new V3(0, 0, -7.3); tug.position.copy(IDLE); tug.rotation.y = -PI / 2; barge.rotation.y = PI;
       const cable = seg(S, 0.05, PM.rope); cable.visible = false;
       // the tow comes in from the open sea, inside the breakwater, then turns along the quay under the big ship's bow
-      const IN = route([[-4, -62], [-4, -30], [-3.5, -20], [-2, -15], [-4, -11.4], [-8, -11], [-16, -11], [-40, -11]], false, 0.35), sB = sOf(IN, -6, -11), GAP = 13;
+      const IN = route([[-4, -46], [-4, -30], [-3.5, -20], [-2, -15], [-4, -11.4], [-8, -11], [-16, -11], [-40, -11]], false, 0.35), sB = sOf(IN, -6, -11), GAP = 13;
       part(st, 'nez', 'le nez en caoutchouc', anchor(tug, 4.7, 1.3, 0), true);
       part(st, 'treuil', 'le treuil', anchor(tug, -2.2, 2.6, 0), false);
       part(st, 'barge', 'la barge', anchor(barge, 0, 6, 0), true);
@@ -1033,29 +1034,80 @@ export default {
 };
 
 /* ================= the sea, and the land cut along the quay ================= */
-function makeSea(scene, onUpdate) {
-  const ground = scene.children.find((o) => o.isMesh && o.geometry && o.geometry.type === 'CircleGeometry' && Math.abs(o.geometry.parameters.radius - RAD) < 1e-3);
-  const outer = scene.children.find((o) => o.isMesh && o.geometry && o.geometry.type === 'CircleGeometry' && o.geometry.parameters.radius > RAD + 1);
-  // the land: the island disc minus the water behind the quay line, standing on a concrete/rock block down to the sea
-  const k = DQ / RAD, a0 = Math.asin(k) - PI / 4, a1 = PI - Math.asin(k) - PI / 4, shape = new THREE.Shape();
-  for (let i = 0; i <= 160; i++) { const a = a0 + ((a1 - a0) * i) / 160, X = Math.cos(a) * RAD, Z = Math.sin(a) * RAD; if (i) shape.lineTo(X, -Z); else shape.moveTo(X, -Z); }
-  shape.closePath();
-  if (ground) {
-    const geo = new THREE.ShapeGeometry(shape, 1), p = geo.attributes.position, uv = geo.attributes.uv;
-    for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / (2 * RAD) + 0.5, p.getY(i) / (2 * RAD) + 0.5);
-    ground.geometry.dispose(); ground.geometry = geo;
+// The quay and the water share a local grid. The back of the island curves
+// around the two tunnel hills, leaving a narrow channel behind the warehouses.
+function coast() {
+  const shape = new THREE.Shape();
+  shape.moveTo(-56,-DQ);
+  shape.lineTo(56,-DQ);
+  shape.quadraticCurveTo(57,0,65,-10);
+  shape.bezierCurveTo(80,-24,79,-55,59,-56);
+  shape.quadraticCurveTo(0,-61,-59,-56);
+  shape.bezierCurveTo(-79,-55,-80,-24,-65,-10);
+  shape.quadraticCurveTo(-57,0,-56,-DQ);
+  return shape;
+}
+
+function quaySurface(scene,radius) {
+  const land = coast();
+  const wall = new THREE.ExtrudeGeometry(land,{depth:-SEA+.29,bevelEnabled:false,curveSegments:24});
+  wall.rotateX(-PI/2);
+  const quay = at(scene,0,0);
+  add(quay,wall,PM.wall,0,SEA-.32,0);
+  shadows(quay);
+  return paintedSurface(land,radius);
+}
+
+function basin(base,layer) {
+  layer(SEA-.018,1.12,0,0x52d5d4);
+  layer(SEA-1.138,2.1,0,0x199cc5);
+  layer(SEA-3.238,3.8,0,0x146096);
+  layer(SEA-7.038,1.02,0,0xe5b66e);
+  layer(SEA-8.058,.42,.4,0xffcb50);
+  layer(SEA-8.478,1.24,.4,0x204366);
+  layer(SEA-9.718,.48,-.6,0x12283e);
+  // A low relief of little fish, seaweed and pebbles on the open-water face.
+  const reef=grp(base,0,0,-68);
+  reef.rotation.y=PI;
+  for(let i=0;i<48;i++) {
+    const x=(i-23.5)*2.8;
+    const rock=add(reef,ICO,i%3 ? 0xf1c17d : 0xbc835b,x,-9,.01);
+    rock.scale.set(1.63,.32+.43*Math.cos(i)**2,.25);
+    if(i%6===0) for(const k of [-1,0,1]) {
+      const leaf=add(reef,ICO,k ? 0x27956c : 0x71cb79,x+k*.64,-7.76,.05);
+      leaf.scale.set(.36,k ? 1.27 : 1.91,.16);
+      leaf.rotation.z=-k*.4;
+    }
   }
-  const blk = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: -0.03 - (SEA - 0.6), bevelEnabled: false, curveSegments: 1 }), PM.wall);
-  blk.rotation.x = -PI / 2; blk.position.y = SEA - 0.6; blk.receiveShadow = true; scene.add(blk);
-  // the sea: the stage's outer disc, lowered, with painted ripples that drift slowly
+  for(const school of [-52,-20,17,48]) {
+    for(const [dx,y] of [[0,-4.29],[5,-5.7],[-2,-6.69]]) {
+      const fish=grp(reef,school+dx,y,.14);
+      const paint=dx ? 0xff922f : 0xffdf55;
+      add(fish,ICO,paint).scale.set(1.61,.71,.26);
+      add(fish,new THREE.ConeGeometry(.81,1.26,3),paint,-1.62,0,0).rotation.z=-PI/2;
+      cylZ(fish,.165,.18,0x112540,.78,.1,.23,8);
+    }
+  }
+}
+
+function makeSea(scene, onUpdate) {
+  const surface=board(scene,RAD,78,68,12,-6,basin);
+  // Align the drifting wavelets with the long side of the basin.
+  const {position,uv}=surface.attributes;
+  for(let i=0;i<position.count;i++) {
+    const x=position.getX(i), y=position.getY(i);
+    uv.setXY(i,(x+y)*S2/22,(y-x)*S2/17);
+  }
   const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
-  x.fillStyle = '#ffffff'; x.fillRect(0, 0, 256, 256);
+  x.fillStyle = '#acd9ef'; x.fillRect(0, 0, 256, 256);
   for (let i = 0; i < 26; i++) { const px = Math.random() * 256, py = Math.random() * 256, w = rnd(18, 40); x.strokeStyle = Math.random() < 0.7 ? 'rgba(255,255,255,1)' : 'rgba(150,180,220,1)'; x.lineWidth = rnd(2, 4); x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + w / 2, py - 6, px + w, py); x.stroke(); }
   x.globalCompositeOperation = 'multiply'; x.fillStyle = '#d8e6ff'; x.fillRect(0, 0, 256, 256);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(36, 36);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping;
   // tint: ripples are whiter than the water around them
-  const m = new THREE.MeshLambertMaterial({ color: 0x3a86d8, map: t });
-  if (outer) { outer.material = m; outer.position.y = SEA; }
+  const m = new THREE.MeshLambertMaterial({ color: 0x1ba5c7, map: t });
+  const water=add(scene,surface,m,0,SEA,0);
+  water.rotation.x=-PI/2;
+  water.receiveShadow=true;
   onUpdate((dt) => { t.offset.x += dt * 0.006; t.offset.y += dt * 0.003; });
 }
 
@@ -1134,8 +1186,14 @@ function buildPort(scene) {
     [1, -1].forEach((s) => { const c = add(LH.beam, new THREE.CylinderGeometry(1.6, 0.25, 10, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff2b0, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide }), s * 5.2, 0, 0); c.rotation.z = s * PI / 2; c.castShadow = false; });
   }
   // riprap all along the island edge (not on the quay side), trees and benches on the land side
-  { const rk = [0x8a8678, 0x9a968a, 0x7a776c, 0xa8a496], k = DQ / RAD, a0 = Math.asin(k) - PI / 4, a1 = PI - Math.asin(k) - PI / 4;
-    for (let a = a0 + 0.02; a < a1 - 0.02; a += 0.022) { const r = add(scene, ICO, pick(rk), Math.cos(a) * (RAD + 0.6), SEA + 0.5 + rnd(0, 0.4), Math.sin(a) * (RAD + 0.6)); r.scale.set(rnd(1.0, 1.8), rnd(0.8, 1.2), rnd(1.0, 1.8)); r.rotation.set(rnd(0, 3), rnd(0, 3), 0); } }
+  const stones = [0x8a8678, 0x9a968a, 0x7a776c, 0xa8a496];
+  const shore = at(scene,0,0);
+  for(const point of coast().getSpacedPoints(235)) {
+    if(point.y>=-DQ-.5) continue;
+    const rock=add(shore,ICO,pick(stones),point.x,SEA+.63,-point.y);
+    rock.scale.set(rnd(1,1.5),rnd(.85,1.44),rnd(1,1.52));
+    rock.rotation.y=rnd(0,PI);
+  }
   [[-30, 47], [-26, 52], [-8, 53], [6, 54], [26, 50], [30, 46], [-36, 44], [36, 42], [-52, 0], [-50, 14], [50, 6], [52, 16], [46, -6]].forEach(([h, d], i) => { const [x, z] = Q(h, d); autumnTree(scene, x, z, i % 3 ? [0x5aa85a, 0x4a9a4a, 0x6ab86a] : [0xf2b21c, 0xe8901e, 0xf6cf3a]); });
   [[-20, 44.6], [-4, 44.6], [12, 44.6], [28, 44.6]].forEach(([h, d]) => { const g = at(scene, h, d); rbox(g, 1.8, 0.1, 0.5, 0.02, PM.wood, 0, 0.5, 0, 0.01); rbox(g, 1.8, 0.5, 0.08, 0.02, PM.wood, 0, 0.8, -0.24, 0.01); [0.7, -0.7].forEach((x) => box(g, 0.08, 0.5, 0.45, PM.dark, x, 0.25, 0)); });
   // a viewing terrace by the breakwater with a telescope
