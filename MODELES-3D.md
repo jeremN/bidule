@@ -4,6 +4,19 @@ Une fiche correspond à une sélection dans le jeu, avec ses accessoires. Les 20
 
 La première colonne de détails décrit les ajouts entre `4deb868` et `14c94a5`. La dernière donne des exemples de la passe suivante. L’ampleur varie selon la fiche, de la reprise du châssis et des tambours du tandem à l’ajout de ferrures sur les ailes de l’avion à hélice.
 
+## Reprises ciblées après `ca0731d`
+
+Les six fiches repérées lors du passage précédent ont été reprises. Elles font partie des 160 déjà comptées.
+
+| Monde | Fiche | Modifications |
+| --- | --- | --- |
+| L'Espace | Le bus | Habitacle ouvert, porte vitrée, marchepied et sièges. Les trois astronautes montent, voyagent à bord et redescendent. |
+| L'Espace | Le transporteur | Deux cabines vitrées avec conducteurs, garde-corps, traverses et supports des huit chenilles. |
+| La Ville | Le tramway | Poste de conduite, pantographe renforcé, soufflet, sièges et portes à deux vantaux. |
+| La Ville | Le métro | Trois voitures vitrées, essieux mobiles, suspensions, soufflets et portes synchronisées avec le quai. |
+| Le Colis | Le transpalette | Timon à poignées protégées, commandes, fourches alignées avec les passages de palette et galets articulés. |
+| Le Colis | Les robots | Pare-chocs, roues, plateau télescopique et levage en deux temps avec prise de contact sous l’étagère. |
+
 ## Reprises ciblées après `dd23bc2`
 
 Sept fiches reprises dans cinq mondes. Pour chaque engin, vérifier aussi la vue arrière et relancer l’action avec « Encore ! ».
@@ -19,14 +32,6 @@ Les passerelles de la chargeuse et de l’arroseuse de la Carrière utilisent au
 | La Carrière | Le tombereau | Pivots, raidisseurs et plaques d’usure de la benne, prises d’air et passerelle. |
 | L'Usine | Le chariot élévateur | Toit ajouré, leviers et poulies de levage. La palette monte progressivement, quelle que soit la cadence d’affichage. |
 | Le Recyclage | Le chariot élévateur | Chaînes de levage, galets du tablier, toit ajouré, garde-boue et marchepieds. |
-
-### Points à revoir au prochain passage
-
-Les vues d’ensemble font ressortir trois autres groupes à examiner de près. Ce repérage visuel ne vaut pas validation de chaque modèle sous tous les angles.
-
-- Dans l’Espace, le bus et le transporteur ont encore de grandes surfaces planes. Vérifier les vitrages, les passages de roue et les trains de roulement.
-- Dans la Ville, comparer le tram et le métro de trois quarts et par-dessous. Les bogies et les raccords entre les voitures se distinguent peu.
-- Dans le monde des Colis, revoir les roues et le poste de commande du transpalette ainsi que le carénage des petits robots.
 
 ## Reprises ciblées après `4f32dae`
 

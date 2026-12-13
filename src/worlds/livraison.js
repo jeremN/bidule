@@ -239,8 +239,27 @@ function palletJack(st, p) {
   box(d, 0.02, 0.02, 0.79, K, -0.12, 1.0, 0); box(d, 0.02, 0.4, 0.02, K, -0.12, 0.8, 0.395);
   rbox(d, 0.48, 0.06, 0.7, 0.02, K, -0.8, 0.13, 0, 0.01); box(d, 0.42, 0.006, 0.62, MT.rubberS, -0.8, 0.165, 0);
   [1, -1].forEach((s) => rail(d, [[-0.55, 0.5, s * 0.38], [-0.98, 0.5, s * 0.38], [-0.98, 1.05, s * 0.38], [-0.55, 1.05, s * 0.38]], 0.022, K));
-  rod(d, new V3(0.0, 0.98, 0), new V3(-0.25, 1.2, 0), 0.04, K); rbox(d, 0.14, 0.12, 0.52, 0.04, K, -0.28, 1.22, 0, 0.01);
-  [1, -1].forEach((s) => cylZ(d, 0.035, 0.12, LM.red, -0.33, 1.24, s * 0.24, 8)); box(d, 0.01, 0.06, 0.14, LM.screen, -0.21, 1.25, 0);
+  // Steering yoke with protected grips, a charge display and a stop mushroom.
+  cylZ(d,.092,.29,K,-.009,1,0,14);
+  cylZ(d,.056,.313,MT.chrome,-.009,1,0,12);
+  rail(d,[[0,1,0],[-.17,1.21,0],[-.276,1.235,0]],.057,K);
+  rbox(d,.18,.146,.297,.049,K,-.271,1.241,0);
+  box(d,.02,.073,.185,LM.screen,-.362,1.26,0).rotation.z=-.29;
+  cylY(d,.047,.044,LM.red,-.245,1.326,0,12);
+  for (const side of [-1,1]) {
+    const z=side*.239;
+    cylZ(d,.037,.199,MT.rubberS,-.346,1.219,z,12);
+    cylZ(d,.054,.043,LM.red,-.346,1.219,side*.164,12);
+    rail(d,[[-.217,1.275,side*.125],[-.176,1.233,side*.322],[-.217,1.161,side*.336],[-.346,1.21,side*.336]],.022,K);
+    for(let i=0;i<5;i++) cylZ(d,.041,.013,MT.dark,-.346,1.219,side*(.21+i*.024),10);
+    box(d,.359,.067,.067,K,-.773,1.047,side*.383);
+    rbox(d,.29,.177,.056,.024,LM.yelD,-.825,.938,side*.383);
+    box(d,.242,.085,.025,MT.stripes,-.825,.937,side*.418);
+    box(d,.088,.116,.032,MT.lamp,.201,.63,side*.393);
+    box(d,.285,.032,.024,LM.navy,-.174,.826,side*.401);
+    for (const x of [-.47,.11]) cylZ(d,.036,.034,MT.steel,x,.238,side*.415,6);
+  }
+  for(let i=0;i<7;i++) box(d,.334,.014,.026,MT.steel,-.8,.169,-.26+i*.086);
   decal(d, 'BIDULE', 0.5, 0.12, '#1f3a7a', -0.15, 0.62, 0.4, null);
   kit.hatch(d, -.242, .656, -.397, .443, .344, Y);
   for (const s of [-1,1]) {
@@ -248,17 +267,46 @@ function palletJack(st, p) {
     box(d,.135,.041,.044,MT.amber,.114,.748,s*.397);
   }
   for (const s of [-1, 1]) grille(d, -.13, .39, s*.405, .4, .18);
-  for (const z of [-.12, 0, .12]) box(d, .08, .02, .055, MT.amber, -.28, 1.28, z);
+  for (const z of [-.055, 0, .055]) box(d,.017,.041,.032,MT.amber,-.377,1.26,z);
   bake(d);
   const forks = grp(g, 0.3, 0, 0);
   rbox(forks, 0.08, 0.25, 0.76, 0.02, K, 0.04, 0.2, 0, 0.01);
   [-0.3, 0, 0.3].forEach((z) => box(forks, 0.04, 0.85, 0.05, K, 0.04, 0.72, z)); [0.85, 1.15].forEach((y) => box(forks, 0.05, 0.05, 0.76, K, 0.04, y, 0));
-  [0.28, -0.28].forEach((z) => { rbox(forks, 1.15, 0.07, 0.17, 0.02, K, 0.66, 0.095, z, 0.01); cylZ(forks, 0.035, 0.12, LM.grey, 1.1, 0.04, z, 8); });
+  // Keep the load rollers on the floor, between the pallet stringers.
+  const wheels=[], links=[];
+  const roller=(x,z,r,w)=>{
+    const wheel=grp(g,x,r,z);
+    wheel.userData.r=r;
+    cylZ(wheel,r,w,MT.rubberS,0,0,0,14);
+    cylZ(wheel,r*.664,w+.008,LM.yelD,0,0,0,12);
+    cylZ(wheel,r*.331,w+.015,MT.chrome,0,0,0,6);
+    wheels.push(bake(wheel));
+  };
+  for (const side of [-1,1]) {
+    const z=side*.17;
+    roller(-.263,side*.336,.134,.137);
+    roller(1.307,z,.041,.108);
+    roller(1.43,z,.041,.108);
+    rbox(forks,1.128,.046,.169,.021,K,.631,.077,z,.008);
+    box(forks,1.006,.013,.043,MT.steel,.607,.101,z);
+    box(forks,.111,.019,.147,LM.yel,1.126,.102,z);
+    box(forks,.073,.044,.138,MT.steel,.118,.123,z);
+    for(const y of [.352,.707]) cylZ(forks,.04,.055,MT.steel,.041,y,side*.337,10);
+    const link=grp(g,1.37,.043,z);
+    for(const sign of [-1,1]) box(link,.227,.029,.019,LM.yelD,-.11,0,sign*.066);
+    cylZ(link,.026,.153,MT.steel,0,0,0,10);
+    links.push(bake(link));
+  }
+  for(let i=-2;i<=2;i++) box(forks,.029,.808,.018,K,.04,.723,i*.101);
   bake(forks);
-  const dw = grp(g, -0.2, 0.13, 0.2); cylZ(dw, 0.13, 0.1, MT.rubberS, 0, 0, 0, 16); cylZ(dw, 0.07, 0.11, Y, 0, 0, 0, 10); dw.userData.r = 0.13; bake(dw);
+  const updateLift=()=>{
+    const angle=-Math.asin((forks.position.y+.031)/.22);
+    for(const link of links) link.rotation.z=angle;
+  };
+  updateLift();
   const driver = walker(g, -0.8, 0, { vest: true, hat: MT.hat }); driver.position.y = 0.16; driver.userData.arms.forEach((a) => (a.rotation.z = 0.9));
   beacon(st, g, -0.4, 1.0, -0.3);
-  return { g, forks, wheels: [dw], driver };
+  return { g, forks, wheels, driver, updateLift };
 }
 
 /** Shelf-carrying warehouse robot (low and orange) with its lifting turntable. */
@@ -280,9 +328,32 @@ function shelfBot(p) {
     for (const x of [-.29, .29]) box(d, .106, .065, .04, MT.amber, x, .19, s*.41);
     box(d, .64, .035, .04, MT.chrome, 0, .275, s*.408);
   }
+  // Corner bumpers, traction tyres and a telescoping turntable.
+  for(const s of [-1,1]) {
+    for(const end of [-1,1]) {
+      rbox(d,.14,.121,.109,.039,LM.navy,end*.405,.141,s*.362);
+      box(d,.068,.035,.026,MT.white,end*.401,.158,s*.418);
+      cylY(d,.021,.017,MT.steel,end*.342,.344,s*.299,6);
+    }
+    cylZ(d,.071,.06,MT.rubberS,0,.071,s*.391,14);
+    cylZ(d,.038,.071,MT.steel,0,.071,s*.391,10);
+    for(let i=-3;i<=3;i++) box(d,.026,.016,.083,MT.dark,i*.055,.348,s*.337);
+    box(d,.027,.039,.159,MT.yel,s*.489,.129,0);
+  }
+  cylY(d,.322,.032,LM.navy,0,.349,0,28);
   bake(d);
-  const top = grp(g, 0, 0.34, 0); cylY(top, 0.3, 0.04, LM.greyD, 0, 0.02, 0, 24); cylY(top, 0.22, 0.05, LM.dark, 0, 0.03, 0, 20);
-  [0, 1, 2, 3].forEach((i) => box(top, 0.08, 0.06, 0.08, LM.yel, Math.cos(i * PI / 2) * 0.24, 0.05, Math.sin(i * PI / 2) * 0.24)); bake(top);
+  const top = grp(g,0,.34,0);
+  cylY(top,.206,.139,MT.chrome,0,-.045,0,24);
+  cylY(top,.3,.04,LM.greyD,0,.02,0,24);
+  cylY(top,.22,.05,LM.dark,0,.03,0,20);
+  for(let i=0;i<8;i++) {
+    const a=i*PI/4;
+    const pad=box(top,.071,.06,.098,i%2 ? LM.navy : LM.yel,Math.cos(a)*.247,.05,Math.sin(a)*.247);
+    pad.rotation.y=-a;
+  }
+  cylY(top,.102,.017,LM.greyD,0,.059,0,16);
+  for(const z of [-.052,.052]) cylY(top,.013,.017,MT.chrome,0,.07,z,6);
+  bake(top);
   return { g, top };
 }
 /** Storage pod: four legs (the robot drives under), five levels of yellow fabric bins. */
@@ -719,13 +790,13 @@ export default {
       const PAL = loadedPallet(S, true); PAL.position.set(10.5, 0, 0);
       [12.0, 13.4].forEach((x) => loadedPallet(S).position.set(x, 0, 0));
       { const d = grp(S); [[1.9, 0.62, 1.6, 0.08], [1.9, -0.62, 1.6, 0.08], [1.1, 0, 0.08, 1.3], [2.7, 0, 0.08, 1.3]].forEach(([x, z, w, dd]) => box(d, w, 0.012, dd, LM.yel, x, 0.006, z)); bake(d); }
-      const XIN = 9.62;
+      const XIN = 9.5;
       part(st, 'fourches', 'les fourches', anchor(J.forks, 1.0, 0.15, 0.3), true);
       part(st, 'cariste', 'le cariste', anchor(J.driver, 0, 1.45, 0), false);
       part(st, 'palette', 'la palette de colis', anchor(PAL, 0, 1.4, 0.4), true);
       part(st, 'timon', 'le timon', anchor(m, -0.3, 1.35, 0.25), false);
       st.focus = new V3(5.5, 1.0, 0); st.size = { w: 13, h: 5 }; st.tagAt = anchor(m, 0, 2.6, 0);
-      st.update = (dt) => roll(st, dt);
+      st.update = dt => { roll(st,dt); J.updateLift(); };
       st.action = async function () {
         if (st.done) { S.attach(PAL); PAL.position.set(10.5, 0, 0); PAL.rotation.set(0, 0, 0); J.forks.position.y = 0; m.position.x = 0; st.lastX = 0; pop(PAL, 0.5); pop(m, 0.5); await sleep(0.6); st.done = false; }
         engineOn(110);
@@ -754,13 +825,18 @@ export default {
       part(st, 'preparatrice', 'la préparatrice', anchor(wk, 0, 1.45, 0), false);
       part(st, 'lumiere', 'la lumière verte', anchor(S, 9.0, 2.5, 0.2), false);
       st.focus = new V3(4.2, 1.2, 0); st.size = { w: 16, h: 6 }; st.tagAt = anchor(P.g, 0, 3.0, 0);
-      st.update = (dt) => { if (st.spin) R.top.rotation.y += dt * 5; };
+      // Pads reach .42 at rest, the underside of the shelf is at .45.
+      const liftShelf = (up,duration) => tw(duration,k=>{
+        const progress=up?k:1-k;
+        R.top.rotation.y=progress*2*PI;
+        R.top.position.y=.34+.11*progress;
+        P.g.position.y=Math.max(0,.11*progress-.03);
+      },easeSine);
       st.action = async function () {
         if (st.done) { S.attach(P.g); P.g.position.set(0, 0, 0); P.g.attach(GIFT); GIFT.position.copy(GH); GIFT.rotation.set(0, 0, 0); m.position.x = -5; PS.lampM.emissiveIntensity = 0.05; pop(GIFT, 0.4); await sleep(0.4); st.done = false; }
         await Promise.all([step('Ce petit robot orange se glisse tout doucement sous une étagère.', 'robot'), to(m.position, 'x', 0, 3.5, easeSine), tone(520, 0, 0.3, 'sine', 0.04, 700)]);
-        st.spin = true;
-        await Promise.all([step("Il tourne son plateau et soulève toute l'étagère. Quel costaud !", 'etagere'), to(P.g.position, 'y', 0.08, 1.6)]);
-        st.spin = false; m.attach(P.g);
+        await Promise.all([step("Il tourne son plateau et soulève toute l'étagère. Quel costaud !", 'etagere'), liftShelf(true,1.6)]);
+        m.attach(P.g);
         await Promise.all([step("Il apporte l'étagère jusqu'à la préparatrice.", 'robot'), to(m.position, 'x', 8.3, 4.5, easeSine)]);
         PS.lampM.emissiveIntensity = 2.2; ding();
         const a = wk.userData.arms[0]; to(a.rotation, 'z', 1.5, 0.5);
@@ -768,7 +844,7 @@ export default {
         await Promise.all([step('La lumière verte lui montre le bon casier. Elle prend le cadeau de Léo !', 'preparatrice'), hop(GIFT, p0, PS.tote, 1.4, 0.4)]);
         to(a.rotation, 'z', 0, 0.5); PS.lampM.emissiveIntensity = 0.05;
         await Promise.all([step("Le robot remet l'étagère à sa place, puis va se recharger.", 'robot'), to(m.position, 'x', 0, 4, easeSine)]);
-        S.attach(P.g); st.spin = true; await to(P.g.position, 'y', 0, 0.8); st.spin = false;
+        S.attach(P.g); await liftShelf(false,.8);
         await to(m.position, 'x', -5, 3, easeSine);
         chime(); st.done = true;
       };
@@ -1137,7 +1213,7 @@ function buildLife(scene, onUpdate, blockers) {
   const w3 = Wk([[-25, -21.4], [-12, -21.4], [-12, -22.1], [-25, -22.1]], 3, FL, { vest: true });
   const w4 = Wk([[21.6, -26], [21.6, 2], [22.1, 2], [22.1, -26]], 3);
   // shelf robots carrying their pods along the aisle
-  const bots = [0, 1, 2].map((i) => { const g = grp(scene); shelfBot(g); const p = pod(g).g; p.position.y = 0.08; if (i === 2) p.visible = false; return g; });
+  const bots = [0, 1, 2].map((i) => { const g = grp(scene); const bot=shelfBot(g); if(i!==2) bot.top.position.y=.45; const p = pod(g).g; p.position.y = 0.08; if (i === 2) p.visible = false; return g; });
   const aisle = R([[-43, -15.5], [-29, -15.5], [-28.2, -16.25], [-29, -17], [-43, -17], [-43.8, -16.25]], 0.15, FL);
   const tb = traffic(aisle, bots, 1.1, { gap: 2.2, y: FL });
   const all = [...carsA, ...carsB, ...carsC, ...walkers];
