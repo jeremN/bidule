@@ -161,12 +161,35 @@ function tractor(st, parent, bodyM, rimM) {
     }
     kit.workLights(d, 2.712, 1.642, 0, .833);
   });
+  fittings(g,d=>{
+    // Raised central bonnet with a recessed intake and flared headlamp surrounds.
+    ext(d,[[.68,1.675],[2.8,1.607],[2.68,1.741],[1.21,1.88],[.76,1.87]],.057,.608,bodyM,0,0,0,.022);
+    for(let i=0;i<6;i++) box(d,.054,.04,.43,MT.dark,1.27+i*.105,1.88-i*.011,0);
+    for(const side of [-1,1]) {
+      ext(d,[[2.16,1.558],[2.8,1.462],[2.92,1.598],[2.62,1.686]],.037,.13,MT.black,0,0,side*.406);
+      box(d,.33,.06,.025,MT.lamp,2.638,1.561,side*.475).rotation.z=-.109;
+      cylX(d,.103,.071,MT.steel,2.895,1.498,side*.382,12);
+      cylX(d,.081,.087,MT.lamp,2.906,1.498,side*.382,12);
+      rail(d,[[1.66,.745,side*.297],[2.24,.553,side*.535],[2.31,.69,side*.627]],.051,MT.steel);
+      box(d,.19,.276,.179,MT.black,-.725,1.182,side*.381);
+      for(const sign of [-1,1]) cylX(d,.048,.123,sign<0?MT.red:MT.blue,-.848,1.186+sign*.073,side*.381,10);
+      rail(d,[[-.865,1.253,side*.38],[-.968,1.34,side*.38],[-1.094,1.24,side*.36],[-1.093,.98,side*.32]],.023,MT.dark);
+    }
+    cylX(d,.134,.26,MT.yel,-1.099,.796,0,14);
+    cylX(d,.079,.32,MT.steel,-1.116,.796,0,12);
+  });
   tractorDetails(g, bodyM);
   const cab = glassCab(g, -0.12, 1.25, 0, { len: 1.4, wid: 1.32, h: 1.55, mat: MT.black, roof: bodyM, hat: FM.cap });
   roof(cab,0,1.63,1.52,1.46,bodyM);
   beacon(st, cab, -.58, 1.75, .48);
   rbox(g, 0.3, 0.4, 0.5, 0.04, MT.dark, -0.95, 0.75, 0);
   const imp = grp(g, -1.05, 0.55, 0);
+  fittings(imp,d=>{
+    for(const side of [-1,1]){
+      rail(d,[[0,0,side*.42],[0,.18,side*.42],[0,.72,0]],.056,MT.dark);
+      flange(d,0,.16,side*.46,.094,bodyM);
+    }
+  });
   const links = [
     strut(g, anchor(g, -0.25, 0.55, 0.36), anchor(imp, 0, 0, 0.42), 0.08, MT.dark),
     strut(g, anchor(g, -0.25, 0.55, -0.36), anchor(imp, 0, 0, -0.42), 0.08, MT.dark),
@@ -511,7 +534,42 @@ export default {
       [2.8, -2.8].forEach((z) => ext(hdr, [[-0.6, 0.2], [0.9, 0.2], [1.15, 0.32], [0.0, 1.0], [-0.6, 1.0]], 0.04, 0.08, G, 0, 0, z, 0.01));
       rbox(hdr, 0.12, 0.06, 5.6, 0.01, MT.steel, 0.62, 0.22, 0, 0.005);
       for (let z = -2.7; z <= 2.7; z += 0.18) { const t = add(hdr, new THREE.ConeGeometry(0.03, 0.14, 4), MT.steel, 0.72, 0.22, z); t.rotation.z = -Math.PI / 2; }
-      const auger = cylZ(hdr, 0.22, 5.3, MT.yel, -0.15, 0.48, 0, 14);
+      // Opposite helices feed the central throat from both ends of the header.
+      const auger = grp(hdr,-.15,.501,0);
+      fittings(auger,d=>{
+        cylZ(d,.096,5.48,MT.yel,0,0,0,16);
+        for(const side of [-1,1]) {
+          let prev;
+          for(let i=0;i<=60;i++) {
+            const a=i*Math.PI/6;
+            const point=new V3(.172*Math.cos(a),.172*Math.sin(a),side*(.29+i*.039));
+            if(prev) rod(d,prev,point,.034,MT.yel,6);
+            if(i%3===0) box(d,.103,.037,.053,MT.yel,.124*Math.cos(a),.124*Math.sin(a),point.z).rotation.z=a;
+            prev=point;
+          }
+          for(let i=0;i<4;i++) box(d,.392,.037,.056,MT.steel,0,0,side*(.05+i*.061)).rotation.z=i*.67;
+        }
+      });
+      fittings(hdr,d=>{
+        for(const side of [-1,1]) {
+          const z=side*2.868;
+          flange(d,-.147,.503,z,.205,GD);
+          rail(d,[[-.467,.484,z],[-.37,1.084,z],[.45,1.2,z]],.061,GD);
+          flange(d,.45,1.2,z,.135,MT.dark);
+          ext(d,[[.35,.245],[1.41,.2],[1.29,.336],[.25,.618]],.029,.13,MT.yel,0,0,z);
+          rail(d,[[.61,.39,z],[1.09,.815,z],[1.169,1.26,z]],.024,MT.dark);
+          cylY(d,.039,.136,MT.red,1.169,1.28,z,8);
+        }
+      });
+      fittings(m,d=>{
+        for(const side of [-1,1]) {
+          const z=side*.593;
+          box(d,1.63,.133,.085,GD,2.536,1.474,z).rotation.z=-.35;
+          rail(d,[[1.52,1.05,z],[2.26,.953,z],[3.082,.514,z]],.084,MT.steel);
+          kit.radiator(d,-2.681,2.045,side*1.173,.92,.966,GD);
+          flange(d,2.95,1.326,z,.136,MT.dark);
+        }
+      });
       [2.62, -2.62].forEach((z) => rod(hdr, new V3(-0.5, 1.1, z), new V3(0.45, 1.2, z), 0.04, G));
       const reel = grp(hdr, 0.45, 1.2, 0);
       cylZ(reel, 0.06, 5.4, MT.dark, 0, 0, 0, 8);
