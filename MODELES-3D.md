@@ -1,271 +1,271 @@
 # Inventaire des modèles 3D
 
-Comparaison avec la version `4deb868`. Une fiche correspond à une sélection dans le jeu. Les accessoires et les véhicules qui partagent un châssis sont comptés avec leur fiche.
+Une fiche correspond à une sélection dans le jeu, avec ses accessoires. Les 20 mondes comptent 166 fiches. Le rouleau du chantier a été reconstruit dans `a2a6324`, puis 159 autres fiches ont été retouchées en six lots jusqu’à `91e7fc4`. Six fiches de la base militaire restent inchangées.
 
-Sur 166 fiches, 39 ont fait l’objet de la première passe sur les quatre premiers mondes, 121 ont reçu des ajouts ciblés et 6 restent inchangées. Les exemples ci-dessous décrivent les pièces ajoutées. L’ampleur des changements varie selon le modèle.
+La première colonne de détails décrit les ajouts entre `4deb868` et `14c94a5`. La dernière donne des exemples de la passe suivante. L’ampleur varie selon la fiche, de la reprise du châssis et des tambours du tandem à l’ajout de ferrures sur les ailes de l’avion à hélice.
 
 ## Le Chantier
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| La pelleteuse | `pelleteuse` | Flexibles et brides sur la flèche |
-| Le camion-benne | `camion` | Lisses et attaches de benne |
-| La tractopelle | `tractopelle` | Cabine équipée et conduites sur les bras |
-| Le dumper | `dumper` | Renforts de benne et pupitre |
-| La chargeuse | `chargeuse` | Cabine et nervures du godet |
-| La grue | `grue` | Axes boulonnés et conduites sur la tourelle |
-| La pompe | `pompe` | Fourche pivotante et tuyauterie articulée |
-| La toupie | `toupie` | Cerclages de cuve et pivot de goulotte |
-| La nacelle | `nacelle` | Plinthes de sécurité, pupitre et joystick |
-| Le bulldozer | `bulldozer` | Poste de conduite et marches |
-| La niveleuse | `niveleuse` | Accès, garde-corps et articulations |
-| Le rouleau | `rouleau` | Châssis articulé, vérins de direction, fourche ouverte, tambour à rayons, rampe d’arrosage, capot ventilé, marches et cabine équipée |
-| Le finisseur | `finisseur` | Grilles, passerelle et commandes |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| La pelleteuse | `pelleteuse` | Flexibles et brides sur la flèche | Capot profilé de tourelle et phares |
+| Le camion-benne | `camion` | Lisses et attaches de benne | Treillis et échelles de benne |
+| La tractopelle | `tractopelle` | Cabine équipée et conduites sur les bras | Capot moteur à trappes |
+| Le dumper | `dumper` | Renforts de benne et pupitre | Toit contreventé et phares |
+| La chargeuse | `chargeuse` | Cabine et nervures du godet | Capot et éclairage arrière |
+| La grue | `grue` | Axes boulonnés et conduites sur la tourelle | Treuil, garde-corps et cabine |
+| La pompe | `pompe` | Fourche pivotante et tuyauterie articulée | Dévidoir et trappes de châssis |
+| La toupie | `toupie` | Cerclages de cuve et pivot de goulotte | Enrouleur et échelle arrière |
+| La nacelle | `nacelle` | Plinthes de sécurité, pupitre et joystick | Axes des ciseaux et trappe de service |
+| Le bulldozer | `bulldozer` | Poste de conduite et marches | Grilles et phares sur le capot |
+| La niveleuse | `niveleuse` | Accès, garde-corps et articulations | Capot et éclairage arrière |
+| Le rouleau | `rouleau` | Rampe d’arrosage et moyeux du cylindre | Châssis articulé, vérins de direction, fourche ouverte, tambour à rayons, rampe d’arrosage, capot ventilé, marches et cabine équipée |
+| Le finisseur | `finisseur` | Grilles, passerelle et commandes | Capots latéraux et rampe de phares |
 
 ## La Ferme
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| L'épandeur | `epandeur` | Axes et renforts du distributeur |
-| Le tracteur | `tracteur` | Brides sur la poutre de la charrue |
-| Le semoir | `semoir` | Tubes de descente et traverses |
-| Le pulvérisateur | `pulve` | Toit de cabine, grilles et accès |
-| La moissonneuse | `moissonneuse` | Capot ventilé, toit et passerelle |
-| La faucheuse | `faucheuse` | Platines et renforts sur la barre de coupe |
-| L'andaineur | `andaineur` | Fixations et bras du rotor |
-| La presse | `presse` | Hayon, pivots et ouïes |
-| L'enrubanneuse | `enrubanneuse` | Guides et rouleaux du bras satellite |
-| Le télescopique | `telescopique` | Toit, marchepieds et axes du bras |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| L'épandeur | `epandeur` | Axes et renforts du distributeur | Tracteur et échelle d’épandeur |
+| Le tracteur | `tracteur` | Brides sur la poutre de la charrue | Capot du tracteur et brides de charrue |
+| Le semoir | `semoir` | Tubes de descente et traverses | Échelles de trémie |
+| Le pulvérisateur | `pulve` | Toit de cabine, grilles et accès | Radiateurs et éclairage |
+| La moissonneuse | `moissonneuse` | Capot ventilé, toit et passerelle | Trappes et renforts de trémie |
+| La faucheuse | `faucheuse` | Platines et renforts sur la barre de coupe | Renforts boulonnés du carter |
+| L'andaineur | `andaineur` | Fixations et bras du rotor | Couronne et boulons du rotor |
+| La presse | `presse` | Hayon, pivots et ouïes | Aération et trappes latérales |
+| L'enrubanneuse | `enrubanneuse` | Guides et rouleaux du bras satellite | Treillis du bâti |
+| Le télescopique | `telescopique` | Toit, marchepieds et axes du bras | Capot moteur profilé |
 
 ## Les Secours
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| La grande échelle | `echelle` | Accès et fixations de l’échelle |
-| Le fourgon pompe | `fpt` | Flasques du dévidoir et tuyaux |
-| L'ambulance rouge | `vsav` | Galerie et marchepied antidérapant |
-| Le SAMU | `samu` | Aération de toit et antenne |
-| La police | `police` | Essuie-glaces et garnitures |
-| La moto | `moto` | Ailettes du moteur et protections |
-| L'hélicoptère | `helico` | Ouïes du carénage et tête du rotor |
-| Le bateau | `bateau` | Accastillage et feux |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| La grande échelle | `echelle` | Accès et fixations de l’échelle | Échelles latérales et projecteurs |
+| Le fourgon pompe | `fpt` | Flasques du dévidoir et tuyaux | Accès et galerie de toit |
+| L'ambulance rouge | `vsav` | Galerie et marchepied antidérapant | Trappes, marchepieds et portes |
+| Le SAMU | `samu` | Aération de toit et antenne | Trappes, marchepieds et portes |
+| La police | `police` | Essuie-glaces et garnitures | Calandre, bas de caisse et clignotants |
+| La moto | `moto` | Ailettes du moteur et protections | Valises et arceaux |
+| L'hélicoptère | `helico` | Ouïes du carénage et tête du rotor | Éclairage et ventilation du carénage |
+| Le bateau | `bateau` | Accastillage et feux | Dévidoir et coffres |
 
 ## L'Aéroport
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| L'avion | `avion` | Joints des ailes et panneaux de volets |
-| L'avion à hélice | `helice` | Capots ventilés et conduites |
-| Le pushback | `pushback` | Calandre et barres de protection |
-| La passerelle | `passerelle` | Renforts des deux tunnels coulissants |
-| Les bagages | `bagages` | Grille et axes du tapis de chargement |
-| L'avitailleur | `avitailleur` | Conduites et brides de la citerne |
-| Le traiteur | `traiteur` | Grilles et barres sur la caisse élévatrice |
-| Les pompiers | `pompiers` | Essuie-glaces, grilles et éclairage |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| L'avion | `avion` | Joints des ailes et panneaux de volets | Cerclages des réacteurs et articulations des volets |
+| L'avion à hélice | `helice` | Capots ventilés et conduites | Ferrures d’ailes |
+| Le pushback | `pushback` | Calandre et barres de protection | Rampe de feux et trappe |
+| La passerelle | `passerelle` | Renforts des deux tunnels coulissants | Treillis des tunnels coulissants |
+| Les bagages | `bagages` | Grille et axes du tapis de chargement | Renforts du tapis mobile |
+| L'avitailleur | `avitailleur` | Conduites et brides de la citerne | Dévidoir, échelle et trappes |
+| Le traiteur | `traiteur` | Grilles et barres sur la caisse élévatrice | Bas de caisse et portes du caisson |
+| Les pompiers | `pompiers` | Essuie-glaces, grilles et éclairage | Échelle, projecteurs et dévidoir |
 
 ## La Route
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| La raboteuse | `raboteuse` | Coffres et extracteur |
-| La balayeuse | `balayeuse` | Grille et moyeux de brosse |
-| La répandeuse | `repandeuse` | Tuyauterie et balisage |
-| Le finisseur | `finisseur` | Marches et ventilateur |
-| Le tandem | `tandem` | Protections et réflecteurs |
-| Le compacteur à pneus | `pneus` | Accès et repères latéraux |
-| La traceuse | `traceuse` | Conduites et fixations |
-| La flèche lumineuse | `fleche` | Pivots et croisillons du panneau |
-| Le signaleur | `signaleur` | Cerclage, boulons et poignée de la palette |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| La raboteuse | `raboteuse` | Coffres et extracteur | Trappes et radiateurs |
+| La balayeuse | `balayeuse` | Grille et moyeux de brosse | Accès et portes du réservoir |
+| La répandeuse | `repandeuse` | Tuyauterie et balisage | Échelles et fixations des berceaux |
+| Le finisseur | `finisseur` | Marches et ventilateur | Capot profilé |
+| Le tandem | `tandem` | Protections et réflecteurs | Fourches ouvertes, tambours, cabine et réservoirs |
+| Le compacteur à pneus | `pneus` | Accès et repères latéraux | Cabine, capot, accès et aérations |
+| La traceuse | `traceuse` | Conduites et fixations | Capot du compresseur |
+| La flèche lumineuse | `fleche` | Pivots et croisillons du panneau | Treillis et boîtier au dos du panneau |
+| Le signaleur | `signaleur` | Cerclage, boulons et poignée de la palette | Couronne de pastilles et bagues de poignée |
 
 ## Le Port
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| Le porte-conteneurs | `navire` | Chaînes et garde-corps |
-| Le bateau-pilote | `pilote` | Montants de cabine et mains courantes |
-| Le remorqueur | `remorqueur` | Grilles et ventilateur de toit |
-| Le portique | `portique` | Renforts et balisage de la poutre |
-| Le cavalier | `cavalier` | Coffres et rambardes |
-| Le chariot | `chariot` | Trappes et extracteur |
-| Le camion | `camion` | Traverses et repères de remorque |
-| Le train | `train` | Trois ventilateurs et trappes de locomotive |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| Le porte-conteneurs | `navire` | Chaînes et garde-corps | Treuils et passerelles |
+| Le bateau-pilote | `pilote` | Montants de cabine et mains courantes | Dévidoir et éclairage |
+| Le remorqueur | `remorqueur` | Grilles et ventilateur de toit | Tambour du treuil et accès |
+| Le portique | `portique` | Renforts et balisage de la poutre | Renforts de poutre et accès |
+| Le cavalier | `cavalier` | Coffres et rambardes | Échelles et projecteurs |
+| Le chariot | `chariot` | Trappes et extracteur | Accès cabine et radiateurs |
+| Le camion | `camion` | Traverses et repères de remorque | Rampe de toit et traverses |
+| Le train | `train` | Trois ventilateurs et trappes de locomotive | Échelles et grilles de locomotive |
 
 ## Le Chemin de fer
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| Le TGV | `tgv` | Trappes basses et poignées de la motrice |
-| La caténaire | `caten` | Ventilation de toit et accès |
-| Le passage à niveau | `pn` | Trappes latérales de la rame TER |
-| L'aiguillage | `aiguillage` | Ventilateur et repères du locotracteur |
-| Le train de fret | `fret` | Coffres et réflecteurs de la locomotive |
-| La bourreuse | `bourreuse` | Accès et coffres de maintenance |
-| La locomotive à vapeur | `vapeur` | Conduites et flasques de la locomotive |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| Le TGV | `tgv` | Trappes basses et poignées de la motrice | Grilles de motrice |
+| La caténaire | `caten` | Ventilation de toit et accès | Accès et treillis de plateforme |
+| Le passage à niveau | `pn` | Trappes latérales de la rame TER | Aérations de toit du TER |
+| L'aiguillage | `aiguillage` | Ventilateur et repères du locotracteur | Trois grilles du locotracteur |
+| Le train de fret | `fret` | Coffres et réflecteurs de la locomotive | Ventilation de la locomotive |
+| La bourreuse | `bourreuse` | Accès et coffres de maintenance | Poutre et ouïes du moteur |
+| La locomotive à vapeur | `vapeur` | Conduites et flasques de la locomotive | Échelles et brides en laiton |
 
 ## La Forêt
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| L'abatteuse | `abatteuse` | Coffres et bandes réfléchissantes |
-| Le porteur | `porteur` | Grille et repères de châssis |
-| Le grumier | `grumier` | Axes et balisage latéral |
-| La scierie | `scierie` | Pupitre et supports de scie |
-| La broyeuse | `broyeuse` | Ventilateur et coffre du broyeur |
-| La planteuse | `planteur` | Rambardes de la plateforme |
-| Les pompiers | `pompiers` | Rambardes de toit et raccords |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| L'abatteuse | `abatteuse` | Coffres et bandes réfléchissantes | Radiateurs et trappes |
+| Le porteur | `porteur` | Grille et repères de châssis | Treillis et accès |
+| Le grumier | `grumier` | Axes et balisage latéral | Traverses du porte-grumes |
+| La scierie | `scierie` | Pupitre et supports de scie | Porte et échelle de cabine |
+| La broyeuse | `broyeuse` | Ventilateur et coffre du broyeur | Grilles et échelle |
+| La planteuse | `planteur` | Rambardes de la plateforme | Bâti des plateaux de plants |
+| Les pompiers | `pompiers` | Rambardes de toit et raccords | Accès et éclairage de toit |
 
 ## La Carrière
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| La foreuse | `foreuse` | Extracteur et capots de maintenance |
-| Le brise-roche | `briseroche` | Conduites et axes de flèche |
-| La grosse pelle | `pelle` | Flasques et renforts de godet |
-| Le tombereau | `tombereau` | Grilles et réflecteurs |
-| Le concasseur | `concasseur` | Paliers et grilles |
-| Le crible | `crible` | Paliers et repères de bord |
-| La chargeuse | `chargeuse` | Axes et conduites des bras |
-| L'arroseuse | `arroseuse` | Tuyau et raccords de citerne |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| La foreuse | `foreuse` | Extracteur et capots de maintenance | Grilles et éclairage de forage |
+| Le brise-roche | `briseroche` | Conduites et axes de flèche | Trappes de tourelle |
+| La grosse pelle | `pelle` | Flasques et renforts de godet | Grilles et portes du moteur |
+| Le tombereau | `tombereau` | Grilles et réflecteurs | Marches, supports et trappes des réservoirs |
+| Le concasseur | `concasseur` | Paliers et grilles | Cabine et renforts |
+| Le crible | `crible` | Paliers et repères de bord | Trappes et treillis du crible |
+| La chargeuse | `chargeuse` | Axes et conduites des bras | Capots arrière |
+| L'arroseuse | `arroseuse` | Tuyau et raccords de citerne | Accès et mains courantes de citerne |
 
 ## Le Recyclage
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| Le camion-poubelle | `benne` | Coffre et accès en toiture |
-| Le camion grue | `verre` | Pivots et balisage de la benne |
-| Le centre de tri | `tri` | Accès et marquage du convoyeur |
-| L'aimant géant | `aimant` | Repères sur le portique |
-| La presse | `presse` | Ventilation et paliers |
-| Le chariot élévateur | `chariot` | Aération du capot moteur |
-| La grue à grappin | `grappin` | Grille et ventilation de la tourelle |
-| Le broyeur | `compost` | Extracteur et coffre du broyeur |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| Le camion-poubelle | `benne` | Coffre et accès en toiture | Échelles et raidisseurs |
+| Le camion grue | `verre` | Pivots et balisage de la benne | Renforts du caisson |
+| Le centre de tri | `tri` | Accès et marquage du convoyeur | Structure sous le convoyeur |
+| L'aimant géant | `aimant` | Repères sur le portique | Dévidoir et support |
+| La presse | `presse` | Ventilation et paliers | Accès du bloc moteur et traverses |
+| Le chariot élévateur | `chariot` | Aération du capot moteur | Toit et trappes |
+| La grue à grappin | `grappin` | Grille et ventilation de la tourelle | Portes et refroidissement de tourelle |
+| Le broyeur | `compost` | Extracteur et coffre du broyeur | Ventilation du broyeur |
 
 ## Le Colis
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| Le camion | `semi` | Coffres sous la remorque et bande réfléchissante |
-| Le transpalette | `transpalette` | Grilles et témoins du timon |
-| Les robots | `robots` | Feux d’angle et baguettes |
-| La trieuse | `trieuse` | Commandes et repères du convoyeur |
-| La camionnette | `camionnette` | Charnières, marchepieds et nervures de toit |
-| Le vélo cargo | `velo` | Cornières du bac avant |
-| Le drone | `drone` | Aérations et feux latéraux |
-| Le robot livreur | `livreur` | Poignées et feux d’angle |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| Le camion | `semi` | Coffres sous la remorque et bande réfléchissante | Accès et verrous de remorque |
+| Le transpalette | `transpalette` | Grilles et témoins du timon | Trappe et poignées |
+| Les robots | `robots` | Feux d’angle et baguettes | Capteurs et pare-chocs |
+| La trieuse | `trieuse` | Commandes et repères du convoyeur | Structure et voyants du convoyeur |
+| La camionnette | `camionnette` | Charnières, marchepieds et nervures de toit | Galerie et grilles |
+| Le vélo cargo | `velo` | Cornières du bac avant | Boucles et renforts du bac |
+| Le drone | `drone` | Aérations et feux latéraux | Supports, moteurs et feux |
+| Le robot livreur | `livreur` | Poignées et feux d’angle | Trappe, poignée et protection avant |
 
 ## Le Garage
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| La dépanneuse | `depanneuse` | Treuil et attaches du plateau |
-| Le pont élévateur | `pont` | Crémaillères et pupitre |
-| Les pneus | `pneus` | Pédales et grille |
-| La vidange | `vidange` | Niveau d’huile et cerclages |
-| Le diagnostic | `diagnostic` | Clavier et aération du chariot |
-| Le lavage | `lavage` | Buses et grilles du portique |
-| La station-service | `station` | Grille du distributeur et baguettes |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| La dépanneuse | `depanneuse` | Treuil et attaches du plateau | Dévidoir et anneaux d’arrimage |
+| Le pont élévateur | `pont` | Crémaillères et pupitre | Trappes, longerons et traverse |
+| Les pneus | `pneus` | Pédales et grille | Accès et guidage de colonne |
+| La vidange | `vidange` | Niveau d’huile et cerclages | Manomètre et tuyau |
+| Le diagnostic | `diagnostic` | Clavier et aération du chariot | Connecteurs et ventilation |
+| Le lavage | `lavage` | Buses et grilles du portique | Panneaux et conduites |
+| La station-service | `station` | Grille du distributeur et baguettes | Trappe et grilles |
 
 ## La Montagne
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| La dameuse | `dameuse` | Garde-corps arrière et poignées |
-| Le télésiège | `telesiege` | Quatre coussins et dossiers |
-| La télécabine | `telecabine` | Poignées et grilles de toit |
-| Le canon à neige | `canon` | Conduites du compresseur |
-| Le chasse-neige | `chasseneige` | Nervures et réflecteurs de trémie |
-| La fraise à neige | `fraise` | Coffre arrière et grilles |
-| La motoneige | `motoneige` | Repose-pieds crantés |
-| L'hélicoptère | `helico` | Grilles du capot moteur |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| La dameuse | `dameuse` | Garde-corps arrière et poignées | Ventilation et projecteurs |
+| Le télésiège | `telesiege` | Quatre coussins et dossiers | Repose-skis et axes de sécurité |
+| La télécabine | `telecabine` | Poignées et grilles de toit | Suspentes et baies |
+| Le canon à neige | `canon` | Conduites du compresseur | Flasques et arceaux |
+| Le chasse-neige | `chasseneige` | Nervures et réflecteurs de trémie | Accès et renforts de trémie |
+| La fraise à neige | `fraise` | Coffre arrière et grilles | Capot et accès arrière |
+| La motoneige | `motoneige` | Repose-pieds crantés | Grilles et arceaux |
+| L'hélicoptère | `helico` | Grilles du capot moteur | Treuil et projecteurs |
 
 ## Sous la mer
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| Le navire | `navire` | Garde-corps et bittes d’amarrage |
-| Le sous-marin jaune | `nautile` | Panier nervuré et axes de patins |
-| Le robot | `rov` | Cadre et fixations latérales |
-| Le sous-marin | `sousmarin` | Échelons et grilles du kiosque |
-| Le chalutier | `chalutier` | Paliers et échelons du portique |
-| Le câblier | `cablier` | Grilles et garde-corps du treuil |
-| L'éolienne | `eolienne` | Colliers de la plateforme et accastillage du bateau |
-| Le plongeur | `plongeur` | Sangles des bouteilles et grille du moteur |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| Le navire | `navire` | Garde-corps et bittes d’amarrage | Treuils et caissons |
+| Le sous-marin jaune | `nautile` | Panier nervuré et axes de patins | Hublots boulonnés et trappes |
+| Le robot | `rov` | Cadre et fixations latérales | Capot et fixations |
+| Le sous-marin | `sousmarin` | Échelons et grilles du kiosque | Porte et fenêtres du kiosque |
+| Le chalutier | `chalutier` | Paliers et échelons du portique | Poulie et accès à la timonerie |
+| Le câblier | `cablier` | Grilles et garde-corps du treuil | Carter et support de câble |
+| L'éolienne | `eolienne` | Colliers de la plateforme et accastillage du bateau | Treuil et projecteurs du bateau |
+| Le plongeur | `plongeur` | Sangles des bouteilles et grille du moteur | Sangles du pneumatique et coffre |
 
 ## L'Usine
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| Le pont roulant | `pont` | Paliers des chariots du pont |
-| La presse | `presse` | Moyeu du volant et grilles du socle |
-| Les robots soudeurs | `soudeurs` | Flasques des pinces et bagues de préhension |
-| La peinture | `peinture` | Colliers de la buse de peinture |
-| Le montage | `montage` | Balisage et axes du chariot suspendu |
-| Le robot AGV | `agv` | Grilles et feux du robot |
-| Le chariot élévateur | `chariot` | Sangles du réservoir et marches |
-| Le porte-voitures | `camion` | Pivots et réflecteurs du plateau haut |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| Le pont roulant | `pont` | Paliers des chariots du pont | Treillis et treuil du pont |
+| La presse | `presse` | Moyeu du volant et grilles du socle | Trappes et couronnement |
+| Les robots soudeurs | `soudeurs` | Flasques des pinces et bagues de préhension | Habillage des bras et pinces |
+| La peinture | `peinture` | Colliers de la buse de peinture | Bras, flexibles et buse |
+| Le montage | `montage` | Balisage et axes du chariot suspendu | Treillis du chariot |
+| Le robot AGV | `agv` | Grilles et feux du robot | Trappes et glissières |
+| Le chariot élévateur | `chariot` | Sangles du réservoir et marches | Coffres, phares et grilles |
+| Le porte-voitures | `camion` | Pivots et réflecteurs du plateau haut | Treillis et accès au plateau |
 
 ## La Ville
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| La voiture | `voiture` | Poignées et bas de caisse |
-| Le car | `car` | Deux ventilateurs de toit et grilles |
-| Le camion-poubelle | `poubelle` | Nervures et balisage de benne |
-| Les pompiers | `pompiers` | Six coffres à charnières |
-| Le tramway | `tram` | Ventilateurs sur les deux voitures |
-| Le métro | `metro` | Grilles hautes des caisses |
-| Le bateau-bus | `bateau` | Montants vitrés et rambardes |
-| Le Shinkansen | `shinkansen` | Capots de toit nervurés |
-| Le téléphérique | `telepherique` | Fourche de suspension, montants de vitre et baguettes |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| La voiture | `voiture` | Poignées et bas de caisse | Calandre, portes et rétroviseurs |
+| Le car | `car` | Deux ventilateurs de toit et grilles | Portes et climatisation |
+| Le camion-poubelle | `poubelle` | Nervures et balisage de benne | Échelle et raidisseurs |
+| Les pompiers | `pompiers` | Six coffres à charnières | Dévidoir et échelle |
+| Le tramway | `tram` | Ventilateurs sur les deux voitures | Portes, bogies et bandeau |
+| Le métro | `metro` | Grilles hautes des caisses | Portes, bogies et grille |
+| Le bateau-bus | `bateau` | Montants vitrés et rambardes | Bouées et projecteurs |
+| Le Shinkansen | `shinkansen` | Capots de toit nervurés | Portes, bogies et ventilation |
+| Le téléphérique | `telepherique` | Fourche de suspension, montants de vitre et baguettes | Grilles et poignées |
 
 ## L'Énergie
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| Le barrage | `barrage` | Brides des supports de conduite |
-| L'éolienne | `eolienne` | Grilles de la nacelle |
-| Le solaire | `solaire` | Profilés et bagues d’axe des panneaux |
-| Le poste | `poste` | Grilles et colliers du transformateur |
-| Les pylônes | `ligne` | Platines et boulons des quatre pieds |
-| La nacelle | `nacelle` | Charnières et marquages des coffres |
-| La borne | `borne` | Grille et bandeau du chargeur |
-| La maison | `maison` | Prises et gaines électriques |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| Le barrage | `barrage` | Brides des supports de conduite | Poutre et accès du bâtiment |
+| L'éolienne | `eolienne` | Grilles de la nacelle | Capot articulé et charnières |
+| Le solaire | `solaire` | Profilés et bagues d’axe des panneaux | Cellules et boîtiers des panneaux |
+| Le poste | `poste` | Grilles et colliers du transformateur | Cadrans et porte de visite |
+| Les pylônes | `ligne` | Platines et boulons des quatre pieds | Passerelle du pylône |
+| La nacelle | `nacelle` | Charnières et marquages des coffres | Trappes et accès |
+| La borne | `borne` | Grille et bandeau du chargeur | Témoins et trappe |
+| La maison | `maison` | Prises et gaines électriques | Suspensions et interrupteurs |
 
 ## La Fête foraine
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| La grande roue | `roue` | Ampoules sur les nacelles |
-| Le carrousel | `carrousel` | Étriers dorés |
-| Les autos | `autos` | Inserts du pare-chocs et feux arrière |
-| La chenille | `chenille` | Médaillons des wagons |
-| Les montagnes russes | `montagnes` | Moyeux et filets dorés |
-| Les chaises volantes | `chaises` | Attaches et baguettes de dossier |
-| Le camion-manège | `convoi` | Balisage de remorque |
-| La barbe à papa | `barbapapa` | Grille et bord doré de la cuve |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| La grande roue | `roue` | Ampoules sur les nacelles | Garde-corps et fixations |
+| Le carrousel | `carrousel` | Étriers dorés | Selles, brides et médaillons |
+| Les autos | `autos` | Inserts du pare-chocs et feux arrière | Calandre, ouïes et accoudoirs |
+| La chenille | `chenille` | Médaillons des wagons | Barres et moyeux |
+| Les montagnes russes | `montagnes` | Moyeux et filets dorés | Galets et flancs des wagons |
+| Les chaises volantes | `chaises` | Attaches et baguettes de dossier | Accoudoirs et coussins |
+| Le camion-manège | `convoi` | Balisage de remorque | Treillis et échelles |
+| La barbe à papa | `barbapapa` | Grille et bord doré de la cuve | Pots de sucre et boutons |
 
 ## L'Espace
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| Le transporteur | `transporteur` | Grilles et balisage de la plateforme |
-| Le bus | `bus` | Ventilateur et marchepieds |
-| La fusée | `fusee` | Conduites et attaches du corps central |
-| La navette | `navette` | Joints et longerons du fuselage |
-| La station | `station` | Traverses des panneaux solaires |
-| La capsule | `capsule` | Couronne de fixations du bouclier |
-| Le rover | `rover` | Coffre et grille sur le châssis |
-| Le module lunaire | `module` | Nervures de l’étage de descente |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| Le transporteur | `transporteur` | Grilles et balisage de la plateforme | Échelles et phares |
+| Le bus | `bus` | Ventilateur et marchepieds | Galerie et phares |
+| La fusée | `fusee` | Conduites et attaches du corps central | Brides et panneaux de visite |
+| La navette | `navette` | Joints et longerons du fuselage | Joints et trappe de fuselage |
+| La station | `station` | Traverses des panneaux solaires | Articulations et bordures des panneaux |
+| La capsule | `capsule` | Couronne de fixations du bouclier | Hublot boulonné |
+| Le rover | `rover` | Coffre et grille sur le châssis | Brides et projecteurs |
+| Le module lunaire | `module` | Nervures de l’étage de descente | Panneaux et grilles du module |
 
 ## La Base militaire
 
-| Fiche | Identifiant | Détail ajouté |
-| --- | --- | --- |
-| Le char | `char` | Inchangée |
-| Le poseur de pont | `pontonnier` | Inchangée |
-| L'amphibie | `amphibie` | Inchangée |
-| Le camion | `camion` | Marchepieds et attaches de ridelle |
-| L'hélicoptère | `helico` | Inchangée |
-| Le drone | `drone` | Inchangée |
-| L'avion de chasse | `chasse` | Inchangée |
-| L'avion cargo | `transport` | Pivots et balisage de la rampe de chargement |
+| Fiche | Identifiant | Première passe | Deuxième passe |
+| --- | --- | --- | --- |
+| Le char | `char` | Inchangée | — |
+| Le poseur de pont | `pontonnier` | Inchangée | — |
+| L'amphibie | `amphibie` | Inchangée | — |
+| Le camion | `camion` | Marchepieds et attaches de ridelle | Treillis et accès de chargement |
+| L'hélicoptère | `helico` | Inchangée | — |
+| Le drone | `drone` | Inchangée | — |
+| L'avion de chasse | `chasse` | Inchangée | — |
+| L'avion cargo | `transport` | Pivots et balisage de la rampe de chargement | Anneaux et renforts de la rampe |
