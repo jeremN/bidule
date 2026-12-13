@@ -912,7 +912,14 @@ function buildFactory(H) {
   for (let h = H0 + 2; h < H1 - 2; h += 3) {
     [h - 1.4, h + 1.4].forEach((x) => [-20.0, -21.1].forEach((d) => box(H, 0.08, 4.4, 0.08, UM.blue, x, 2.2, d)));
     [1.4, 2.8, 4.2].forEach((y) => [-20.0, -21.1].forEach((d) => box(H, 2.8, 0.1, 0.06, UM.orange, h, y, d)));
-    [0, 1.4, 2.8].forEach((y, j) => { for (let k = 0; k < 4; k++) if ((k + j + Math.round(h)) % 5) rbox(H, 0.6, 0.5, 0.9, 0.04, [UM.blue, MT.red, UM.yel, UM.green, UM.light][(k * 3 + j + Math.round(h)) % 5], h - 1.0 + k * 0.67, y + 0.3, -20.55, 0.02); });
+    const colors = [UM.blue, MT.red, UM.yel, UM.green, UM.light];
+    [0, 1.4, 2.8].forEach((y, j) => {
+      for (let k = 0; k < 4; k++) {
+        if ((k + j + Math.round(h)) % 5 === 0) continue;
+        const index = THREE.MathUtils.euclideanModulo(k * 3 + j + Math.round(h), colors.length);
+        rbox(H, .6, .5, .9, .04, colors[index], h - 1 + k * .67, y + .3, -20.55, .02);
+      }
+    });
   }
   // a small glazed office inside, a coffee corner, fences along the back aisle
   { const g = grp(H, -34.5, 0, 3.6); rbox(g, 5, 0.1, 3.4, 0.02, UM.light, 0, 0.05, 0, 0.01); box(g, 5, 2.6, 0.08, UM.white, 0, 1.3, -1.7); box(g, 0.08, 2.6, 3.4, UM.white, -2.5, 1.3, 0);
