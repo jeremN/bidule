@@ -1,3 +1,4 @@
+import { overheadGuard, liftChains } from '../kit/forklift.js';
 import * as kit from '../kit/machinery.js';
 // L'Usine — a car factory: a car is built step by step, from a steel coil to the truck that takes it to the garages.
 // Cut-away hall (no roof over the machines), yellow floor markings, robots, workers, and a parking of new cars outside.
@@ -576,7 +577,10 @@ export default {
       part(st, 'palette', 'la palette de roues', anchor(pal, 0, 0.8, 0.4), false);
       st.focus = new V3(0.6, 2.0, 0); st.size = { w: 14, h: 7.5 }; st.tagAt = anchor(m, 0, 3.1, 0);
       st.update = (dt) => roll(st, dt);
-      const lift = (h, d) => tw(d, (k) => F.setLift(F.h + (h - F.h) * k), easeSine);
+      const lift = (h, d) => {
+        const start = F.h;
+        return tw(d, k => F.setLift(start + (h - start) * k), easeSine);
+      };
       st.action = async function () {
         if (st.done) { S.attach(pal); pal.position.copy(P0); pal.rotation.set(0, 0, 0); m.position.x = -4.8; st.lastX = -4.8; F.setLift(0); pop(pal, 0.4); pop(m, 0.5); st.done = false; await sleep(0.5); }
         engineOn(60);
@@ -789,7 +793,7 @@ function forklift(p, st) {
   operator(d, -0.45, 1.0, 0);
   rod(d, new V3(0.5, 0.95, 0), new V3(0.25, 1.4, 0), 0.03, MT.black, 6); add(d, new THREE.TorusGeometry(0.16, 0.025, 6, 16), MT.black, 0.25, 1.42, 0).rotation.set(Math.PI / 2, 0.5, 0);
   [0.5, -0.5].forEach((z) => { rod(d, new V3(0.62, 0.9, z), new V3(0.45, 2.15, z), 0.04, UM.dark, 8); rod(d, new V3(-0.95, 1.15, z), new V3(-0.95, 2.15, z), 0.04, UM.dark, 8); rbox(d, 0.06, 0.08, 0.1, 0.02, MT.lamp, 0.5, 1.9, z * 1.1, 0.01); });
-  rbox(d, 1.5, 0.06, 1.1, 0.03, UM.dark, -0.25, 2.17, 0, 0.01); for (let x = -0.8; x < 0.4; x += 0.3) box(d, 0.05, 0.04, 1.0, UM.dark, x, 2.22, 0);
+  overheadGuard(d,-.25,2.17,Y);
   cylX(d, 0.17, 0.72, UM.white, -1.2, 1.4, 0, 16); [-0.95, -1.45].forEach((x) => box(d, 0.04, 0.2, 0.4, MT.black, x, 1.3, 0));
   rod(d, new V3(0.65, 0.75, 0.42), new V3(1.05, 1.0, 0.42), 0.04, MT.chrome, 6); rod(d, new V3(0.65, 0.75, -0.42), new V3(1.05, 1.0, -0.42), 0.04, MT.chrome, 6);
   const spot = add(d, new THREE.CircleGeometry(0.35, 20), new THREE.MeshBasicMaterial({ color: 0x3a8cff, transparent: true, opacity: 0.65, depthWrite: false }), 3.6, 0.03, 0); spot.rotation.x = -Math.PI / 2;
@@ -812,13 +816,18 @@ function forklift(p, st) {
   bake(md);
   const inner = grp(mast), id = grp(inner);
   [0.26, -0.26].forEach((z) => rbox(id, 0.08, 2.2, 0.1, 0.02, MT.steel, 0.1, 1.2, z, 0.01)); rbox(id, 0.08, 0.1, 0.62, 0.02, MT.steel, 0.1, 2.25, 0, 0.01);
-  cylY(id, 0.04, 1.4, MT.chrome, -0.02, 1.0, 0, 10); cylZ(id, 0.08, 0.12, D, 0.1, 2.32, 0, 12);
+  cylY(id, 0.04, 1.4, MT.chrome, -0.02, 1.0, 0, 10);
   bake(id);
   const carriage = grp(inner), cd = grp(carriage);
   rbox(cd, 0.08, 0.5, 0.95, 0.02, D, 0.16, 0.3, 0, 0.01); for (let z = -0.4; z <= 0.41; z += 0.2) box(cd, 0.04, 0.6, 0.04, D, 0.16, 0.85, z); box(cd, 0.05, 0.05, 0.95, D, 0.16, 1.15, 0);
   [0.28, -0.28].forEach((z) => { rbox(cd, 0.06, 0.5, 0.11, 0.01, UM.dark, 0.21, 0.3, z, 0.005); rbox(cd, 1.12, 0.05, 0.11, 0.01, UM.dark, 0.77, 0.065, z, 0.005); });
   bake(cd);
-  const F = { g, mast, inner, carriage, wheels, h: 0, setLift(h) { F.h = h; carriage.position.y = Math.min(h, 1.4); inner.position.y = Math.max(0, h - 1.4); } };
+  const chains = liftChains(mast, inner, carriage, .1, 2.32, .16, .1);
+  const F = { g, mast, inner, carriage, wheels, h: 0, setLift(h) {
+    F.h = h;
+    carriage.position.y = h - chains(h); // relative to the moving inner mast
+  } };
+  F.setLift(0);
   return F;
 }
 

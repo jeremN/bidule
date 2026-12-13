@@ -1,3 +1,4 @@
+import { overheadGuard, liftChains } from '../kit/forklift.js';
 import * as kit from '../kit/machinery.js';
 // Le Recyclage — from the street to the factory: the bins are collected, the glass banks emptied, everything is sorted,
 // the metal cans pulled out by a giant magnet, the plastic pressed into bales and loaded on a truck for the factory.
@@ -332,14 +333,15 @@ function forklift(st, p) {
   operator(d, -0.42, 1.1, 0).scale.setScalar(0.85);
   rod(d, new V3(0.4, 0.95, 0), new V3(0.18, 1.45, 0), 0.035, MT.black); { const w = add(d, new THREE.TorusGeometry(0.15, 0.025, 6, 14), MT.black, 0.16, 1.48, 0); w.rotation.y = PI / 2; w.rotation.z = 0.5; }
   [[0.62, 0.5, 0.95], [0.62, -0.5, 0.95], [-0.78, 0.5, 1.12], [-0.78, -0.5, 1.12]].forEach(([x, z, y]) => rod(d, new V3(x, y, z), new V3(x * 0.92, 2.2, z), 0.04, MT.black, 6));
-  rbox(d, 1.5, 0.06, 1.1, 0.02, MT.black, -0.08, 2.22, 0, 0.01); [-0.4, 0, 0.4].forEach((z) => box(d, 1.4, 0.07, 0.05, MT.black, -0.08, 2.2, z));
+  overheadGuard(d,-.08,2.22,Y);
   [0.5, -0.5].forEach((z) => rbox(d, 0.08, 0.1, 0.12, 0.02, MT.lamp, 0.62, 2.12, z, 0.01)); beacon(st, d, -0.7, 2.25, 0);
   [0.34, -0.34].forEach((z) => box(d, 0.1, 2.2, 0.12, RM.dark, 1.12, 1.22, z)); box(d, 0.12, 0.1, 0.8, RM.dark, 1.12, 0.32, 0); box(d, 0.12, 0.1, 0.8, RM.dark, 1.12, 2.28, 0);
   [0.45, -0.45].forEach((z) => rod(d, new V3(0.55, 0.75, z), new V3(1.04, 1.1, z * 0.85), 0.05, MT.chrome, 8));
   cylY(d, 0.06, 1.8, MT.chrome, 1.12, 1.15, 0, 8);
   rbox(d, 0.06, 0.12, 0.2, 0.02, MT.tail, -1.43, 1.0, 0.45, 0.01); rbox(d, 0.06, 0.12, 0.2, 0.02, MT.tail, -1.43, 1.0, -0.45, 0.01);
   for(const s of [-1,1]) {
-    kit.truss(d,-.071,2.257,s*.543,1.456,.175,MT.steel);
+    steps(d,-.18,.34,s*.62,.5,2,.22);
+    fender(d,.41,.27,.55,.34,s*.56,Y,Math.PI*.68);
     kit.hatch(d,-.187,.654,s*.548,.548,.241,MT.yel);
     grille(d,-1.16,1.014,s*.594,.401,.278);
     box(d,.123,.116,.091,MT.tail,-1.367,1.155,s*.516);
@@ -352,7 +354,8 @@ function forklift(st, p) {
   [0.28, -0.28].forEach((z) => { rbox(car, 0.07, 0.6, 0.12, 0.02, MT.black, 0.03, 0.3, z, 0.01); rbox(car, 1.1, 0.05, 0.12, 0.02, MT.black, 0.6, 0.025, z, 0.01); });
   const wheels = [];
   [1, -1].forEach((s) => { wheels.push(tire(g, 0.34, 0.26, 0.55, 0.34, s * 0.47, RM.greyL, s)); wheels.push(tire(g, 0.26, 0.2, -0.88, 0.26, s * 0.45, RM.greyL, s)); });
-  const setLift = (c) => { car.position.y = c; inner.position.y = Math.max(0, c - 1.0); };
+  const chains = liftChains(g, inner, car, 1.18, 2.2, 0, 0);
+  const setLift = c => { car.position.y = c; chains(c); };
   return { g, car, inner, wheels, setLift };
 }
 

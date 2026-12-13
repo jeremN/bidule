@@ -4,6 +4,30 @@ Une fiche correspond à une sélection dans le jeu, avec ses accessoires. Les 20
 
 La première colonne de détails décrit les ajouts entre `4deb868` et `14c94a5`. La dernière donne des exemples de la passe suivante. L’ampleur varie selon la fiche, de la reprise du châssis et des tambours du tandem à l’ajout de ferrures sur les ailes de l’avion à hélice.
 
+## Reprises ciblées après `dd23bc2`
+
+Sept fiches reprises dans cinq mondes. Pour chaque engin, vérifier aussi la vue arrière et relancer l’action avec « Encore ! ».
+
+Les passerelles de la chargeuse et de l’arroseuse de la Carrière utilisent aussi le matériau de caillebotis prévu. Cette correction de couleur ne compte pas comme une refonte.
+
+| Monde | Fiche | Modifications |
+| --- | --- | --- |
+| Le Chantier | Le finisseur | Trémie articulée, vis hélicoïdales et commandes sur la table arrière. |
+| La Route | Le finisseur | Vis hélicoïdales, flancs qui se replient à mesure que la trémie se vide et pare-soleil latéraux. |
+| La Route | La raboteuse | Entraînement et conduites du convoyeur, vérins des protections latérales et toit profilé. |
+| La Carrière | La foreuse | Mât renforcé, tête de forage, flexible qui suit la descente et accès à la cabine. |
+| La Carrière | Le tombereau | Pivots, raidisseurs et plaques d’usure de la benne, prises d’air et passerelle. |
+| L'Usine | Le chariot élévateur | Toit ajouré, leviers et poulies de levage. La palette monte progressivement, quelle que soit la cadence d’affichage. |
+| Le Recyclage | Le chariot élévateur | Chaînes de levage, galets du tablier, toit ajouré, garde-boue et marchepieds. |
+
+### Points à revoir au prochain passage
+
+Les vues d’ensemble font ressortir trois autres groupes à examiner de près. Ce repérage visuel ne vaut pas validation de chaque modèle sous tous les angles.
+
+- Dans l’Espace, le bus et le transporteur ont encore de grandes surfaces planes. Vérifier les vitrages, les passages de roue et les trains de roulement.
+- Dans la Ville, comparer le tram et le métro de trois quarts et par-dessous. Les bogies et les raccords entre les voitures se distinguent peu.
+- Dans le monde des Colis, revoir les roues et le poste de commande du transpalette ainsi que le carénage des petits robots.
+
 ## Reprises ciblées après `4f32dae`
 
 Ces 17 fiches incluent les variantes qui partagent la même passerelle ou le même poste de conduite.
