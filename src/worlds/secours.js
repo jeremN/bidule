@@ -1,3 +1,4 @@
+import { vanShell, innerDoor } from '../kit/van.js';
 import * as kit from '../kit/machinery.js';
 // Les Secours — a small French town with its fire station, police station and hospital.
 // Everybody here helps: the big ladder saves a cat, the pump truck puts out a bin fire, the ambulances take care of people,
@@ -8,7 +9,7 @@ import * as THREE from 'three';
 import { V3, clamp, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, lin } from '../kit/tween.js';
 import { engineOn, engineOff, thud, ding, chime, tone } from '../kit/audio.js';
-import { MT, ICO, std, add, box, grp, cylY, cylZ, cylX, rod, rail, sph, rbox, ext, extY, anchor, wp, shadows, instanced, freeze } from '../kit/geo.js';
+import { MT, ICO, std, add, arc, box, grp, cylY, cylZ, cylX, rod, rail, sph, rbox, ext, extY, anchor, wp, shadows, instanced, freeze } from '../kit/geo.js';
 import { tire, fender, hydraulic } from '../kit/parts.js';
 import { createFx } from '../kit/fx.js';
 import { lamp, autumnTree } from '../kit/props.js';
@@ -306,28 +307,26 @@ function fpt(S) {
 /** Panel van (Renault Master-like, high roof): ambulances. o: { body, band, band2, text, color, label } */
 function van(S, o) {
   const m = grp(S), d = grp(m), B = o.body, L = blues(), W = 2.05;
-  ext(d, [[-2.8, 0.45], [2.55, 0.45], [2.78, 0.72], [2.74, 1.2], [2.15, 1.42], [1.4, 2.32], [1.2, 2.72], [-2.8, 2.72]], [0.05, 0.1, 0.1, 0.18, 0.15, 0.2, 0.18, 0.06], W, B, 0, 0, 0, 0.04);
-  const ws = box(d, 0.03, 1.08, W - 0.22, SM.glass, 1.83, 1.92, 0); ws.rotation.z = 0.695;
+  vanShell(d, B, true);
   [1, -1].forEach((s) => {
     const Z = s * (W / 2 + 0.006);
-    rbox(d, 0.62, 0.5, 0.03, 0.06, SM.glass, 1.24, 1.82, Z, 0.01);
-    [2.05, 0.82, -0.62, -1.9].forEach((x) => box(d, 0.025, 1.85, 0.03, SM.dark, x, 1.5, s * (W / 2 + 0.008)));
+    box(d,.025,.396,.03,SM.dark,2.05,1.224,Z);
+    box(d,.025,1.521,.03,SM.dark,-1.9,1.717,Z);
+    [0.82, -0.62].forEach((x) => box(d, 0.025, 1.85, 0.03, SM.dark, x, 1.5, s * (W / 2 + 0.008)));
     rbox(d, 0.7, 0.42, 0.03, 0.06, std(0xe6ecf2, 0.3, 0.2), -0.05, 2.05, Z, 0.01);
     box(d, 0.14, 0.035, 0.04, SM.chrome, 0.95, 1.5, s * (W / 2 + 0.02));
     rod(d, new V3(1.95, 1.8, s * 1.02), new V3(2.2, 1.85, s * 1.25), 0.025, SM.black); rbox(d, 0.06, 0.38, 0.18, 0.03, SM.black, 2.22, 1.76, s * 1.27, 0.01);
-    box(d, 5.5, 0.26, 0.02, o.band, -0.1, 1.0, s * (W / 2 + 0.006)); if (o.band2) box(d, 5.5, 0.08, 0.02, o.band2, -0.1, 0.8, s * (W / 2 + 0.007));
+    box(d, 5.5, 0.26, 0.02, o.band, -0.1, 1.09, s * (W / 2 + 0.006)); if (o.band2) box(d, 5.5, 0.08, 0.02, o.band2, -0.1, 0.91, s * (W / 2 + 0.007));
     const D = grp(d); if (s < 0) D.rotation.y = Math.PI; decal(D, o.text, 2.6, 0.4, o.color, s * -1.0, 1.55, W / 2 + 0.012, null);
     if (o.star) { const g = grp(d, -1.45, 2.3, s * (W / 2 + 0.01)); [0, 1, 2].forEach((k) => { const b = box(g, 0.1, 0.5, 0.012, o.star, 0, 0, 0); b.rotation.z = (k * Math.PI) / 3; }); }
-    rbox(d, 0.06, 0.18, 0.32, 0.04, MT.lamp, 2.74, 0.95, s * 0.68, 0.01); rbox(d, 0.06, 0.12, 0.12, 0.03, MT.amber, 2.72, 0.95, s * 0.92, 0.01);
+    rbox(d, 0.06, 0.18, 0.32, 0.04, MT.lamp, 2.774, 0.95, s * 0.68, 0.01); rbox(d, 0.06, 0.12, 0.12, 0.03, MT.amber, 2.774, 0.95, s * 0.92, 0.01);
     rbox(d, 0.05, 0.4, 0.14, 0.02, MT.tail, -2.82, 1.05, s * 0.93, 0.01);
     rbox(d, 0.22, 0.12, 0.34, 0.04, L[s > 0 ? 0 : 1], 1.05, 2.78, s * 0.55, 0.02); rbox(d, 0.18, 0.12, 0.22, 0.04, L[s > 0 ? 1 : 0], -2.65, 2.78, s * 0.85, 0.02);
   });
   rbox(d, 0.2, 0.08, 1.4, 0.03, SM.dark, 1.05, 2.74, 0, 0.01); rbox(d, 0.2, 0.1, 0.3, 0.03, SM.white, 1.05, 2.79, 0, 0.01);
   rbox(d, 0.08, 0.3, 1.1, 0.04, SM.black, 2.74, 0.98, 0, 0.01); rbox(d, 0.22, 0.26, W + 0.02, 0.06, SM.dark, 2.72, 0.6, 0, 0.02); rbox(d, 0.2, 0.22, W, 0.05, SM.dark, -2.85, 0.62, 0, 0.02);
   if (o.label) { const t = decal(d, o.label, 1.1, 0.2, o.color, 1.35, 2.53, 0, null); t.rotation.order = 'YXZ'; t.rotation.set(-0.46, Math.PI / 2, 0); }
-  box(d, 0.01, 1.95, 1.9, std(0xdfe6ee, 0.6, 0), -2.815, 1.6, 0); // the inside, seen when the doors open
   rbox(d, 0.05, 0.08, 1.8, 0.02, SM.alu, -2.8, 0.62, 0, 0.01);
-  wipers(d,1.83,1.92,W-.22,1.08,ws.rotation.z);
   for (const s of [-1,1]) {
     box(d,3.18,.058,.056,SM.alu,-.98,2.52,s*1.039);
     box(d,.26,.061,.065,SM.black,.92,1.41,s*1.044);
@@ -361,10 +360,11 @@ function van(S, o) {
   }
   bake(d);
   const doors = [1, -1].map((s) => { const h = grp(m, -2.86, 1.58, s * 1.0); const p = rbox(h, 0.05, 2.12, 0.98, 0.04, B, 0, 0, -s * 0.49, 0.01); void p;
+    innerDoor(h,s);
     for (const y of [-.66,.68]) cylY(h,.048,.22,SM.alu,-.048,y,-s*.035,8);
     box(h,.061,.19,.074,SM.black,-.048,.079,-s*.87);
-    rbox(h, 0.03, 0.55, 0.8, 0.04, SM.glass, -0.02, 0.55, -s * 0.5, 0.01); box(h, 0.03, 0.45, 0.94, SM.chev, -0.03, -0.62, -s * 0.49); box(h, 0.03, 0.22, 0.94, o.band, -0.03, -0.12, -s * 0.49); return h; });
-  const wheels = []; axles(m, [[1.95, 0.38, 0.26, 0.86, true], [-1.85, 0.38, 0.3, 0.84, true]], wheels, SM.dark);
+    rbox(h, 0.03, 0.55, 0.8, 0.04, SM.glass, -0.02, 0.55, -s * 0.5, 0.01); box(h, 0.03, 0.45, 0.94, SM.chev, -0.03, -0.62, -s * 0.49); box(h, 0.03, 0.22, 0.94, o.band, -0.03, -0.12, -s * 0.49); bake(h); return h; });
+  const wheels = []; axles(m, [[1.95, 0.38, 0.26, 0.86, false], [-1.85, 0.38, 0.3, 0.84, false]], wheels, SM.dark);
   shadows(m);
   return { g: m, wheels, L, doors };
 }
@@ -372,17 +372,39 @@ function van(S, o) {
 /** Police car (Peugeot 5008-like SUV) in the French "POLICE" livery. */
 function policeCar(S) {
   const m = grp(S), d = grp(m), L = blues(), W = SM.white;
-  ext(d, [[-2.3, 0.34], [2.15, 0.34], [2.32, 0.56], [2.26, 0.9], [1.15, 1.06], [-2.3, 1.08], [-2.34, 0.72]], [0.06, 0.1, 0.14, 0.2, 0.1, 0.1, 0.1], 1.86, W, 0, 0, 0, 0.05);
-  ext(d, [[1.18, 1.02], [0.4, 1.56], [-1.95, 1.6], [-2.28, 1.1], [-2.3, 1.02]], [0.04, 0.15, 0.12, 0.12, 0.04], 1.68, W, 0, 0, 0, 0.04);
-  { const ws = box(d, 0.03, 0.86, 1.5, SM.glass, 0.83, 1.335, 0); ws.rotation.z = 0.95; const rw = box(d, 0.03, 0.55, 1.4, SM.glass, -2.16, 1.39, 0); rw.rotation.z = -0.58; }
+  const arch = (x) => arc(x,.36,.427,182,-2,18);
+  ext(d,[[-2.3,.34],...arch(-1.42),...arch(1.42),[2.15,.34],[2.32,.56],
+    [2.26,.9],[1.15,1.06],[-2.3,1.08],[-2.34,.72]],.043,1.86,W,0,0,0,.022);
+  // The roof is carried by the pillars, leaving room for the seated officer.
+  rbox(d,2.528,.096,1.744,.044,W,-.78,1.571,0);
+  box(d,.03,.912,1.596,MT.glass,.807,1.306,0).rotation.z=.996;
+  box(d,.03,.599,1.591,MT.glass,-2.116,1.312,0).rotation.z=-.582;
+  rbox(d,.324,.137,1.568,.054,SM.dark,.837,1.105,0);
+  rail(d,[[.814,1.093,-.353],[.535,1.184,-.353]],.029,SM.black);
+  add(d,new THREE.TorusGeometry(.137,.019,6,16),SM.black,.535,1.184,-.353).rotation.y=1.177;
+  rail(d,[[-2.295,1.126,0],[-2.149,1.345,.457]],.021,MT.black);
+  box(d,.035,.092,.582,MT.tail,-2.145,1.595,0);
   [1, -1].forEach((s) => {
-    rbox(d, 2.85, 0.36, 0.03, 0.08, SM.glass, -0.55, 1.3, s * 0.865, 0.01);
-    [-0.35, -1.45].forEach((x) => box(d, 0.08, 0.4, 0.035, SM.black, x, 1.3, s * 0.87));
-    box(d, 4.4, 0.2, 0.02, SM.blue, -0.05, 0.66, s * 0.936); box(d, 4.4, 0.035, 0.02, SM.red, -0.05, 0.52, s * 0.936);
+    const z = .835*s;
+    ext(d,[[-2.271,1.073],[1.183,1.073],[.473,1.538],[-1.95,1.538]],.036,.022,MT.glass,0,0,z,.006);
+    rail(d,[[-2.279,1.053,z],[-1.958,1.561,z],[.445,1.561,z],[1.19,1.064,z]],.051,W);
+    for (const x of [-.35,-1.45]) box(d,.085,.471,.065,SM.black,x,1.307,z);
+    box(d,3.456,.053,.041,SM.black,-.541,1.09,z);
+    for (const x of [-1.235,-.136]) {
+      rbox(d,.126,.254,.51,.04,SM.dark,x,1.173,s*.381);
+      rbox(d,.115,.142,.326,.047,SM.navy,x,1.366,s*.381);
+    }
+    for (const x of [-1.42,1.42]) fender(d,.42,.092,x,.36,s*.946,SM.dark,Math.PI*.938);
+    box(d,.267,.096,.038,MT.tail,-2.125,.92,s*.934);
+    box(d,.225,.064,.038,MT.amber,2.077,.817,s*.936);
+    for (const [left,right] of [[-2.25,-1.84],[-1,1],[1.84,2.15]]) {
+      const centre = (left+right)/2;
+      box(d,right-left,.188,.021,SM.blue,centre,.663,s*.936);
+      box(d,right-left,.039,.021,SM.red,centre,.52,s*.936);
+    }
     const D = grp(d); if (s < 0) D.rotation.y = Math.PI; decal(D, 'POLICE', 1.5, 0.26, '#1c3f9a', s * -0.4, 0.88, 0.945, null);
     [-0.35, 0.95].forEach((x) => box(d, 0.025, 0.7, 0.025, SM.dark, x, 0.75, s * 0.94));
     [0.75, -0.55].forEach((x) => box(d, 0.13, 0.03, 0.03, SM.dark, x, 0.96, s * 0.945));
-    rod(d, new V3(1.08, 1.1, s * 0.85), new V3(1.18, 1.15, s * 1.0), 0.02, SM.black); rbox(d, 0.12, 0.13, 0.18, 0.04, W, 1.18, 1.17, s * 1.02, 0.01);
     rbox(d, 0.06, 0.1, 0.36, 0.04, MT.lamp, 2.28, 0.82, s * 0.62, 0.01); rbox(d, 0.06, 0.12, 0.3, 0.03, MT.tail, -2.33, 0.95, s * 0.68, 0.01);
     rbox(d, 0.3, 0.12, 0.45, 0.04, L[s > 0 ? 0 : 1], -0.55, 1.71, s * 0.42, 0.02);
   });
@@ -390,7 +412,7 @@ function policeCar(S) {
   { const t = decal(d, 'POLICE', 0.36, 0.1, '#1c3f9a', -0.37, 1.71, 0, null); t.rotation.y = Math.PI / 2; }
   rbox(d, 0.08, 0.2, 1.0, 0.04, SM.black, 2.3, 0.68, 0, 0.01); rbox(d, 0.2, 0.22, 1.9, 0.06, SM.dark, 2.28, 0.44, 0, 0.02); rbox(d, 0.2, 0.22, 1.9, 0.06, SM.dark, -2.3, 0.46, 0, 0.02);
   { const t = decal(d, 'POLICE', 1.0, 0.22, '#1c3f9a', 1.7, 1.0, 0, null); t.rotation.order = 'YXZ'; t.rotation.set(-Math.PI / 2 + 0.14, Math.PI / 2, 0); }
-  const drv = sit(policier(d, 0.0, 0.36)); drv.position.y = 0.42; drv.scale.setScalar(0.8);
+  const drv = sit(policier(m,.113,-.354)); drv.position.y = .738; drv.scale.setScalar(.582);
   wipers(d,.83,1.335,1.5,.86,.95);
   rbox(d,.32,.073,1.75,.034,SM.blue,-2,1.611,0);
   cylY(d,.065,.09,SM.dark,-1.45,1.646,0,10);
@@ -409,14 +431,14 @@ function policeCar(S) {
   nose.rotation.y = Math.PI/2;
   kit.radiator(nose, 0, 0, 0, 1.013, .268);
   for (const s of [-1,1]) {
-    box(d, 2.277, .093, .079, MT.dark, -.204, .388, s*.931);
+    box(d,1.96,.093,.079,MT.dark,0,.388,s*.931);
     box(d, .277, .037, .059, MT.chrome, -.052, 1.024, s*.941);
-    for (const x of [-.98,.576]) box(d,.232,.057,.032,MT.amber,x,.414,s*.976);
+    for (const x of [-.802,.802]) box(d,.232,.057,.032,MT.amber,x,.414,s*.976);
   }
   bake(d);
-  const wheels = []; axles(m, [[1.42, 0.36, 0.24, 0.8, true], [-1.42, 0.36, 0.24, 0.8, true]], wheels, SM.alu);
+  const wheels = []; axles(m, [[1.42, 0.36, 0.24, 0.8, false], [-1.42, 0.36, 0.24, 0.8, false]], wheels, SM.alu);
   shadows(m);
-  return { g: m, wheels, L };
+  return { g: m, wheels, L, drv };
 }
 
 /** Police motorbike (BMW RT-like), white and blue, with its rider. */
@@ -451,9 +473,41 @@ function policeMoto(S) {
     kit.hatch(d, -.722, .723, s*.511, .432, .298, W);
     rail(d,[[-1,.52,s*.48],[-.948,.435,s*.52],[-.421,.435,s*.52],[-.334,.628,s*.481]],.024,MT.steel);
   }
+  // Curved front mudguard, rear subframe, pannier mounts and foot pegs.
+  fender(d,.37,.198,.78,.32,0,W,Math.PI*.726);
+  for (const s of [-1,1]) {
+    const z = s*.148;
+    rail(d,[[-.738,.32,z],[-.273,.429,z],[.124,.686,z],[-.643,.92,z],[-.738,.32,z]],.032,SM.dark);
+    rail(d,[[-.72,.353,z],[-.461,.859,z]],.036,SM.chrome);
+    for (let i=0;i<6;i++) cylY(d,.053,.028,SM.blue,-.696+i*.03,.406+i*.059,z,10).rotation.z=-.455;
+    rail(d,[[.78,.32,s*.123],[.61,.91,s*.123]],.038,SM.chrome);
+    rail(d,[[.626,1.29,s*.366],[.58,1.265,s*.489],[.39,1.189,s*.426],[.148,1.224,s*.326]],.023,MT.black);
+    cylZ(d,.033,.195,SM.dark,.128,1.229,s*.338,10);
+    cylZ(d,.043,.228,MT.black,-.148,.429,s*.294,10);
+    rbox(d,.223,.126,.032,.015,SM.blue,-.846,.634,s*.536);
+    box(d,.189,.044,.024,MT.tail,-.846,.635,s*.557);
+    for (let k=0;k<8;k++) {
+      const t = k*Math.PI/4;
+      cylZ(d,.018,.021,SM.dark,.78+.14*Math.cos(t),.32+.14*Math.sin(t),s*.098,7);
+    }
+  }
+  rbox(d,.458,.046,.452,.02,SM.dark,-.976,1.319,0);
+  rail(d,[[.937,1.285,.25],[.718,1.678,.25],[.718,1.678,-.25],[.937,1.285,-.25]],.013,SM.dark);
   bake(d);
   const wheels = [tire(m, 0.32, 0.14, 0.78, 0.32, 0, SM.dark, 1, MT.rubber), tire(m, 0.32, 0.16, -0.72, 0.32, 0, SM.dark, 1, MT.rubber)];
-  const rider = sit(walker(m, -0.32, 0, { top: 0x2a3f7a, bottom: 0x1c2440, hat: SM.white }), 1.3, 1.25); rider.position.y = 0.6; rider.scale.setScalar(0.9);
+  const rider = grp(m,-.306,1.039,0);
+  rbox(rider,.302,.47,.397,.106,SM.navy,.025,.225,0).rotation.z=-.216;
+  rbox(rider,.317,.062,.409,.024,W,.027,.257,0).rotation.z=-.216;
+  sph(rider,.209,SM.helmet,.087,.614,0);
+  rbox(rider,.178,.133,.378,.057,MT.glassD,.195,.614,0);
+  for (const side of [-1,1]) {
+    const z = side*.289;
+    rail(rider,[[0,.054,side*.116],[.283,-.178,z],[.129,-.523,z]],.094,SM.navy);
+    rbox(rider,.266,.109,.137,.037,MT.black,.173,-.541,z);
+    rail(rider,[[.045,.379,side*.16],[.159,.13,z],[.433,.19,side*.337]],.065,SM.navy);
+    sph(rider,.071,MT.black,.433,.19,side*.337);
+  }
+  bake(rider);
   shadows(m);
   return { g: m, wheels, L, rider };
 }
@@ -888,6 +942,7 @@ export default {
         engineOn(55); st.flash = true; const stop = siren('police', 2.2);
         await Promise.all([step('La voiture de police arrive, et allume ses lumières bleues.', 'gyrophares'), to(m.position, 'x', CX1, 3, easeOut)]);
         stop(); engineOff();
+        C.drv.visible = false;
         cop.position.set(CX1 - 0.2, 0, CZ + 1.3); cop.rotation.y = -Math.PI / 2; pop(cop, 0.4); on.stop = true;
         await walkTo(cop, 2.0, -1.0, 1.3);
         cop.rotation.y = Math.PI; cop.userData.arms[1].rotation.z = Math.PI / 2; cop.userData.arms[0].rotation.z = 0; on.stop = true; whistle();
@@ -898,7 +953,7 @@ export default {
         group.forEach((p) => { p.rotation.y = 0.3; p.userData.arms[0].rotation.z = 2.7; }); ding();
         await Promise.all([step('Tout le monde est passé. Merci monsieur le policier !', 'policier'), tw(1.4, (k) => group.forEach((p) => (p.userData.arms[0].rotation.z = 2.6 + Math.sin(k * 20) * 0.3)))]);
         on.stop = false; cop.userData.arms[1].rotation.z = 0;
-        await walkTo(cop, CX1 - 0.2, CZ + 1.3, 1.3); cop.visible = false;
+        await walkTo(cop, CX1 - 0.2, CZ + 1.3, 1.3); cop.visible = false; C.drv.visible = true;
         st.flash = false; chime(); st.done = true;
       };
     })();

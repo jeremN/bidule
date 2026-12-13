@@ -1,9 +1,9 @@
+import { vanShell, innerDoor } from '../kit/van.js';
 import * as kit from '../kit/machinery.js';
 // Le Colis — follow a present (a teddy bear!) from the big warehouse to a child's front door:
 // the truck at the loading dock, the pallet truck, the shelf robots, the parcel sorter, the van and its parcel lockers,
 // the electric cargo bike, the delivery drone and the little sidewalk robot.
 import { consoleBox, grille, locker, markers } from '../kit/workshop.js';
-import { wipers } from '../kit/fittings.js';
 import * as THREE from 'three';
 import { V3, rnd, pick } from '../kit/util.js';
 import { tw, to, sleep, pop, easeIn, easeSine, lin } from '../kit/tween.js';
@@ -363,9 +363,7 @@ function sorter(p) {
 /** Panel van (Sprinter-like) facing +x, with two rear doors. */
 function deliveryVan(p) {
   const m = grp(p), d = grp(m), B = LM.white, W = 2.0;
-  ext(d, [[-2.8, 0.42], [2.6, 0.42], [2.82, 0.62], [2.8, 0.98], [2.5, 1.18], [1.8, 1.36], [1.1, 2.38], [0.85, 2.55], [-2.8, 2.55]], [0.05, 0.1, 0.12, 0.2, 0.25, 0.12, 0.25, 0.15, 0.05], W, B, 0, 0, 0, 0.04);
-  const ws = box(d, 0.03, 1.12, W - 0.2, MT.glassD, 1.525, 1.92, 0); ws.rotation.z = 0.6;
-  wipers(d, 1.525, 1.92, W - 0.2, 1.12, ws.rotation.z);
+  const driver = vanShell(d, B, false, m);
   for (const z of [-0.6, -0.3, 0, 0.3, 0.6]) rbox(d, 3.1, 0.044, 0.08, 0.02, B, -0.92, 2.56, z, 0.01);
   box(d, 2.46, 0.063, 0.04, LM.dark, -1.37, 2.23, 1.012);
   box(d, 2.28, 0.026, 0.052, MT.chrome, -1.37, 2.23, 1.023);
@@ -373,11 +371,13 @@ function deliveryVan(p) {
   box(d, 0.04, 0.25, 0.05, MT.chrome, -0.44, 1.37, 1.05);
   [1, -1].forEach((s) => {
     const Z = s * (W / 2 + 0.006);
-    rbox(d, 0.7, 0.55, 0.03, 0.06, MT.glassD, 1.12, 1.8, Z, 0.01);
-    [1.62, 0.45].forEach((x) => box(d, 0.025, 1.85, 0.03, LM.dark, x, 1.45, s * (W / 2 + 0.008)));
-    if (s > 0) [-0.25, -1.75].forEach((x) => box(d, 0.025, 1.9, 0.03, LM.dark, x, 1.45, W / 2 + 0.008));
+    box(d,.025,.488,.03,LM.dark,1.62,1.116,Z);
+    if (s > 0) {
+      box(d,.025,1.9,.03,LM.dark,-.25,1.45,Z);
+      box(d,.025,1.53,.03,LM.dark,-1.75,1.635,Z);
+    }
     box(d, 0.16, 0.035, 0.04, MT.chrome, 0.65, 1.5, s * (W / 2 + 0.02));
-    box(d, 5.4, 0.22, 0.02, LM.orange, -0.05, 1.0, Z); box(d, 5.4, 0.06, 0.02, LM.navy, -0.05, 0.84, Z);
+    box(d, 5.4, 0.22, 0.02, LM.orange, -0.05, 1.059, Z); box(d, 5.4, 0.06, 0.02, LM.navy, -0.05, .902, Z);
     const D = grp(d, -1.0, 1.75, 0); if (s < 0) D.rotation.y = PI; decal(D, 'BIDULE COLIS', 3.2, 0.42, '#1f3a7a', 0, 0, W / 2 + 0.012, null);
     rod(d, new V3(1.75, 1.75, s * 1.0), new V3(1.95, 1.78, s * 1.22), 0.025, LM.dark); rbox(d, 0.07, 0.36, 0.18, 0.03, LM.dark, 1.97, 1.72, s * 1.25, 0.01);
     rbox(d, 0.06, 0.16, 0.36, 0.04, MT.lamp, 2.76, 0.95, s * 0.66, 0.01); rbox(d, 0.06, 0.1, 0.12, 0.03, MT.amber, 2.74, 0.95, s * 0.9, 0.01);
@@ -388,8 +388,6 @@ function deliveryVan(p) {
   rbox(d, 0.22, 0.26, W + 0.02, 0.06, LM.dark, 2.72, 0.52, 0, 0.02); rbox(d, 0.22, 0.24, W, 0.05, LM.dark, -2.85, 0.55, 0, 0.02);
   box(d, 0.03, 0.12, 0.42, LM.white, 2.86, 0.5, 0);
   [-0.6, 0.6].forEach((z) => box(d, 3.2, 0.04, 0.05, LM.grey, -0.9, 2.57, z));
-  box(d, 0.01, 1.95, 1.86, LM.ply, -2.815, 1.5, 0); [1.1, 1.75].forEach((y) => box(d, 0.03, 0.03, 1.8, LM.greyD, -2.83, y, 0));
-  [1, -1].forEach((s) => [1.85, -1.75].forEach((x) => fender(d, 0.45, 0.32, x, 0.38, s * 0.86, LM.dark, PI * 0.62)));
   for (const s of [-1, 1]) {
     kit.radiator(d,-2.36,.975,s*W/2,.555,.312);
     for (const x of [-2.496,-.249]) {
@@ -401,16 +399,17 @@ function deliveryVan(p) {
   }
   for (const x of [-2.1, -1.5, -.9, -.3, .3]) box(d, .07, .038, 1.16, LM.grey, x, 2.57, 0);
   bake(d);
-  // what we load inside shows against the back wall
-  const load = [[-0.45, 0.55], [0.4, 0.55], [0, 1.2]].map(([z, y]) => { const c = colis(m, 0.06, 0.38, 0.5); c.position.set(-2.86, y, z); c.visible = false; return c; });
+  // Two parcels on the deck, one on the right shelf.
+  const load = [new V3(-2.254,.576,-.366),new V3(-2.254,.576,.366),new V3(-2.254,1.072,.718)];
   const doors = [1, -1].map((s) => {
     const h = grp(m, -2.86, 1.5, s * 0.99);
+    innerDoor(h,s);
     rbox(h, 0.05, 2.05, 0.97, 0.04, B, 0, 0, -s * 0.485, 0.01); rbox(h, 0.03, 0.55, 0.78, 0.04, MT.glassD, -0.02, 0.5, -s * 0.5, 0.01);
     box(h, 0.03, 0.2, 0.96, LM.orange, -0.03, -0.5, -s * 0.485); box(h, 0.03, 0.035, 0.14, MT.chrome, -0.04, -0.1, -s * 0.85);
     bake(h); return h;
   });
   const wheels = []; [1, -1].forEach((s) => [1.85, -1.75].forEach((x) => { const t = tire(m, 0.38, 0.26, x, 0.38, s * 0.86, LM.grey, s); bake(t); wheels.push(t); }));
-  return { g: m, wheels, doors, load };
+  return { g: m, wheels, doors, load, driver };
 }
 /** Parcel lockers ("consigne"): rows of little doors, a screen and a keypad; one door opens. */
 function lockers(p, x, z) {
@@ -853,20 +852,29 @@ export default {
       st.action = async function () {
         if (st.done) {
           await Promise.all([step('La camionnette revient à l’entrepôt chercher d’autres colis.', 'camionnette'), (async () => { m.visible = false; await sleep(0.2); })()]);
-          m.position.x = 0; st.lastX = 0; Vn.load.forEach((c) => (c.visible = false)); pcs.forEach((c, i) => { c.position.copy(HOME[i]); c.visible = true; });
+          m.position.x = 0; st.lastX = 0; Vn.driver.visible = true;
+          pcs.forEach((c,i) => { S.add(c); c.position.copy(HOME[i]); c.visible = true; });
           L.door.rotation.y = 0; L.led.emissive.setHex(0xff3a2a); pc.visible = false; drv.visible = false; pop(m, 0.6); await sleep(0.6); st.done = false;
         }
         await Promise.all([step('On ouvre les portes arrière, et on remplit la camionnette avec les colis pour la ville.', 'portes'), tw(1.2, doors, easeSine)]);
-        for (const [i, c] of pcs.entries()) { await hop(c, c.position.clone(), new V3(-2.6, 1.2, (i - 1) * 0.4), 0.8, 0.6); c.visible = false; Vn.load[i].visible = true; thud(); }
+        for (const [i, c] of pcs.entries()) {
+          const slot = Vn.load[i];
+          await hop(c,c.position.clone(),new V3(-3.17,slot.y+.15,slot.z),.56,.62);
+          await hop(c,c.position.clone(),slot,.36,.065);
+          m.add(c);
+          thud();
+        }
         await Promise.all([step('Les portes se ferment. En route vers la ville !', 'camionnette'), tw(1.0, (k) => doors(1 - k), easeSine)]);
         engineOn(60);
         await to(m.position, 'x', XS, 6.5, easeSine); engineOff();
+        Vn.driver.visible = false;
         drv.position.set(XS + 1.2, 0, -1.3); drv.rotation.y = 0; pop(drv, 0.4);
         let ph = 0;
         await Promise.all([step("Elle s'arrête près de la consigne : une grande armoire pleine de petites portes.", 'consigne'), tw(2, (k) => { drv.position.x = XS + 1.2 + 2.6 * k; ph += 0.3; drv.userData.walk(ph); }, lin)]);
         drv.userData.walk(0); drv.rotation.y = -PI / 2 + 0.6;
         [0, 0.15, 0.3, 0.45].forEach((s) => tone(900 + s * 600, s, 0.1, 'square', 0.03));
         await Promise.all([step('Le livreur tape un code sur l’écran... et une petite porte s’ouvre toute seule !', 'casier'), to(L.door.rotation, 'y', -1.7, 1.2, easeSine)]);
+        pcs[2].visible = false;
         pc.position.set(XS + 4.2, 0.95, -1.0); pc.visible = true;
         await Promise.all([step('Il range un colis dedans. Plus tard, la voisine viendra le chercher avec son code.', 'casier'), hop(pc, pc.position.clone(), L.slot, 1.2, 0.3)]);
         pc.visible = false; await to(L.door.rotation, 'y', 0, 0.8); L.led.emissive.setHex(0x2aff5a); thud(); chime();

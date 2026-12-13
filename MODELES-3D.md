@@ -4,6 +4,25 @@ Une fiche correspond à une sélection dans le jeu, avec ses accessoires. Les 20
 
 La première colonne de détails décrit les ajouts entre `4deb868` et `14c94a5`. La dernière donne des exemples de la passe suivante. L’ampleur varie selon la fiche, de la reprise du châssis et des tambours du tandem à l’ajout de ferrures sur les ailes de l’avion à hélice.
 
+## Reprises ciblées après `233cded`
+
+Ces douze fiches font déjà partie des 160 ci-dessus. Le tandem qui suit le finisseur du Chantier partage désormais son modèle avec celui de la Route.
+
+| Monde | Fiche | Modifications |
+| --- | --- | --- |
+| La Ville | La voiture | Pavillon crème, vitrages transparents, sièges et volant, montants inclinés et passages de roue. |
+| La Ville | Le car | Deux entrées dégagées, portes coulissantes, sièges et barres de maintien. Les passagers restent à bord. |
+| La Montagne | La fraise à neige | Cabine vitrée, poste de conduite, vis hélicoïdales et flasques de tambour boulonnés. |
+| La Montagne | La motoneige | Suspension, boucles de skis, galets et marchepieds. Le pisteur tient le guidon. |
+| Le Chantier | Le finisseur | Trémie nervurée, capot, bras de table et tandem détaillé. La vue élargie montre les deux engins. |
+| La Route | Le finisseur | Renforts sur les ailes mobiles, vérins, commandes de la table et projecteurs. |
+| La Route | La traceuse | Réservoirs décalés, jauges, flexibles et circuit de distribution jusqu’au chariot de peinture. |
+| Le Colis | La camionnette | Cabine vitrée, soute ouverte, étagères et trois colis qui restent dans le fourgon en roulant. |
+| Les Secours | L'ambulance rouge | Poste de conduite, compartiment du brancard, rangements latéraux et poignées intérieures. |
+| Les Secours | Le SAMU | Plancher à rails, rangements, cabine vitrée et portes arrière avec habillage intérieur. |
+| Les Secours | La police | Habitacle et banquettes, vitrage, feux et ailes. Le siège se libère quand le policier sort. |
+| Les Secours | La moto | Garde-boue, fourche, suspension, visière et posture du motard sur les repose-pieds. |
+
 ## Le Chantier
 
 | Fiche | Identifiant | Première passe | Deuxième passe |
