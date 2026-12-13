@@ -215,7 +215,7 @@ export function haulTruck(p, o = {}) {
   // cab on the left of the deck, a box of filters and the air cleaners on the right
   rbox(d, 1.72, 0.45, 1.84, 0.04, M, 2.85, 3.13, -1.45);
   rbox(d, 1.25, 0.95, 1.5, 0.1, M, 2.6, 3.36, 1.25); for (let i = 0; i < 6; i++) box(d, 0.03, 0.6, 0.02, MT.black, 2.1 + i * 0.2, 3.36, 2.01);
-  [0.45, 1.25].forEach((z) => { cylY(d, 0.22, 0.75, MT.dark, 3.55, 3.3, z, 14); cylY(d, 0.24, 0.06, MT.black, 3.55, 3.7, z, 14); });
+  [0.45, 1.25].forEach((z) => { cylY(d, 0.195, 0.75, MT.dark, 3.55, 3.3, z, 14); cylY(d, 0.24, 0.06, MT.black, 3.55, 3.7, z, 14); });
   [1, -1].forEach((s) => { rod(d, new V3(3.9, 3.7, s * 2.6), new V3(4.4, 3.95, s * 2.95), 0.03, MT.black); rbox(d, 0.06, 0.45, 0.28, 0.03, MT.black, 4.45, 3.9, s * 3.0, 0.01); rbox(d, 0.08, 0.12, 0.18, 0.02, MT.lamp, 4.15, 3.85, s * 2.2, 0.01); });
   // fuel and hydraulic tanks between the axles, mud flaps, tail lights
   rbox(d, 1.35, 1.0, 0.7, 0.12, MT.dark, 0.25, 1.4, -1.58); cylY(d, 0.1, 0.08, MT.chrome, 0.5, 1.95, -1.58, 10);
@@ -231,6 +231,31 @@ export function haulTruck(p, o = {}) {
     grille(d,2.89,2.05,s*.97,1.57,.79);
     markers(d,3.864,1.218,s*2.466,.435,3);
     cylX(d,.152,.108,MT.lamp,4.141,1.162,s*1.74,12);
+  }
+  // The intake boxes sit above the right wheel, clear of the tipping canopy.
+  for (const z of [.45,1.25]) {
+    cylY(d,.204,.48,MT.steel,3.55,3.32,z,16);
+    for (const y of [3.11,3.52]) cylY(d,.236,.05,MT.chrome,3.55,y,z,16);
+    rail(d,[[3.55,3.7,z],[3.55,3.97,z],[3.36,4.07,z],[2.65,4.07,z],[2.65,3.78,z]],.092,MT.dark);
+  }
+  for (const side of [-1,1]) {
+    const z=side*2.7;
+    // Deck braces, kick plates and a grab rail over the ladder.
+    box(d,2.52,.15,.07,MT.dark,2.85,2.98,z);
+    box(d,.066,.84,.065,M,2.83,3.32,z);
+    rail(d,[[3.19,2.91,z],[3.19,3.91,z],[3.85,3.91,z],[3.85,2.91,z]],.039,MT.dark);
+    ext(d,[[1.58,2.74],[1.58,2.28],[2.16,2.74]],.03,.12,MT.yelD,0,0,z*.96);
+    box(d,.17,.37,.75,MT.dark,4.08,2.56,side*1.94);
+    for (const dz of [-.16,.16]) {
+      cylX(d,.145,.12,MT.steel,4.18,2.56,side*1.94+dz,12);
+      cylX(d,.108,.13,MT.lamp,4.21,2.56,side*1.94+dz,12);
+    }
+    for (const x of [-.18,.69]) box(d,.102,.98,.11,MT.steel,x,1.4,side*2.03);
+  }
+  for (let i=0;i<=6;i+=2) {
+    const q=st0.clone().lerp(st1,i/6);
+    box(d,.052,.84,.052,M,q.x+.22,q.y+.4,q.z);
+    box(d,.04,.05,.4,MT.yel,q.x+.21,q.y,q.z);
   }
   bake(d);
   // dump body with its canopy over the cab
@@ -258,6 +283,25 @@ export function haulTruck(p, o = {}) {
       box(bd, 0.74, 0.13, 0.045, MT.white, x, 0.53, side * 2.73);
       box(bd, 0.37, 0.13, 0.055, MT.red, x - 0.185, 0.53, side * 2.74);
     }
+  }
+  // Wear plates follow the slope of the floor, including the upturned lip.
+  for (let i=-2;i<=2;i++) {
+    slab(bd,[-.99,.27],[4.74,.44],.038,.982,QM.wear,i);
+    slab(bd,[-1.78,.74],[-.99,.27],.044,.982,MT.steel,i);
+    for (const x of [-.83,4.61]) cylY(bd,.053,.04,MT.dark,x,.29+.03*(x+1),i,6);
+  }
+  for (const side of [-1,1]) {
+    const z=side*2.742;
+    slab(bd,[-1.72,.61],[-1.03,2.13],.17,.23,MT.yelD,z);
+    slab(bd,[-.98,.2],[4.82,.38],.135,.19,MT.yelD,z);
+    slab(bd,[4.77,1.58],[5.83,2.6],.18,.21,MT.yelD,z);
+    for (const x of [-.52,.7,1.9,3.1,4.3]) {
+      ext(bd,[[-.48,.76],[.48,.76],[.48,1.72],[.29,1.95],[-.48,1.95]],.064,.084,M,x,0,z,.016);
+    }
+    for (const x of [-.65,4.35]) box(bd,.43,.28,.05,MT.stripes,x,1.45,side*2.815);
+    // Outer pivot cheek rotates with the bed.
+    ext(bd,[[-.42,.51],[.42,.51],[.23,-.12],[-.21,-.12]],.075,.18,MT.yelD,0,0,z);
+    flange(bd,0,0,side*2.87,.215,MT.dark);
   }
   bake(bd);
   // the load fits inside the body: floor from x -0.85 to the headboard (4.77), sides at ±2.58, sides 2.2 high
@@ -347,7 +391,6 @@ export function drillRig(p, o = {}) {
   rod(d, new V3(-1.75, 2.6, -0.1), new V3(1.8, 1.5, -0.35), 0.08, MT.black);
   // walkway with handrail beside the hood, ladder up to the cab
   rail(d, [[-2.05, 2.4, -1.18], [-2.05, 2.85, -1.18], [-0.15, 2.85, -1.18], [-0.15, 2.4, -1.18]], 0.025, M);
-  [0.4, 0.75].forEach((y) => rbox(d, 0.3, 0.05, 0.35, 0.02, MT.black, 0.75, y, 1.45, 0.01));
   // boom from the chassis up to the mast cradle
   ext(d, [[1.3, 0.9], [1.95, 0.9], [2.55, 2.95], [2.55, 3.35], [2.1, 3.35], [1.3, 1.45]], 0.1, 0.6, M, 0, 0, 0, 0.03);
   cylZ(d, 0.16, 0.75, MT.chrome, 2.3, 3.15, 0, 12);
@@ -361,6 +404,17 @@ export function drillRig(p, o = {}) {
     locker(d,-.478,1.755,s*1.16,.612,.87,M);
     markers(d,-1.15,1.23,s*1.173,1.74);
   }
+  // Guard over the windscreen and an access stair below the sliding door.
+  for (const x of [.15,1.05]) {
+    rail(d,[[x,1.17,1.16],[x,1.31,1.25],[x,2.6,1.25],[x,2.7,1.15]],.031,MT.dark);
+    box(d,.07,.87,.08,MT.dark,x,.79,1.38);
+  }
+  for (const y of [.4,.75,1.08]) box(d,1,.05,.24,MT.steel,.6,y,1.43);
+  for (let i=0;i<5;i++) box(d,.04,1.46,.032,MT.dark,1.27,1.93,.13+i*.21);
+  box(d,1.22,.19,.09,MT.dark,.6,1.26,1.12);
+  box(d,.72,.08,.54,M,.62,2.84,.62);
+  for(const z of [-.38,.38]) flange(d,2.3,3.15,z,.226,MD);
+  for (const y of [3.39,3.77]) cylY(d,.296,.057,MT.steel,-1.75,y,-.55,16);
   bake(d);
   // the mast (feed): a long box beam with slide rails, crown sheaves and a foot that rests on the rock
   const mast = grp(g, 2.3, 3.15, 0), md = grp(mast), X = 0.36;
@@ -373,17 +427,57 @@ export function drillRig(p, o = {}) {
   for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; cylY(md, 0.05, 5.2, MT.steel, X - 0.05 + Math.cos(a) * 0.14, 1.9, -0.42 + Math.sin(a) * 0.14, 6); }
   [-0.6, 4.3].forEach((y) => cylY(md, 0.24, 0.08, MT.dark, X - 0.05, y, -0.42, 14));
   rod(md, new V3(X - 0.2, 5.6, 0.18), new V3(-0.2, 2.5, 0.35), 0.05, MT.black); rod(md, new V3(-0.2, 2.5, 0.35), new V3(-0.1, 0.2, 0.25), 0.05, MT.black);
+  // Braced feed beam, drive sprocket and two-piece drill guide.
+  for (const side of [-1,1]) {
+    const z=side*.236;
+    for (let i=0;i<9;i++) {
+      const y=-2.4+i*.9;
+      slab(md,[X-.135,y+.04],[X+.135,y+.84],.056,.054,MD,z);
+      cylZ(md,.045,.086,MT.chrome,X-.12,y,z,6);
+    }
+    flange(md,X+.05,6.03,side*.286,.201,MT.dark);
+    box(md,.44,.28,.039,MT.stripes,X+.09,-2.72,side*.316);
+    cylY(md,.088,.32,MT.steel,X+.32,-2.38,side*.172,12);
+  }
+  rail(md,[[X,-2,.2],[X,-2,.41],[.15,-2,.41]],.05,MT.dark);
   bake(md);
   const head = grp(mast, X + 0.3, 5.2, 0), hd = grp(head);
   rbox(hd, 0.42, 0.95, 0.5, 0.06, MT.grey, 0.05, 0, 0, 0.02); rbox(hd, 0.3, 0.4, 0.55, 0.04, M, 0.05, 0.6, 0, 0.02);
   cylY(hd, 0.12, 0.3, MT.dark, 0.05, -0.6, 0, 12); rod(hd, new V3(0, 0.5, 0.25), new V3(-0.3, 0.9, 0.3), 0.04, MT.black);
+  for(const side of [-1,1]) {
+    for(let i=0;i<5;i++) box(hd,.39,.052,.055,MT.dark,.04,-.29+i*.134,side*.254);
+    cylZ(hd,.1,.132,MT.steel,0,.61,side*.28,12);
+  }
+  rail(hd,[[0,.61,.27],[0,.61,.41],[-.11,.61,.41]],.05,MT.dark);
   bake(hd);
+  // A fixed-length hose folds over itself. The bend travels half as far as the head.
+  const bend=grp(mast,0,0,.41);
+  const path=[];
+  for(let i=0;i<=12;i++) {
+    const a=Math.PI*i/12;
+    path.push([.35-.2*Math.cos(a),.2*Math.sin(a),0]);
+  }
+  rail(bend,path,.047,MT.dark);
+  for(const x of [.15,.55]) cylY(bend,.06,.09,MD,x,0,0,10);
+  bake(bend);
+  const feed=cylY(mast,.047,1,MT.dark,.15,0,.41,8);
+  const returnLine=cylY(mast,.047,1,MT.dark,.55,0,.41,8);
+  function updateHose() {
+    const end=head.position.y+.61;
+    const top=6.01+(head.position.y-5.2)*.5;
+    bend.position.y=top;
+    feed.position.y=(top-2)/2;
+    feed.scale.y=top+2;
+    returnLine.position.y=(top+end)/2;
+    returnLine.scale.y=top-end;
+  }
+  updateHose();
   const rodG = grp(head, 0.05, -0.6, 0);
   cylY(rodG, 0.07, 7.5, MT.steel, 0, -3.75, 0, 6); [-0.5, -2.6, -4.7].forEach((y) => cylY(rodG, 0.09, 0.18, MT.dark, 0, y, 0, 6));
   box(rodG, 0.04, 0.4, 0.16, MT.yel, 0.07, -0.3, 0);
   const links = [hydraulic(g, anchor(g, 1.55, 1.55, 0.36), anchor(mast, X - 0.15, 1.6, 0.36), { barrel: 1.3, rb: 0.11 })];
   const foot = anchor(mast, X + 0.12, -3.0, 0);
-  shadows(g); return { g, tracks, mast, head, rod: rodG, links, foot };
+  shadows(g); return { g, tracks, mast, head, updateHose, rod: rodG, links, foot };
 }
 
 /* ================= trucks with a cab-over cab ================= */

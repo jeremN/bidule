@@ -153,6 +153,7 @@ export default {
       st.focusAt = anchor(m, 1.4, 2.6, 0); st.size = { w: 15, h: 11 }; st.tagAt = anchor(m, 0, 5.2, 0); st.el = 0.66;
       st.update = (dt) => {
         roll(st, dt);
+        D.updateHose();
         if (st.drill) { D.rod.rotation.y += dt * 16; if (Math.random() < 0.7) dust(wp(D.foot), 1, 0xe2d6bf, 0.5); }
         if (st.moving && Math.random() < 0.15) exhaust(m, -0.4, 3.0, -0.8);
       };
