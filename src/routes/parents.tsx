@@ -30,7 +30,7 @@ function Parents() {
       <label>Jeu des paires<select value={settings.pairs || 'auto'} onChange={e => change('pairs',e.target.value)}>
         <option value="auto">Selon le niveau</option><option value="2">2 paires</option><option value="3">3 paires</option>
       </select></label>
-      <small>En mode automatique, deux parties de suite sans aide ni erreur ajoutent des choix ou des morceaux. Le jeu des paires autorise quelques essais. Le comptage et la météo gardent trois choix.</small>
+      <small>En mode automatique, deux parties de suite sans aide ni erreur augmentent la difficulté. Le jeu des paires autorise quelques essais. Le comptage et la météo gardent trois choix. Le tracé se resserre en mode défi. Pour l’eau, seule l’observation compte, quelle que soit la prédiction.</small>
       <h2>Notions travaillées</h2>
       <small>Parties terminées et suggestions de révision à 1, 3 ou 7 jours. Ces repères ne mesurent pas la maîtrise.</small>
       {report.map(({count,due},i) => {

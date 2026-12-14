@@ -11,7 +11,7 @@ const shapes = ['rond','carré','triangle'];
 const amounts = ['un','deux','trois'];
 const words = ['red','yellow','blue'];
 const numbers = ['one','two','three'];
-type Lesson = Exclude<Game,'count'|'memory'|'weather'|'puzzle'>;
+type Lesson = Extract<Game,'shapes'|'colors'|'pattern'|'odd'|'search'|'rainbow'|'numbers'>;
 type Piece = { shape: number; color: number; picture?: number; dots?: number };
 
 function Picture({ index }: {index: number}) {

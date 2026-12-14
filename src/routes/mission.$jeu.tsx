@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { games, type Game } from '../components/progress';
 import { Count, English, Memory } from '../components/Games';
+import { Listen } from '../components/Listen';
+import { Trace } from '../components/Trace';
+import { Water } from '../components/Water';
 import { Workshop, Puzzle } from '../components/Workshop';
 
 export const Route = createFileRoute('/mission/$jeu')({ component: Mission });
@@ -12,5 +15,8 @@ function Mission() {
   if (id === 'count') return <Count/>;
   if (id === 'weather') return <English/>;
   if (id === 'puzzle') return <Puzzle/>;
+  if (id === 'words' || id === 'position') return <Listen key={id} game={id}/>;
+  if (id === 'trace') return <Trace/>;
+  if (id === 'water') return <Water/>;
   return <Workshop key={id} game={id}/>;
 }

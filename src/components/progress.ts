@@ -14,6 +14,10 @@ export const skills = {
   shapes: ['apprendre','Les formes','Regrouper les objets de même forme.','chantier'],
   colors: ['apprendre','Les couleurs','Classer des objets selon leur couleur.','musique'],
   pattern: ['apprendre','La suite','Prolonger une alternance de deux formes.','rail'],
+  words: ['apprendre','Les mots du chantier','Associer le nom d’un engin à son image et à son rôle.','travaux'],
+  position: ['apprendre','Où est le piaf ?','Comprendre « sur », « sous » et « à côté ».','maison'],
+  trace: ['apprendre','Sur le chemin','Suivre un tracé horizontal, oblique ou courbe.','foret'],
+  water: ['apprendre','Ça flotte ?','Prévoir puis observer ce qui flotte ou coule.','eau'],
   weather: ['anglais','La météo en anglais','Reconnaître la pluie, la neige et l’arc-en-ciel à l’oral.','meteo'],
   rainbow: ['anglais','Red, yellow, blue','Associer un mot anglais à une couleur.','fete'],
   numbers: ['anglais','One, two, three','Écouter un nombre anglais et retrouver la quantité.','boulangerie']

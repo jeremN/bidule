@@ -2,7 +2,7 @@
 
 Des machines en 3D qu'on fait fonctionner pour comprendre comment marchent les choses. Pour les petits, dès la maternelle.
 
-L’accueil donne accès aux 30 mondes dans **J’explore**, à quatre jeux d’observation et de mémoire dans **Je joue**, à quatre activités de maths dans **J’apprends** et à trois jeux d’anglais dans **Je parle**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix, la difficulté et le nombre de paires. Les compteurs et les dates de révision restent dans le navigateur. Les jeux proposent des activités de petite section sans évaluer le niveau scolaire.
+L’accueil donne accès aux 30 mondes dans **J’explore**, à quatre jeux d’observation et de mémoire dans **Je joue**, à huit activités de maths, de langage, de graphisme et de sciences dans **J’apprends** et à trois jeux d’anglais dans **Je parle**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix, la difficulté et le nombre de paires. Les compteurs et les dates de révision restent dans le navigateur. Les jeux proposent des activités de petite section sans évaluer le niveau scolaire.
 
 Les objectifs et les intervalles de révision sont définis dans `src/components/progress.ts`. Pour vérifier la progression locale, lancer `node --test tests/progress.test.mjs`.
 

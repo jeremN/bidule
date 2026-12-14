@@ -8,7 +8,7 @@ export const Route = createFileRoute('/')({ component: Home });
 const doors = [
   ['/explorer', 'J’explore', '/dinosaures', 'Mondes et engins'],
   ['/jouer', 'Je joue', '/jouets', 'Paires et puzzles'],
-  ['/apprendre', 'J’apprends', '/ferme', 'Nombres et formes'],
+  ['/apprendre', 'J’apprends', '/ferme', 'Mots, maths et sciences'],
   ['/anglais', 'Je parle', '/meteo', 'Mes mots en anglais'],
 ] as const;
 
