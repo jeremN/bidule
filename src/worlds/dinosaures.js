@@ -351,7 +351,7 @@ function flight(kind, name, use, how, action) {
     verb: glide ? 'Planer' : 'Voler',
     height: 5.4,
     width: 11,
-    elevation: 0.55,
+    elevation: kind === 'micro' ? 0.86 : 0.55,
     model(g, label) {
       const animal = grp(g, 0, 3.1, 0);
       animal.rotation.y = -0.62;
@@ -531,7 +531,13 @@ for (const [strip, activities] of Object.entries({
   const order = Object.keys(activities);
   for (const key of order) {
     const [x, z, base, heading] = layout[key];
-    stations[key] = { elevation: 0.49, ...activities[key], at: [x, z], base, heading };
+    stations[key] = {
+      elevation: ['comp', 'pachy', 'brachio'].includes(key) ? 0.67 : 0.49,
+      ...activities[key],
+      at: [x, z],
+      base,
+      heading,
+    };
     panels[key] = { strip, order };
   }
 }
