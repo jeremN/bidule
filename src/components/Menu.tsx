@@ -7,7 +7,8 @@ import { Animal } from './Animal';
 
 const groups: [string,Game[]][] = [
   ['J’écoute et je parle',['animals','actions','transport','words']],
-  ['Je compte et je compare',['count','shapes','colors','pattern']],
+  ['Je compte et je compare',['count','basket','snack','height']],
+  ['Formes et modèles',['shapes','colors','pattern','train']],
   ['Je me repère et je trace',['position','trace']],
   ['Je découvre la nature',['water','bulletin']]
 ];
