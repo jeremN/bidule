@@ -25,7 +25,7 @@ function Mission() {
   if (id === 'syllables' || id === 'babies' || id === 'senses' || id === 'emotions' || id === 'words' || id === 'position' || id === 'animals' || id === 'transport' || id === 'actions') return <Listen key={id} game={id}/>;
   if (id === 'basket' || id === 'snack' || id === 'height' || id === 'train') return <Manipulate key={id} game={id}/>;
   if (id === 'missing' || id === 'shadow') return <Observation key={id} game={id}/>;
-  if (id === 'sequence') return <Sequence/>;
+  if (id === 'sequence' || id === 'episodes') return <Sequence key={id} game={id}/>;
   if (id === 'trace' || id === 'arches' || id === 'loops') return <Trace key={id} game={id}/>;
   if (id === 'water') return <Water/>;
   return <Workshop key={id} game={id}/>;

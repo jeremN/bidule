@@ -12,6 +12,7 @@ export const skills = {
   odd: ['jouer','L’intrus','Distinguer une forme différente.','espace'],
   shadow: ['jouer','Les ombres','Reconnaître un animal à sa silhouette.','foret'],
   missing: ['jouer','Qui se cache ?','Mémoriser deux ou trois animaux et retrouver celui qui manque.','ferme'],
+  episodes: ['apprendre','Les histoires du piaf','Ordonner deux ou trois images et raconter ce qui se passe.','jouets'],
   sequence: ['apprendre','Avant et après','Remettre dans l’ordre deux ou trois étapes d’une transformation.','meteo'],
   count: ['apprendre','Je compte les piafs','Associer une quantité de 1 à 3 à une écriture chiffrée.','ferme'],
   basket: ['apprendre','Mon panier','Constituer une collection de 1 à 3 pommes, puis jusqu’à 4 en défi.','livraison'],

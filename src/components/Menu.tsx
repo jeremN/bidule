@@ -7,7 +7,7 @@ import { Face, Sense } from './Discovery';
 import { Animal } from './Animal';
 
 const groups: [string,Game[]][] = [
-  ['J’écoute et je parle',['animals','actions','transport','words','syllables','echo']],
+  ['J’écoute et je parle',['animals','actions','transport','words','syllables','echo','episodes']],
   ['Mon corps et mes émotions',['emotions','senses']],
   ['Je compte et je compare',['count','basket','snack','height']],
   ['Formes et modèles',['shapes','colors','pattern','train']],

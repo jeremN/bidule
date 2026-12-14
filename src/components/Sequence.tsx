@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Activity, say } from './Activity';
 import { challenge, complete } from './progress';
+import { episodes, StoryPanel } from './StoryPanels';
 import { shuffle } from './Games';
 
 const scenes=[
@@ -62,45 +63,51 @@ function Panel({scene,stage}:{scene:number;stage:number}) {
   </svg>;
 }
 
-function makeRounds() {
-  const order=challenge('sequence') ? [0,1,2] : [0,2];
+type Series = 'sequence'|'episodes';
+function makeRounds(game:Series) {
+  const order=challenge(game) ? [0,1,2] : [0,2];
   return shuffle([0,1,2]).map(scene=>({scene,order,choices:shuffle(order)}));
 }
 
-export function Sequence() {
+export function Sequence({game}:{game:Series}) {
   const [tasks,setTasks]=useState<ReturnType<typeof makeRounds>>([]);
   const [step,advance]=useState(0);
   const [placed,place]=useState(0);
   const [hint,guide]=useState('');
   const [helped,assist]=useState(false);
-  useEffect(()=>{setTasks(makeRounds());},[]);
+  useEffect(()=>{setTasks(makeRounds(game));},[game]);
   if(!tasks.length) return null;
   const {scene,order,choices}=tasks[step];
   const right=placed===order.length;
   const won=right && step===tasks.length-1;
-  const names=scenes[scene];
+  const story=game==='episodes';
+  const Picture=story ? StoryPanel : Panel;
+  const names=story ? episodes[scene].slice(1) : scenes[scene];
+  const prompt=story ? episodes[scene][0] : prompts[scene];
+  const narration=order.map(i=>names[i]).join(' ');
   function pick(i:number) {
     if (i!==order[placed]) {
-      const text=(placed===0?'D’abord, ':'Ensuite, ')+names[order[placed]].toLowerCase()+'.';
+      const text=story ? names[order[placed]] : (placed===0?'D’abord, ':'Ensuite, ')+names[order[placed]].toLowerCase()+'.';
       guide(text);assist(true);say(text);return;
     }
     place(placed+1);guide('');
-    if (placed+1===order.length && step===tasks.length-1) complete('sequence',helped);
+    if (placed+1===order.length && step===tasks.length-1) complete(game,helped);
     else say(names[i]);
   }
   function next() {
-    if(won) {setTasks(makeRounds());assist(false);}
+    if(won) {setTasks(makeRounds(game));assist(false);}
     advance(won?0:step+1);place(0);guide('');
   }
-  return <Activity game="sequence" prompt={prompts[scene]+' Touche les images dans l’ordre.'} won={won} restart={next}>
+  return <Activity game={game} prompt={prompt+' Touche les images dans l’ordre.'} won={won} restart={next}>
     <div className="pet-row timeline">{order.map((stage,i)=><span key={stage}>
-      {i<placed?<Panel scene={scene} stage={stage}/>:i===placed?'?':''}
+      {i<placed?<Picture scene={scene} stage={stage}/>:i===placed?'?':''}
     </span>)}</div>
     <div className="stock scene-stock">{choices.map(stage=>
       <button key={stage} className="tile" disabled={order.indexOf(stage)<placed} aria-label={names[stage]} onClick={()=>pick(stage)}>
-        <Panel scene={scene} stage={stage}/>
+        <Picture scene={scene} stage={stage}/>
       </button>)}</div>
-    <div className="feedback" aria-live="polite">
+    {story && right && <div className="lesson-note"><button onClick={()=>say(narration)}>{narration}</button></div>}
+    <div className="feedback"  aria-live="polite">
       {right ? !won && <button className="engins-link" onClick={next}>Bravo ! Suite →</button> : hint}
     </div>
     <div className="steps">{tasks.map((_,i)=><i key={i} data-filled={i<step || (i===step && right)}/>)}</div>
