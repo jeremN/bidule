@@ -40,7 +40,7 @@ const yaw=Math.PI/4;
 function position(x,z){
   return {x:(x+z)*Math.SQRT1_2,z:(z-x)*Math.SQRT1_2,yaw};
 }
-export function discovery(id,title,welcome,paint,decorate,activities){
+export function discovery(id,title,welcome,paint,decorate,activities,{halfWidth=16,halfDepth=12,corner=3}={}){
   const order=Object.keys(activities),cfg={},data={},icons={};
   order.forEach((key,i)=>{
     const {name,verb,use,how,at}=activities[key];
@@ -52,7 +52,7 @@ export function discovery(id,title,welcome,paint,decorate,activities){
     id,title,subtitle:welcome,welcome,order,data,icons,cfg,forest:false,tufts:false,
     radius:26,outerColor:0x1d385a,sky:0x1d385a,backLabel:'Tout voir',
     overview:{w:37,h:25,focus:[0,2,0],az:yaw+.08,elevation:32,pins:true},
-    ground:{base:paint,floorY:-3.24,surface:(scene,r)=>board(scene,r,16,12,3,0,(_,layer)=>{
+    ground:{base:paint,floorY:-3.24,surface:(scene,r)=>board(scene,r,halfWidth,halfDepth,corner,0,(_,layer)=>{
       layer(-.015,.82,0,0x975333);layer(-.835,.24,.05,0xffbb4e);
       layer(-1.075,1.8,0,0x345075);layer(-2.875,.36,-.3,ink);
     })},
@@ -61,13 +61,18 @@ export function discovery(id,title,welcome,paint,decorate,activities){
       decorate(decor,ctx);
       shadows(decor);freeze(decor);
       for(const key of order){
-        const {height,width=12,model,elevation}=activities[key];
+        const {height,width=12,model,elevation,base=0,heading=0}=activities[key];
         const st=ctx.makeStation(key);
-        const g=grp(st.g);st.m=g;
+        st.g.position.y=base;
+        // Mirror left-facing animals so head turns still point towards the child.
+        const facing=Math.cos(heading)<0?-1:1;
+        const tilt=Math.asin(Math.sin(heading))*facing;
+        st.g.rotation.y+=tilt;
+        const g=grp(st.g);st.m=g;g.scale.x=facing;
         st.size={w:width,h:Math.max(height+3,width*.73)};
         st.focusAt=anchor(st.g,0,height*.43,0);
         st.tagAt=anchor(st.g,0,height+.5,0);
-        st.az=yaw+.32;st.el=elevation;
+        st.az=yaw+.32*facing+tilt*.5;st.el=elevation;
         const label=(obj,name,x=0,y=0,z=0)=>ctx.part(st,name,name,anchor(obj,x,y,z),true);
         const play=model(g,label,ctx);
         shadows(g);

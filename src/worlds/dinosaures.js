@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { grp, cylY, box, add, rod, ICO, rbox } from '../kit/geo.js';
+import { grp, cylY, box, add, rod } from '../kit/geo.js';
 import { V3, reduceMotion } from '../kit/util.js';
 import { discovery, oval, sides, ink, green, cream, wood, gold } from '../kit/discovery.js';
 
@@ -8,44 +8,12 @@ import { pack } from './prehistoric/sculpt.js';
 import { land } from './prehistoric/land.js';
 import { marine, flyer } from './prehistoric/wildlife.js';
 
-function palm(g, x, z, h) {
-  const tree = grp(g, x, 0, z);
-  tree.scale.setScalar(h);
-  for (let i = 0; i < 6; i++) cylY(tree, 0.28 - 0.018 * i, 0.55, wood, 0, 0.26 + i * 0.5, 0, 9);
-  for (let i = 0; i < 7; i++) {
-    const leaf = grp(tree, 0, 3, 0);
-    leaf.rotation.y = i * 2.4;
-    oval(leaf, i % 2 ? green : 0x199956, 0.77, 0, 0, 1.08, 0.14, 0.36).rotation.z = i % 2 ? 0.28 : -0.36;
-  }
-}
-function landscape(g) {
-  for (const [x, z, h] of [
-    [-13, -8, 1.7],
-    [13, -9, 1.5],
-    [-13, 3, 1],
-    [13, 1, 1],
-    [-5, 10, 0.64],
-    [5, 10, 0.63],
-  ])
-    palm(g, x, z, h);
-  add(g, new THREE.CylinderGeometry(1.35, 2.9, 5.6, 10), 0x935438, 0, 2.8, -10);
-  add(g, new THREE.CylinderGeometry(1.35, 1.91, 1.1, 10), 0xf0642f, 0, 5.13, -10);
-  cylY(g, 1.16, 0.2, gold, 0, 5.72, -10);
-  for (let i = 0; i < 42; i++) {
-    const a = (6.28 * i) / 42;
-    add(g, ICO, i % 3 ? 0x388b4f : 0x839043, 14 * Math.cos(a), 0.2, 10 * Math.sin(a)).scale.set(
-      1,
-      0.54 + (i % 3) * 0.25,
-      1,
-    );
-  }
-}
+import { island } from './prehistoric/island.js';
 
 const valley = {
   diplodocus: {
     name: 'Le diplodocus',
     verb: 'Nourrir',
-    at: [-9, -5.2],
     height: 6,
     width: 13,
     use: 'Ce grand dinosaure mangeait des plantes.',
@@ -72,7 +40,6 @@ const valley = {
   triceratops: {
     name: 'Le tricératops',
     verb: 'Compter',
-    at: [9, -5.2],
     height: 4.7,
     width: 10,
     use: 'Le tricératops mangeait des plantes.',
@@ -95,7 +62,6 @@ const valley = {
   stegosaure: {
     name: 'Le stégosaure',
     verb: 'Balancer',
-    at: [-9, 6.6],
     height: 4.5,
     width: 10,
     use: 'Le stégosaure mangeait des plantes.',
@@ -120,7 +86,6 @@ const valley = {
   trex: {
     name: 'Le T. rex',
     verb: 'Ouvrir',
-    at: [9, 6.6],
     height: 5,
     width: 10,
     use: 'Le tyrannosaure mangeait de la viande.',
@@ -151,7 +116,6 @@ const excavation = {
   oeuf: {
     name: 'L’œuf',
     verb: 'Éclore',
-    at: [0, -4.5],
     height: 5,
     use: 'Les dinosaures pondaient des œufs.',
     how: 'Quand le bébé est prêt, il brise sa coquille pour sortir.',
@@ -205,7 +169,6 @@ const excavation = {
   fossile: {
     name: 'Le fossile',
     verb: 'Découvrir',
-    at: [0, 6],
     height: 2.4,
     use: 'Les fossiles sont des traces de la vie d’autrefois.',
     how: 'Avec un pinceau, on enlève doucement le sable pour voir les os.',
@@ -245,100 +208,12 @@ const excavation = {
   },
 };
 
-const destinations = [
-  ['vallee', 'Vallée', 'M2 20 9 5l4 8 3-5 6 12ZM6 12l3 2 3-2'],
-  ['bois', 'Forêt', 'M12 2 5 11h3l-5 7h18l-5-7h3ZM12 18v4'],
-  ['ciel', 'Falaises', 'M1 6q7 0 11 8Q16 6 23 6L12 19Z'],
-  ['mer', 'Bassins', 'M1 9q3 4 7 0t8 0 7 0M1 16q3 4 7 0t8 0 7 0'],
-].map(([id, label, d]) => ({
-  id,
-  label,
-  icon:
-    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="' +
-    d +
-    '"/></svg>',
-}));
-const spots = [
-  [-9.65, -4.9],
-  [0, -4.9],
-  [9.65, -4.9],
-  [-9.65, 5.5],
-  [0, 5.5],
-  [9.65, 5.5],
-];
-function woods(g) {
-  for (let i = -5; i <= 5; i++) palm(g, i * 2.8, -9.6, 1 + 0.61 * Math.cos(i * 13.9));
-  for (const s of sides) for (const z of [-5, 1, 7]) palm(g, 14.4 * s, z, 1.1);
-  for (let i = 0; i < 32; i++) {
-    const x = 14 * Math.sin(i * 17),
-      z = i % 2 ? 9.8 : 0.22;
-    const fern = grp(g, x, 0, z);
-    for (let j = 0; j < 4; j++) {
-      const leaf = grp(fern);
-      leaf.rotation.y = j * 2.4;
-      oval(leaf, j % 2 ? 0x399556 : 0x9ccb39, 0.39, 0.39, 0, 0.61, 0.094, 0.164).rotation.z = 0.76;
-    }
-  }
-}
-function cliffs(g) {
-  for (let i = -7; i <= 7; i++) {
-    const h = 2.6 + 1.6 * Math.cos(i * 1.67);
-    add(g, new THREE.CylinderGeometry(1.34, 1.86, h, 6), i % 2 ? 0xb8724d : 0x99512e, i * 2, h / 2, -10);
-    cylY(g, 1.35, 0.24, 0x92be48, i * 2, h, -10, 6);
-  }
-  for (const s of sides) for (const x of [6, 14]) palm(g, s * x, 1, 0.96);
-}
-function lagoon(g) {
-  const glass = new THREE.MeshBasicMaterial({
-    color: 0x42c8ee,
-    transparent: true,
-    opacity: 0.135,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-  });
-  const glint = new THREE.MeshBasicMaterial({ color: 0xa5fafa, transparent: true, opacity: 0.52, depthWrite: false });
-  for (const [x, z] of spots) {
-    const level = x === 0 && z > 0 ? 0.68 : 2.86;
-    box(g, 9.28, level, 9.59, glass, x, level / 2, z);
-    for (const s of sides) {
-      box(g, 9.27, 0.056, 0.061, glint, x, level, z + s * 4.77);
-      box(g, 0.061, 0.056, 9.56, glint, x + s * 4.62, level, z);
-      for (let j = 0; j < 8; j++) {
-        const a = j * 0.75;
-        oval(
-          g,
-          glint,
-          x + s * (3.74 + 0.28 * Math.sin(j * 17)),
-          0.27 + level * 0.104 * j,
-          z + 1.5 * Math.cos(a),
-          0.089,
-          0.091,
-          0.083,
-        );
-      }
-    }
-    rbox(g, 9.43, 0.18, 9.88, 0.085, 0x2d99c8, x, 0.09, z);
-    for (let j = 0; j < 12; j++)
-      box(g, 0.62, 0.021, 0.067, 0x7cedf3, x + 4 * Math.sin(j * 12), 0.19, z + 4 * Math.cos(j * 7));
-    for (let i = 0; i < 8; i++) {
-      const a = (i * Math.PI) / 4;
-      const stone = add(g, ICO, i % 2 ? 0x748986 : 0xd9ac68, x + 4.4 * Math.cos(a), 0.25, z + 4.5 * Math.sin(a));
-      stone.scale.set(0.64, 0.42, 0.71);
-      if (i % 2)
-        for (let j = -1; j <= 1; j++)
-          oval(g, green, stone.position.x + j * 0.19, 0.68, stone.position.z, 0.13, 0.61, 0.15).rotation.z =
-            -j * 0.45;
-    }
-  }
-  for (let i = -7; i <= 7; i++) palm(g, i * 2, -10.65, 0.72 + 0.26 * Math.cos(i));
-}
 const wave = (k) => Math.sin(k * Math.PI);
 const sway = (k) => Math.sin(k * 4 * Math.PI);
-function animal(kind, name, verb, at, height, use, how, part, action, scale = 1) {
+function animal(kind, name, verb, height, use, how, part, action, scale = 1) {
   return {
     name,
     verb,
-    at,
     height,
     width: Math.max(7, 10.6 * scale),
     model(g, label) {
@@ -385,7 +260,6 @@ valley.anky = animal(
   'anky',
   'L’ankylosaure',
   'Balancer',
-  spots[1],
   3.1,
   'Son dos était couvert de plaques en os.',
   'Le bout de sa queue ressemblait à une grosse massue.',
@@ -396,7 +270,6 @@ valley.para = animal(
   'para',
   'Le parasaurolophus',
   'Écouter',
-  spots[4],
   5.3,
   'Il avait une longue crête creuse.',
   'Elle pouvait faire résonner les sons, un peu comme une trompette.',
@@ -408,7 +281,6 @@ const forest = {
     'raptor',
     'Le vélociraptor',
     'Bondir',
-    spots[3],
     3.8,
     'Ce petit dinosaure avait des plumes.',
     'Il avait une grande griffe courbée à chaque pied.',
@@ -420,7 +292,6 @@ const forest = {
     'comp',
     'Le compsognathus',
     'Sauter',
-    spots[4],
     2.65,
     'Ce dinosaure était à peu près aussi long qu’un grand chien.',
     'Il pouvait attraper de petits lézards.',
@@ -432,7 +303,6 @@ const forest = {
     'carno',
     'Le carnotaure',
     'Tourner',
-    spots[5],
     4.7,
     'Ce mangeur de viande avait deux cornes.',
     'Elles poussaient juste au-dessus de ses yeux.',
@@ -443,7 +313,6 @@ const forest = {
     'brachio',
     'Le brachiosaure',
     'Grignoter',
-    spots[1],
     6.9,
     'Il mangeait les feuilles en hauteur.',
     'Ses pattes de devant étaient plus longues que celles de derrière.',
@@ -454,7 +323,6 @@ const forest = {
     'pachy',
     'Le pachycéphalosaure',
     'Baisser',
-    spots[0],
     4.7,
     'Le dessus de sa tête était tout rond.',
     'Sous sa peau, il y avait une épaisse bosse en os.',
@@ -466,7 +334,6 @@ const forest = {
     'dilo',
     'Le dilophosaure',
     'Observer',
-    spots[2],
     4.5,
     'Ce dinosaure marchait sur deux pattes.',
     'Deux crêtes se dressaient sur sa tête.',
@@ -475,11 +342,10 @@ const forest = {
     0.93,
   ),
 };
-function flight(kind, name, at, use, how, action) {
+function flight(kind, name, use, how, action) {
   const glide = kind === 'micro';
   return {
     name,
-    at,
     use,
     how,
     verb: glide ? 'Planer' : 'Voler',
@@ -506,7 +372,6 @@ const sky = {
   ptera: flight(
     'ptera',
     'Le ptéranodon',
-    spots[0],
     'Ce reptile volant avait un grand bec sans dents.',
     'Ses ailes étaient faites de peau tendue.',
     'Il bat des ailes au-dessus de la mer.',
@@ -514,7 +379,6 @@ const sky = {
   quet: flight(
     'quet',
     'Le quetzalcoatlus',
-    spots[2],
     'C’était un gigantesque reptile volant.',
     'Ses ailes ouvertes étaient presque aussi larges qu’un bus est long.',
     'Regarde son long bec et ses immenses ailes !',
@@ -522,7 +386,6 @@ const sky = {
   arch: flight(
     'arch',
     'L’archéoptéryx',
-    spots[3],
     'Cet ancien cousin des oiseaux avait des dents.',
     'Il avait aussi des ailes et une longue queue à plumes.',
     'Ses plumes se soulèvent quand il bat des ailes.',
@@ -530,7 +393,6 @@ const sky = {
   micro: flight(
     'micro',
     'Le microraptor',
-    spots[5],
     'Ce petit dinosaure avait quatre ailes !',
     'Ses bras et ses jambes portaient de longues plumes.',
     'Il plane entre les arbres, les quatre ailes écartées.',
@@ -541,7 +403,6 @@ function swim(kind, name, index, use, how, action) {
   const scale = kind === 'fish' ? 0.69 : kind === 'ich' ? 0.84 : 0.93;
   return {
     name,
-    at: spots[index],
     use,
     how,
     verb: 'Nager',
@@ -614,7 +475,6 @@ const water = {
     'spino',
     'Le spinosaure',
     'Pêcher',
-    spots[4],
     4.3,
     'Ce dinosaure mangeait des poissons.',
     'De grands os soutenaient la voile sur son dos.',
@@ -631,42 +491,75 @@ const water = {
     'Il avance doucement avec sa queue.',
   ),
 };
-const habitats = {
-  vallee: [
-    'dinosaures',
-    'Les dinosaures',
-    'Explore la vallée, la forêt, les falaises et les bassins !',
-    ['#cbde72', '#80bd53', '#53964c'],
-    landscape,
-    valley,
-  ],
-  bois: [
-    'jurassique',
-    'La forêt',
-    'Qui se cache sous les fougères ?',
-    ['#abd269', '#58ae4b', '#277755'],
-    woods,
-    forest,
-  ],
-  ciel: ['falaises', 'Les falaises', 'Qui vole au-dessus des nids ?', ['#f7d185', '#d08557', '#aa5839'], cliffs, sky],
-  mer: [
-    'bassins',
-    'Les bassins',
-    'Découvre les nageurs de la préhistoire !',
-    ['#65e4ed', '#269fcd', '#3650a3'],
-    lagoon,
-    water,
-  ],
+// One set of world coordinates, independent of the order of the illustration strips.
+// x, depth, ground height and heading (in radians). Animals face across the river.
+const layout = {
+  micro: [-25, -13, 4.63, 0.32],
+  brachio: [-15.5, -13.6, 4.63, -0.17],
+  pachy: [-6.9, -12.1, 3.39, 0.38],
+  quet: [7.6, -14, 5.2, 0.42],
+  oeuf: [15.2, -14.5, 5.55, 0.18],
+  ptera: [24.3, -13.2, 5.55, 3.35],
+  carno: [-24.8, -3.3, 3.39, -0.26],
+  comp: [-15, -4.6, 3.39, 0.42],
+  raptor: [-6.8, -3.1, 3.39, 0.16],
+  dilo: [8.2, -5.7, 3.39, 3.49],
+  trex: [18, -2.9, 3.39, 2.95],
+  arch: [26.3, -4.2, 3.39, 0.13],
+  stegosaure: [-25.5, 6.6, 3.39, 0.17],
+  diplodocus: [-16.1, 5.43, 3.39, -0.19],
+  anky: [-7, 6.6, 3.39, 0.37],
+  triceratops: [6.9, 5.1, 3.39, 2.84],
+  para: [16, 6.83, 3.39, 3.32],
+  fossile: [25, 6.2, 3.39, 0.16],
+  turtle: [-25.6, 17.1, 0, -0.31],
+  plesio: [-15.5, 15.1, 0, 0.25],
+  fish: [-6.2, 18.78, 0, -0.27],
+  spino: [2.46, 11.6, 2.16, 3.17],
+  mosa: [12.87, 18.2, 0, -0.31],
+  ich: [24, 17.64, 0, 3.37],
 };
-export function prehistoric(zone) {
-  const [id, title, welcome, paint, landscape, activities] = habitats[zone];
-  const stations = Object.fromEntries(
-    Object.entries(activities).map(([key, activity]) => [key, { elevation: 0.27, ...activity }]),
-  );
-  const world = discovery(id, title, welcome, paint, landscape, stations);
-  for (const id of world.order) {
-    const activity = stations[id];
-    world.data[id].short = activity.name.replace(/^(Le |L’)/, '').replace(/^./, (c) => c.toUpperCase());
+
+const stations = {},
+  panels = {};
+for (const [strip, activities] of Object.entries({
+  dinosaures: valley,
+  jurassique: forest,
+  falaises: sky,
+  bassins: water,
+})) {
+  const order = Object.keys(activities);
+  for (const key of order) {
+    const [x, z, base, heading] = layout[key];
+    stations[key] = { elevation: 0.49, ...activities[key], at: [x, z], base, heading };
+    panels[key] = { strip, order };
   }
-  return { ...world, zone, destinations, lights: { hemi: [0xd2e5ff, 0x614e65, 0.81], sun: [0xffead1, 0.89] } };
 }
+const world = discovery(
+  'dinosaures',
+  'Les dinosaures',
+  'Explore l’île des dinosaures ! Touche un animal pour le voir de près.',
+  ['#46c7cc', '#278bb5', '#245ea2'],
+  island,
+  stations,
+  { halfWidth: 32, halfDepth: 24, corner: 8 },
+);
+for (const id of world.order)
+  world.data[id].short = stations[id].name.replace(/^(Le |L’)/, '').replace(/^./, (c) => c.toUpperCase());
+
+export default {
+  ...world,
+  panels,
+  radius: 43,
+  shadowSize: 2048,
+  overview: {
+    ...world.overview,
+    w: 68,
+    h: 44,
+    focus: [0, 4, 0],
+    elevation: 41,
+    az: Math.PI / 4 + 0.035,
+    portrait: { w: 52, h: 60, elevation: 54 },
+  },
+  lights: { hemi: [0xd2e5ff, 0x614e65, 0.81], sun: [0xffead1, 0.89] },
+};

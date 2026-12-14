@@ -8,7 +8,7 @@ import { updateTweens, clearTweens, tw, lin } from './tween.js';
 import { audio, say, stopVoice, initAudio, pickVoice, engineOff, hornSound, beep } from './audio.js';
 import { C, ICO, mat, add, grp, instanced, shadows, toonMat } from './geo.js';
 
-// Each world has one vertical strip of comic panels in world.order order.
+// Worlds can reuse several strips of comic panels within one continuous dock.
 // Vite imports the URLs only. The active dock requests its own strip.
 const dockArt = import.meta.glob('../art/dock/*.webp', { eager: true, import: 'default' });
 
@@ -143,7 +143,7 @@ export function createStage(world, root, opts = {}) {
     scene.add(fill);
   }
   const sun = new THREE.DirectionalLight(...(L.sun || [0xffd29a, 1.1])); sun.position.set(-24 * SK, 30 * SK, 16 * SK); sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(!touch && RAD > 30 ? 4096 : 2048);
+  sun.shadow.mapSize.setScalar(!touch && RAD > 30 ? (world.shadowSize ?? 4096) : 2048);
   const SC = RAD + 8;
   Object.assign(sun.shadow.camera, { left: -SC, right: SC, top: SC, bottom: -SC, near: 1, far: 100 * SK + 40 });
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; scene.add(sun); scene.add(sun.target);
@@ -298,7 +298,7 @@ export function createStage(world, root, opts = {}) {
   let az = OVAZ, azT = az, V = 40, VT = 40, fx = 0.5, fxT = 0.5, fy = 0.5, fyT = 0.5, SW = 1, SH = 1;
   const ov = world.overview || { w: 44, h: 31, focus: [1.5, 2, 2.5] };
   const focus = new V3(...ov.focus), focusT = focus.clone();
-  let sheetBounds;
+  let sheetBounds, orientation=0;
   function computeView() {
     const topB = (destinations && !destinations.hidden ? destinations : $('#top')).getBoundingClientRect().bottom, dockT = dockEl.getBoundingClientRect().top;
     let L = 0, R = SW, T, B;
@@ -314,13 +314,23 @@ export function createStage(world, root, opts = {}) {
     } else {
       T = (captionEl.hidden ? topB : captionEl.getBoundingClientRect().bottom) + 6; B = dockT - 6;
       const fw = Math.max(80, R - L), fh = Math.max(80, B - T);
-      if (ov.pins && !userMoved) elT = rad(fh > fw ? 49 : (ov.elevation ?? 31));
-      VT = Math.max((ov.h * SH) / fh, (ov.w * SH) / fw); focusT.set(...ov.focus);
+      const frame = orientation ? ov.portrait : ov;
+      if (ov.pins && !userMoved) elT = rad(fh > fw ? (ov.portrait?.elevation ?? 49) : (frame.elevation ?? 31));
+      VT = Math.max((frame.h * SH) / fh, (frame.w * SH) / fw); focusT.set(...ov.focus);
     }
     fxT = (L + R) / 2 / SW; fyT = (T + B) / 2 / SH;
   }
   function resize() {
     SW = stageEl.clientWidth; SH = stageEl.clientHeight; if (!SW || !SH) return;
+    // On tall screens use the long axis of the island, keeping the animals in profile.
+    if (ov.portrait) {
+      const next = SH > SW * 1.24 ? Math.PI/2 : 0;
+      const delta = next-orientation;
+      if (delta) {
+        for (const st of stations) { st.g.rotation.y+=delta; st.az+=delta; }
+        az+=delta; azT+=delta; orientation=next;
+      }
+    }
     DPR = touch ? Math.min(maxDpr, Math.sqrt(2000000 / (SW * SH))) : maxDpr;
     if (renderer.getPixelRatio() !== DPR) renderer.setPixelRatio(DPR);
     postMat.uniforms.uDpr.value = DPR;
@@ -330,7 +340,7 @@ export function createStage(world, root, opts = {}) {
   /** Back to the automatic framing: of the selected machine (seen from the side) or of the whole world. */
   function resetView(turn = true) {
     panT.set(0, 0, 0); zoomT = 1; elT = current && current.el ? current.el : ELEV0; userMoved = false; $('#recenter').hidden = true;
-    if (turn) azT = nearAz(current ? (current.az != null ? current.az : current.g.rotation.y) : OVAZ);
+    if (turn) azT = nearAz(current ? (current.az != null ? current.az : current.g.rotation.y) : OVAZ + orientation);
   }
   function moved() { if (!userMoved && startEl.hidden) { userMoved = true; $('#recenter').hidden = false; } }
   function updateCam(dt) {
@@ -353,15 +363,17 @@ export function createStage(world, root, opts = {}) {
   }
 
   /* ---------- UI ---------- */
-  const strip = dockArt[`../art/dock/${world.id}.webp`];
-  if (strip) dockEl.style.setProperty('--dock-art', `url("${strip}")`);
-  const artOrder = world.artOrder ?? world.order;
+  dockEl.dataset.world = world.id;
+  dockEl.setAttribute('aria-label',world.title);
   world.order.forEach(id => {
+    const panels = world.panels?.[id];
+    const strip = dockArt[`../art/dock/${panels?.strip ?? world.id}.webp`];
+    const artOrder = panels?.order ?? world.artOrder ?? world.order;
     const index = artOrder.indexOf(id);
     const st = stations.find((s) => s.id === id);
     const b = document.createElement('button'); b.className = 'card'; b.setAttribute('aria-pressed', 'false');
     // The SVG remains visible while the strip loads, or if it is unavailable.
-    if (index < 0) b.style.setProperty('--dock-art', 'none');
+    if (strip && index >= 0) b.style.setProperty('--dock-art', `url("${strip}")`);
     b.style.setProperty('--panel-y', `${100 * index / Math.max(1, artOrder.length - 1)}%`);
     b.innerHTML = `<span class="machine-art" aria-hidden="true"><svg class="ic" viewBox="0 0 120 80">${world.icons[id]}</svg></span><b>${st.short}</b>`;
     b.addEventListener('click', () => select(st)); dockEl.appendChild(b); st.card = b;
