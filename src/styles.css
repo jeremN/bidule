@@ -638,3 +638,16 @@ html:not(.in-world) body,.world-loader{
 .body-board button[data-highlight=true]{border:5px solid #00664b;background:#adff8155;box-shadow:0 0 0 5px #faff93}
 .body-board button:disabled:not([data-highlight=true]){visibility:hidden}
 .body-art svg{width:100%;height:100%}
+.build-example,.blueprint,.construction{display:flex;justify-content:center;align-items:flex-end}
+.build-example{gap:28px;align-items:center;margin:15px auto;font-size:18px;font-weight:600}
+.blueprint,.next-block{border:3px solid var(--ink);border-radius:16px;background:#fff9dd;padding:8px 18px;margin-bottom:4px}
+.blueprint div,.construction button{display:flex;flex-direction:column-reverse}
+.blueprint svg{width:26px}
+.next-block{padding:10px;background:white;box-shadow:0 4px var(--ink)}
+.next-block svg{display:block;width:54px}
+.construction{align-items:stretch;border-bottom:9px solid #895339;margin:auto;width:min(100%,340px);gap:4px}
+.construction button{width:64px;align-items:center;background:#fffc;border:2px dashed #58759b;border-radius:14px 14px 0 0}
+.construction button:disabled{background:transparent;border-color:transparent}
+.construction button[data-guide=true]{outline:4px solid #087759;background:#beff9c;z-index:1}
+.construction svg,.construction span{width:50px;height:50px}
+.construction span{display:grid;place-items:center;font:600 36px/1 var(--f-display);color:#365381}

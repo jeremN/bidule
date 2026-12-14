@@ -19,7 +19,7 @@ export function Child() {
       {[false,true].map(flip=><g key={String(flip)} transform={flip?'translate(300 0) scale(-1 1)':undefined}>
         <path d="M104 122L53 146Q36 119 32 141L36 148Q5 132 14 162Q24 206 62 179L117 153Z"/>
         <path d="M85 227L78 352Q98 371 127 353L150 246V220Z" fill="#558de4"/>
-        <ellipse cx="108" cy="295" rx="19" ry="21" fill="#94c7ff" strokeDasharray="4 6" strokeWidth="3"/>
+        <ellipse cx="108" cy="295" rx="19" ry="21" fill="#78acf4" stroke="none"/>
         <path d="M78 348Q52 352 54 379Q55 393 125 386L128 351Z" fill="#ff685b"/>
         <path d="M55 378L124 376M79 352L85 361M97 353L102 362" stroke="white"/>
         <circle cx="87" cy="76" r="13"/>

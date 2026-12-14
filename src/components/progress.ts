@@ -21,6 +21,7 @@ export const skills = {
   height: ['apprendre','Les sapins','Ranger deux ou trois arbres selon leur taille.','foret'],
   rows: ['apprendre','Qui manque en bas ?','Comparer deux groupes malgré un ordre différent et compléter le second.','ferme'],
   socks: ['apprendre','La lessive','Former des paires et viser une cible au doigt ou à la souris.','maison'],
+  build: ['apprendre','Mes constructions','Reproduire des modèles en choisissant où empiler les pièces, de bas en haut.','jouets'],
   train: ['apprendre','Le petit train','Reproduire un modèle de deux à quatre formes dans l’ordre.','ville'],
   shapes: ['apprendre','Les formes','Regrouper les objets de même forme.','chantier'],
   colors: ['apprendre','Les couleurs','Classer des objets selon leur couleur.','musique'],
