@@ -632,3 +632,9 @@ html:not(.in-world) body,.world-loader{
 .apple-row svg{width:96%;display:block}
 .apple-trays .tile.right:after{right:1%;font-size:clamp(16px,4vw,20px)}
 .lesson-note .gloss{display:block;color:#385778;font-size:.85em;margin-top:3px}
+.body-board{position:relative;width:min(100%,320px);margin:auto}
+.body-board svg{display:block;width:100%}
+.body-board button{position:absolute;translate:-50% -50%;width:22%;aspect-ratio:1;border:3px dashed #282443;box-shadow:0 0 0 3px white;background:#fff2;border-radius:50%;padding:0}
+.body-board button[data-highlight=true]{border:5px solid #00664b;background:#adff8155;box-shadow:0 0 0 5px #faff93}
+.body-board button:disabled:not([data-highlight=true]){visibility:hidden}
+.body-art svg{width:100%;height:100%}

@@ -26,6 +26,7 @@ export const skills = {
   colors: ['apprendre','Les couleurs','Classer des objets selon leur couleur.','musique'],
   pattern: ['apprendre','La suite','Prolonger une alternance de deux formes.','rail'],
   emotions: ['apprendre','Les émotions','Associer le ressenti exprimé par le piaf à une illustration.','fete'],
+  body: ['apprendre','Mon corps','Repérer six parties du corps puis reproduire un geste simple.','maison'],
   senses: ['apprendre','Mes cinq sens','Relier les sens à des parties du corps et à des actions.','musique'],
   living: ['apprendre','Vivant ou pas ?','Reconnaître les plantes et les animaux parmi des objets.','foret'],
   babies: ['apprendre','Les petits des animaux','Associer six petits à leur famille et enrichir le vocabulaire.','ferme'],

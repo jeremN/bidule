@@ -5,12 +5,13 @@ import { WorldArt, worlds } from './WorldArt';
 import { say } from './Activity';
 import { Face, Sense } from './Discovery';
 import { ObjectCard, Moment } from './Everyday';
+import { Child } from './Body';
 import { Animal } from './Animal';
 
 const groups: [string,Game[]][] = [
   ['J’écoute et je parle',['animals','actions','transport','words','syllables','echo','episodes']],
   ['Ma journée',['objects','moments']],
-  ['Mon corps et mes émotions',['emotions','senses']],
+  ['Mon corps et mes émotions',['emotions','senses','body']],
   ['Je compte et je compare',['count','compare','basket','snack','height']],
   ['Formes et modèles',['shapes','colors','pattern','train','rows','socks']],
   ['Je me repère et je trace',['position','trace','arches','loops']],
@@ -31,7 +32,8 @@ export function Menu({ section }: {section: keyof typeof sections}) {
         {ids.map(id => {
           const [,title,,scene] = skills[id];
           return <Link key={id} to="/mission/$jeu" params={{jeu:id}} className="world" onClick={() => say(title)}>
-            {id==='objects' || id==='homeWords' ? <span className="art pets senses"><ObjectCard index={2}/><ObjectCard index={5}/></span> :
+            {id==='body' ? <span className="art pets body-art"><Child/></span> :
+              id==='objects' || id==='homeWords' ? <span className="art pets senses"><ObjectCard index={2}/><ObjectCard index={5}/></span> :
               id==='moments' ? <span className="art pets"><Moment index={0}/><Moment index={2}/></span> :
               id==='emotions' ? <span className="art pets"><Face mood={0}/><Face mood={1}/></span> :
               id==='senses' ? <span className="art pets senses"><Sense index={0}/><Sense index={1}/></span> :
