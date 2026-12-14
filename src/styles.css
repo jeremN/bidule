@@ -631,3 +631,4 @@ html:not(.in-world) body,.world-loader{
 .apple-row span:empty{border:2px dashed #846347;border-radius:50%;transform:scale(.85)}
 .apple-row svg{width:96%;display:block}
 .apple-trays .tile.right:after{right:1%;font-size:clamp(16px,4vw,20px)}
+.lesson-note .gloss{display:block;color:#385778;font-size:.85em;margin-top:3px}

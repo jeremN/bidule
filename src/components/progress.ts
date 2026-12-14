@@ -43,6 +43,8 @@ export const skills = {
   trace: ['apprendre','Sur le chemin','Suivre un tracé horizontal, oblique ou courbe.','foret'],
   water: ['apprendre','Ça flotte ?','Prévoir puis observer ce qui flotte ou coule.','eau'],
   bulletin: ['apprendre','Quel temps fait-il ?','Relier une observation au phénomène météo correspondant.','meteo'],
+  farmWords: ['anglais','Les animaux en anglais','Reconnaître à l’oral les noms de six animaux familiers.','ferme'],
+  homeWords: ['anglais','La maison en anglais','Associer six mots anglais à des objets du quotidien.','maison'],
   sky: ['anglais','Look at the sky!','Reconnaître les mots de la météo en anglais.','montagne'],
   weather: ['anglais','La météo en anglais','Reconnaître la pluie, la neige et l’arc-en-ciel à l’oral.','meteo'],
   rainbow: ['anglais','Red, yellow, blue','Associer un mot anglais à une couleur.','fete'],

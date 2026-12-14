@@ -25,10 +25,23 @@ const syllables = [
   [animals[5],'cadeau','ca'],
   [animals[3],'collier','co']
 ] as const;
-const bank = {objects,moments,syllables,position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
+const farmWords=['cat','dog','cow','pig','sheep','duck'] as const;
+const homeWords=['toothbrush','spoon','umbrella','comb','pencil','key'] as const;
+const bank = {farmWords,homeWords,objects,moments,syllables,position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
 type Listening = keyof typeof bank;
 
+export function isListening(id:string):id is Listening {
+  return Object.hasOwn(bank,id);
+}
+
 function question(game:Listening,i:number) {
+  if (game==='farmWords' || game==='homeWords') {
+    const farm=game==='farmWords';
+    const label=bank[game][i];
+    const translation=farm ? animals[i][1] : objects[i][0];
+    return {label,prompt:'Find the '+label+'!',explanation:'The '+label+'.',translation,
+      image:farm ? <Animal kind={animals[i][0]}/> : <ObjectCard index={i}/>};
+  }
   if (game==='objects' || game==='moments') {
     const [label,prompt,explanation]=bank[game][i];
     return {label,prompt,explanation,image:game==='objects'?<ObjectCard index={i}/>:<Moment index={i}/>};
@@ -98,7 +111,9 @@ export function Listen({game}: {game:Listening}) {
   useEffect(() => {setTasks(questions(game));},[game]);
   if (!tasks.length) return null;
   const {target,choices} = tasks[step];
-  const {prompt,explanation,image}=question(game,target);
+  const current=question(game,target);
+  const {prompt,explanation,image}=current;
+  const lang=current.translation?'en-GB':'fr-FR';
   const wide = game==='actions' || game==='transport' || game==='words';
   const right = answer === target;
   const won = right && step === tasks.length - 1;
@@ -106,30 +121,32 @@ export function Listen({game}: {game:Listening}) {
     choose(i);
     if (i !== target) {
       assist(true);
-      say(question(game,i).label + '. ' + prompt);
+      say(question(game,i).label + '. ' + prompt,lang);
     } else {
       if (step === tasks.length-1) complete(game,helped);
-      else say(explanation);
+      else say(explanation,lang);
     }
   }
   function next() {
     if (won) {setTasks(questions(game)); assist(false);}
     choose(undefined); show(false); advance(won ? 0 : step + 1);
   }
-  return <Activity game={game} prompt={prompt} won={won} restart={next}>
+  return <Activity game={game} prompt={prompt} lang={lang} won={won} restart={next}>
     <div key={step} className={'listening ' + (wide ? 'vehicles' : '')}>
       {choices.map(i => {
         const card=question(game,i);
-        return <button key={i} aria-label={card.label} disabled={right} onClick={() => pick(i)}
+        return <button key={i} lang={lang} aria-label={card.label} disabled={right} onClick={() => pick(i)}
           className={'tile ' + (answer===i ? right ? 'right' : 'again' : '')}>
           {card.image}
         </button>;
       })}
     </div>
     <div className="lesson-note" aria-live="polite">
-      {right ? <button onClick={() => say(explanation)}>{explanation}</button> :
-        hint ? <button onClick={() => say(explanation)}><span className="clue-image">{image}</span>{explanation}</button> :
-        <button className="engins-link" onClick={() => {assist(true);show(true);say(explanation);}}>Un indice ?</button>}
+      {right || hint ? <button onClick={() => say(explanation,lang)}>
+          {!right && <span className="clue-image">{image}</span>}
+          <span><span lang={lang}>{explanation}</span>{current.translation && <small className="gloss">{current.translation}</small>}</span>
+        </button> :
+        <button className="engins-link" onClick={() => {assist(true);show(true);say(explanation,lang);}}>Un indice ?</button>}
     </div>
     {!won && right && <div className="feedback"><button className="engins-link" onClick={next}>Suite →</button></div>}
     <div className="steps">{tasks.map((_,i) => <i key={i} data-filled={i<step || (i===step && right)}/>)}</div>

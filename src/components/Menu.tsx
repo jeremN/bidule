@@ -31,11 +31,11 @@ export function Menu({ section }: {section: keyof typeof sections}) {
         {ids.map(id => {
           const [,title,,scene] = skills[id];
           return <Link key={id} to="/mission/$jeu" params={{jeu:id}} className="world" onClick={() => say(title)}>
-            {id==='objects' ? <span className="art pets senses"><ObjectCard index={2}/><ObjectCard index={5}/></span> :
+            {id==='objects' || id==='homeWords' ? <span className="art pets senses"><ObjectCard index={2}/><ObjectCard index={5}/></span> :
               id==='moments' ? <span className="art pets"><Moment index={0}/><Moment index={2}/></span> :
               id==='emotions' ? <span className="art pets"><Face mood={0}/><Face mood={1}/></span> :
               id==='senses' ? <span className="art pets senses"><Sense index={0}/><Sense index={1}/></span> :
-              id==='animals' ? <span className="art pets"><Animal kind="chat"/><Animal kind="chien"/></span> :
+              id==='animals' || id==='farmWords' ? <span className="art pets"><Animal kind="chat"/><Animal kind="chien"/></span> :
               <WorldArt world={worlds.find(w => w.to === '/' + scene)!}/>}
             <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
             {due === id && <span className="review">À revoir</span>}
