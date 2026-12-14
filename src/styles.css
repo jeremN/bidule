@@ -590,3 +590,18 @@ html:not(.in-world) body,.world-loader{
  .basket svg,.tree-line svg,.wagons svg{transition:transform 180ms cubic-bezier(.23,1,.32,1),opacity 140ms ease-out}
  @starting-style{.basket svg,.tree-line svg,.wagons svg{opacity:0;transform:translateY(-8px) scale(.92)}}
 }
+
+/* Observation and time */
+.pet-row,.scene-stock{display:flex;justify-content:center;gap:12px;max-width:510px;margin:28px auto}
+.pet-row span,.scene-stock .tile{display:grid;place-items:center;place-content:stretch;flex:1;max-width:155px;aspect-ratio:170/150;background:#fffdf6;border:3px solid;border-radius:20px;box-shadow:0 4px var(--ink);font-size:clamp(34px,6vw,48px);overflow:hidden}
+.pet-row svg,.scene-stock svg{width:100%;display:block}
+.silhouette{margin:24px auto;width:min(34%,165px);overflow:hidden;border:3px solid;border-radius:26px;background:#fffdf6;box-shadow:0 5px var(--ink)}
+.silhouette svg{display:block;width:100%}
+.silhouette:not(.revealed) svg{filter:brightness(.12)}
+.timeline span,.stock.scene-stock .tile{width:auto;aspect-ratio:170/165}
+.timeline span:empty{border-style:dashed;background:#ffffff66}
+.timeline span:not(:empty){background:#ffdf78}
+@media(prefers-reduced-motion:no-preference){
+ .pet-row svg{transition:opacity 160ms ease-out,transform 170ms cubic-bezier(.23,1,.32,1)}
+ @starting-style{.pet-row svg{opacity:0;transform:scale(.94)}}
+}

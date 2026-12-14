@@ -10,7 +10,7 @@ const groups: [string,Game[]][] = [
   ['Je compte et je compare',['count','basket','snack','height']],
   ['Formes et modèles',['shapes','colors','pattern','train']],
   ['Je me repère et je trace',['position','trace']],
-  ['Je découvre la nature',['water','bulletin']]
+  ['Je découvre la nature',['sequence','water','bulletin']]
 ];
 
 export function Menu({ section }: {section: keyof typeof sections}) {

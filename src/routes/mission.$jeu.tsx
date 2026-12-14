@@ -3,6 +3,8 @@ import { games, type Game } from '../components/progress';
 import { Count, English, Memory } from '../components/Games';
 import { Listen } from '../components/Listen';
 import { Manipulate } from '../components/Manipulate';
+import { Observation } from '../components/Observation';
+import { Sequence } from '../components/Sequence';
 import { Trace } from '../components/Trace';
 import { Water } from '../components/Water';
 import { Workshop, Puzzle } from '../components/Workshop';
@@ -18,6 +20,8 @@ function Mission() {
   if (id === 'puzzle') return <Puzzle/>;
   if (id === 'words' || id === 'position' || id === 'animals' || id === 'transport' || id === 'actions') return <Listen key={id} game={id}/>;
   if (id === 'basket' || id === 'snack' || id === 'height' || id === 'train') return <Manipulate key={id} game={id}/>;
+  if (id === 'missing' || id === 'shadow') return <Observation key={id} game={id}/>;
+  if (id === 'sequence') return <Sequence/>;
   if (id === 'trace') return <Trace/>;
   if (id === 'water') return <Water/>;
   return <Workshop key={id} game={id}/>;

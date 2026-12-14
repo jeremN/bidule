@@ -10,12 +10,14 @@ export const animals = [
 const coats = {chat:'#ffac43',chien:'#f6c074',vache:'#fffdf3',cochon:'#ffa1ad',mouton:'#ffdeae',canard:'#ffdc36'};
 type Species = keyof typeof coats;
 
-export function Animal({kind}: {kind:Species}) {
+export function Animal({kind, cutout=false}: {kind:Species;cutout?:boolean}) {
   const coat=coats[kind];
   return <svg viewBox="0 0 170 150" aria-hidden="true">
+    {!cutout && <>
     <rect width="170" height="150" fill={kind==='canard'?'#9ae6ff':'#b8eaff'}/>
     <path d="M0 49Q0 35 14 35Q25 12 44 31Q59 31 62 49M126 26Q139 7 151 20Q169 13 170 26" fill="#fffdf3"/>
     <path d="M0 107Q30 84 89 108T170 95V150H0Z" fill={kind==='canard'?'#57c6ed':'#8ad685'}/>
+    </>}
     <g stroke="#282443" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" fill={coat}>
       <ellipse cx="85" cy="152" rx="45" ry="43"/>
       {[-1,1].map(s=><g key={s} transform={`translate(85 0) scale(${s} 1)`}>
