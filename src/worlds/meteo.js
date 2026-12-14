@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { grp, box, freeze, cylY, cylZ, add, rail } from '../kit/geo.js';
-import { discovery, oval, sides, ink, blue, red, cream, wood, gold, green, pine } from '../kit/discovery.js';
+import { discovery, oval, sides, ink, blue, red, cream, wood, gold, green } from '../kit/discovery.js';
+import { valley, weatherControls, instruments, stationIcon } from './weather-valley.js';
 import { lin } from '../kit/tween.js';
 
 function cloud(g,x,y,z,color){
@@ -29,16 +30,12 @@ function flower(g,x,z,color){
   for(const s of sides)oval(g,green,x+s*.29,.61+s*.15,z,.42,.13,.16).rotation.z=s*.62;
   cylZ(g,.25,.35,gold,x,1.4,z);
 }
-export default discovery('meteo','La météo','Observe les nuages ! Que se passe-t-il quand le soleil revient après la pluie ?',
+
+const world = discovery('meteo','La météo','Choisis le temps, change de saison et observe la vallée !',
   ['#b2dc73','#65c577','#39805e'],g=>{
-    for(const x of [-12,-6,0,6,12]){
-      add(g,new THREE.ConeGeometry(4.6,6,7),0x526783,x,3,-8);
-      add(g,new THREE.ConeGeometry(1.69,2.2,7),0xf4f8ff,x,4.92,-8);
-    }
-    for(const s of sides)for(let i=0;i<5;i++)pine(g,s*(12.6+Math.sin(i*14)),1.64*i,.85+.3*Math.cos(i));
-    for(let i=-6;i<=6;i++)flower(g,i*2,9,i%2?red:cream);
-    oval(g,0xe6faff,7,.13,-2,6.6,.32,4.9);
+    valley(g,flower);
   },{
+    station: instruments,
     pluie:{name:'La pluie',verb:'Arroser',at:[-7,-3],height:7,
       use:'La pluie apporte de l’eau aux plantes.',how:'Dans le nuage, les petites gouttes se rejoignent. Elles grossissent et tombent.',
       model(g,label){
@@ -64,7 +61,7 @@ export default discovery('meteo','La météo','Observe les nuages ! Que se passe
           await play('Avec de l’eau et du temps, les fleurs grandissent !','les fleurs',2,k=>garden.scale.y=.35+.95*k);
         };
       }},
-    couleurs:{name:'L’arc-en-ciel',verb:'Découvrir',at:[0,5],height:6,width:14,
+    couleurs:{name:'L’arc-en-ciel',verb:'Découvrir',at:[-2,5],height:6,width:14,
       use:'Il apparaît quand le soleil éclaire les gouttes de pluie.',how:'Les gouttes séparent les couleurs cachées dans la lumière du soleil.',
       model(g,label){
         const sun=grp(g,-4,4,-1);
@@ -90,7 +87,7 @@ export default discovery('meteo','La météo','Observe les nuages ! Que se passe
           }),lin);
         };
       }},
-    neige:{name:'La neige',verb:'Neiger',at:[7,-2],height:7,
+    neige:{name:'La neige',verb:'Neiger',at:[7,-3],height:7,
       use:'La neige est faite de tout petits cristaux de glace.',how:'Quand il fait assez froid, les flocons restent sur le sol et on peut faire des boules.',
       model(g,label){
         const c=cloud(g,0,6.3,0,0xf5fbff),snow=shower(g,true);snow(0);
@@ -125,3 +122,11 @@ export default discovery('meteo','La météo','Observe les nuages ! Que se passe
         };
       }}
   });
+
+world.controls=weatherControls;
+world.artOrder=['pluie','couleurs','neige'];
+world.icons.station=stationIcon;
+world.overview.az=Math.PI/4+.06;
+world.overview.elevation=29;
+world.overview.focus=[0,2.7,0];
+export default world;

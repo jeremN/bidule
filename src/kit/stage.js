@@ -280,6 +280,12 @@ export function createStage(world, root, opts = {}) {
   const ctx = { THREE, scene, renderer, makeStation, part, roll, step, throwClod, isClear, stations, radius: RAD, onUpdate: (fn) => updaters.push(fn) };
   lampBudget(world.lampLights != null ? world.lampLights : 0);
   world.build(ctx);
+  // Optional controls live with this stage, including when a world is reopened.
+  const panel = world.controls?.(ctx, reduceMotion);
+  if (panel) {
+    captionEl.before(panel.element);
+    panel.select(null);
+  }
   // ?solo=<id>: only that machine on an empty ground, to look at the model closely
   const solo = (id) => { const keep = stations.find((s) => s.id === id);
     scene.children.forEach((o) => { if (o !== ground && !o.isLight) o.visible = !keep || o === keep.g || !!(o.userData && o.userData.st === keep); }); };
@@ -300,7 +306,7 @@ export function createStage(world, root, opts = {}) {
   const focus = new V3(...ov.focus), focusT = focus.clone();
   let sheetBounds, orientation=0;
   function computeView() {
-    const topB = (destinations && !destinations.hidden ? destinations : $('#top')).getBoundingClientRect().bottom, dockT = dockEl.getBoundingClientRect().top;
+    const topB = (panel && !panel.element.hidden ? panel.element : destinations && !destinations.hidden ? destinations : $('#top')).getBoundingClientRect().bottom, dockT = dockEl.getBoundingClientRect().top;
     let L = 0, R = SW, T, B;
     if (!startEl.hidden) { VT = Math.max(34 * SK, (46 * SK * SH) / SW); fxT = 0.5; fyT = 0.5; focusT.set(...ov.focus); return; }
     if (current) {
@@ -394,6 +400,7 @@ export function createStage(world, root, opts = {}) {
     if (current === st) { say(`${st.full}. ${st.use}`); hop(st); return; }
     if (destinations) destinations.hidden = true;
     current = st; activeKey = null;
+    panel?.select(st.id);
     // Measure once per selection to avoid forcing layout during camera movement.
     st.partTags.forEach(tag => {
       tag.width = tag.el.lastElementChild.offsetWidth;
@@ -407,6 +414,7 @@ export function createStage(world, root, opts = {}) {
   }
   function overview() {
     if (busy) return; current = null;
+    panel?.select(null);
     if (destinations) destinations.hidden = false; activeKey = null;
     stations.forEach((s) => s.card.setAttribute('aria-pressed', 'false'));
     sheetEl.hidden = true; $('#back').hidden = true; $('#brand').hidden = false;
@@ -479,7 +487,7 @@ export function createStage(world, root, opts = {}) {
     if (!d || d.moved > 10 || !startEl.hidden || e.type === 'pointercancel') return;
     const r = canvas.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam);
-    const hit = ray.intersectObjects(stations.map((s) => s.g), true)[0]; if (!hit) return;
+    const hit = ray.intersectObjects(stations.filter(s => s.g.visible).map((s) => s.g), true)[0]; if (!hit) return;
     let o = hit.object; while (o && !o.userData.st) o = o.parent; if (o) select(o.userData.st);
   };
   canvas.addEventListener('pointerup', up);
@@ -528,7 +536,7 @@ export function createStage(world, root, opts = {}) {
     const showName = !current && startEl.hidden;
     if (showName) placeNames();
     stations.forEach((st) => {
-      st.nameTag.classList.toggle('show', showName);
+      st.nameTag.classList.toggle('show', showName && st.g.visible);
       let cx = SW * fx;
       if (current === st) { (st.focusAt || st.tagAt).getWorldPosition(pv).project(cam); cx = ((pv.x + 1) / 2) * SW; }
       const occupied = current === st && sheetBounds ? [sheetBounds] : [];

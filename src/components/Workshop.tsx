@@ -1,4 +1,6 @@
 import { useState, useEffect, type ReactNode } from 'react';
+import { Link } from '@tanstack/react-router';
+import { forecasts, weatherSymbol } from '../worlds/forecast';
 import { Activity, say } from './Activity';
 import { challenge, complete, type Game } from './progress';
 import { shuffle } from './Games';
@@ -11,14 +13,15 @@ const shapes = ['rond','carré','triangle'];
 const amounts = ['un','deux','trois'];
 const words = ['red','yellow','blue'];
 const numbers = ['one','two','three'];
-type Lesson = Extract<Game,'shapes'|'colors'|'pattern'|'odd'|'search'|'rainbow'|'numbers'>;
-type Piece = { shape: number; color: number; picture?: number; dots?: number };
+type Lesson = Extract<Game,'shapes'|'colors'|'pattern'|'odd'|'search'|'rainbow'|'numbers'|'sky'|'bulletin'>;
+type Piece = { shape: number; color: number; picture?: number; dots?: number; forecast?: keyof typeof forecasts };
 
 function Picture({ index }: {index: number}) {
   return <span className="world picture"><WorldArt world={pictures[index]} eager/></span>;
 }
 
 function Token({ piece }: {piece: Piece}) {
+  if (piece.forecast) return <span className="block" dangerouslySetInnerHTML={{__html:weatherSymbol(piece.forecast)}}/>;
   if (piece.picture !== undefined) return <Picture index={piece.picture}/>;
   if (piece.dots) return <span className="biscuits">{Array.from({length:piece.dots}, (_,i) => <i key={i}/>)}</span>;
   return <svg className="block" viewBox="0 0 100 100" aria-hidden="true">
@@ -31,6 +34,7 @@ function Token({ piece }: {piece: Piece}) {
 }
 
 function describe(piece: Piece) {
+  if (piece.forecast) return String(forecasts[piece.forecast][0]);
   if (piece.picture !== undefined) return pictures[piece.picture].title;
   if (piece.dots) return amounts[piece.dots - 1];
   return shapes[piece.shape] + ' ' + colors[piece.color];
@@ -75,6 +79,18 @@ function deal(game: Lesson, target: number, hard: boolean) {
       model = <div className={'detail-view' + (hard ? ' close' : '')}><Picture index={ids[0]}/></div>;
       break;
     }
+    case 'sky':
+    case 'bulletin': {
+      const keys = Object.keys(forecasts) as (keyof typeof forecasts)[];
+      const key = keys[target];
+      const others = shuffle(keys.filter(k => k !== key)).slice(0,hard ? 2 : 1);
+      const [name,english,clue] = forecasts[key];
+      prompt = String(game === 'sky' ? english : clue);
+      hint = game === 'sky' ? String(name) : '';
+      pieces = [key,...others].map(forecast => ({forecast,shape:0,color:0}));
+      matches = p => p.forecast === key;
+      break;
+    }
     case 'rainbow':
       prompt = 'Find ' + words[target] + '!';
       pieces = choices.map(color => ({shape:0,color}));
@@ -92,7 +108,8 @@ function deal(game: Lesson, target: number, hard: boolean) {
 
 function rounds(game: Lesson) {
   const hard = challenge(game);
-  return shuffle([0,1,2]).map(target => deal(game,target,hard));
+  const targets = game === 'sky' || game === 'bulletin' ? Object.keys(forecasts).map((_,i) => i) : [0,1,2];
+  return shuffle(targets).slice(0,3).map(target => deal(game,target,hard));
 }
 
 export function Workshop({game}: {game: Lesson}) {
@@ -136,6 +153,7 @@ export function Workshop({game}: {game: Lesson}) {
         translation ? <button onClick={() => {assist(true);show(true);say(translation);}}>{hint ? translation : 'Aide en français'}</button> :
         miss !== -1 ? 'Essaie encore !' : selected.length ? 'Encore une !' : null}
     </div>
+    {won && (game === 'sky' || game === 'bulletin') && <Link to="/meteo" className="engins-link">Explorer la vallée →</Link>}
     <div className="steps">{tasks.map((_,i) => <i key={i} data-filled={i < step || (i === step && right)}/>)}</div>
   </Activity>;
 }
