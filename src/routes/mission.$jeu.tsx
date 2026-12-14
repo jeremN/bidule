@@ -5,6 +5,7 @@ import { Listen } from '../components/Listen';
 import { Living } from '../components/Living';
 import { Manipulate } from '../components/Manipulate';
 import { Observation } from '../components/Observation';
+import { Compare } from '../components/Compare';
 import { Collections } from '../components/Collections';
 import { Sequence } from '../components/Sequence';
 import { Echo } from '../components/Echo';
@@ -21,6 +22,7 @@ function Mission() {
   if (id === 'echo') return <Echo/>;
   if (id === 'living') return <Living/>;
   if (id === 'memory') return <Memory/>;
+  if (id === 'compare') return <Compare/>;
   if (id === 'count') return <Count/>;
   if (id === 'weather') return <English/>;
   if (id === 'puzzle') return <Puzzle/>;

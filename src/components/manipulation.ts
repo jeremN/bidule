@@ -48,3 +48,19 @@ export function feedback({game,target}:Round, placed:number[]) {
   if (game==='train') return 'Cherche le '+cargo[target[wrong]]+'.';
   return target[0]===0 ? 'Choisis le plus petit arbre qui reste.' : 'Choisis le plus grand arbre qui reste.';
 }
+
+export function comparisons(hard:boolean) {
+  const values=hard?[1,2,3,4]:[1,2,3];
+  const size=hard?3:2;
+  const more=hard?[1,2,3]:[1,3];
+  const less=hard?[2,3,4]:[1,2];
+  const equal=mix(values).slice(0,size);
+  return [
+    {prompt:'Où y a-t-il le plus de pommes ?',options:mix(more),target:Math.max(...more),model:null,
+      clue:'Cherche la rangée la plus remplie.'},
+    {prompt:'Où y a-t-il le moins de pommes ?',options:mix(less),target:Math.min(...less),model:null,
+      clue:'Cherche la rangée avec le plus de places vides.'},
+    {prompt:'Trouve autant de pommes que sur le plateau jaune.',options:mix(equal),target:equal[0],model:equal[0],
+      clue:'Cherche la rangée avec le même nombre de pommes.'}
+  ];
+}
