@@ -29,6 +29,8 @@ export const skills = {
   living: ['apprendre','Vivant ou pas ?','Reconnaître les plantes et les animaux parmi des objets.','foret'],
   babies: ['apprendre','Les petits des animaux','Associer six petits à leur famille et enrichir le vocabulaire.','ferme'],
   animals: ['apprendre','Qui fait ce bruit ?','Associer le cri imité à un animal et nommer son cri.','ferme'],
+  objects: ['apprendre','À quoi ça sert ?','Associer six objets du quotidien à leur usage et les nommer.','maison'],
+  moments: ['apprendre','La journée du piaf','Distinguer le matin, midi et le soir à partir du ciel et des activités.','meteo'],
   actions: ['apprendre','Que fait-on ?','Comprendre et réutiliser les verbes du quotidien.','maison'],
   transport: ['apprendre','Qui suis-je ?','Identifier un véhicule à partir de sa description.','port'],
   words: ['apprendre','Les mots du chantier','Associer le nom d’un engin à son image et à son rôle.','travaux'],

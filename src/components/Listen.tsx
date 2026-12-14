@@ -6,6 +6,7 @@ import { Animal, animals } from './Animal';
 import { WorldArt, worlds } from './WorldArt';
 import { actions, transport } from './language';
 import { Face, Sense, babies, emotions, senses } from './Discovery';
+import { objects, moments, ObjectCard, Moment } from './Everyday';
 import { Pilot } from './Pilot';
 import machines from '../art/dock/chantier.webp';
 
@@ -24,10 +25,14 @@ const syllables = [
   [animals[5],'cadeau','ca'],
   [animals[3],'collier','co']
 ] as const;
-const bank = {syllables,position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
+const bank = {objects,moments,syllables,position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
 type Listening = keyof typeof bank;
 
 function question(game:Listening,i:number) {
+  if (game==='objects' || game==='moments') {
+    const [label,prompt,explanation]=bank[game][i];
+    return {label,prompt,explanation,image:game==='objects'?<ObjectCard index={i}/>:<Moment index={i}/>};
+  }
   if (game==='emotions' || game==='senses') {
     const [label,line,explanation]=bank[game][i];
     const prompt=game==='emotions' ? line+' Trouve le piaf.' : line;
@@ -65,7 +70,7 @@ function question(game:Listening,i:number) {
 function questions(game: Listening) {
   const count = challenge(game) ? 3 : 2;
   const pool = bank[game].map((_,i)=>i);
-  return shuffle(pool).slice(0,3).map(target => {
+  return (game==='moments' ? pool : shuffle(pool)).slice(0,3).map(target => {
     const others = shuffle(pool.filter(i => i !== target)).slice(0,count-1);
     return {target, choices:shuffle([...others,target])};
   });
