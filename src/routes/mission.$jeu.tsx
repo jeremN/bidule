@@ -6,6 +6,7 @@ import { Living } from '../components/Living';
 import { Manipulate } from '../components/Manipulate';
 import { Observation } from '../components/Observation';
 import { Sequence } from '../components/Sequence';
+import { Echo } from '../components/Echo';
 import { Trace } from '../components/Trace';
 import { Water } from '../components/Water';
 import { Workshop, Puzzle } from '../components/Workshop';
@@ -15,16 +16,17 @@ export const Route = createFileRoute('/mission/$jeu')({ component: Mission });
 function Mission() {
   const id = Route.useParams().jeu as Game;
   if (!games.includes(id)) return <Link to="/">Retour à l’accueil</Link>;
+  if (id === 'echo') return <Echo/>;
   if (id === 'living') return <Living/>;
   if (id === 'memory') return <Memory/>;
   if (id === 'count') return <Count/>;
   if (id === 'weather') return <English/>;
   if (id === 'puzzle') return <Puzzle/>;
-  if (id === 'babies' || id === 'senses' || id === 'emotions' || id === 'words' || id === 'position' || id === 'animals' || id === 'transport' || id === 'actions') return <Listen key={id} game={id}/>;
+  if (id === 'syllables' || id === 'babies' || id === 'senses' || id === 'emotions' || id === 'words' || id === 'position' || id === 'animals' || id === 'transport' || id === 'actions') return <Listen key={id} game={id}/>;
   if (id === 'basket' || id === 'snack' || id === 'height' || id === 'train') return <Manipulate key={id} game={id}/>;
   if (id === 'missing' || id === 'shadow') return <Observation key={id} game={id}/>;
   if (id === 'sequence') return <Sequence/>;
-  if (id === 'trace') return <Trace/>;
+  if (id === 'trace' || id === 'arches' || id === 'loops') return <Trace key={id} game={id}/>;
   if (id === 'water') return <Water/>;
   return <Workshop key={id} game={id}/>;
 }

@@ -18,7 +18,13 @@ const vehicles = [
   [11,'le rouleau compresseur','Il tasse le sol avec son rouleau.']
 ] as const;
 const places = ['sur la table','sous la table','à côté de la table'];
-const bank = {position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
+const syllables = [
+  [animals[0],'chapeau','cha'],
+  [animals[4],'moulin','mou'],
+  [animals[5],'cadeau','ca'],
+  [animals[3],'collier','co']
+] as const;
+const bank = {syllables,position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
 type Listening = keyof typeof bank;
 
 function question(game:Listening,i:number) {
@@ -26,6 +32,11 @@ function question(game:Listening,i:number) {
     const [label,line,explanation]=bank[game][i];
     const prompt=game==='emotions' ? line+' Trouve le piaf.' : line;
     return {label,prompt,explanation,image:game==='emotions'?<Face mood={i}/>:<Sense index={i}/>};
+  }
+  if (game==='syllables') {
+    const [[kind,label],word,sound]=syllables[i];
+    return {label,prompt:'Quel animal commence comme « '+word+' » ?',
+      explanation:word+' et '+kind+' commencent par « '+sound+' ».',image:<Animal kind={kind}/>};
   }
   if (game==='babies') {
     const [kind,label]=animals[i];

@@ -3,17 +3,32 @@ import { Activity, say } from './Activity';
 import { challenge, complete } from './progress';
 import { Pilot } from './Pilot';
 
-const prompts = ['Fais glisser le piaf vers l’étoile.', 'Fais monter le piaf sur la pente.', 'Suis les vagues avec le piaf.'];
+const prompts = {
+  arches: ['Monte et redescends le grand pont.', 'Passe sur les petits ponts.', 'Descends et remonte avec le piaf.'],
+  loops: ['Fais le tour de l’ovale.', 'Suis le rond avec le piaf.', 'Tourne comme une coquille d’escargot.'],
+  trace: ['Fais glisser le piaf vers l’étoile.', 'Fais monter le piaf sur la pente.', 'Suis les vagues avec le piaf.']
+};
+type Trail = keyof typeof prompts;
 const last = 40;
-function path(step:number, hard:boolean) {
+function path(game:Trail, step:number, hard:boolean) {
   return Array.from({length:last+1},(_,i) => {
     const t = i/last;
+    if (game === 'arches') {
+      const count = step===0 ? 1 : hard ? 3 : 2;
+      const rise = 120*Math.abs(Math.sin(count*Math.PI*t));
+      return {x:52+316*t,y:step===2 ? 55+rise : 175-rise};
+    }
+    if (game === 'loops') {
+      const angle = (step===2 ? 2.5 : 1.65)*Math.PI*t + .175*Math.PI;
+      const scale = step===2 ? 1-.82*t : 1;
+      return {x:210+(step===1 ? 80 : 143)*scale*Math.cos(angle),y:115-79*scale*Math.sin(angle)};
+    }
     const y = step === 0 ? 120 : step === 1 ? 180-115*t : 122-50*Math.sin((hard ? 4 : 2)*Math.PI*t);
     return {x:52+316*t,y};
   });
 }
 
-export function Trace() {
+export function Trace({game}:{game:Trail}) {
   const [hard,level] = useState(false);
   const [step,advance] = useState(0);
   const [index,move] = useState(0);
@@ -21,8 +36,8 @@ export function Trace() {
   const [helped,assist] = useState(false);
   const pointer = useRef<number | null>(null);
   const cursor = useRef(0);
-  useEffect(() => {level(challenge('trace'));},[]);
-  const points = path(step,hard);
+  useEffect(() => {level(challenge(game));},[game]);
+  const points = path(game,step,hard);
   const line = points.map(p => p.x+','+p.y).join(' ');
   const bird = points[index];
   const star = points[last];
@@ -36,7 +51,7 @@ export function Trace() {
     move(n); show(false);
     if (n === last) {
       pointer.current = null;
-      if (step === 2) complete('trace',helped || guided);
+      if (step === 2) complete(game,helped || guided);
       else say('Bravo !');
     }
   }
@@ -53,17 +68,17 @@ export function Trace() {
       return;
     }
     while (n < last && distance(n+1) < distance(n)) n++;
-    if (distance(n) <= radius) update(distance(last) < 14 ? last : n);
+    if (distance(n) <= radius) update(n>=last-2 && distance(last) < 14 ? last : n);
   }
   function next() {
     if (cursor.current !== last) return;
     cursor.current = 0;
     pointer.current = null;
     move(0); show(false);
-    if (won) { level(challenge('trace')); assist(false); }
+    if (won) { level(challenge(game)); assist(false); }
     advance(won ? 0 : step + 1);
   }
-  return <Activity game="trace" prompt={prompts[step]} won={won} restart={next}>
+  return <Activity game={game} prompt={prompts[game][step]} won={won} restart={next}>
     <svg className="trace-board" viewBox="0 0 420 230" role="slider" aria-label="Chemin du piaf"
       tabIndex={0} aria-valuenow={index} aria-valuemin={0} aria-valuemax={last}
       onKeyDown={e => {
@@ -87,7 +102,7 @@ export function Trace() {
         <polyline points={line} stroke="#282443" strokeWidth={radius*2+5}/>
         <polyline points={line} stroke="#fff6d8" strokeWidth={radius*2}/>
         <polyline points={line} stroke="#b28861" strokeWidth="5" strokeDasharray="3 13"/>
-        <polyline points={line} stroke="#008769" strokeWidth="12" pathLength={last} strokeDasharray={index+' 100'}/>
+        <polyline points={points.slice(0,index+1).map(p=>p.x+','+p.y).join(' ')} stroke="#008769" strokeWidth="12"/>
       </g>
       <path transform={'translate('+star.x+' '+star.y+')'} d="M0 -26 8 -9 26 -8 13 5 16 24 0 15 -16 24 -13 5 -26 -8 -8 -9Z" stroke="#282443" strokeWidth="4" fill="#ffda3b" strokeLinejoin="round"/>
       <Pilot x={bird.x} y={bird.y+27} size={.91}/>
@@ -102,6 +117,6 @@ export function Trace() {
         <button onClick={() => say('Pose ton doigt sur le piaf et suis le chemin.')}>
           {hint ? 'Repars du piaf !' : 'Pose ton doigt sur le piaf.'}</button>}
     </div>
-    <div className="steps">{prompts.map((_,i) => <i key={i} data-filled={i<step || (i===step && done)}/>)}</div>
+    <div className="steps">{prompts[game].map((_,i) => <i key={i} data-filled={i<step || (i===step && done)}/>)}</div>
   </Activity>;
 }

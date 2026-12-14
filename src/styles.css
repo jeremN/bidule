@@ -607,3 +607,5 @@ html:not(.in-world) body,.world-loader{
 }
 .doors .world .pets.senses{background:#fff3cd}
 .nature .tile svg{height:100%}
+.drums .tile{background:#fffcf0}
+.drums .tile[data-lit=true]{background:#ffde61;box-shadow:0 0 0 5px white,0 6px var(--ink)}
