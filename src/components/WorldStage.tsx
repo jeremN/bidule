@@ -1,3 +1,4 @@
+import { save } from './progress';
 import { moveCard } from './worldTransition';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { WorldArt, worlds } from './WorldArt';
@@ -9,9 +10,10 @@ type WorldModule = { default: unknown };
  * Mounts a 3D world. The engine (three.js + canvas textures) only exists in the browser,
  * so it is loaded lazily inside the effect and never runs during prerendering.
  */
-export function WorldStage({ load, onDestination, skipStart }: {
+export function WorldStage({ load, onDestination, skipStart, visitPath }: {
   load: () => Promise<WorldModule>
   onDestination?: (zone: string) => void
+  visitPath?: string
   skipStart?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -40,6 +42,7 @@ export function WorldStage({ load, onDestination, skipStart }: {
       if (cancelled || !ref.current) return;
       dispose = createStage(module.default, ref.current, {
         onDestination, skipStart,
+        onStart: () => save('visit.' + (visitPath ?? path), String(Date.now())),
         homeHref: import.meta.env.BASE_URL + "explorer/",
         onHome: () => navigate({ to: "/explorer" }),
         onReady: () => {
@@ -60,7 +63,7 @@ export function WorldStage({ load, onDestination, skipStart }: {
       dispose?.();
       document.documentElement.classList.remove('in-world');
     };
-  }, [load, navigate, onDestination, skipStart]);
+  }, [load, navigate, onDestination, skipStart, path, visitPath]);
 
   return (
     <>

@@ -444,3 +444,24 @@ html:not(.in-world) body,.world-loader{
 }
 .tray span.block{display:block;width:60%}
 .tray .block svg{display:block;width:100%}
+
+/* Discovery album */
+.welcome footer{flex-wrap:wrap}
+.welcome footer a:first-child{background:#96e6c6}
+.notebook h1{font-size:clamp(35px,8.7vw,72px);white-space:nowrap}
+.notebook section{position:relative;margin:28px auto;padding:20px 20px 30px;background:repeating-linear-gradient(#fffdf6 0 29px,#d8eaf5 29px 30px);border:3px solid;border-radius:22px;box-shadow:0 6px #282443}
+.notebook section>h2{font:650 29px/1.1 var(--f-display);margin:0 0 16px}
+.notebook section p{font:500 19px/1.5 var(--f-display);margin:0}
+.notebook section p a{display:flex;width:fit-content}
+.notebook .again-list{background:#fff1b1}
+.notebook .again-list a{margin:5px 8px 6px 0}
+.stickers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:22px 14px}
+.notebook .stickers a.world{max-width:230px;border-radius:18px;text-align:center}
+.stickers strong{font:600 19px/1.15 var(--f-display);display:block;text-wrap:balance;padding:10px 6px}
+@media(max-width:440px){
+  .hub.notebook{padding-inline:12px}
+  .notebook section{padding:16px 12px 24px}
+  .stickers{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+  .stickers strong{font-size:16px}
+  .welcome footer a:nth-child(2){font-size:15px}
+}

@@ -446,7 +446,7 @@ export function createStage(world, root, opts = {}) {
     $('#muteX').setAttribute('opacity', audio.muted ? '1' : '0'); if (audio.muted) { stopVoice(); engineOff(); }
   });
   root.classList.add('at-start');
-  $('#play').addEventListener('click', () => { initAudio(); pickVoice(); startEl.hidden = true; if (ov.pins) captionEl.hidden = true; root.classList.remove('at-start'); resetView(); computeView(); say(world.welcome); });
+  $('#play').addEventListener('click', () => { initAudio(); pickVoice(); startEl.hidden = true; opts.onStart?.(); if (ov.pins) captionEl.hidden = true; root.classList.remove('at-start'); resetView(); computeView(); say(world.welcome); });
 
   /* ---------- moving around: one finger turns (and tilts), two fingers move and zoom; mouse: drag turns, right-drag or shift moves, wheel zooms ---------- */
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let drag = null; const pts = new Map();

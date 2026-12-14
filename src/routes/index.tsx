@@ -28,7 +28,9 @@ function Home() {
           </div>
         </Link>)}
     </nav>
-    <footer><Link className="engins-link" to="/engins">Piloter les engins →</Link>
+    <footer>
+      <Link className="engins-link" to="/carnet" onClick={() => say('Mon carnet')}>Mon carnet</Link>
+      <Link className="engins-link" to="/engins">Piloter les engins →</Link>
       <Link to="/parents">Espace parents</Link></footer>
   </main>;
 }

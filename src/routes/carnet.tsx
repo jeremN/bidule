@@ -1,0 +1,62 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { games, progress, read, review, skills } from '../components/progress';
+import { Flight } from '../components/Pilot';
+import { say } from '../components/Activity';
+import { WorldArt, worlds } from '../components/WorldArt';
+import { rememberCard } from '../components/worldTransition';
+
+export const Route = createFileRoute('/carnet')({
+  head: () => ({meta:[{title:'Bidule · Mon carnet'}]}),
+  component: Notebook
+});
+
+function collect() {
+  const visits = worlds.map(world => ({world, date:Number(read('visit.'+world.to))}))
+    .filter(entry => entry.date > 0).sort((a,b) => b.date-a.date);
+  const played = games.filter(id => progress(id).count > 0);
+  const revisit = (['jouer','apprendre','anglais'] as const).flatMap(section => {
+    const id = review(section);
+    return id ? [id] : [];
+  });
+  return {visits,played,revisit};
+}
+
+function Notebook() {
+  const [book,setBook] = useState<ReturnType<typeof collect>>();
+  useEffect(() => { setBook(collect()); }, []);
+  return <main className="hub notebook">
+    <Link to="/" className="engins-link">‹ Accueil</Link>
+    <header>
+      <h1><Flight/>Mon carnet</h1>
+      <p className="lead">Retrouve tes découvertes et tes jeux.</p>
+    </header>
+    {book && <>
+      {book.revisit.length > 0 && <section className="again-list">
+        <h2>On réessaie ?</h2>
+        {book.revisit.map(id => <Link className="engins-link" key={id} to="/mission/$jeu" params={{jeu:id}}
+          onClick={() => say(skills[id][1])}>{skills[id][1]} ↻</Link>)}
+      </section>}
+      <section>
+        <h2>Mes mondes</h2>
+        {book.visits.length ? <div className="stickers">
+          {book.visits.map(({world}) => <Link key={world.to} className="world" to={world.to} onClick={rememberCard}>
+            <WorldArt world={world}/><strong>{world.title}</strong>
+          </Link>)}
+        </div> : <p>Ton premier monde apparaîtra ici quand tu auras appuyé sur le bouton de départ.
+          <Link className="engins-link" to="/explorer">Explorer les mondes →</Link></p>}
+      </section>
+      <section>
+        <h2>Mes activités</h2>
+        {book.played.length ? <div className="stickers">
+          {book.played.map(id => <Link key={id} className="world" to="/mission/$jeu" params={{jeu:id}}
+            onClick={() => say(skills[id][1])}>
+            <WorldArt world={worlds.find(w=>w.to === '/'+skills[id][3])!}/>
+            <strong>{skills[id][1]}</strong>
+          </Link>)}
+        </div> : <p>Termine une partie pour ajouter ta première image.
+          <Link className="engins-link" to="/jouer">Choisir un jeu →</Link></p>}
+      </section>
+    </>}
+  </main>;
+}

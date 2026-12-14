@@ -8,5 +8,7 @@ export function SpaceStage({ initial }: { initial: 'base' | 'orbit' | 'explore' 
     return { default: spaceWorld(zone ?? initial) };
   }, [zone, initial]);
 
-  return <WorldStage key={zone ?? 'start'} load={load} onDestination={setZone} skipStart={zone !== null} />;
+  const active = zone ?? initial;
+  const visitPath = active === 'base' ? '/espace' : active === 'orbit' ? '/orbite' : '/lune-mars';
+  return <WorldStage visitPath={visitPath} key={zone ?? 'start'} load={load} onDestination={setZone} skipStart={zone !== null} />;
 }
