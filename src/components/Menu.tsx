@@ -3,22 +3,36 @@ import { useState, useEffect } from 'react';
 import { games, skills, sections, review, type Game } from './progress';
 import { WorldArt, worlds } from './WorldArt';
 import { say } from './Activity';
+import { Animal } from './Animal';
+
+const groups: [string,Game[]][] = [
+  ['J’écoute et je parle',['animals','actions','transport','words']],
+  ['Je compte et je compare',['count','shapes','colors','pattern']],
+  ['Je me repère et je trace',['position','trace']],
+  ['Je découvre la nature',['water','bulletin']]
+];
 
 export function Menu({ section }: {section: keyof typeof sections}) {
   const [due, suggest] = useState<Game>();
   useEffect(() => { suggest(review(section)); }, [section]);
+  const rows: [string,Game[]][] = section === 'apprendre' ? groups :
+    [['',games.filter(id => skills[id][0] === section)]];
   return <main className="hub activity">
     <Link className="engins-link" to="/">‹ Accueil</Link>
     <h1>{sections[section]}</h1>
-    <nav aria-label="Activités" className="doors library">
-      {games.filter(id => skills[id][0] === section).map(id => {
-        const [,title,,scene] = skills[id];
-        return <Link key={id} to="/mission/$jeu" params={{jeu:id}} className="world" onClick={() => say(title)}>
-          <WorldArt world={worlds.find(w => w.to === '/' + scene)!} eager/>
-          <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
-          {due === id && <span className="review">À revoir</span>}
-        </Link>;
-      })}
-    </nav>
+    {rows.map(([heading,ids])=><section className="lessons" key={heading}>
+      {heading && <h2>{heading}</h2>}
+      <nav aria-label={heading || 'Activités'} className="doors library">
+        {ids.map(id => {
+          const [,title,,scene] = skills[id];
+          return <Link key={id} to="/mission/$jeu" params={{jeu:id}} className="world" onClick={() => say(title)}>
+            {id==='animals' ? <span className="art pets"><Animal kind="chat"/><Animal kind="chien"/></span> :
+              <WorldArt world={worlds.find(w => w.to === '/' + scene)!}/>}
+            <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
+            {due === id && <span className="review">À revoir</span>}
+          </Link>;
+        })}
+      </nav>
+    </section>)}
   </main>;
 }

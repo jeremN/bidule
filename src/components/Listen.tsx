@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { Activity, say } from './Activity';
 import { shuffle } from './Games';
 import { challenge, complete } from './progress';
+import { Animal, animals } from './Animal';
+import { WorldArt, worlds } from './WorldArt';
+import { actions, transport } from './language';
 import { Pilot } from './Pilot';
 import machines from '../art/dock/chantier.webp';
 
@@ -14,11 +17,31 @@ const vehicles = [
   [11,'le rouleau compresseur','Il tasse le sol avec son rouleau.']
 ] as const;
 const places = ['sur la table','sous la table','à côté de la table'];
-type Listening = 'position'|'words';
+const bank = {position:places,words:vehicles,animals,actions,transport};
+type Listening = keyof typeof bank;
+
+function question(game:Listening,i:number) {
+  if (game==='position') {
+    const label='Le piaf est '+places[i];
+    return {label,prompt:'Trouve le piaf '+places[i]+' !',explanation:label+'.',image:<Table place={i}/>};
+  }
+  if (game==='words') {
+    const [panel,label,explanation]=vehicles[i];
+    return {label,prompt:'Trouve '+label+' !',explanation,
+      image:<span className="machine-hint"><img src={machines} alt="" style={{top:-100*panel+'%'}}/></span>};
+  }
+  if (game==='animals') {
+    const [kind,label,cry,explanation]=animals[i];
+    return {label,prompt:'Qui fait « '+cry+' » ?',explanation,image:<Animal kind={kind}/>};
+  }
+  const [scene,label,prompt,explanation]=bank[game][i];
+  return {label,prompt,explanation,image:<span className="world picture">
+    <WorldArt world={worlds.find(w=>w.to === scene)!} eager/></span>};
+}
 
 function questions(game: Listening) {
   const count = challenge(game) ? 3 : 2;
-  const pool = game === 'words' ? vehicles.map((_,i) => i) : [0,1,2];
+  const pool = bank[game].map((_,i)=>i);
   return shuffle(pool).slice(0,3).map(target => {
     const others = shuffle(pool.filter(i => i !== target)).slice(0,count-1);
     return {target, choices:shuffle([...others,target])};
@@ -47,17 +70,15 @@ export function Listen({game}: {game:Listening}) {
   useEffect(() => {setTasks(questions(game));},[game]);
   if (!tasks.length) return null;
   const {target,choices} = tasks[step];
-  const words = game === 'words';
-  const label = (i:number) => words ? vehicles[i][1] : 'Le piaf est ' + places[i];
-  const prompt = words ? 'Trouve ' + label(target) + ' !' : 'Trouve le piaf ' + places[target] + ' !';
-  const explanation = words ? vehicles[target][2] : label(target) + '.';
+  const {prompt,explanation,image}=question(game,target);
+  const wide = game!=='position' && game!=='animals';
   const right = answer === target;
   const won = right && step === tasks.length - 1;
   function pick(i:number) {
     choose(i);
     if (i !== target) {
       assist(true);
-      say(label(i) + '. ' + prompt);
+      say(question(game,i).label + '. ' + prompt);
     } else {
       if (step === tasks.length-1) complete(game,helped);
       else say(explanation);
@@ -68,17 +89,18 @@ export function Listen({game}: {game:Listening}) {
     choose(undefined); show(false); advance(won ? 0 : step + 1);
   }
   return <Activity game={game} prompt={prompt} won={won} restart={next}>
-    <div key={step} className={'listening ' + (words ? 'vehicles' : '')}>
-      {choices.map(i => <button key={i} aria-label={label(i)} disabled={right} onClick={() => pick(i)}
-        className={'tile ' + (answer===i ? right ? 'right' : 'again' : '')}>
-        {words ? <img src={machines} alt="" style={{top: -100*vehicles[i][0]+'%'}}/> : <Table place={i}/>}
-      </button>)}
+    <div key={step} className={'listening ' + (wide ? 'vehicles' : '')}>
+      {choices.map(i => {
+        const card=question(game,i);
+        return <button key={i} aria-label={card.label} disabled={right} onClick={() => pick(i)}
+          className={'tile ' + (answer===i ? right ? 'right' : 'again' : '')}>
+          {card.image}
+        </button>;
+      })}
     </div>
     <div className="lesson-note" aria-live="polite">
       {right ? <button onClick={() => say(explanation)}>{explanation}</button> :
-        hint ? <button onClick={() => say(explanation)}>{words ?
-          <span className="machine-hint"><img src={machines} alt="" style={{top:-100*vehicles[target][0]+'%'}}/></span>
-          : <Table place={target}/>}{explanation}</button> :
+        hint ? <button onClick={() => say(explanation)}><span className="clue-image">{image}</span>{explanation}</button> :
         <button className="engins-link" onClick={() => {assist(true);show(true);say(explanation);}}>Un indice ?</button>}
     </div>
     {!won && right && <div className="feedback"><button className="engins-link" onClick={next}>Suite →</button></div>}

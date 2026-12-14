@@ -15,7 +15,7 @@ function Mission() {
   if (id === 'count') return <Count/>;
   if (id === 'weather') return <English/>;
   if (id === 'puzzle') return <Puzzle/>;
-  if (id === 'words' || id === 'position') return <Listen key={id} game={id}/>;
+  if (id === 'words' || id === 'position' || id === 'animals' || id === 'transport' || id === 'actions') return <Listen key={id} game={id}/>;
   if (id === 'trace') return <Trace/>;
   if (id === 'water') return <Water/>;
   return <Workshop key={id} game={id}/>;
