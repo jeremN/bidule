@@ -7,6 +7,7 @@ import { WorldArt, worlds } from './WorldArt';
 import { actions, transport } from './language';
 import { Face, Sense, babies, emotions, senses } from './Discovery';
 import { objects, moments, ObjectCard, Moment } from './Everyday';
+import { Season, seasons } from './Seasons';
 import { Pilot } from './Pilot';
 import machines from '../art/dock/chantier.webp';
 
@@ -27,7 +28,7 @@ const syllables = [
 ] as const;
 const farmWords=['cat','dog','cow','pig','sheep','duck'] as const;
 const homeWords=['toothbrush','spoon','umbrella','comb','pencil','key'] as const;
-const bank = {farmWords,homeWords,objects,moments,syllables,position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
+const bank = {seasons,farmWords,homeWords,objects,moments,syllables,position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
 type Listening = keyof typeof bank;
 
 export function isListening(id:string):id is Listening {
@@ -41,6 +42,10 @@ function question(game:Listening,i:number) {
     const translation=farm ? animals[i][1] : objects[i][0];
     return {label,prompt:'Find the '+label+'!',explanation:'The '+label+'.',translation,
       image:farm ? <Animal kind={animals[i][0]}/> : <ObjectCard index={i}/>};
+  }
+  if (game==='seasons') {
+    const [label,prompt,explanation]=seasons[i];
+    return {label,prompt,explanation,image:<Season index={i}/>};
   }
   if (game==='objects' || game==='moments') {
     const [label,prompt,explanation]=bank[game][i];
@@ -83,7 +88,8 @@ function question(game:Listening,i:number) {
 function questions(game: Listening) {
   const count = challenge(game) ? 3 : 2;
   const pool = bank[game].map((_,i)=>i);
-  return (game==='moments' ? pool : shuffle(pool)).slice(0,3).map(target => {
+  const targets=game==='moments' || game==='seasons' ? pool : shuffle(pool).slice(0,3);
+  return targets.map(target => {
     const others = shuffle(pool.filter(i => i !== target)).slice(0,count-1);
     return {target, choices:shuffle([...others,target])};
   });

@@ -44,6 +44,7 @@ export const skills = {
   loops: ['apprendre','Tout en rond','Guider le geste autour d’un ovale, d’un cercle et d’une spirale.','orbite'],
   trace: ['apprendre','Sur le chemin','Suivre un tracé horizontal, oblique ou courbe.','foret'],
   water: ['apprendre','Ça flotte ?','Prévoir puis observer ce qui flotte ou coule.','eau'],
+  seasons: ['apprendre','Les quatre saisons','Observer le même pommier au fil des saisons en climat tempéré.','foret'],
   bulletin: ['apprendre','Quel temps fait-il ?','Relier une observation au phénomène météo correspondant.','meteo'],
   farmWords: ['anglais','Les animaux en anglais','Reconnaître à l’oral les noms de six animaux familiers.','ferme'],
   homeWords: ['anglais','La maison en anglais','Associer six mots anglais à des objets du quotidien.','maison'],
