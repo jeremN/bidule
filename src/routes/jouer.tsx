@@ -1,4 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Memory } from '../components/Games';
+import { Menu } from '../components/Menu';
 
-export const Route = createFileRoute('/jouer')({ component: Memory });
+export const Route = createFileRoute('/jouer')({ component: () => <Menu section="jouer"/> });

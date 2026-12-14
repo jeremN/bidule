@@ -1,14 +1,16 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { read, save, titles } from '../components/Activity';
+import { read, save, skills, games, progress } from '../components/progress';
 
 export const Route = createFileRoute('/parents')({ component: Parents });
 
 function Parents() {
+  const [report, refresh] = useState<ReturnType<typeof progress>[]>([]);
   const [settings, update] = useState<Record<string,string>>({});
   const [error, failed] = useState(false);
   useEffect(() => {
-    update(Object.fromEntries(['voice','pairs',...Object.keys(titles)].map(k => [k, read(k) || ''])));
+    refresh(games.map(progress));
+    update(Object.fromEntries(['voice','pairs','level'].map(k => [k, read(k) || ''])));
   }, []);
   function change(key: string, value: string) {
     failed(!save(key,value));
@@ -22,11 +24,24 @@ function Parents() {
       <h2>Premiers jeux · Petite section</h2>
       <label>Voix des activités<input type="checkbox" checked={settings.voice !== 'off'}
         onChange={e => change('voice',e.target.checked ? 'on' : 'off')}/></label>
-      <label>Jeu des paires<select value={settings.pairs || '2'} onChange={e => change('pairs',e.target.value)}>
-        <option value="2">2 paires</option><option value="3">3 paires</option>
+      <label>Difficulté<select value={settings.level || 'auto'} onChange={e => change('level',e.target.value)}>
+        <option value="auto">Automatique</option><option value="easy">Découverte</option><option value="plus">Défi</option>
       </select></label>
-      <h2>Parties terminées</h2>
-      {Object.entries(titles).map(([id,title]) => <p key={id}>{title}<strong>{settings[id] || 0}</strong></p>)}
+      <label>Jeu des paires<select value={settings.pairs || 'auto'} onChange={e => change('pairs',e.target.value)}>
+        <option value="auto">Selon le niveau</option><option value="2">2 paires</option><option value="3">3 paires</option>
+      </select></label>
+      <small>En mode automatique, deux parties de suite sans aide ni erreur ajoutent des choix ou des morceaux. Le jeu des paires autorise quelques essais. Le comptage et la météo gardent trois choix.</small>
+      <h2>Notions travaillées</h2>
+      <small>Parties terminées et suggestions de révision à 1, 3 ou 7 jours. Ces repères ne mesurent pas la maîtrise.</small>
+      {report.map(({count,due},i) => {
+        const id = games[i];
+        return <article key={id}>
+          <Link to="/mission/$jeu" params={{jeu:id}}>{skills[id][1]}</Link>
+          <strong>{count} partie{count === 1 ? '' : 's'}</strong>
+          <small>{skills[id][2]}</small>
+          {due > 0 && <small>{due <= Date.now() ? 'À revoir' : 'À revoir dès le ' + new Date(due).toLocaleDateString('fr-FR')}</small>}
+        </article>;
+      })}
       <small>{error ? 'Enregistrement indisponible sur cet appareil.' : 'Réglages et compteurs enregistrés dans ce navigateur uniquement. Les voix dépendent de ton appareil.'}</small>
     </section>
   </main>;

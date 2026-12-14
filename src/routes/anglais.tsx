@@ -1,4 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { English } from '../components/Games';
+import { Menu } from '../components/Menu';
 
-export const Route = createFileRoute('/anglais')({ component: English });
+export const Route = createFileRoute('/anglais')({ component: () => <Menu section="anglais"/> });

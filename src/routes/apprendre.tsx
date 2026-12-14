@@ -1,4 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Count } from '../components/Games';
+import { Menu } from '../components/Menu';
 
-export const Route = createFileRoute('/apprendre')({ component: Count });
+export const Route = createFileRoute('/apprendre')({ component: () => <Menu section="apprendre"/> });

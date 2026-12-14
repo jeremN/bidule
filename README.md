@@ -2,7 +2,9 @@
 
 Des machines en 3D qu'on fait fonctionner pour comprendre comment marchent les choses. Pour les petits, dès la maternelle.
 
-L’accueil donne accès aux 30 mondes dans **J’explore**, au jeu des paires dans **Je joue**, au dénombrement de 1 à 3 dans **J’apprends** et à la météo en anglais dans **Je parle**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix des activités et le nombre de paires. Les compteurs de parties terminées et les réglages sont conservés dans le navigateur.
+L’accueil donne accès aux 30 mondes dans **J’explore**, à quatre jeux d’observation et de mémoire dans **Je joue**, à quatre activités de maths dans **J’apprends** et à trois jeux d’anglais dans **Je parle**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix, la difficulté et le nombre de paires. Les compteurs et les dates de révision restent dans le navigateur. Les jeux proposent des activités de petite section sans évaluer le niveau scolaire.
+
+Les objectifs et les intervalles de révision sont définis dans `src/components/progress.ts`. Pour vérifier la progression locale, lancer `node --test tests/progress.test.mjs`.
 
 Chaque « monde » est un petit diorama vivant en 3D, dans un style de dessin animé : un vrai quartier en construction, une grande ferme, une ville, une base spatiale. Les voitures roulent, les gens se promènent, les animaux broutent. L'enfant touche une machine : la caméra va la voir, une voix lui dit à quoi elle sert, puis il appuie sur le gros bouton et la regarde travailler étape par étape. À chaque étape, la pièce qui bouge est signalée par une bulle (le vérin, le godet, la charrue…) et la voix explique ce qui se passe. Les bulles peuvent être cachées avec le bouton en forme de bulle.
 
@@ -60,7 +62,8 @@ src/
   router.tsx          création du routeur
   routes/
     __root.tsx        document HTML, polices, CSS
-    index.tsx         accueil (choix du monde)
+    index.tsx         accueil (choix de la rubrique)
+    explorer.tsx      choix du monde
     chantier.tsx      /chantier   (idem ferme, ville, espace)
   components/
     WorldStage.tsx    monte un monde 3D dans la page et le nettoie en sortant
@@ -115,7 +118,7 @@ await Promise.all([
 
 Les vérins (`hydraulic`, `telescopic`) se recalculent seuls entre leurs deux points d'accroche : il suffit de faire bouger les pièces, les vérins suivent.
 
-Puis une route dans `src/routes/` (copier `ferme.tsx`) et une carte sur l'accueil (`routes/index.tsx`).
+Puis une route dans `src/routes/` (copier `ferme.tsx`) et une entrée dans la liste des mondes (`components/WorldArt.tsx`).
 
 ## Technique
 

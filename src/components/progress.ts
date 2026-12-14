@@ -1,0 +1,56 @@
+export const sections = {
+  jouer: 'Je joue',
+  apprendre: 'J’apprends',
+  anglais: 'Je parle anglais'
+};
+
+// Petite section. Des objectifs d'activité, sans diagnostic de maîtrise.
+export const skills = {
+  memory: ['jouer','Le jeu des paires','Mémoriser la place de deux images identiques.','jouets'],
+  puzzle: ['jouer','Mon puzzle','Reconstituer une image à partir de ses morceaux.','dinosaures'],
+  search: ['jouer','Cherche et trouve','Reconnaître un détail dans une image.','aquarium'],
+  odd: ['jouer','L’intrus','Distinguer une forme différente.','espace'],
+  count: ['apprendre','Je compte les piafs','Associer une quantité de 1 à 3 à une écriture chiffrée.','ferme'],
+  shapes: ['apprendre','Les formes','Regrouper les objets de même forme.','chantier'],
+  colors: ['apprendre','Les couleurs','Classer des objets selon leur couleur.','musique'],
+  pattern: ['apprendre','La suite','Prolonger une alternance de deux formes.','rail'],
+  weather: ['anglais','La météo en anglais','Reconnaître la pluie, la neige et l’arc-en-ciel à l’oral.','meteo'],
+  rainbow: ['anglais','Red, yellow, blue','Associer un mot anglais à une couleur.','fete'],
+  numbers: ['anglais','One, two, three','Écouter un nombre anglais et retrouver la quantité.','boulangerie']
+} as const;
+export type Game = keyof typeof skills;
+export const games = Object.keys(skills) as Game[];
+
+export function read(key: string) {
+  try { return localStorage.getItem('bidule.' + key); } catch { return null; }
+}
+
+export function save(key: string, value: string) {
+  try { localStorage.setItem('bidule.' + key, value); return true; } catch { return false; }
+}
+
+export function progress(id: Game) {
+  const count = Number(read(id)) || 0;
+  const streak = Number(read('series.' + id)) || 0;
+  const due = Number(read('review.' + id)) || 0;
+  return {count, streak, due};
+}
+
+export function challenge(id: Game) {
+  const mode = read('level');
+  return mode === 'plus' || (mode !== 'easy' && progress(id).streak >= 2);
+}
+
+export function complete(id: Game, helped = false) {
+  const before = progress(id);
+  const streak = helped ? 0 : before.streak + 1;
+  const days = streak < 2 ? 1 : streak === 2 ? 3 : 7;
+  save(id, String(before.count + 1));
+  save('series.' + id, String(streak));
+  save('review.' + id, String(Date.now() + days * 86400000));
+}
+
+export function review(section: keyof typeof sections) {
+  return games.filter(id => skills[id][0] === section && progress(id).due && progress(id).due <= Date.now())
+    .sort((a,b) => progress(a).due - progress(b).due)[0];
+}

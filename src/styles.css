@@ -330,3 +330,55 @@ html:not(.in-world) body,.world-loader{
   .activity .tile{font-size:38px}
   .activity .pairs.six{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Petite section */
+.game-nav{display:flex;justify-content:space-between}
+.library .world{position:relative;text-align:left}
+.library .world h2{font-size:clamp(18px,4vw,25px);text-wrap:balance}
+.library .review{position:absolute;top:7px;left:7px;padding:4px 10px;background:#ffda3b;border:2px solid;border-radius:20px;font-size:15px}
+.settings article{padding:16px 0;border-bottom:1px solid #28244324}
+.settings article a{color:inherit;font-weight:600;display:inline-block;padding:6px 0}
+.settings article strong{display:inline-block;margin-left:10px;font-size:15px;color:#22645d}
+.settings article small{margin-top:4px}
+.settings select{max-width:56%}
+.tray,.pieces,.puzzle-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(100%,390px);margin:24px auto}
+.tray.size-3,.tray.size-6{grid-template-columns:repeat(3,minmax(0,1fr));max-width:530px;width:100%}
+.tray .tile{display:grid;place-items:center;place-content:stretch;aspect-ratio:1.3}
+.tray .tile:has(.picture){aspect-ratio:1.5}
+.tray .tile:has(.biscuits){aspect-ratio:1}
+.block{width:72%;max-height:92%;filter:drop-shadow(0 3px #282443)}
+.example{display:grid;place-items:center;margin:auto}
+.example>.block{width:clamp(72px,13vh,106px)}
+.sequence{display:flex;align-items:center;justify-content:space-around;max-width:440px;font-size:46px}
+.sequence .block{width:18%}
+.biscuits{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.biscuits i{width:40%;aspect-ratio:1;border:2px solid;border-radius:50%;box-shadow:0 2px;background:radial-gradient(circle at 30% 30%,#783819 9%,transparent 10%),radial-gradient(circle at 45% 72%,#783819 8%,transparent 9%),radial-gradient(circle at 75% 42%,#783819 9%,transparent 10%),#eaa953}
+.picture,.picture .art{display:block;width:100%;height:100%;border:0}
+.detail-view{width:min(42vw,185px);aspect-ratio:1.5;border:4px solid;border-radius:50%;overflow:hidden;box-shadow:0 4px #282443}
+.detail-view .picture{transform:scale(1.7)}
+.detail-view.close .picture{transform:scale(2.45)}
+.puzzle-board{aspect-ratio:1.5;gap:0;position:relative;overflow:hidden;border-radius:20px;border:3px solid}
+.puzzle-board>.picture{position:absolute;inset:0}
+.puzzle-board>span:not(.picture){position:relative;background:#effaffc9;transition:opacity 180ms ease-out}
+.puzzle-board>span.placed{opacity:0}
+.puzzle-board>span.wanted{box-shadow:inset 0 0 0 6px #ffda3b;background:#ffefb56b}
+.pieces{width:min(65%,225px)}
+.pieces.parts-4{width:min(100%,360px)}
+.pieces .tile{aspect-ratio:3/4}
+.parts-4 .tile{aspect-ratio:1.5}
+.pieces .tile>span{position:absolute;width:200%;height:100%}
+.parts-4 .tile>span{height:200%}
+.pieces .tile:disabled{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .activity .tile{transition:opacity 140ms ease-out,transform 150ms cubic-bezier(.23,1,.32,1)}
+  .activity .tile.right:after{transition:transform 180ms cubic-bezier(.23,1,.32,1),opacity 140ms ease-out}
+  @starting-style{.activity .tile.right:after{opacity:0;transform:scale(.92)}}
+}
+@media(prefers-reduced-motion:reduce){.puzzle-board>span:not(.picture){transition:none}}
+@media(max-height:700px){
+  .hub.activity h1{margin:14px auto}
+  .activity .instruction,.activity .feedback{margin:10px auto}
+  .puzzle-board,.pieces,.tray{margin:14px auto}
+  .puzzle-board{max-width:280px}
+  .pieces.parts-4{max-width:280px}
+}

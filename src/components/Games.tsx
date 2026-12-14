@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Activity, complete, read, say } from './Activity';
+import { Activity, say } from './Activity';
+import { complete, read, challenge } from './progress';
 import { Pilot } from './Pilot';
 import { WorldArt, worlds } from './WorldArt';
 import weather from '../art/dock/meteo.webp';
 
-function shuffle<T>(values: T[]) {
+export function shuffle<T>(values: T[]) {
   const result = [...values];
   for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -15,12 +16,13 @@ function shuffle<T>(values: T[]) {
 
 function deal() {
   const pool = worlds.filter(w => ['/ferme','/dinosaures','/rail','/espace','/chantier','/aquarium'].includes(w.to));
-  const pairs = shuffle(pool).slice(0, read('pairs') === '3' ? 3 : 2);
+  const pairs = shuffle(pool).slice(0, (read('pairs') === '3' || (read('pairs') !== '2' && challenge('memory'))) ? 3 : 2);
   return shuffle([...pairs, ...pairs]);
 }
 
 export function Memory() {
   const [deck, setDeck] = useState<ReturnType<typeof deal>>([]);
+  const [misses, miss] = useState(0);
   const [open, flip] = useState<number[]>([]);
   const [found, match] = useState<string[]>([]);
   useEffect(() => { setDeck(deal()); }, []);
@@ -35,15 +37,16 @@ export function Memory() {
     if (open.length && deck[open[0]] === card) {
       flip([]);
       match([...found, card.to]);
-      if ((found.length + 1) * 2 === deck.length) complete('memory');
+      if ((found.length + 1) * 2 === deck.length) complete('memory', misses > deck.length / 2);
       else say('Une paire !');
     } else {
+      if (open.length) miss(misses + 1);
       flip([...open, index]);
       say(card.title);
     }
   }
   return <Activity game="memory" prompt="Trouve les images identiques !" won={!!deck.length && found.length * 2 === deck.length}
-    restart={() => { match([]); setDeck(deal()); }}>
+    restart={() => { match([]); miss(0); setDeck(deal()); }}>
     <div className={'pairs ' + (deck.length === 6 ? 'six' : '')}>
       {deck.map((card, i) => {
         const done = found.includes(card.to);
@@ -68,6 +71,7 @@ function Quiz({ english }: { english: boolean }) {
   const [order, setOrder] = useState<number[]>([]);
   const [step, advance] = useState(0);
   const [answer, choose] = useState<number | null>(null);
+  const [helped, assist] = useState(false);
   const [hint, help] = useState(false);
   const target = order[step];
   const right = answer === target;
@@ -77,12 +81,12 @@ function Quiz({ english }: { english: boolean }) {
   if (!order.length) return null;
   function pick(i: number) {
     choose(i);
-    if (i !== target) say(english ? labels[i] : numbers[i]);
-    else if (step === 2) complete(game);
+    if (i !== target) { assist(true); say(english ? labels[i] : numbers[i]); }
+    else if (step === 2) complete(game, helped);
     else say(english ? labels[i] : numbers[i]);
   }
   function next() {
-    if (won) setOrder(shuffle([0,1,2]));
+    if (won) { assist(false); setOrder(shuffle([0,1,2])); }
     advance(won ? 0 : step + 1);
     choose(null);
     help(false);
@@ -105,7 +109,7 @@ function Quiz({ english }: { english: boolean }) {
     </div>
     <div className="feedback" aria-live="polite">
       {right ? !won && <button className="engins-link" onClick={next}>Bravo ! Suite →</button> :
-        english ? <button className="engins-link" onClick={() => {help(true); say(labels[target]);}}>
+        english ? <button className="engins-link" onClick={() => {assist(true); help(true); say(labels[target]);}}>
           {hint ? labels[target] : 'Aide en français'}</button> :
         answer !== null && 'Essaie encore !'}
     </div>

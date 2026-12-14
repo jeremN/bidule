@@ -1,20 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { useEffect, useState, type ReactNode } from 'react';
 
-export const titles = {
-  memory: 'Le jeu des paires',
-  count: 'Je compte les piafs',
-  weather: 'La météo en anglais'
-};
-export type Game = keyof typeof titles;
-
-export function read(key: string) {
-  try { return localStorage.getItem('bidule.' + key); } catch { return null; }
-}
-
-export function save(key: string, value: string) {
-  try { localStorage.setItem('bidule.' + key, value); return true; } catch { return false; }
-}
+import { skills, read, type Game } from './progress';
 
 export function say(text: string, lang = 'fr-FR') {
   if (!window.speechSynthesis || read('voice') === 'off') return;
@@ -23,10 +10,6 @@ export function say(text: string, lang = 'fr-FR') {
   line.rate = .88;
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(line);
-}
-
-export function complete(game: Game) {
-  save(game, String(Number(read(game) || 0) + 1));
 }
 
 export function Activity({ game, prompt, lang, children, won, restart }: {
@@ -40,8 +23,11 @@ export function Activity({ game, prompt, lang, children, won, restart }: {
     return () => window.speechSynthesis?.cancel();
   }, [prompt, lang, won]);
   return <main className="hub activity">
-    <Link to="/" className="engins-link">‹ Accueil</Link>
-    <h1>{titles[game]}</h1>
+    <nav className="game-nav">
+      <Link to={`/${skills[game][0]}`} className="engins-link">‹ Activités</Link>
+      <Link to="/" className="engins-link">Accueil</Link>
+    </nav>
+    <h1>{skills[game][1]}</h1>
     <div className="instruction" aria-live="polite">
       {won ? <button className="engins-link" onClick={restart}>Bravo ! Rejouer ↻</button> :
         !voice ? <span lang={lang}>{prompt}</span> : <button lang={lang} onClick={() => say(prompt, lang)}>{prompt}
