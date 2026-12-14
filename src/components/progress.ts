@@ -18,6 +18,8 @@ export const skills = {
   basket: ['apprendre','Mon panier','Constituer une collection de 1 à 3 pommes, puis jusqu’à 4 en défi.','livraison'],
   snack: ['apprendre','Le goûter','Distribuer un biscuit à chaque piaf.','boulangerie'],
   height: ['apprendre','Les sapins','Ranger deux ou trois arbres selon leur taille.','foret'],
+  rows: ['apprendre','Qui manque en bas ?','Comparer deux groupes malgré un ordre différent et compléter le second.','ferme'],
+  socks: ['apprendre','La lessive','Former des paires et viser une cible au doigt ou à la souris.','maison'],
   train: ['apprendre','Le petit train','Reproduire un modèle de deux à quatre formes dans l’ordre.','ville'],
   shapes: ['apprendre','Les formes','Regrouper les objets de même forme.','chantier'],
   colors: ['apprendre','Les couleurs','Classer des objets selon leur couleur.','musique'],

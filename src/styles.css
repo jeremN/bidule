@@ -609,3 +609,16 @@ html:not(.in-world) body,.world-loader{
 .nature .tile svg{height:100%}
 .drums .tile{background:#fffcf0}
 .drums .tile[data-lit=true]{background:#ffde61;box-shadow:0 0 0 5px white,0 6px var(--ink)}
+.pet-row.animal-grid{margin:12px auto;max-width:350px}
+.animal-grid span{max-width:116px}
+.animal-grid+.animal-grid span{border-style:dashed;background:#fff2b0}
+.clothesline,.sock-box{display:flex;justify-content:center;gap:8px;max-width:520px;margin:42px auto 28px}
+.clothesline{border-top:5px solid var(--ink);padding-top:5px}
+.clothesline button,.sock-box button{position:relative;display:flex;align-items:center;justify-content:center;flex:1;background:#fffdf6;border:3px solid var(--ink);border-radius:16px;padding:4px 0;max-width:170px;color:var(--ink);box-shadow:0 4px var(--ink)}
+.clothesline button:before{content:'';position:absolute;top:-23px;left:calc(50% - 7px);width:10px;height:24px;border:2px solid;border-radius:4px;background:#ffbc49;transform:rotate(8deg)}
+.clothesline svg,.clothesline span{width:49%;font-size:32px}
+.clothesline button:disabled{background:#b4ed9a}
+.sock-box button{max-width:100px;touch-action:none;user-select:none;cursor:grab}
+.sock-box svg{width:85%;pointer-events:none}
+.sock-box button:disabled{visibility:hidden}
+.sock-box button[aria-pressed=true]{background:#ffdf60;z-index:2;cursor:grabbing}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
-import { Activity, say } from './Activity';
+import { Activity, ContinueButton, say } from './Activity';
 import { challenge, complete } from './progress';
 import { Pilot } from './Pilot';
 
@@ -108,12 +108,7 @@ export function Trace({game}:{game:Trail}) {
       <Pilot x={bird.x} y={bird.y+27} size={.91}/>
     </svg>
     <div className="feedback" aria-live="polite">
-      {done ? !won && <button className="engins-link" onClick={next}
-          onPointerUp={e => {
-            // A quick tap after a drag can lose its compatibility click on touch screens.
-            if (e.pointerType === 'touch' && e.isPrimary &&
-                document.elementFromPoint(e.clientX,e.clientY) === e.currentTarget) next();
-          }}>Bravo ! Suite →</button> :
+      {done ? !won && <ContinueButton next={next}/> :
         <button onClick={() => say('Pose ton doigt sur le piaf et suis le chemin.')}>
           {hint ? 'Repars du piaf !' : 'Pose ton doigt sur le piaf.'}</button>}
     </div>

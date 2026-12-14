@@ -5,6 +5,7 @@ import { Listen } from '../components/Listen';
 import { Living } from '../components/Living';
 import { Manipulate } from '../components/Manipulate';
 import { Observation } from '../components/Observation';
+import { Collections } from '../components/Collections';
 import { Sequence } from '../components/Sequence';
 import { Echo } from '../components/Echo';
 import { Trace } from '../components/Trace';
@@ -16,6 +17,7 @@ export const Route = createFileRoute('/mission/$jeu')({ component: Mission });
 function Mission() {
   const id = Route.useParams().jeu as Game;
   if (!games.includes(id)) return <Link to="/">Retour à l’accueil</Link>;
+  if (id === 'socks' || id === 'rows') return <Collections key={id} game={id}/>;
   if (id === 'echo') return <Echo/>;
   if (id === 'living') return <Living/>;
   if (id === 'memory') return <Memory/>;

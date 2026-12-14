@@ -12,6 +12,14 @@ export function say(text: string, lang = 'fr-FR') {
   window.speechSynthesis.speak(line);
 }
 
+// A quick tap after a drag can lose the compatibility click on touch screens.
+export function ContinueButton({next,replay=false}:{next:()=>void;replay?:boolean}) {
+  return <button className="engins-link" onClick={next} onPointerUp={e=>{
+    if (e.pointerType==='touch' && e.isPrimary &&
+        document.elementFromPoint(e.clientX,e.clientY)===e.currentTarget) next();
+  }}>{replay?'Bravo ! Rejouer ↻':'Bravo ! Suite →'}</button>;
+}
+
 export function Activity({ game, prompt, lang, children, won, restart }: {
   game: Game; prompt: string; lang?: string; children: ReactNode; won: boolean; restart: () => void
 }) {
@@ -29,7 +37,7 @@ export function Activity({ game, prompt, lang, children, won, restart }: {
     </nav>
     <h1>{skills[game][1]}</h1>
     <div className="instruction" aria-live="polite">
-      {won ? <button className="engins-link" onClick={restart}>Bravo ! Rejouer ↻</button> :
+      {won ? <ContinueButton next={restart} replay/> :
         !voice ? <span lang={lang}>{prompt}</span> : <button lang={lang} onClick={() => say(prompt, lang)}>{prompt}
           <svg aria-hidden="true" viewBox="0 0 24 24" width="26" fill="currentColor">
             <path d="M2 9h4l6-5v16l-6-5H2z"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round"/>
