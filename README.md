@@ -2,6 +2,8 @@
 
 Des machines en 3D qu'on fait fonctionner pour comprendre comment marchent les choses. Pour les petits, dès la maternelle.
 
+L’accueil donne accès aux 30 mondes dans **J’explore**, au jeu des paires dans **Je joue**, au dénombrement de 1 à 3 dans **J’apprends** et à la météo en anglais dans **Je parle**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix des activités et le nombre de paires. Les compteurs de parties terminées et les réglages sont conservés dans le navigateur.
+
 Chaque « monde » est un petit diorama vivant en 3D, dans un style de dessin animé : un vrai quartier en construction, une grande ferme, une ville, une base spatiale. Les voitures roulent, les gens se promènent, les animaux broutent. L'enfant touche une machine : la caméra va la voir, une voix lui dit à quoi elle sert, puis il appuie sur le gros bouton et la regarde travailler étape par étape. À chaque étape, la pièce qui bouge est signalée par une bulle (le vérin, le godet, la charrue…) et la voix explique ce qui se passe. Les bulles peuvent être cachées avec le bouton en forme de bulle.
 
 | Monde | Machines |

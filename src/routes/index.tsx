@@ -1,32 +1,34 @@
-import { rememberCard } from '../components/worldTransition';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { WorldArt, worlds } from '../components/WorldArt';
 import { Flight } from '../components/Pilot';
-import { createFileRoute, Link } from '@tanstack/react-router';
+import { say } from '../components/Activity';
 
-export const Route = createFileRoute('/')({
-  component: Home
-});
+export const Route = createFileRoute('/')({ component: Home });
+
+const doors = [
+  ['/explorer', 'J’explore', '/dinosaures', 'Mondes et engins'],
+  ['/jouer', 'Je joue', '/jouets', 'Le jeu des paires'],
+  ['/apprendre', 'J’apprends', '/ferme', 'Je compte les piafs'],
+  ['/anglais', 'Je parle', '/meteo', 'La météo en anglais'],
+] as const;
 
 function Home() {
-  return (
-    <main className="hub">
-      <header>
-        <h1><Flight /><span>Bi</span>dule</h1>
-        <p className="lead">Choisis un monde et fais marcher les machines en 3D !</p>
-        <Link className="engins-link" to="/engins">Piloter les engins →</Link>
-      </header>
-      <section className="worlds" aria-label="Les mondes">
-        {worlds.map((w) => (
-          <Link key={w.to} to={w.to} className="world" onClick={rememberCard}>
-            <WorldArt world={w} />
-            <div className="world-title"><h2>{w.title}</h2><b aria-hidden="true"></b></div>
-            <p>{w.text}</p>
-          </Link>
-        ))}
-      </section>
-      <footer>
-        Fait à la maison. Code sur <a href="https://github.com/jeremN/bidule">GitHub</a>.
-      </footer>
-    </main>
-  );
+  return <main className="hub welcome">
+    <header>
+      <h1><Flight /><span>Bi</span>dule</h1>
+      <p className="lead">Qu’est-ce qu’on fait aujourd’hui ?</p>
+    </header>
+    <nav className="doors" aria-label="Activités">
+      {doors.map(([to, label, scene, subtitle]) =>
+        <Link key={to} to={to} className="world" onClick={() => say(label)}>
+          <WorldArt world={worlds.find(w => w.to === scene)!} eager />
+          <div className="world-title">
+            <div><h2>{label}</h2><small>{subtitle}</small></div>
+            <b aria-hidden="true" />
+          </div>
+        </Link>)}
+    </nav>
+    <footer><Link className="engins-link" to="/engins">Piloter les engins →</Link>
+      <Link to="/parents">Espace parents</Link></footer>
+  </main>;
 }

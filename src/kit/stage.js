@@ -25,7 +25,7 @@ function shell(world, root, homeHref) {
 <div class="stage" id="stage"><canvas id="c" aria-label="${world.title} en 3D. Glisse un doigt pour tourner, deux doigts pour te déplacer et zoomer."></canvas><div class="tags" id="tags"></div></div>
 <div class="hud" id="hud">
   <header class="top" id="top">
-    <a class="icon-btn home" data-home href="${homeHref}" aria-label="Accueil" title="Accueil">${ICON_HOME}</a>
+    <a class="icon-btn home" data-home href="${homeHref}" aria-label="Mondes" title="Mondes">${ICON_HOME}</a>
     <a class="brand" id="brand" href="${homeHref}">${world.brandIcon || ''}<span>${world.title}</span></a>
     <button class="pill" id="back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>${world.backLabel || 'Tout voir'}</button>
     <span class="spacer"></span>
@@ -44,7 +44,7 @@ function shell(world, root, homeHref) {
   <nav class="dock" id="dock" aria-label="Les engins"></nav>
 </div>
 <div class="start" id="start">
-  <a class="pill start-home" data-home href="${homeHref}">${ICON_HOME}Accueil</a>
+  <a class="pill start-home" data-home href="${homeHref}">${ICON_HOME}Mondes</a>
   <p class="kicker">Bidule</p>
   <h1>${world.titleHtml || world.title}</h1>
   <p>${world.subtitle}</p>

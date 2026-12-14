@@ -40,7 +40,8 @@ export function WorldStage({ load, onDestination, skipStart }: {
       if (cancelled || !ref.current) return;
       dispose = createStage(module.default, ref.current, {
         onDestination, skipStart,
-        onHome: () => navigate({ to: '/' }),
+        homeHref: import.meta.env.BASE_URL + "explorer/",
+        onHome: () => navigate({ to: "/explorer" }),
         onReady: () => {
           const show = () => { if (!cancelled) setPhase('ready'); };
           if (motion.current?.playState === 'running') motion.current.finished.then(show, show);
@@ -78,7 +79,7 @@ export function WorldStage({ load, onDestination, skipStart }: {
               {phase === 'error' && <button onClick={() => window.location.reload()}>Réessayer</button>}
             </div>
           )}
-          <Link to="/">Retour aux mondes</Link>
+          <Link to="/explorer">Retour aux mondes</Link>
         </div>
       )}
     </>

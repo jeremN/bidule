@@ -63,7 +63,7 @@ function Engins(){
     speechSynthesis.cancel();speechSynthesis.speak(message);
   }
   return <main className="machines">
-    <header><Link to="/">‹ Accueil</Link><h1><Flight/>Les engins</h1></header>
+    <header><Link to="/explorer">‹ Mondes</Link><h1><Flight/>Les engins</h1></header>
     <section className="workbench">
       <div className="model">
         <canvas ref={canvas} aria-label={machine.name+' en 3D'}

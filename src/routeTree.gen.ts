@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AeroportRouteImport } from './routes/aeroport'
+import { Route as AnglaisRouteImport } from './routes/anglais'
+import { Route as ApprendreRouteImport } from './routes/apprendre'
 import { Route as AquariumRouteImport } from './routes/aquarium'
 import { Route as BoulangerieRouteImport } from './routes/boulangerie'
 import { Route as CarriereRouteImport } from './routes/carriere'
@@ -20,10 +22,12 @@ import { Route as EauRouteImport } from './routes/eau'
 import { Route as EnergieRouteImport } from './routes/energie'
 import { Route as EnginsRouteImport } from './routes/engins'
 import { Route as EspaceRouteImport } from './routes/espace'
+import { Route as ExplorerRouteImport } from './routes/explorer'
 import { Route as FermeRouteImport } from './routes/ferme'
 import { Route as FeteRouteImport } from './routes/fete'
 import { Route as ForetRouteImport } from './routes/foret'
 import { Route as GarageRouteImport } from './routes/garage'
+import { Route as JouerRouteImport } from './routes/jouer'
 import { Route as JouetsRouteImport } from './routes/jouets'
 import { Route as LivraisonRouteImport } from './routes/livraison'
 import { Route as LuneMarsRouteImport } from './routes/lune-mars'
@@ -34,6 +38,7 @@ import { Route as MilitaireRouteImport } from './routes/militaire'
 import { Route as MontagneRouteImport } from './routes/montagne'
 import { Route as MusiqueRouteImport } from './routes/musique'
 import { Route as OrbiteRouteImport } from './routes/orbite'
+import { Route as ParentsRouteImport } from './routes/parents'
 import { Route as PortRouteImport } from './routes/port'
 import { Route as RailRouteImport } from './routes/rail'
 import { Route as RecyclageRouteImport } from './routes/recyclage'
@@ -50,6 +55,16 @@ const IndexRoute = IndexRouteImport.update({
 const AeroportRoute = AeroportRouteImport.update({
   id: '/aeroport',
   path: '/aeroport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnglaisRoute = AnglaisRouteImport.update({
+  id: '/anglais',
+  path: '/anglais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApprendreRoute = ApprendreRouteImport.update({
+  id: '/apprendre',
+  path: '/apprendre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AquariumRoute = AquariumRouteImport.update({
@@ -97,6 +112,11 @@ const EspaceRoute = EspaceRouteImport.update({
   path: '/espace',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExplorerRoute = ExplorerRouteImport.update({
+  id: '/explorer',
+  path: '/explorer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FermeRoute = FermeRouteImport.update({
   id: '/ferme',
   path: '/ferme',
@@ -115,6 +135,11 @@ const ForetRoute = ForetRouteImport.update({
 const GarageRoute = GarageRouteImport.update({
   id: '/garage',
   path: '/garage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JouerRoute = JouerRouteImport.update({
+  id: '/jouer',
+  path: '/jouer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JouetsRoute = JouetsRouteImport.update({
@@ -167,6 +192,11 @@ const OrbiteRoute = OrbiteRouteImport.update({
   path: '/orbite',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParentsRoute = ParentsRouteImport.update({
+  id: '/parents',
+  path: '/parents',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PortRoute = PortRouteImport.update({
   id: '/port',
   path: '/port',
@@ -206,6 +236,8 @@ const VilleRoute = VilleRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aeroport': typeof AeroportRoute
+  '/anglais': typeof AnglaisRoute
+  '/apprendre': typeof ApprendreRoute
   '/aquarium': typeof AquariumRoute
   '/boulangerie': typeof BoulangerieRoute
   '/carriere': typeof CarriereRoute
@@ -215,10 +247,12 @@ export interface FileRoutesByFullPath {
   '/energie': typeof EnergieRoute
   '/engins': typeof EnginsRoute
   '/espace': typeof EspaceRoute
+  '/explorer': typeof ExplorerRoute
   '/ferme': typeof FermeRoute
   '/fete': typeof FeteRoute
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
+  '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
@@ -229,6 +263,7 @@ export interface FileRoutesByFullPath {
   '/montagne': typeof MontagneRoute
   '/musique': typeof MusiqueRoute
   '/orbite': typeof OrbiteRoute
+  '/parents': typeof ParentsRoute
   '/port': typeof PortRoute
   '/rail': typeof RailRoute
   '/recyclage': typeof RecyclageRoute
@@ -240,6 +275,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aeroport': typeof AeroportRoute
+  '/anglais': typeof AnglaisRoute
+  '/apprendre': typeof ApprendreRoute
   '/aquarium': typeof AquariumRoute
   '/boulangerie': typeof BoulangerieRoute
   '/carriere': typeof CarriereRoute
@@ -249,10 +286,12 @@ export interface FileRoutesByTo {
   '/energie': typeof EnergieRoute
   '/engins': typeof EnginsRoute
   '/espace': typeof EspaceRoute
+  '/explorer': typeof ExplorerRoute
   '/ferme': typeof FermeRoute
   '/fete': typeof FeteRoute
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
+  '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
@@ -263,6 +302,7 @@ export interface FileRoutesByTo {
   '/montagne': typeof MontagneRoute
   '/musique': typeof MusiqueRoute
   '/orbite': typeof OrbiteRoute
+  '/parents': typeof ParentsRoute
   '/port': typeof PortRoute
   '/rail': typeof RailRoute
   '/recyclage': typeof RecyclageRoute
@@ -275,6 +315,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aeroport': typeof AeroportRoute
+  '/anglais': typeof AnglaisRoute
+  '/apprendre': typeof ApprendreRoute
   '/aquarium': typeof AquariumRoute
   '/boulangerie': typeof BoulangerieRoute
   '/carriere': typeof CarriereRoute
@@ -284,10 +326,12 @@ export interface FileRoutesById {
   '/energie': typeof EnergieRoute
   '/engins': typeof EnginsRoute
   '/espace': typeof EspaceRoute
+  '/explorer': typeof ExplorerRoute
   '/ferme': typeof FermeRoute
   '/fete': typeof FeteRoute
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
+  '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
@@ -298,6 +342,7 @@ export interface FileRoutesById {
   '/montagne': typeof MontagneRoute
   '/musique': typeof MusiqueRoute
   '/orbite': typeof OrbiteRoute
+  '/parents': typeof ParentsRoute
   '/port': typeof PortRoute
   '/rail': typeof RailRoute
   '/recyclage': typeof RecyclageRoute
@@ -311,6 +356,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/aeroport'
+    | '/anglais'
+    | '/apprendre'
     | '/aquarium'
     | '/boulangerie'
     | '/carriere'
@@ -320,10 +367,12 @@ export interface FileRouteTypes {
     | '/energie'
     | '/engins'
     | '/espace'
+    | '/explorer'
     | '/ferme'
     | '/fete'
     | '/foret'
     | '/garage'
+    | '/jouer'
     | '/jouets'
     | '/livraison'
     | '/lune-mars'
@@ -334,6 +383,7 @@ export interface FileRouteTypes {
     | '/montagne'
     | '/musique'
     | '/orbite'
+    | '/parents'
     | '/port'
     | '/rail'
     | '/recyclage'
@@ -345,6 +395,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/aeroport'
+    | '/anglais'
+    | '/apprendre'
     | '/aquarium'
     | '/boulangerie'
     | '/carriere'
@@ -354,10 +406,12 @@ export interface FileRouteTypes {
     | '/energie'
     | '/engins'
     | '/espace'
+    | '/explorer'
     | '/ferme'
     | '/fete'
     | '/foret'
     | '/garage'
+    | '/jouer'
     | '/jouets'
     | '/livraison'
     | '/lune-mars'
@@ -368,6 +422,7 @@ export interface FileRouteTypes {
     | '/montagne'
     | '/musique'
     | '/orbite'
+    | '/parents'
     | '/port'
     | '/rail'
     | '/recyclage'
@@ -379,6 +434,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/aeroport'
+    | '/anglais'
+    | '/apprendre'
     | '/aquarium'
     | '/boulangerie'
     | '/carriere'
@@ -388,10 +445,12 @@ export interface FileRouteTypes {
     | '/energie'
     | '/engins'
     | '/espace'
+    | '/explorer'
     | '/ferme'
     | '/fete'
     | '/foret'
     | '/garage'
+    | '/jouer'
     | '/jouets'
     | '/livraison'
     | '/lune-mars'
@@ -402,6 +461,7 @@ export interface FileRouteTypes {
     | '/montagne'
     | '/musique'
     | '/orbite'
+    | '/parents'
     | '/port'
     | '/rail'
     | '/recyclage'
@@ -414,6 +474,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AeroportRoute: typeof AeroportRoute
+  AnglaisRoute: typeof AnglaisRoute
+  ApprendreRoute: typeof ApprendreRoute
   AquariumRoute: typeof AquariumRoute
   BoulangerieRoute: typeof BoulangerieRoute
   CarriereRoute: typeof CarriereRoute
@@ -423,10 +485,12 @@ export interface RootRouteChildren {
   EnergieRoute: typeof EnergieRoute
   EnginsRoute: typeof EnginsRoute
   EspaceRoute: typeof EspaceRoute
+  ExplorerRoute: typeof ExplorerRoute
   FermeRoute: typeof FermeRoute
   FeteRoute: typeof FeteRoute
   ForetRoute: typeof ForetRoute
   GarageRoute: typeof GarageRoute
+  JouerRoute: typeof JouerRoute
   JouetsRoute: typeof JouetsRoute
   LivraisonRoute: typeof LivraisonRoute
   LuneMarsRoute: typeof LuneMarsRoute
@@ -437,6 +501,7 @@ export interface RootRouteChildren {
   MontagneRoute: typeof MontagneRoute
   MusiqueRoute: typeof MusiqueRoute
   OrbiteRoute: typeof OrbiteRoute
+  ParentsRoute: typeof ParentsRoute
   PortRoute: typeof PortRoute
   RailRoute: typeof RailRoute
   RecyclageRoute: typeof RecyclageRoute
@@ -460,6 +525,20 @@ declare module '@tanstack/react-router' {
       path: '/aeroport'
       fullPath: '/aeroport'
       preLoaderRoute: typeof AeroportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/anglais': {
+      id: '/anglais'
+      path: '/anglais'
+      fullPath: '/anglais'
+      preLoaderRoute: typeof AnglaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apprendre': {
+      id: '/apprendre'
+      path: '/apprendre'
+      fullPath: '/apprendre'
+      preLoaderRoute: typeof ApprendreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aquarium': {
@@ -525,6 +604,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/explorer': {
+      id: '/explorer'
+      path: '/explorer'
+      fullPath: '/explorer'
+      preLoaderRoute: typeof ExplorerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ferme': {
       id: '/ferme'
       path: '/ferme'
@@ -551,6 +637,13 @@ declare module '@tanstack/react-router' {
       path: '/garage'
       fullPath: '/garage'
       preLoaderRoute: typeof GarageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jouer': {
+      id: '/jouer'
+      path: '/jouer'
+      fullPath: '/jouer'
+      preLoaderRoute: typeof JouerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jouets': {
@@ -623,6 +716,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrbiteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parents': {
+      id: '/parents'
+      path: '/parents'
+      fullPath: '/parents'
+      preLoaderRoute: typeof ParentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/port': {
       id: '/port'
       path: '/port'
@@ -678,6 +778,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AeroportRoute: AeroportRoute,
+  AnglaisRoute: AnglaisRoute,
+  ApprendreRoute: ApprendreRoute,
   AquariumRoute: AquariumRoute,
   BoulangerieRoute: BoulangerieRoute,
   CarriereRoute: CarriereRoute,
@@ -687,10 +789,12 @@ const rootRouteChildren: RootRouteChildren = {
   EnergieRoute: EnergieRoute,
   EnginsRoute: EnginsRoute,
   EspaceRoute: EspaceRoute,
+  ExplorerRoute: ExplorerRoute,
   FermeRoute: FermeRoute,
   FeteRoute: FeteRoute,
   ForetRoute: ForetRoute,
   GarageRoute: GarageRoute,
+  JouerRoute: JouerRoute,
   JouetsRoute: JouetsRoute,
   LivraisonRoute: LivraisonRoute,
   LuneMarsRoute: LuneMarsRoute,
@@ -701,6 +805,7 @@ const rootRouteChildren: RootRouteChildren = {
   MontagneRoute: MontagneRoute,
   MusiqueRoute: MusiqueRoute,
   OrbiteRoute: OrbiteRoute,
+  ParentsRoute: ParentsRoute,
   PortRoute: PortRoute,
   RailRoute: RailRoute,
   RecyclageRoute: RecyclageRoute,
