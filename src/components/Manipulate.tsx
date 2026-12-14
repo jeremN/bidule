@@ -15,7 +15,7 @@ export function Apple() {
   </svg>;
 }
 
-function Fir({size}:{size:number}) {
+export function Fir({size}:{size:number}) {
   return <svg viewBox="0 0 100 130" aria-hidden="true">
     <g transform={`translate(50 122) scale(${[.45,.7,1][size]})`} stroke="#282443" strokeWidth="4" strokeLinejoin="round">
       <rect x="-9" y="-36" width="18" height="36" rx="3" fill="#c37841"/>

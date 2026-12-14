@@ -5,6 +5,7 @@ import { challenge, complete } from './progress';
 import { Animal, animals } from './Animal';
 import { WorldArt, worlds } from './WorldArt';
 import { actions, transport } from './language';
+import { Face, Sense, babies, emotions, senses } from './Discovery';
 import { Pilot } from './Pilot';
 import machines from '../art/dock/chantier.webp';
 
@@ -17,10 +18,21 @@ const vehicles = [
   [11,'le rouleau compresseur','Il tasse le sol avec son rouleau.']
 ] as const;
 const places = ['sur la table','sous la table','à côté de la table'];
-const bank = {position:places,words:vehicles,animals,actions,transport};
+const bank = {position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
 type Listening = keyof typeof bank;
 
 function question(game:Listening,i:number) {
+  if (game==='emotions' || game==='senses') {
+    const [label,line,explanation]=bank[game][i];
+    const prompt=game==='emotions' ? line+' Trouve le piaf.' : line;
+    return {label,prompt,explanation,image:game==='emotions'?<Face mood={i}/>:<Sense index={i}/>};
+  }
+  if (game==='babies') {
+    const [kind,label]=animals[i];
+    const baby=babies[i];
+    return {label,prompt:'Quel animal a pour petit '+baby+' ?',explanation:label+' et '+baby+'.',
+      image:<Animal kind={kind}/>};
+  }
   if (game==='position') {
     const label='Le piaf est '+places[i];
     return {label,prompt:'Trouve le piaf '+places[i]+' !',explanation:label+'.',image:<Table place={i}/>};
@@ -71,7 +83,7 @@ export function Listen({game}: {game:Listening}) {
   if (!tasks.length) return null;
   const {target,choices} = tasks[step];
   const {prompt,explanation,image}=question(game,target);
-  const wide = game!=='position' && game!=='animals';
+  const wide = game==='actions' || game==='transport' || game==='words';
   const right = answer === target;
   const won = right && step === tasks.length - 1;
   function pick(i:number) {

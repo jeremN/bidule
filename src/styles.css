@@ -605,3 +605,5 @@ html:not(.in-world) body,.world-loader{
  .pet-row svg{transition:opacity 160ms ease-out,transform 170ms cubic-bezier(.23,1,.32,1)}
  @starting-style{.pet-row svg{opacity:0;transform:scale(.94)}}
 }
+.doors .world .pets.senses{background:#fff3cd}
+.nature .tile svg{height:100%}

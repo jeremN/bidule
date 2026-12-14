@@ -3,14 +3,16 @@ import { useState, useEffect } from 'react';
 import { games, skills, sections, review, type Game } from './progress';
 import { WorldArt, worlds } from './WorldArt';
 import { say } from './Activity';
+import { Face, Sense } from './Discovery';
 import { Animal } from './Animal';
 
 const groups: [string,Game[]][] = [
   ['J’écoute et je parle',['animals','actions','transport','words']],
+  ['Mon corps et mes émotions',['emotions','senses']],
   ['Je compte et je compare',['count','basket','snack','height']],
   ['Formes et modèles',['shapes','colors','pattern','train']],
   ['Je me repère et je trace',['position','trace']],
-  ['Je découvre la nature',['sequence','water','bulletin']]
+  ['Je découvre la nature',['babies','living','sequence','water','bulletin']]
 ];
 
 export function Menu({ section }: {section: keyof typeof sections}) {
@@ -27,7 +29,9 @@ export function Menu({ section }: {section: keyof typeof sections}) {
         {ids.map(id => {
           const [,title,,scene] = skills[id];
           return <Link key={id} to="/mission/$jeu" params={{jeu:id}} className="world" onClick={() => say(title)}>
-            {id==='animals' ? <span className="art pets"><Animal kind="chat"/><Animal kind="chien"/></span> :
+            {id==='emotions' ? <span className="art pets"><Face mood={0}/><Face mood={1}/></span> :
+              id==='senses' ? <span className="art pets senses"><Sense index={0}/><Sense index={1}/></span> :
+              id==='animals' ? <span className="art pets"><Animal kind="chat"/><Animal kind="chien"/></span> :
               <WorldArt world={worlds.find(w => w.to === '/' + scene)!}/>}
             <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
             {due === id && <span className="review">À revoir</span>}
