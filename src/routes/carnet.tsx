@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { games, progress, read, review, skills } from '../components/progress';
+import { stories } from '../components/stories';
+import { tunes, paint } from '../components/tunes';
+import { drawings, Marks } from '../components/Sketch';
 import { Flight } from '../components/Pilot';
 import { say } from '../components/Activity';
 import { WorldArt, worlds } from '../components/WorldArt';
@@ -19,7 +22,8 @@ function collect() {
     const id = review(section);
     return id ? [id] : [];
   });
-  return {visits,played,revisit};
+  const finished = stories.filter(s=>read('story.'+s.id));
+  return {visits,played,revisit,finished,art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -36,6 +40,29 @@ function Notebook() {
         <h2>On réessaie ?</h2>
         {book.revisit.map(id => <Link className="engins-link" key={id} to="/mission/$jeu" params={{jeu:id}}
           onClick={() => say(skills[id][1])}>{skills[id][1]} ↻</Link>)}
+      </section>}
+      {book.music.length > 0 && <section>
+        <h2>Mes mélodies</h2>
+        <div className="stickers">{book.music.map(({id,keys},i)=>
+          <Link className="world" key={id} to="/composer" search={{air:id}}>
+            <div className="tune-preview">{keys.slice(0,8).map((k,j)=>
+              <i key={j} style={{background:paint[k],height:64-5*k}}/>)}</div>
+            <strong>Mon air {book.music.length-i}</strong>
+          </Link>)}</div>
+      </section>}
+      {book.art.length > 0 && <section>
+        <h2>Mes dessins</h2>
+        <div className="stickers">{book.art.map(({id,strokes},i)=>
+          <Link className="world" key={id} to="/creer" search={{dessin:id}} aria-label={'Reprendre le dessin '+(i+1)}>
+            <svg viewBox="0 0 800 550"><rect width="800" height="550" fill="white"/><Marks strokes={strokes}/></svg>
+          </Link>)}</div>
+      </section>}
+      {book.finished.length > 0 && <section>
+        <h2>Mes histoires</h2>
+        <div className="stickers">{book.finished.map(s=>
+          <Link className="world" key={s.id} to="/livre/$id" params={{id:s.id}}>
+            <WorldArt world={worlds.find(w=>w.to === s.start[0])!}/><strong>{s.title}</strong>
+          </Link>)}</div>
       </section>}
       <section>
         <h2>Mes mondes</h2>

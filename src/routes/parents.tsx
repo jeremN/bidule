@@ -22,7 +22,7 @@ function Parents() {
     <h1>Espace parents</h1>
     <section className="settings">
       <h2>Premiers jeux · Petite section</h2>
-      <label>Voix des activités<input type="checkbox" checked={settings.voice !== 'off'}
+      <label>Voix des activités et des histoires<input type="checkbox" checked={settings.voice !== 'off'}
         onChange={e => change('voice',e.target.checked ? 'on' : 'off')}/></label>
       <label>Difficulté<select value={settings.level || 'auto'} onChange={e => change('level',e.target.value)}>
         <option value="auto">Automatique</option><option value="easy">Découverte</option><option value="plus">Défi</option>

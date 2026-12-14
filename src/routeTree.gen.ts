@@ -18,6 +18,8 @@ import { Route as BoulangerieRouteImport } from './routes/boulangerie'
 import { Route as CarnetRouteImport } from './routes/carnet'
 import { Route as CarriereRouteImport } from './routes/carriere'
 import { Route as ChantierRouteImport } from './routes/chantier'
+import { Route as ComposerRouteImport } from './routes/composer'
+import { Route as CreerRouteImport } from './routes/creer'
 import { Route as DinosauresRouteImport } from './routes/dinosaures'
 import { Route as EauRouteImport } from './routes/eau'
 import { Route as EnergieRouteImport } from './routes/energie'
@@ -30,6 +32,7 @@ import { Route as ForetRouteImport } from './routes/foret'
 import { Route as GarageRouteImport } from './routes/garage'
 import { Route as JouerRouteImport } from './routes/jouer'
 import { Route as JouetsRouteImport } from './routes/jouets'
+import { Route as LireRouteImport } from './routes/lire'
 import { Route as LivraisonRouteImport } from './routes/livraison'
 import { Route as LuneMarsRouteImport } from './routes/lune-mars'
 import { Route as MaisonRouteImport } from './routes/maison'
@@ -47,6 +50,7 @@ import { Route as SecoursRouteImport } from './routes/secours'
 import { Route as TravauxRouteImport } from './routes/travaux'
 import { Route as UsineRouteImport } from './routes/usine'
 import { Route as VilleRouteImport } from './routes/ville'
+import { Route as LivreIdRouteImport } from './routes/livre.$id'
 import { Route as MissionJeuRouteImport } from './routes/mission.$jeu'
 
 const IndexRoute = IndexRouteImport.update({
@@ -92,6 +96,16 @@ const CarriereRoute = CarriereRouteImport.update({
 const ChantierRoute = ChantierRouteImport.update({
   id: '/chantier',
   path: '/chantier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComposerRoute = ComposerRouteImport.update({
+  id: '/composer',
+  path: '/composer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreerRoute = CreerRouteImport.update({
+  id: '/creer',
+  path: '/creer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DinosauresRoute = DinosauresRouteImport.update({
@@ -152,6 +166,11 @@ const JouerRoute = JouerRouteImport.update({
 const JouetsRoute = JouetsRouteImport.update({
   id: '/jouets',
   path: '/jouets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LireRoute = LireRouteImport.update({
+  id: '/lire',
+  path: '/lire',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LivraisonRoute = LivraisonRouteImport.update({
@@ -239,6 +258,11 @@ const VilleRoute = VilleRouteImport.update({
   path: '/ville',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LivreIdRoute = LivreIdRouteImport.update({
+  id: '/livre/$id',
+  path: '/livre/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MissionJeuRoute = MissionJeuRouteImport.update({
   id: '/mission/$jeu',
   path: '/mission/$jeu',
@@ -255,6 +279,8 @@ export interface FileRoutesByFullPath {
   '/carnet': typeof CarnetRoute
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
+  '/composer': typeof ComposerRoute
+  '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
   '/energie': typeof EnergieRoute
@@ -267,6 +293,7 @@ export interface FileRoutesByFullPath {
   '/garage': typeof GarageRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
+  '/lire': typeof LireRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
   '/maison': typeof MaisonRoute
@@ -284,6 +311,7 @@ export interface FileRoutesByFullPath {
   '/travaux': typeof TravauxRoute
   '/usine': typeof UsineRoute
   '/ville': typeof VilleRoute
+  '/livre/$id': typeof LivreIdRoute
   '/mission/$jeu': typeof MissionJeuRoute
 }
 export interface FileRoutesByTo {
@@ -296,6 +324,8 @@ export interface FileRoutesByTo {
   '/carnet': typeof CarnetRoute
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
+  '/composer': typeof ComposerRoute
+  '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
   '/energie': typeof EnergieRoute
@@ -308,6 +338,7 @@ export interface FileRoutesByTo {
   '/garage': typeof GarageRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
+  '/lire': typeof LireRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
   '/maison': typeof MaisonRoute
@@ -325,6 +356,7 @@ export interface FileRoutesByTo {
   '/travaux': typeof TravauxRoute
   '/usine': typeof UsineRoute
   '/ville': typeof VilleRoute
+  '/livre/$id': typeof LivreIdRoute
   '/mission/$jeu': typeof MissionJeuRoute
 }
 export interface FileRoutesById {
@@ -338,6 +370,8 @@ export interface FileRoutesById {
   '/carnet': typeof CarnetRoute
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
+  '/composer': typeof ComposerRoute
+  '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
   '/energie': typeof EnergieRoute
@@ -350,6 +384,7 @@ export interface FileRoutesById {
   '/garage': typeof GarageRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
+  '/lire': typeof LireRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
   '/maison': typeof MaisonRoute
@@ -367,6 +402,7 @@ export interface FileRoutesById {
   '/travaux': typeof TravauxRoute
   '/usine': typeof UsineRoute
   '/ville': typeof VilleRoute
+  '/livre/$id': typeof LivreIdRoute
   '/mission/$jeu': typeof MissionJeuRoute
 }
 export interface FileRouteTypes {
@@ -381,6 +417,8 @@ export interface FileRouteTypes {
     | '/carnet'
     | '/carriere'
     | '/chantier'
+    | '/composer'
+    | '/creer'
     | '/dinosaures'
     | '/eau'
     | '/energie'
@@ -393,6 +431,7 @@ export interface FileRouteTypes {
     | '/garage'
     | '/jouer'
     | '/jouets'
+    | '/lire'
     | '/livraison'
     | '/lune-mars'
     | '/maison'
@@ -410,6 +449,7 @@ export interface FileRouteTypes {
     | '/travaux'
     | '/usine'
     | '/ville'
+    | '/livre/$id'
     | '/mission/$jeu'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -422,6 +462,8 @@ export interface FileRouteTypes {
     | '/carnet'
     | '/carriere'
     | '/chantier'
+    | '/composer'
+    | '/creer'
     | '/dinosaures'
     | '/eau'
     | '/energie'
@@ -434,6 +476,7 @@ export interface FileRouteTypes {
     | '/garage'
     | '/jouer'
     | '/jouets'
+    | '/lire'
     | '/livraison'
     | '/lune-mars'
     | '/maison'
@@ -451,6 +494,7 @@ export interface FileRouteTypes {
     | '/travaux'
     | '/usine'
     | '/ville'
+    | '/livre/$id'
     | '/mission/$jeu'
   id:
     | '__root__'
@@ -463,6 +507,8 @@ export interface FileRouteTypes {
     | '/carnet'
     | '/carriere'
     | '/chantier'
+    | '/composer'
+    | '/creer'
     | '/dinosaures'
     | '/eau'
     | '/energie'
@@ -475,6 +521,7 @@ export interface FileRouteTypes {
     | '/garage'
     | '/jouer'
     | '/jouets'
+    | '/lire'
     | '/livraison'
     | '/lune-mars'
     | '/maison'
@@ -492,6 +539,7 @@ export interface FileRouteTypes {
     | '/travaux'
     | '/usine'
     | '/ville'
+    | '/livre/$id'
     | '/mission/$jeu'
   fileRoutesById: FileRoutesById
 }
@@ -505,6 +553,8 @@ export interface RootRouteChildren {
   CarnetRoute: typeof CarnetRoute
   CarriereRoute: typeof CarriereRoute
   ChantierRoute: typeof ChantierRoute
+  ComposerRoute: typeof ComposerRoute
+  CreerRoute: typeof CreerRoute
   DinosauresRoute: typeof DinosauresRoute
   EauRoute: typeof EauRoute
   EnergieRoute: typeof EnergieRoute
@@ -517,6 +567,7 @@ export interface RootRouteChildren {
   GarageRoute: typeof GarageRoute
   JouerRoute: typeof JouerRoute
   JouetsRoute: typeof JouetsRoute
+  LireRoute: typeof LireRoute
   LivraisonRoute: typeof LivraisonRoute
   LuneMarsRoute: typeof LuneMarsRoute
   MaisonRoute: typeof MaisonRoute
@@ -534,6 +585,7 @@ export interface RootRouteChildren {
   TravauxRoute: typeof TravauxRoute
   UsineRoute: typeof UsineRoute
   VilleRoute: typeof VilleRoute
+  LivreIdRoute: typeof LivreIdRoute
   MissionJeuRoute: typeof MissionJeuRoute
 }
 
@@ -600,6 +652,20 @@ declare module '@tanstack/react-router' {
       path: '/chantier'
       fullPath: '/chantier'
       preLoaderRoute: typeof ChantierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/composer': {
+      id: '/composer'
+      path: '/composer'
+      fullPath: '/composer'
+      preLoaderRoute: typeof ComposerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/creer': {
+      id: '/creer'
+      path: '/creer'
+      fullPath: '/creer'
+      preLoaderRoute: typeof CreerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dinosaures': {
@@ -684,6 +750,13 @@ declare module '@tanstack/react-router' {
       path: '/jouets'
       fullPath: '/jouets'
       preLoaderRoute: typeof JouetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lire': {
+      id: '/lire'
+      path: '/lire'
+      fullPath: '/lire'
+      preLoaderRoute: typeof LireRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/livraison': {
@@ -805,6 +878,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VilleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/livre/$id': {
+      id: '/livre/$id'
+      path: '/livre/$id'
+      fullPath: '/livre/$id'
+      preLoaderRoute: typeof LivreIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mission/$jeu': {
       id: '/mission/$jeu'
       path: '/mission/$jeu'
@@ -825,6 +905,8 @@ const rootRouteChildren: RootRouteChildren = {
   CarnetRoute: CarnetRoute,
   CarriereRoute: CarriereRoute,
   ChantierRoute: ChantierRoute,
+  ComposerRoute: ComposerRoute,
+  CreerRoute: CreerRoute,
   DinosauresRoute: DinosauresRoute,
   EauRoute: EauRoute,
   EnergieRoute: EnergieRoute,
@@ -837,6 +919,7 @@ const rootRouteChildren: RootRouteChildren = {
   GarageRoute: GarageRoute,
   JouerRoute: JouerRoute,
   JouetsRoute: JouetsRoute,
+  LireRoute: LireRoute,
   LivraisonRoute: LivraisonRoute,
   LuneMarsRoute: LuneMarsRoute,
   MaisonRoute: MaisonRoute,
@@ -854,6 +937,7 @@ const rootRouteChildren: RootRouteChildren = {
   TravauxRoute: TravauxRoute,
   UsineRoute: UsineRoute,
   VilleRoute: VilleRoute,
+  LivreIdRoute: LivreIdRoute,
   MissionJeuRoute: MissionJeuRoute,
 }
 export const routeTree = rootRouteImport
