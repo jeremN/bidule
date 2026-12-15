@@ -960,3 +960,19 @@ html:not(.in-world) body,.world-loader{
 .satchel .goods{margin:38px auto 22px;background:#6399ef;border-bottom-width:10px;max-width:310px;position:relative;padding:16px;gap:12px}
 .satchel .goods:before{content:"";position:absolute;bottom:100%;left:34%;right:34%;height:19px;border:6px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0}
 .satchel .goods span{max-width:80px}
+
+.digest{position:relative;width:min(100%,36svh,300px);margin:18px auto}
+.digest svg,.grin svg,.food-grid svg{display:block;width:100%}
+.digest button,.food-grid button{background:#fffcf2;border:3px solid var(--ink);box-shadow:0 4px var(--ink)}
+.digest button{position:absolute;margin:-23px;display:grid;place-items:center;width:46px;height:46px;font:700 26px/1 var(--f-display);border-radius:50%;background:#ffde50}
+.digest button:not(.organ-hit):disabled,.food-grid [data-picked=true]{background:#99eb92}
+.grin{margin:36px auto;padding:16px 7px;max-width:480px;display:grid;gap:14px 0;border:4px solid var(--ink);border-radius:16% / 24%;background:linear-gradient(#ff939d 26%,#923455 26% 74%,#ff939d 74%);touch-action:none;user-select:none;box-shadow:0 5px var(--ink)}
+.grin button{min-height:54px;border-radius:12px}
+.grin [data-bottom=true] svg{transform:rotate(180deg)}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,44svh,390px);margin:20px auto}
+.food-grid button{position:relative;border-radius:20px;padding:6px}
+.food-grid [data-picked=true]:after{content:"✓";position:absolute;right:3px;bottom:2px;background:white;border-radius:50%;width:26px;font:bold 20px/26px system-ui}
+.activity :is(.food-grid,.digest,.grin) [data-guide=true]{outline:4px solid #087c60;outline-offset:1px}
+.health-note{max-width:435px;margin:12px auto;font:600 19px/1.3 var(--f-display)}
+.digest-row{position:absolute;width:100%;left:0}
+.digest .organ-hit{background:transparent;box-shadow:none;border:0;border-radius:0;height:54px;margin:-27px 0 0;translate:-50% 0}

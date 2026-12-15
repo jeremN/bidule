@@ -20,7 +20,7 @@ const drawings=[
   <g transform="rotate(-35 40 40)"><rect x="27" y="4" width="26" height="72" rx="3" fill="#ffd13f"/><path d="M27 14H40M27 24H34M27 34H40M27 44H34M27 54H40M27 64H34"/></g>,
   <><circle cx="40" cy="40" r="32" fill="#ff745d"/><path fill="#fff5da" d="M8 40Q40 11 72 40Q40 69 8 40Z"/><path fill="#55bdff" d="M40 8Q18 40 40 72Q62 40 40 8Z"/></>
 ];
-function Item({id}:{id:number}){
+export function Item({id}:{id:number}){
   return <svg viewBox="0 0 80 80" aria-hidden="true" stroke="#282443" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">{drawings[id]}</svg>;
 }
 
