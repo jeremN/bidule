@@ -79,7 +79,51 @@ function keyboard(g,label,piano){
       }),lin);
   };
 }
-export default discovery('musique','La musique','Écoute le tambour, le piano et le xylophone. Tu peux taper dans tes mains !',
+const harp={
+  name:'La harpe',verb:'Pincer',at:[6,5.5],height:7,width:11,
+  icon:`<rect width="120" height="80" fill="#723994"/><g stroke-linejoin="round" fill="none">
+    <path d="M37 15V66M46 15V58M55 15V49M64 16V40M73 19V31" stroke="#fff5c9" stroke-width="3"/>
+    <path d="M26 69V11Q49 21 65 13T92 20L33 69H17H52" stroke="#241c46" stroke-width="12"/>
+    <path d="M26 69V11Q49 21 65 13T92 20L33 69H17H52" stroke="#ffbf35" stroke-width="7"/></g>`,
+  use:'Pour jouer de la harpe, on pince ses cordes.',
+  how:'Une corde vibre et fait un son. Écoute les notes monter, puis redescendre.',
+  model(g,label){
+    const frame=grp(g);
+    rbox(frame,5.2,.56,2.4,.22,wood,-1,.3,0);
+    cylY(frame,.31,6.35,gold,-3,3.55,0);
+    for(const y of [.7,1,6.2,6.6])cylY(frame,.47,.23,red,-3,y,0);
+    oval(frame,gold,-3,6.96,0,.49,.5,.49);
+    rail(frame,[[-3,6.55,0],[-1,6.16,0],[1.9,6.76,0],[3,6.14,0]],.32,gold);
+    rail(frame,[[-2.75,.41,0],[3,6.14,0]],.49,wood);
+    for(const s of sides)rail(frame,[[-2.75,.41,.42*s],[3,6.14,.42*s]],.09,gold);
+    const strings=notes.map((freq,i)=>{
+      const x=-2.3+i*.63,bottom=x+3.16,top=x< -1?6.16-(x+1)*.195:6.16+(x+1)*.207;
+      cylZ(frame,.122,.8,ink,x,top,0);
+      const pivot=grp(g,x,(top+bottom)/2,0);
+      cylY(pivot,.054,top-bottom,palette[i],0,0,0);
+      const bead=oval(pivot,cream,0,0,0,.15,.15,.15);
+      return {pivot,bead,freq};
+    });
+    freeze(frame);
+    label(strings[0].pivot,'la grande corde');label(strings[7].pivot,'la petite corde');
+    function playNotes(order){
+      return rhythm(order,i=>{
+        tone(strings[i].freq,0,.86,'triangle',.17);
+        tone(strings[i].freq*2,0,.39,'sine',.055);
+      },(i,v)=>strings.forEach(({pivot,bead},j)=>{
+        const strength=i===j?v:0;
+        pivot.position.z=strength*.16*Math.sin(v*18);
+        bead.scale.setScalar(.15+strength*.24);
+      }));
+    }
+    return async play=>{
+      await play('De la grande corde à la petite, les notes montent.','la grande corde',3.6,playNotes([0,1,2,3,4,5,6,7]),lin);
+      await play('Et maintenant, elles redescendent !','la petite corde',3.6,playNotes([7,6,5,4,3,2,1,0]),lin);
+    };
+  }
+};
+
+export default discovery('musique','La musique','Écoute le tambour, le piano, le xylophone et la harpe. Tu peux taper dans tes mains !',
   ['#ffe1a1','#cc8648','#995b32'],(g,ctx)=>{
     for(let i=-9;i<=9;i++)box(g,29,.026,.067,wood,0,.01,i);
     box(g,30,7,.6,0x452661,0,3.5,-10.32);
@@ -126,7 +170,8 @@ export default discovery('musique','La musique','Écoute le tambour, le piano et
     piano:{name:'Le piano',verb:'Écouter',at:[7,-3],height:5.7,
       use:'Avec le piano, on joue des mélodies.',how:'Chaque touche fait bouger un petit marteau qui frappe une corde.',
       model:(g,label)=>keyboard(g,label,true)},
-    xylophone:{name:'Le xylophone',verb:'Écouter',at:[0,6],height:4,
+    xylophone:{name:'Le xylophone',verb:'Écouter',at:[-5.6,6],height:4,
       use:'Ses lames donnent des notes différentes.',how:'La grande lame donne un son grave. La petite donne un son aigu.',
-      model:(g,label)=>keyboard(g,label,false)}
+      model:(g,label)=>keyboard(g,label,false)},
+    harpe:harp
   });

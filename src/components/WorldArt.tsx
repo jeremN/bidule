@@ -114,7 +114,7 @@ export const worlds = [
   },
   {
     to: '/eau', title: 'Le circuit de l’eau',
-    text: 'Fais monter le bateau dans l’écluse, tourne la roue du moulin et ouvre le barrage.',
+    text: 'Pompe de l’eau, fais monter le bateau dans l’écluse, tourne la roue du moulin et ouvre le barrage.',
     page: 5, panel: 0
   },
   {
@@ -139,7 +139,7 @@ export const worlds = [
   },
   {
     to: '/musique', title: 'La musique',
-    text: 'Écoute le tambour, le piano et les notes du xylophone.',
+    text: 'Écoute le tambour, le piano, le xylophone et les cordes de la harpe.',
     page: 6, panel: 1
   },
   {

@@ -20,6 +20,58 @@ function landscape(g){
   }
 }
 
+const pump={
+  name:'La pompe',verb:'Pomper',at:[-10,6.6],height:5,width:10,
+  icon:`<rect width="120" height="80" fill="#9fe7ff"/><path d="M0 64H120V80H0" fill="#73cc6a"/>
+    <g stroke="#243450" stroke-width="3" stroke-linejoin="round"><path fill="#ef5447" d="M34 65V18H52V29H83V38H75V35H52V65Z"/>
+    <path d="M17 25L48 10L59 16M28 66H58" stroke-width="7"/><path fill="#ffd349" d="M61 49H99L95 69H65Z"/>
+    <path d="M79 39V54" stroke="#2099eb" stroke-width="5"/></g>`,
+  use:'La pompe fait monter l’eau de la rivière dans un seau.',
+  how:'Quand tu bouges la poignée, un piston monte et descend dans le tube. L’eau finit par sortir du bec.',
+  model(g,label){
+    const deck=grp(g);
+    for(let i=-5;i<=5;i++)rbox(deck,.69,.22,4,.06,wood,i*.7,.59,0);
+    for(const s of sides)for(const z of [-1.6,1.6])cylY(deck,.23,1.02,cream,s*3.48,.51,z);
+    cylY(deck,.32,1.45,ink,-1,1.1,0);
+    cylY(deck,.6,3.35,red,-1,2.52,0);
+    for(const y of [.91,1.4,3.52,4.12])cylY(deck,.73,.19,ink,-1,y,0);
+    rail(deck,[[-.6,3.17,0],[1.84,3.17,0],[1.84,2.71,0]],.23,red);
+    cylY(deck,.3,.19,gold,1.84,2.74,0);
+    cylZ(deck,.25,1.47,gold,-1,4.51,0);
+    const bucket=grp(deck,1.84,.76,0);
+    cylY(bucket,1.09,.15,gold,0,0,0);
+    for(let i=0;i<24;i++){
+      const side=grp(bucket);side.rotation.y=i*Math.PI/12;
+      box(side,.3,1.25,.12,gold,0,.62,1.04);
+    }
+    ring(bucket,ink,0,1.24,0,1.1,.07).rotation.x=Math.PI/2;
+    for(const s of sides)cylZ(bucket,.14,.12,ink,0,1,s*1.11);
+    rail(bucket,[[0,1,-1.09],[1.4,1.13,-1],[1.4,1.13,1],[0,1,1.09]],.063,ink);
+    freeze(deck);
+    const handle=grp(g,-1,4.51,0);
+    rail(handle,[[.68,0,0],[-1.33,0,0],[-2.15,-.71,0]],.14,ink);
+    cylZ(handle,.19,1.37,blue,-2.15,-.71,0);
+    const piston=cylY(g,.12,1.16,cream,-.47,3.9,0);
+    const flow=cylY(g,.159,1,water,1.84,2.31,0);
+    const level=cylY(g,.99,.14,water,1.84,.94,0);
+    flow.visible=false;
+    label(handle,'la poignée',-2.15,-.71,0);label(g,'le bec',1.84,2.76,0);
+    return async play=>{
+      level.position.y=.94;
+      await play('On monte et on baisse la poignée.','la poignée',2,k=>{
+        handle.rotation.z=.51*Math.sin(k*4*Math.PI);piston.position.y=3.96+.53*Math.sin(handle.rotation.z);
+      },lin);
+      await play('L’eau sort du bec et remplit le seau !','le bec',3,k=>{
+        handle.rotation.z=.51*Math.sin(k*6*Math.PI);piston.position.y=3.96+.53*Math.sin(handle.rotation.z);
+        const h=.94+k*.94;
+        level.position.y=h;flow.visible=k<1;
+        flow.position.y=(2.72+h)/2;flow.scale.y=2.72-h;
+        flow.scale.x=flow.scale.z=.14+.048*Math.sin(k*6*Math.PI);
+      },lin);
+    };
+  }
+};
+
 export default discovery('eau','Le circuit de l’eau','Suis la rivière ! Fais monter le bateau et tourner la roue du moulin.',
   ['#acda68','#89c95d','#5f9847'],landscape,{
   ecluse:{name:'L’écluse',verb:'Monter',at:[0,6],height:5,width:18,
@@ -134,5 +186,6 @@ export default discovery('eau','Le circuit de l’eau','Suis la rivière ! Fais 
         await play('Les vannes montent. L’eau jaillit !','les vannes',2,set);
         await play('On referme les vannes pour garder l’eau du lac.','les vannes',2,k=>set(1-k));
       };
-    }}
+    }},
+  pompe:pump
 });
