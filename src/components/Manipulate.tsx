@@ -25,7 +25,7 @@ export function Fir({size}:{size:number}) {
   </svg>;
 }
 
-function Parcel({kind}:{kind:number}) {
+export function Parcel({kind}:{kind:number}) {
   return <svg viewBox="0 0 80 80" aria-hidden="true">
     <g stroke="#282443" strokeWidth="4" strokeLinejoin="round">
       {kind===0 ? <circle cx="40" cy="40" r="31" fill="#ff6356"/> :

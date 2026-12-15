@@ -7,6 +7,7 @@ import { Manipulate } from '../components/Manipulate';
 import { Observation } from '../components/Observation';
 import { Sort } from '../components/Sort';
 import { ListenAndSpeak, Tell } from '../components/Oral';
+import { Maths } from '../components/Maths';
 import { Middle } from '../components/Middle';
 import { Guided } from '../components/Guided';
 import { Letters } from '../components/Letters';
@@ -34,6 +35,7 @@ function Mission() {
   if (id === 'ordinal' || id === 'harvest' || id === 'beats') return <Middle key={id} game={id}/>;
   if (id === 'tell') return <Tell/>;
   if (id === 'orders' || id === 'riddles') return <ListenAndSpeak key={id} game={id}/>;
+  if (id === 'split' || id === 'motif' || id === 'nest') return <Maths key={id} game={id}/>;
   if (id === 'guided') return <Guided/>;
   if (id === 'letters') return <Letters/>;
   if (id === 'build') return <Build/>;
