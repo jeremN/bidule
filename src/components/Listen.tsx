@@ -102,7 +102,7 @@ function questions(game: Listening) {
   });
 }
 
-function Table({place}: {place:number}) {
+export function Table({place}: {place:number}) {
   return <svg viewBox="0 0 170 150" aria-hidden="true">
     <rect width="170" height="150" fill="#c6efff"/>
     <path d="M0 126H170V150H0Z" fill="#ace08e"/>

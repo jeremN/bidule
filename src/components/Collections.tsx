@@ -11,7 +11,7 @@ function sockName(id:number) {
   return 'Chaussette '+colors[Math.floor(id/3)]+' '+patterns[id%3];
 }
 
-function Sock({id}:{id:number}) {
+export function Sock({id}:{id:number}) {
   const color=['#ff705e','#4dbcfa','#ffcf33'][Math.floor(id/3)];
   return <svg viewBox="0 0 90 116" aria-hidden="true">
     <g stroke="#282443" strokeWidth="4" strokeLinejoin="round" fill={color}>

@@ -1,3 +1,4 @@
+import { lessonArt } from './LessonArt';
 import { Bird, Domino, Star } from './LogicArt';
 import { Link } from '@tanstack/react-router';
 import { useState, useEffect } from 'react';
@@ -31,8 +32,9 @@ export function Menu({ section }: {section: keyof typeof sections}) {
       <nav aria-label={heading || 'Activités'} className="doors library">
         {ids.map(id => {
           const [,title,,scene] = skills[id];
-          return <Link key={id} to="/mission/$jeu" params={{jeu:id}} className="world" onClick={() => say(title)}>
-            {id==='maze'?<span className="art pets"><Bird/><Star/></span>:
+          const preview=lessonArt(id);
+          return <Link id={'lesson-'+id} key={id} to="/mission/$jeu" params={{jeu:id}} className="world" onClick={() => say(title)}>
+            {preview ?? (id==='maze'?<span className="art pets"><Bird/><Star/></span>:
               id==='dominoes'?<span className="art pets senses"><Domino tile={[1,3]}/><Domino tile={[3,5]}/></span>:
               id==='sudoku'?<span className="art pets"><Animal kind="cochon"/><Animal kind="canard"/></span>:
               isTheme(id) ? <span className="art pets"><EnglishArt game={id} index={0}/><EnglishArt game={id} index={id==='actionWords'?5:1}/></span> :
@@ -45,7 +47,7 @@ export function Menu({ section }: {section: keyof typeof sections}) {
               id==='emotions' ? <span className="art pets"><Face mood={0}/><Face mood={1}/></span> :
               id==='senses' ? <span className="art pets senses"><Sense index={0}/><Sense index={1}/></span> :
               id==='animals' || id==='farmWords' ? <span className="art pets"><Animal kind="chat"/><Animal kind="chien"/></span> :
-              <WorldArt world={worlds.find(w => w.to === '/' + scene)!}/>}
+              <WorldArt world={worlds.find(w => w.to === '/' + scene)!}/>)}
             <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
             {due === id && <span className="review">À revoir</span>}
           </Link>;

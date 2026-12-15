@@ -141,3 +141,11 @@ Puis une route dans `src/routes/` (copier `ferme.tsx`) et une entrée dans la li
 - Relier chaque étape aux notions du programme (cycle 1, 2, 3…).
 - Passer l'interface des mondes (fiche, barre d'engins) en composants React.
 - Monter de version de three.js (r128 → actuel : gestion des couleurs et de la lumière à recalibrer).
+
+## Audit de la maternelle
+
+Le script `scripts/audit-maternelle.py` utilise Python 3.10 ou plus récent, Playwright pour Python et Chromium. Il parcourt les menus des deux sections et les écrans de départ en découverte à 360 × 740 et en défi à 320 × 640. Il signale les illustrations identiques, les erreurs JavaScript, le défilement horizontal, les commandes actives sous 44 pixels CSS et les retours vers une mauvaise carte. Le seuil tactile est un choix de conception pour Bidule.
+
+Après `npm run build` sans préfixe, lancer `python -m http.server 4232 --bind 127.0.0.1 --directory dist/client` puis, dans un autre terminal, `BIDULE_URL=http://127.0.0.1:4232/ python scripts/audit-maternelle.py`. Avec la compilation GitHub Pages, servir le dossier compilé sous `/bidule/` et conserver l’adresse par défaut du script.
+
+La variable `CHROMIUM` permet de préciser le chemin du navigateur. Pour enregistrer des captures, définir `BIDULE_SHOTS=mirror,teeth` ou `BIDULE_SHOTS=all` et, si nécessaire, `BIDULE_REPORT` pour le répertoire de sortie. Ces contrôles simulent un écran tactile et complètent les essais de manches entières et la vérification manuelle des dessins.

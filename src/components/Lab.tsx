@@ -17,7 +17,7 @@ function Piece({kind,turn,empty=false}:{kind:number;turn:number;empty?:boolean})
   </g>;
 }
 
-function Picture({scene,done}:{scene:number;done:boolean}){
+export function Picture({scene,done}:{scene:number;done:boolean}){
   const {piece,turn,x,y}=puzzles[scene];
   return <svg className="lab-scene" viewBox="0 0 320 214" aria-label={puzzles[scene].title} role="img">
     <rect width="320" height="214" fill="#abe6ff"/>
@@ -100,6 +100,14 @@ function Sample({index}:{index:number}){
 }
 
 function samples(){return shuffle(challenge('magnet')?[0,1,2,3,4,5]:[0,1,2,3]);}
+export function MagnetArt({tested}:{tested:boolean}){
+  return <g stroke="#282443" strokeWidth="4" strokeLinejoin="round">
+    <path d="M117 104V60A43 43 0 0 1 203 60V104H175V60A15 15 0 0 0 145 60V104Z" fill="#ff6055"/>
+    {[117,175].map(x=><rect key={x} x={x} y="83" width="28" height="21" fill="#fffdf6"/>)}
+    {tested && <path d="M91 80L68 70M90 100H65M229 80L252 70M230 100H255" stroke="#e79018"/>}
+  </g>;
+}
+
 export function Magnet(){
   const [order,setOrder]=useState<number[]>([]);
   const [step,advance]=useState(0);
@@ -123,11 +131,7 @@ export function Magnet(){
     <svg className="lab-scene" viewBox="0 0 320 225" role="img" aria-label={tested?result:name}>
       <rect width="320" height="225" fill="#cff4ff"/>
       <path d="M0 187H320V225H0Z" fill="#ffbf70" stroke="#282443" strokeWidth="4"/>
-      <g stroke="#282443" strokeWidth="4" strokeLinejoin="round">
-        <path d="M117 104V60A43 43 0 0 1 203 60V104H175V60A15 15 0 0 0 145 60V104Z" fill="#ff6055"/>
-        {[117,175].map(x=><rect key={x} x={x} y="83" width="28" height="21" fill="#fffdf6"/>)}
-        {tested && <path d="M91 80L68 70M90 100H65M229 80L252 70M230 100H255" stroke="#e79018"/>}
-      </g>
+      <MagnetArt tested={tested}/>
       <g key={step} className="magnet-item" style={{transform:'translate(160px,'+(tested && sticks?[121,0,122,0,119][index]:[171,176,169,173,172,174][index])+'px)'}}><Sample index={index}/></g>
     </svg>
     {!tested?<div className="lab-vote"><button className="engins-link" onClick={()=>test(true)}>↑ Il monte</button>
@@ -138,7 +142,7 @@ export function Magnet(){
   </Activity>;
 }
 
-function Line({notes,lit=3}:{notes:number[];lit?:number}){
+export function Line({notes,lit=3}:{notes:number[];lit?:number}){
   return <svg viewBox="0 0 170 112" aria-hidden="true">
     {[0,1,2].map(n=><path key={n} d={'M12 '+(22+34*n)+'h146'} stroke="#a2bccd" strokeWidth="2" strokeDasharray="5 6"/>)}
     <polyline points={notes.slice(0,lit+1).map((n,i)=>(25+i*60)+','+(90-34*n)).join(' ')}

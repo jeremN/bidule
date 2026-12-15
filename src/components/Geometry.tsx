@@ -60,7 +60,7 @@ function Mirror({step,level,placed,hint,choose}:{
   </div>;
 }
 
-function Cubes({heights,label}:{heights:number[];label:string}){
+export function Cubes({heights,label}:{heights:number[];label:string}){
   return <svg viewBox="0 0 220 234" role="img" aria-label={label+' '+heights.map((n,i)=>positions[i]+' '+n).join(', ')}>
     {heights.map((height,i)=><g key={i} transform={'translate('+[110,60,160,110][i]+' '+[141,166,166,191][i]+')'}
       stroke="#282443" strokeWidth="3" strokeLinejoin="round">

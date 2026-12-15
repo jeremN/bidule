@@ -45,7 +45,7 @@ export function Organ({kind}:{kind:number}){
   </svg>;
 }
 
-function Street({index}:{index:number}){
+export function Street({index}:{index:number}){
   const {green,traffic,ready,story}=crossings[index];
   return <svg viewBox="0 0 360 218" className="lab-scene" role="img" aria-label={story}>
     <rect width="360" height="218" fill="#a3dcff"/>

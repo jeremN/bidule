@@ -54,7 +54,7 @@ function Ice({stage}:{stage:number}) {
   </>;
 }
 
-function Panel({scene,stage}:{scene:number;stage:number}) {
+export function Panel({scene,stage}:{scene:number;stage:number}) {
   const Drawing=[Plant,Snowman,Ice][scene];
   return <svg viewBox="0 0 170 165" aria-hidden="true">
     <rect width="170" height="165" fill="#b5ecff"/>

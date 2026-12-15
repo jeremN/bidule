@@ -11,7 +11,11 @@ export default defineConfig({
   plugins: [
     tanstackStart({
       router: { basepath: base },
-      prerender: { enabled: true, crawlLinks: true, autoSubfolderIndex: true, failOnError: true }
+      prerender: {
+        enabled: true, crawlLinks: true, autoSubfolderIndex: true, failOnError: true,
+        // A return link targets a card on an existing page.
+        filter: page => !page.path.includes('#lesson-')
+      }
     }),
     viteReact()
   ]

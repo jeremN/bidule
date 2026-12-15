@@ -15,7 +15,21 @@ Chaque ligne correspond à un lot jouable. Les fonctionnalités déjà présente
 - [x] 07 · Compléter les 26 capitales, enrichir les activités phonologiques.
 - [x] 08 · Anglais des vêtements, aliments, actions et émotions.
 - [x] 09 · Labyrinthes, dominos, sudoku illustré.
-- [ ] 10 · Audit petite et moyenne section, équilibrage, illustrations et finition des interfaces.
+- [x] 10 · Audit petite et moyenne section, équilibrage, illustrations et finition des interfaces.
+
+### Bilan des dix lots
+
+Le catalogue atteint 39 activités de petite section et 43 de moyenne section. Les dix jeux d’anglais et les neuf jeux de logique et d’observation restent accessibles depuis leurs propres menus. Les deux niveaux du tangram et du classement animal progressent par étapes. Les commandes du miroir et des dents ont été agrandies sur téléphone. Les cartes des deux sections ont des illustrations distinctes et le retour depuis un jeu ramène à sa carte.
+
+Le [contrôle mobile](scripts/audit-maternelle.py) examine les écrans de départ. Il ne valide ni la prononciation des voix, ni le confort sur un appareil physique, ni les acquis d’un enfant. Les 164 cas du lot 10 correspondent à deux configurations pour chacune des 82 activités.
+
+### Compléments de la phase 1
+
+La plupart des activités actuelles invitent à reconnaître une image, choisir ou tracer. Les compléments viseront la parole spontanée, les gestes de la vie quotidienne et les manipulations avec un proche. Chaque séance doit être possible sans microphone ni notation.
+
+- [ ] Langage oral en duo. Décrire une scène, donner une consigne à un proche et raconter un événement avec un début et une fin.
+- [ ] Autonomie. S’habiller selon le temps, mettre la table et ordonner les gestes du lavage des mains.
+- [ ] Motricité et manipulation. Imiter un rythme avec le corps, suivre un trajet dans la pièce et refaire un modèle avec des objets disponibles à la maison.
 
 ## Parcours à long terme
 

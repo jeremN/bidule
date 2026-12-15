@@ -26,7 +26,7 @@ test('Les sept pièces du tangram gardent leurs dimensions et ne se chevauchent 
     });
     for(const hard of [false,true]){
       const tray=tangramOrder(step,hard).slice().reverse();
-      assert.equal(new Set(tray).size,hard?7:3);
+      assert.equal(new Set(tray).size,hard?5+step:3);
       for(const slot of tangramOrder(step,hard)){
         const index=tray.findIndex(i=>names[i]===names[slot]);
         assert.ok(index>=0);

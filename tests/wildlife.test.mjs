@@ -25,6 +25,7 @@ test('Les groupes sont distincts et les intrus viennent des deux autres groupes'
   assert.equal(new Set(groups.flat()).size,9);
   for(const hard of [false,true])groups.forEach((group,i)=>{
     const {options,answers}=natureRound('animalGroups',i,hard);
+    assert.equal(options.length,hard?5+i:4);
     assert.deepEqual(options.filter(id=>group.includes(id)),answers);
     assert.ok(groups.every(members=>members.some(id=>options.includes(id))));
   });

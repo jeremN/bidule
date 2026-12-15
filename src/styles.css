@@ -1039,3 +1039,29 @@ html:not(.in-world) body,.world-loader{
 .animal-choices svg,.animal-grid svg{display:block;width:100%}
 .activity :is(.animal-choices,.domino-tray) [data-guide=true]{outline:4px solid #075740;outline-offset:3px}
 .hedge button[data-near=true]:empty::before{content:"";position:absolute;width:24%;aspect-ratio:1;border-radius:50%;border:3px solid #337352;background:#c0ef8d}
+
+.library .world{scroll-margin-block-start:18vh}
+.library .world .art{margin:0}
+.library .world .lesson-pair,.library .world .lesson-scene{display:flex;align-items:center;justify-content:center;background:#b9ebff}
+.library .world:nth-child(3n+2) :is(.lesson-pair,.lesson-scene){background:#ffedc4}
+.library .world:nth-child(3n) :is(.lesson-pair,.lesson-scene){background:#dbf4ce}
+.lesson-pair>*{min-width:0;flex:1 1 0}
+.lesson-pair>svg{height:88%;width:100%}
+.lesson-pair>strong{flex:0 0 auto;min-width:24%;text-align:center;font:700 clamp(23px,6vw,48px)/1 var(--f-display)}
+.lesson-pair>span.art{border:0}
+.lesson-scene>svg{display:block;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;margin:0}
+#lesson-babies svg:last-child{transform:translateY(17%) scale(.62)}
+.library .world-title{min-height:64px}
+.library .world h2{line-height:1.12;overflow-wrap:anywhere}
+@media(min-width:700px){.activity .library{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}.activity .library h2{font-size:20px}.activity .library .world-title{padding:10px}}
+@media(max-width:370px){
+ .activity:has(.grin,.reflect-board){padding-inline:7px}
+ .reflect-board{padding-inline:2px}
+ .reflect-board>div{padding-inline:2px}
+ .activity:has(.library){padding-inline:10px}
+ .activity .library h2{font-size:17px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .library .world:target .world-title{animation:lesson-return 850ms ease-out}
+}
+@keyframes lesson-return{from{background:#ffde52}to{background:#fffdf6}}

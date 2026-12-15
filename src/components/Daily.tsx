@@ -110,7 +110,7 @@ export function Phrase(){
   </Activity>;
 }
 
-function Jar({index,phase}:{index:number;phase:number}){
+export function Jar({index,phase}:{index:number;phase:number}){
   const [,effect]=substances[index];
   const resting=phase===2;
   const stirring=phase===1;

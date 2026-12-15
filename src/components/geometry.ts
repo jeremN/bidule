@@ -39,5 +39,5 @@ export const towers=[
 export const positions=['derrière','à gauche','à droite','devant'];
 
 export function tangramOrder(step:number,hard:boolean){
-  return hard?[5,0,3,6,2,1,4]:puzzles[step].missing;
+  return hard?[5,0,3,6,2,1,4].slice(0,5+step):puzzles[step].missing;
 }

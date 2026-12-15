@@ -19,7 +19,7 @@ function Fruit({kind}:{kind:number}){
   </g>;
 }
 
-function Scale({mass,load,fruit}:{mass:number;load:number;fruit:number}){
+export function Scale({mass,load,fruit}:{mass:number;load:number;fruit:number}){
   const dy=tilt(mass,load);
   return <svg viewBox="0 0 360 236" className="lab-scene" role="img"
     aria-label={dy>0?'Le fruit est plus lourd':dy<0?'Les poids sont plus lourds':'Les plateaux sont à la même hauteur'}>
@@ -94,7 +94,7 @@ function WeatherIcon({cold}:{cold:boolean}){
   </svg>;
 }
 
-function Pot({step,second,after}:{step:number;second:boolean;after:boolean}){
+export function Pot({step,second,after}:{step:number;second:boolean;after:boolean}){
   const dry=step===0 && second;
   const pale=step===2 && second && after;
   const root=step===2 || (after && !second);
@@ -162,7 +162,7 @@ export function Beans(){
   </Activity>;
 }
 
-function Basin({state}:{state:State}){
+export function Basin({state}:{state:State}){
   return <svg className="lab-scene" viewBox="0 0 340 192" aria-label={{ice:'Des glaçons',liquid:'De l’eau liquide',air:'De l’air humide',drops:'Des gouttes sur la vitre'}[state]} role="img">
     <rect width="340" height="192" fill="#aee8ff"/>
     <path d="M0 123Q67 65 193 111T340 88V192H0" fill="#89dc8f"/>

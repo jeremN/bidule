@@ -44,7 +44,7 @@ export const skills = {
   balance: ['moyenne','La balance','Comparer des masses en ajoutant ou retirant des poids identiques jusqu’à l’équilibre.','boulangerie'],
   beans: ['moyenne','Mes haricots','Comparer deux pots où seule l’humidité, la température ou la lumière change. Observer les racines, la tige et les feuilles.','potager'],
   changes: ['moyenne','L’eau se transforme','Explorer la solidification et la fusion de l’eau, puis l’évaporation et la condensation.','montagne'],
-  tangram: ['moyenne','Mon tangram','Reconnaître les pièces par leur forme et leur taille pour assembler trois silhouettes avec trois puis sept pièces.','port'],
+  tangram: ['moyenne','Mon tangram','Reconnaître les pièces par leur forme et leur taille pour assembler trois silhouettes avec trois pièces puis cinq à sept en défi.','port'],
   mirror: ['moyenne','Le miroir','Reproduire des points par symétrie sur un quadrillage en se repérant depuis le trait central.','aquarium'],
   cubes: ['moyenne','Les tours de cubes','Reproduire un modèle en perspective en plaçant des cubes devant, derrière et sur les côtés.','chantier'],
   market: ['moyenne','Le petit marché','Lire une liste illustrée et réunir les bonnes quantités de deux puis trois produits.','potager'],

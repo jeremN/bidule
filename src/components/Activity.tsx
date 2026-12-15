@@ -32,7 +32,7 @@ export function Activity({ game, prompt, spoken=prompt, lang, children, won, pra
   }, [spoken, lang, won, praise, praiseLang]);
   return <main className="hub activity">
     <nav className="game-nav">
-      <Link to={`/${skills[game][0]}`} className="engins-link">‹ Activités</Link>
+      <Link to={`/${skills[game][0]}`} hash={'lesson-'+game} className="engins-link">‹ Activités</Link>
       <Link to="/" className="engins-link">Accueil</Link>
     </nav>
     <h1>{skills[game][1]}</h1>

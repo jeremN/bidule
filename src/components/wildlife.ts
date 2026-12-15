@@ -38,7 +38,7 @@ export function natureRound(game:WildlifeGame,step:number,hard:boolean):Round{
   if(game==='animalGroups'){
     const [members,name,clue,fact]=groups[step];
     const answers=members.slice(0,hard?3:2);
-    const others=groups.flatMap(([items],i)=>i===step?[]:items.slice(0,hard?2:1));
+    const others=groups.flatMap(([items],i)=>i===step?[]:items.slice(0,hard && (i+3-step)%3<=step?2:1));
     return {sample:[],answers,options:[...answers,...others],prompt:'Trouve '+name+'.'+(hard?'':' '+clue),clue,fact};
   }
   const [chain,fact]=chains[step];
