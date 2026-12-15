@@ -154,6 +154,7 @@ export default {
 
   build(ctx) {
     modelBase.build(ctx, buildCutaway);
+    const assemblyPaint = CARM[0].clone();
     const { scene, makeStation, part, roll, step, onUpdate } = ctx;
     const fx = createFx(scene, 260); onUpdate((dt) => fx.update(dt));
     { const root = grp(scene), H = grp(root); H.rotation.y = YAW; buildFactory(H); freeze(root); }
@@ -433,7 +434,7 @@ export default {
       part(st, 'pistolet', 'le pistolet à peinture', anchor(P[1].tool, 0.4, 0.15, 0), false);
       part(st, 'four', 'le four', anchor(S, OC, 3.1, 1.6), true);
       part(st, 'caisse', 'la voiture', anchor(m, 0.6, 1.2, 0.9), false);
-      st.focus = new V3(2.4, 1.6, 0); st.size = { w: 17, h: 8.5 }; st.el = 0.72; st.tagAt = anchor(S, CX, HH + 1.2, 0);
+      st.focus = new V3(2.6, 1.6, 0); st.size = { w: 21, h: 9 }; st.el = 0.72; st.tagAt = anchor(S, CX, HH + 1.2, 0);
       st.update = (dt) => {
         P.forEach((R) => { if (R.spray) for (let i = 0; i < 2; i++) { const a = wp(R.tip), b = wp(R.tip2); tmp.subVectors(a, b).normalize().multiplyScalar(rnd(1.8, 2.6)).add(new V3(rnd(-0.4, 0.4), rnd(-0.4, 0.4), rnd(-0.4, 0.4))); fx.smoke(a, tmp, 0.12, c1.getHex(), 0.55); } });
         if (st.bake && Math.random() < 0.3) fx.smoke(S.localToWorld(new V3(OC + 1.2, 4.9, -0.8)), new V3(rnd(-0.2, 0.2), 1, rnd(-0.2, 0.2)), 0.35, 0xf4e8e0, 1.6);
@@ -458,6 +459,7 @@ export default {
         await Promise.all([step('Maintenant, la voiture passe au four, pour que la peinture sèche. Comme un gâteau !', 'four'), to(m.position, 'x', OC, 3.5, easeSine), to(ovenIn, 'emissiveIntensity', 1.0, 3.5)]);
         await Promise.all([to(shut[1].position, 'y', 1.2, 0.8), sleep(1.6)]); await to(shut[1].position, 'y', 3.3, 0.8);
         await Promise.all([step('La voilà toute belle et toute brillante !', 'caisse'), to(m.position, 'x', 10.0, 3, easeSine), to(ovenIn, 'emissiveIntensity', 0.35, 3)]);
+        assemblyPaint.color.copy(pm.color);
         st.bake = false; ovenIn.emissiveIntensity = 0.35; to(shut[1].position, 'y', 1.2, 1); chime(); st.done = true;
       };
       shut[0].position.y = 1.2; shut[1].position.y = 1.2;
@@ -490,7 +492,7 @@ export default {
       [1.2, -1.2].forEach((z) => rbox(cd, 5.0, 0.1, 0.1, 0.02, UM.rgrey, 0, 0, z, 0.01)); [1.0, -1.0].forEach((x) => { rbox(cd, 0.12, 0.08, 2.5, 0.02, UM.rgrey, x, 0, 0, 0.01); [0.55, -0.55].forEach((z) => rbox(cd, 0.2, 0.06, 0.2, 0.02, UM.dark, x, 0.06, z, 0.01)); });
       [[2.45, 1.2], [2.45, -1.2], [-2.45, 1.2], [-2.45, -1.2]].forEach(([x, z]) => cylY(cd, 0.09, 0.3, UM.dark, x, 0, z, 10));
       bake(cd);
-      const pm = CARM[0];
+      const pm = assemblyPaint;
       const C = car(cg, pm, { wheels: false }); const m = C.g; m.position.set(0, -0.25, 0); bake(m);
       // engine on a scissor lift
       const pf = grp(S, -2.5, 0.45, 0), pd = grp(pf); rbox(pd, 1.3, 0.1, 1.0, 0.03, UM.yel, 0, 0, 0, 0.01); bake(pd);
@@ -511,7 +513,15 @@ export default {
       part(st, 'roues', 'les roues', anchor(W[0], 0, 0.35, 0.1), false);
       part(st, 'ouvriers', 'les ouvriers', anchor(workers[0], 0, 1.4, 0), false);
       part(st, 'voiture', 'la voiture', anchor(m, 0.3, 1.5, 0.9), false);
-      st.focus = new V3(-0.6, 2.6, 0); st.size = { w: 17, h: 9 }; st.tagAt = anchor(S, 0, RY + 1.4, 0);
+      const frameCar = finished => {
+        st.focusAt = finished ? anchorCar : null;
+        st.size = finished ? { w: 8, h: 5 } : { w: 17, h: 9 };
+        for(const p of st.parts)p.idle = finished ? p.key==='voiture' : ['chaine','moteur'].includes(p.key);
+      };
+      const anchorCar = anchor(m,0,.8,0);
+      st.focus = new V3(-.6,2.6,0);
+      frameCar(false);
+      st.tagAt = anchor(S, 0, RY + 1.4, 0);
       st.update = () => {
         spinC();
         const y = pf.position.y; sciss.forEach((o) => aim(o, new V3(-2.5 + o.a, 0.25, o.z), new V3(-2.5 + o.b, y - 0.05, o.z)));
@@ -519,6 +529,7 @@ export default {
       };
       st.action = async function () {
         if (st.done) {
+          frameCar(false);
           cg.attach(m); m.position.set(0, -0.25, 0); m.rotation.set(0, 0, 0); m.visible = true; hg.position.x = -4.9; cg.position.y = 1.55;
           pf.attach(eng); eng.position.set(0, 0.35, 0); eng.rotation.set(0, 0, 0);
           W.forEach((w, i) => { S.attach(w); w.position.copy(wHome[i]); w.rotation.set(0, 0, 0); });
@@ -540,8 +551,9 @@ export default {
         S.attach(m); m.position.y = 0; to(cg.position, 'y', 0.12, 0.6);
         engineOn(70); st.vroom = true;
         await Promise.all([step('…et vroum ! Le moteur démarre pour la toute première fois !', 'voiture'), sleep(1.4)]);
-        await to(m.position, 'x', 9.5, 3.5, easeIn);
-        st.vroom = false; engineOff(); m.visible = false; chime(); st.done = true;
+        frameCar(true);
+        await to(m.position, 'x', 5.2, 2.4, easeSine);
+        st.vroom = false; engineOff(); chime(); st.done = true;
       };
     })();
 

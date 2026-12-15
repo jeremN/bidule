@@ -93,23 +93,24 @@ with sync_playwright() as pw:
    else:snap(name)
    p.locator('#go').tap()
    assert p.locator('#go').is_disabled()
-   if slug=='dinosaures':
+   if slug=='dinosaures' or (slug=='jouets' and name=='roues'):
+    count=4 if slug=='jouets' else i+2
     numbers=[]
     for tick in range(90):
      p.evaluate('frame()')
      number=p.locator('.tag.part.on span').all_text_contents()
      if number and number[0].isdigit() and number[0] not in numbers:
       numbers.append(number[0])
-      if number[0]==str(i+2):
+      if number[0]==str(count):
        p.evaluate('preview()')
        p.screenshot(path=report/(slug+'-count-'+number[0]+'.png'))
      if not p.locator('#go').is_disabled():break
-    assert numbers==[str(n) for n in range(1,i+3)],(name,numbers,errors)
+    assert numbers==[str(n) for n in range(1,count+1)],(name,numbers,errors)
    finish_action()
    assert p.locator('#goTxt').inner_text()==('Suite' if i<2 else 'Rejouer'),(errors,p.locator('#goTxt').inner_text())
    assert p.locator('#sUse').inner_text()==result
    if i==2:snap('end')
-   elif slug in ('mer','potager','montagne','veterinaire'):snap(name+'-done')
+   elif slug in ('mer','potager','montagne','veterinaire','jouets','usine','boulangerie','recyclage'):snap(name+'-done')
    p.locator('#go').tap()
    print(slug,name,'ok',flush=True)
   assert p.locator('.mission-past').count()==0
@@ -126,6 +127,23 @@ with sync_playwright() as pw:
    p.locator('#back').tap()
   card(2).tap()
   assert not banner.is_visible()
+  if slug=='usine':
+   # The second coat is blue. Check that the assembly station uses it too.
+   p.locator('#back').tap()
+   card(1).tap()
+   p.locator('#go').tap()
+   finish_action()
+   p.locator('#back').tap()
+   card(2).tap()
+   p.locator('#go').tap()
+   finish_action()
+   snap('second')
+   assert p.evaluate('''() => {
+     const group=window.__bidule.scene.children.find(g=>g.userData.st?.id==='montage')
+     let blue=false
+     group.traverseVisible(o=>{if(o.material?.color?.getHex()===0x2f7de0)blue=true})
+     return blue
+   }'''),errors
   if slug=='espace':
    # Launch again after the mission. The satellite must return to the fairing first.
    p.locator('#go').tap()

@@ -961,7 +961,8 @@ export default {
       part(st, 'trémie', "l'entrée de la presse", anchor(S, -0.3, 3.9, 1.0), false);
       part(st, 'fils', 'les fils de fer', anchor(S, 1.5, 3.6, 0.9), false);
       part(st, 'balle', 'la balle', anchor(bg, 0.6, 1.2, 0.5), false);
-      st.focus = new V3(-1.2, 2.2, 0.6); st.size = { w: 19, h: 8 }; st.tagAt = anchor(S, -0.3, 5.0, 0);
+      const wide = () => { st.focus = new V3(-1.2, 2.2, .6); st.size = { w: 19, h: 8 }; };
+      wide(); st.tagAt = anchor(S, -0.3, 5.0, 0);
       let spawnT = 0;
       const syncFill = () => { const x0 = plate.position.x + 0.09; fill.position.x = x0; fill.scale.x = Math.max(0.02, 1.0 - x0); };
       st.update = (dt) => {
@@ -981,6 +982,8 @@ export default {
         await tw(1.4, (k) => (plate.position.x = 0.85 - 2.3 * k), easeSine); engineOff();
       };
       st.action = async function () {
+        wide();
+        for(const p of st.parts)p.idle=['tapis','piston'].includes(p.key);
         if (st.done) { bg.visible = false; bg.scale.x = 0.01; bg.position.x = 1.0; wires.forEach((w) => (w.visible = false)); fill.scale.y = 0.01; fill.visible = false; st.done = false; }
         st.run = true; st.feed = true; engineOn(60);
         await Promise.all([step('Le tapis roulant monte les bouteilles en plastique jusqu’à la presse.', 'tapis'), sleep(4.5)]);
@@ -988,9 +991,13 @@ export default {
         await Promise.all([step('Le gros piston pousse... et serre les bouteilles. Elles deviennent toutes plates !', 'piston'), (async () => { await stroke(0.01, 0.5); fill.scale.y = 0.01; })()]);
         st.run = true; st.feed = true; await sleep(2.2); st.feed = false; await sleep(1.6); st.run = false;
         await Promise.all([step('Encore une fois ! Ça fait un gros cube, bien serré.', 'piston'), (async () => { await stroke(0.5, 1.0); fill.scale.y = 0.01; fill.visible = false; })()]);
+        st.focus = new V3(2.9,1.6,.3); st.size = { w: 9, h: 6 };
         await step('On attache le cube avec des fils de fer, pour qu’il reste bien fermé.', 'fils');
         for (const w of wires) { w.visible = true; ding(); await sleep(0.45); }
         await Promise.all([step('Voilà une balle de plastique ! Elle sort de la presse.', 'balle'), to(bg.position, 'x', 4.85, 3, easeSine)]);
+        st.focus = new V3(4.7,1.3,0);
+        st.size = { w: 6, h: 4.5 };
+        for(const p of st.parts)p.idle=p.key==='balle';
         chime(); st.done = true;
       };
     })();
@@ -1035,6 +1042,7 @@ export default {
       };
       st.action = async function () {
         if (st.done) {
+          for(const p of st.parts)p.idle=p.key!=='rideau';
           truck.visible = true; truck.position.set(TX0, 0, TZ); SM.curtain.scale.x = 0.01; bales.forEach((b, i) => { S.attach(b); b.position.copy(BALES[i]); b.rotation.set(0, 0, 0); });
           fk.position.copy(HOME); fk.rotation.y = -PI / 2; prev.copy(HOME); FK.setLift(0.1); pop(truck, 0.6); st.done = false; await sleep(0.6);
         }
@@ -1047,7 +1055,8 @@ export default {
         await Promise.all([step('Et le camion part à l’usine ! Là-bas, les bouteilles vont redevenir... des bouteilles !', 'camion'),
           tw(7, (k) => { const x = TX0 + 60 * k * k; const dx = x - truck.position.x; truck.position.x = x; SM.wheels.forEach((w) => (w.rotation.z -= dx / w.userData.r)); }, lin)]);
         truck.visible = false; engineOff();
-        await Promise.all([step('C’est ça, le recyclage : rien ne se perd, tout se transforme !', 'balles'), sleep(1)]);
+        for(const p of st.parts)p.idle=p.key==='fourches';
+        await Promise.all([step('Le chariot est prêt pour le prochain chargement !', 'fourches'), sleep(1)]);
         chime(); st.done = true;
       };
     })();

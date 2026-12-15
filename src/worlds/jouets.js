@@ -2,6 +2,7 @@ import { train } from './workshop-extras.js';
 import { Color } from 'three';
 import { grp, box, cylZ, cylY, rbox, std, freeze } from '../kit/geo.js';
 import { discovery, room, oval, sides, ink, blue, red, cream, gold, green } from '../kit/discovery.js';
+import { tone } from '../kit/audio.js';
 import { pilot } from '../kit/pilot.js';
 
 function belt(g){
@@ -81,9 +82,18 @@ export default discovery('jouets','La fabrique de jouets','De la première roue 
       use:'Avec quatre roues, la petite voiture peut rouler.',how:'La machine place chaque roue sur une petite barre appelée axe.',
       model(g,label){
         belt(g);const vehicle=grp(g);const wheels=car(vehicle,red);
-        label(wheels[1].wheel,'la roue',0,0,.23);
+        for(const {wheel,s} of wheels)wheel.position.z=s*3.25;
+        label(wheels[3].wheel,'la roue',0,0,.23);
+        wheels.forEach(({wheel,s},i)=>label(wheel,String(i+1),0,.36,s*.22,false));
         return async play=>{
-          await play('On aligne les quatre roues sur les axes.','la roue',1.8,k=>wheels.forEach(({wheel,s})=>wheel.position.z=s*(3.25-2.03*k)));
+          for(const {wheel,s} of wheels)wheel.position.z=s*3.25;
+          for(const [i,{wheel,s}] of wheels.entries()){
+            await play(['Une roue…','Deux roues…','Trois roues…','Et quatre roues !'][i],String(i+1),1.2,k=>{
+              wheel.position.z=s*(3.25-2.03*k);
+              wheel.rotation.z=k*Math.PI*2;
+            });
+            tone(410+i*80,0,.12,'sine',.06,520+i*80);
+          }
           await play('Clic ! Et maintenant, ça roule !',null,2,k=>{
             vehicle.position.x=-1.38*Math.sin(k*2*Math.PI);
             wheels.forEach(({wheel})=>wheel.rotation.z=-vehicle.position.x/.74);
@@ -116,20 +126,44 @@ export default discovery('jouets','La fabrique de jouets','De la première roue 
           });
         };
       }},
-    cadeau:{name:'Le cadeau',verb:'Emballer',at:[-5,5.5],height:5,
+    cadeau:{name:'Le cadeau',verb:'Emballer',at:[-5,5.5],height:5,width:10.4,elevation:.93,
       use:'La boîte protège le jouet pendant son voyage.',how:'On ferme le couvercle puis on ajoute un ruban et un joli nœud.',
       model(g,label){
         belt(g);
-        const toy=grp(g,0,1,0);toy.scale.setScalar(.36);car(toy,red);
-        const pack=grp(g,0,1.56,0);pack.scale.setScalar(1.42);present(pack,0,0,0,gold);
-        label(pack,'le ruban',0,2,0);
+        // The wheel contact plane is 1.55 units above the model origin.
+        const restingY=1.55*(1-.43);
+        const toy=grp(g,-3.42,restingY,0);
+        toy.scale.setScalar(.43);
+        const wheels=car(toy,blue);
+        const pack=grp(g,.8,1.56,0);
+        const base=grp(pack);
+        rbox(base,3.54,.18,2.4,.065,gold,0,.09,0);
+        for(const s of sides){
+          box(base,3.54,1.53,.1,gold,0,.82,s*1.17);
+          box(base,.1,1.53,2.3,gold,s*1.72,.82,0);
+        }
+        freeze(base);
+        const lid=grp(pack);
+        rbox(lid,3.72,.38,2.58,.1,gold,0,1.71,0);
+        const bow=grp(pack);
+        box(bow,.4,1.95,2.61,red,0,.98,0);
+        box(bow,3.75,1.95,.36,red,0,.98,0);
+        for(const s of sides)oval(bow,red,s*.39,2.1,0,.55,.21,.23).rotation.z=s*.43;
+        freeze(bow);
+        lid.visible=bow.visible=false;
+        label(base,'la boîte',1.5,1.42,1.15);
+        label(bow,'le ruban',0,2,0,false);
         return async play=>{
-          pack.visible=false;
-          await play('La voiture arrive dans la boîte.',null,2,k=>toy.position.x=-3.4*(1-k));
-          await play('On ferme le paquet et on fait un beau nœud.','le ruban',1.9,k=>{
-            pack.children.forEach((o,i)=>{o.visible=k>=i*.13;o.position.y=[.86,1.6,.92,.92,2,2][i]+Math.max(0,1-(k-i*.13)*4)*2;});
-            pack.visible=true;
+          lid.visible=bow.visible=false;
+          await play('On soulève la petite voiture bleue.','la boîte',1.7,k=>{
+            toy.position.set(-3.42+4.22*Math.max(0,2*k-1),restingY+2.34*Math.min(1,2*k),0);
+            wheels.forEach(({wheel})=>wheel.rotation.z=-2*k);
           });
+          await play('Elle descend dans la boîte.','la boîte',1.25,k=>toy.position.y=restingY+2.34-2.15*k);
+          lid.visible=true;
+          await play('On pose le couvercle.','la boîte',1.2,k=>lid.position.y=2.2*(1-k));
+          bow.visible=true;
+          await play('Et un joli ruban pour finir !','le ruban',1.15,k=>bow.scale.setScalar(.01+.99*k));
         };
       }},
     train:train

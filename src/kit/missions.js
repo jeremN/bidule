@@ -1,5 +1,45 @@
 // Each scene shows a different part of the process. The child chooses the next machine.
 export const missions = {
+  carriere:{
+    title:'Du rocher au sable',
+    steps:[
+      ['tombereau','Qui transporte les rochers dans sa grande benne ?','Le tombereau a vidé sa benne dans la trémie.'],
+      ['concasseur','Qui écrase les cailloux entre ses mâchoires ?','Les petits morceaux avancent sur le tapis.'],
+      ['crible','Qui trie les cailloux avec des grilles à trous ?','Bravo ! Le sable et les graviers sont rangés par taille.']
+    ]
+  },
+  usine:{
+    title:'Ma première voiture',
+    steps:[
+      ['soudeurs','Qui assemble la voiture avec de grands bras orange ?','Les robots ont soudé le toit à la voiture.'],
+      ['peinture','Où la voiture grise va-t-elle changer de couleur ?','La peinture a séché. Regarde comme elle brille !'],
+      ['montage','Où installe-t-on le moteur et les roues ?','Bravo ! La voiture roule sur ses quatre roues.']
+    ]
+  },
+  recyclage:{
+    title:'Le voyage des bouteilles',
+    steps:[
+      ['tri','Où sépare-t-on les bouteilles des papiers ?','Les bouteilles en plastique sont dans leur case.'],
+      ['presse','Qui serre les bouteilles pour en faire un gros cube ?','Ce paquet de bouteilles écrasées s’appelle une balle.'],
+      ['chariot','Qui soulève les balles avec deux fourches ?','Bravo ! Le camion part vers l’usine de recyclage.']
+    ]
+  },
+  jouets:{
+    title:'Un cadeau à fabriquer',
+    steps:[
+      ['roues','Que faut-il ajouter pour que la voiture roule ?','Les quatre roues sont en place.'],
+      ['robot','Qui va peindre la petite voiture en bleu ?','Le robot a peint la voiture. Elle est bleue !'],
+      ['cadeau','Où ranger la voiture pour faire une surprise ?','Bravo ! Sous le ruban se cache la petite voiture bleue.']
+    ]
+  },
+  boulangerie:{
+    title:'Du blé au pain',
+    steps:[
+      ['moulin','Qui transforme les grains de blé en farine ?','La farine est tombée dans le tonneau.'],
+      ['petrin','Qui mélange la pâte avec un crochet ?','Après le pétrissage, la pâte a reposé et gonflé.'],
+      ['four','Où la pâte devient-elle du pain doré ?','Bravo ! Le pain est cuit. Laissons-le refroidir.']
+    ]
+  },
   foret:{
     title:'Du tronc à la planche',
     steps:[

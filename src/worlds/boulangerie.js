@@ -28,7 +28,7 @@ export default discovery('boulangerie','La boulangerie','Du grain de blé au pai
     }
     pilot(g,ctx.onUpdate,1,0,-6,2.5);
   },{
-    moulin:{name:'Le moulin',verb:'Moudre',at:[-8,-4],height:8,
+    moulin:{name:'Le moulin',verb:'Moudre',at:[-8,-4],height:8,elevation:.94,width:11,
       use:'Le moulin transforme le blé en farine.',how:'Le vent fait tourner les ailes. Elles entraînent des pierres qui écrasent les grains.',
       model(g,label){
         add(g,new THREE.CylinderGeometry(1.8,2.76,6,24),cream,0,3,0);
@@ -55,10 +55,26 @@ export default discovery('boulangerie','La boulangerie','Du grain de blé au pai
         }
         cylY(g,.93,1.14,wood,2.64,.57,1.85);
         const flour=oval(g,cream,2.64,1.1,1.85,.89,.45,.89);
-        label(fan,'les ailes');label(flour,'la farine');
+        flour.scale.y=.02;
+        const chute=grp(g,2.14,2.15,1.12);
+        chute.rotation.x=.58;
+        rbox(chute,1.09,.16,1.64,.06,wood,0,0,0);
+        for(const s of sides)box(chute,.12,.43,1.64,wood,s*.49,.14,0);
+        const stream=Array.from({length:18},(_,i)=>{
+          const dust=oval(g,cream,2.22+.33*Math.sin(i*17),0,1.86+.12*Math.cos(i),.059,.09,.056);
+          dust.visible=false;
+          return dust;
+        });
+        label(fan,'les ailes');label(flour,'la farine',.41,0,0);
         return async play=>{
           await play('Le vent pousse les ailes du moulin.','les ailes',2,k=>{fan.rotation.z=-5*k;flour.scale.y=.02;});
-          await play('Les grains écrasés deviennent de la farine !','la farine',2,k=>{fan.rotation.z=-5-7*k;flour.scale.y=.02+k*.61;});
+          await play('Les grains écrasés deviennent de la farine !','la farine',3,k=>{
+            fan.rotation.z=-5-7*k;flour.scale.y=.02+k*.61;
+            stream.forEach((dust,i)=>{
+              dust.visible=k>0&&k<1;
+              dust.position.y=1.84-(.74-.41*k)*((i/18+k*7)%1);
+            });
+          });
         };
       }},
     petrin:{name:'Le pétrin',verb:'Pétrir',at:[7,-4],height:6,
@@ -101,17 +117,25 @@ export default discovery('boulangerie','La boulangerie','Du grain de blé au pai
         rbox(g,1.72,.28,1.65,.08,0xe8844a,-1.81,6.12,-1.72);
         cylZ(g,.55,.26,ink,0,4.12,1.21);
         cylZ(g,.46,.28,cream,0,4.12,1.23);
-        box(g,.071,.42,.09,red,.11,4.25,1.4).rotation.z=-.71;
+        const needle=grp(g,0,4.12,1.4);
+        for(let i=-3;i<=3;i++){
+          const mark=grp(g,0,4.12,1.39);mark.rotation.z=i*.55;
+          box(mark,.042,.098,.04,ink,0,.35,0);
+        }
+        box(needle,.071,.34,.09,red,0,.14,0);
+        cylZ(needle,.075,.11,ink,0,0,0);
+        needle.rotation.z=1.15;
         const tray=grp(g,0,1.42,3.57);
         box(tray,4,.17,2.64,wood,0,0,0);box(tray,.25,.19,2.38,wood,0,0,2.32);
         const bread=loaf(tray,0,.51,0);
-        const paint=std(0xd97522,.8,0);bread.children[0].material=paint;
+        const paint=std(cream,.8,0),crust=new THREE.Color(0xd97522);
+        bread.children[0].material=paint;bread.scale.y=.46;
         label(g,'le four',0,4,1);label(bread,'le pain');
         return async play=>{
-          paint.color.setHex(cream);bread.scale.y=.46;
+          paint.color.setHex(cream);bread.scale.y=.46;needle.rotation.z=1.15;
           await play('On glisse la pâte dans le four.','le four',1.4,k=>tray.position.z=3.57-2.51*k);
           await play('La croûte devient dorée !','le pain',2,k=>{
-            bread.scale.y=.46+.53*k;paint.color.setHex(cream).lerp(new THREE.Color(0xd97522),k);
+            needle.rotation.z=1.15-2.19*k;bread.scale.y=.46+.53*k;paint.color.setHex(cream).lerp(crust,k);
           });
           await play('Le boulanger sort le pain tout chaud.','le pain',1.5,k=>tray.position.z=1.06+2.51*k);
         };

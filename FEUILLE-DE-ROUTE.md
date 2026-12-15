@@ -55,7 +55,7 @@ Les missions relient les animations de plusieurs postes. Chaque étape se dérou
 - [x] Base spatiale, orbite, Lune et Mars. Trois missions, ateliers et équipements détaillés, verrou mobile du sas et gros plan sur le satellite libéré.
 - [x] Dinosaures. Une île commune à 22 espèces. Repères mobiles pour compter deux ailes, trois cornes et quatre nageoires. Relief des membranes, cornes incurvées et mouvements de nage décalés.
 - [x] Milieux et animaux. Six missions en forêt, montagne, mer, aquarium, au potager et chez le vétérinaire. Rouge-gorge, piste balisée, écho du sonar, crabe, transport du pollen et pesée du chaton.
-- [ ] Fabrication. Carrière, usine, recyclage, jouets et boulangerie.
+- [x] Fabrication. Cinq missions pour trier les graviers, assembler une voiture, suivre les bouteilles recyclables, fabriquer un jouet et faire du pain. Comptage des roues et suivi de la couleur au montage.
 - [ ] Vie quotidienne et services. Maison, musique, fête, secours et décors de la base.
 
 Le bilan des 32 mondes inclura aussi l’ambiance sonore, les animaux et les détails de décor selon le lieu.

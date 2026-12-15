@@ -437,7 +437,7 @@ export default {
       part(st, 'crible', 'le crible', anchor(scr, 0.6, 1.1, 1.3), true);
       part(st, 'grilles', 'les grilles à trous', anchor(scr, 1.2, 0.7, 1.1), false);
       part(st, 'tapis', 'le tapis', anchor(SH.feedBelt.head, -2.0, 0.6, 0), false);
-      part(st, 'tas', 'les trois tas', anchor(piles[0], 0, 2.6, 0), true);
+      piles.forEach((pile,i)=>part(st,'tas'+i,prods[i].label,anchor(pile,0,1.9,0),false));
       st.focus = new V3(2.0, 2.6, 0); st.size = { w: 21, h: 12 }; st.tagAt = anchor(S, 0, 7.4, 0);
       st.az = camAz(0.15, 1);
       let T = 0;
@@ -455,8 +455,11 @@ export default {
         await Promise.all([step('Le crible tremble très vite, comme une grande passoire !', 'crible'), sleep(2.6)]);
         belts.forEach((b) => { b.running = true; b.feed = true; });
         await Promise.all([step('Les petits grains passent par les trous. Les gros restent sur la grille.', 'grilles'), sleep(3.2)]);
-        await Promise.all([step('Chaque tapis fait son tas : le sable, les petits graviers et les gros graviers.', 'tas'),
-          tw(4.5, (k) => piles.forEach((g) => { g.scale.y = 0.8 + 0.2 * k; g.scale.x = g.scale.z = 0.8 + 0.12 * k; }), lin)]);
+        for(const i of [2,1,0]){
+          const pile=piles[i];
+          await Promise.all([step(['Et ici, les plus gros graviers !','Là, les petits graviers.','Ici, le sable tout fin.'][i],'tas'+i),
+            tw(1.65,k=>pile.scale.set(.8+.12*k,.8+.2*k,.8+.12*k),easeSine)]);
+        }
         fb.feed = false; belts.forEach((b) => (b.feed = false)); await sleep(2);
         st.shake = false; onScreen.forEach((r) => (r.visible = false)); fb.running = false; fb.fill(false); belts.forEach((b) => { b.running = false; b.fill(false); });
         chime(); st.done = true;
