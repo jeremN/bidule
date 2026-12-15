@@ -40,6 +40,7 @@ import { Route as MerRouteImport } from './routes/mer'
 import { Route as MeteoRouteImport } from './routes/meteo'
 import { Route as MilitaireRouteImport } from './routes/militaire'
 import { Route as MontagneRouteImport } from './routes/montagne'
+import { Route as MoyenneRouteImport } from './routes/moyenne'
 import { Route as MusiqueRouteImport } from './routes/musique'
 import { Route as OrbiteRouteImport } from './routes/orbite'
 import { Route as ParentsRouteImport } from './routes/parents'
@@ -210,6 +211,11 @@ const MontagneRoute = MontagneRouteImport.update({
   path: '/montagne',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MoyenneRoute = MoyenneRouteImport.update({
+  id: '/moyenne',
+  path: '/moyenne',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MusiqueRoute = MusiqueRouteImport.update({
   id: '/musique',
   path: '/musique',
@@ -313,6 +319,7 @@ export interface FileRoutesByFullPath {
   '/meteo': typeof MeteoRoute
   '/militaire': typeof MilitaireRoute
   '/montagne': typeof MontagneRoute
+  '/moyenne': typeof MoyenneRoute
   '/musique': typeof MusiqueRoute
   '/orbite': typeof OrbiteRoute
   '/parents': typeof ParentsRoute
@@ -360,6 +367,7 @@ export interface FileRoutesByTo {
   '/meteo': typeof MeteoRoute
   '/militaire': typeof MilitaireRoute
   '/montagne': typeof MontagneRoute
+  '/moyenne': typeof MoyenneRoute
   '/musique': typeof MusiqueRoute
   '/orbite': typeof OrbiteRoute
   '/parents': typeof ParentsRoute
@@ -408,6 +416,7 @@ export interface FileRoutesById {
   '/meteo': typeof MeteoRoute
   '/militaire': typeof MilitaireRoute
   '/montagne': typeof MontagneRoute
+  '/moyenne': typeof MoyenneRoute
   '/musique': typeof MusiqueRoute
   '/orbite': typeof OrbiteRoute
   '/parents': typeof ParentsRoute
@@ -457,6 +466,7 @@ export interface FileRouteTypes {
     | '/meteo'
     | '/militaire'
     | '/montagne'
+    | '/moyenne'
     | '/musique'
     | '/orbite'
     | '/parents'
@@ -504,6 +514,7 @@ export interface FileRouteTypes {
     | '/meteo'
     | '/militaire'
     | '/montagne'
+    | '/moyenne'
     | '/musique'
     | '/orbite'
     | '/parents'
@@ -551,6 +562,7 @@ export interface FileRouteTypes {
     | '/meteo'
     | '/militaire'
     | '/montagne'
+    | '/moyenne'
     | '/musique'
     | '/orbite'
     | '/parents'
@@ -599,6 +611,7 @@ export interface RootRouteChildren {
   MeteoRoute: typeof MeteoRoute
   MilitaireRoute: typeof MilitaireRoute
   MontagneRoute: typeof MontagneRoute
+  MoyenneRoute: typeof MoyenneRoute
   MusiqueRoute: typeof MusiqueRoute
   OrbiteRoute: typeof OrbiteRoute
   ParentsRoute: typeof ParentsRoute
@@ -834,6 +847,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MontagneRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/moyenne': {
+      id: '/moyenne'
+      path: '/moyenne'
+      fullPath: '/moyenne'
+      preLoaderRoute: typeof MoyenneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/musique': {
       id: '/musique'
       path: '/musique'
@@ -967,6 +987,7 @@ const rootRouteChildren: RootRouteChildren = {
   MeteoRoute: MeteoRoute,
   MilitaireRoute: MilitaireRoute,
   MontagneRoute: MontagneRoute,
+  MoyenneRoute: MoyenneRoute,
   MusiqueRoute: MusiqueRoute,
   OrbiteRoute: OrbiteRoute,
   ParentsRoute: ParentsRoute,

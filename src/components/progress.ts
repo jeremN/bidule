@@ -1,11 +1,15 @@
 export const sections = {
   jouer: 'Je joue',
   apprendre: 'J’apprends',
+  moyenne: 'J’apprends',
   anglais: 'Je parle anglais'
 };
 
-// Petite section. Des objectifs d'activité, sans diagnostic de maîtrise.
+// Cycle 1. Des objectifs d'activité, sans diagnostic de maîtrise.
 export const skills = {
+  ordinal: ['moyenne','La file des animaux','Repérer un rang depuis un départ indiqué, parmi trois puis six animaux.','veterinaire'],
+  harvest: ['moyenne','Ma récolte','Constituer une collection de deux à quatre pommes, puis jusqu’à six sans modèle.','potager'],
+  beats: ['moyenne','Je tape les syllabes','Scander un mot et dénombrer les syllabes orales, avec puis sans modèle.','musique'],
   memory: ['jouer','Le jeu des paires','Mémoriser la place de deux images identiques.','jouets'],
   puzzle: ['jouer','Mon puzzle','Reconstituer une image à partir de ses morceaux.','dinosaures'],
   search: ['jouer','Cherche et trouve','Reconnaître un détail dans une image.','aquarium'],

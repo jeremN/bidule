@@ -27,6 +27,10 @@ export function Menu({ section }: {section: keyof typeof sections}) {
   return <main className="hub activity">
     <Link className="engins-link" to="/">‹ Accueil</Link>
     <h1>{sections[section]}</h1>
+    {(section==='apprendre'||section==='moyenne') && <nav className="school-level" aria-label="Section de maternelle">
+      <Link to="/apprendre" activeProps={{'aria-current':'page'}} onClick={()=>say('Petite section')}>Petite section</Link>
+      <Link to="/moyenne" activeProps={{'aria-current':'page'}} onClick={()=>say('Moyenne section')}>Moyenne section</Link>
+    </nav>}
     {rows.map(([heading,ids])=><section className="lessons" key={heading}>
       {heading && <h2>{heading}</h2>}
       <nav aria-label={heading || 'Activités'} className="doors library">

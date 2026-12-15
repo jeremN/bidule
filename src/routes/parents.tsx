@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import { Cycle } from '../components/Cycle';
 import { read, save, skills, games, progress } from '../components/progress';
 
 export const Route = createFileRoute('/parents')({ component: Parents });
@@ -21,7 +22,7 @@ function Parents() {
     <Link to="/" className="engins-link">‹ Accueil</Link>
     <h1>Espace parents</h1>
     <section className="settings">
-      <h2>Premiers jeux · Petite section</h2>
+      <h2>Réglages · Maternelle</h2>
       <label>Prénom ou surnom<input className="first-name" type="text" autoComplete="off" spellCheck={false}
         maxLength={32} placeholder="PIAF" value={settings.firstName || ''}
         onChange={e=>change('firstName',e.target.value)}/></label>
@@ -35,18 +36,22 @@ function Parents() {
         <option value="auto">Selon le niveau</option><option value="2">2 paires</option><option value="3">3 paires</option>
       </select></label>
       <small>En mode automatique, deux parties de suite sans aide ni erreur augmentent la difficulté. Le jeu des paires autorise quelques essais. Le comptage et la météo gardent trois choix. Le tracé se resserre en mode défi. Pour l’eau, seule l’observation compte, quelle que soit la prédiction.</small>
+      {error && <small role="alert">Enregistrement indisponible sur cet appareil.</small>}
+    </section>
+    <Cycle/>
+    <section className="settings">
       <h2>Notions travaillées</h2>
       <small>Parties terminées et suggestions de révision à 1, 3 ou 7 jours. Ces repères ne mesurent pas la maîtrise.</small>
       {report.map(({count,due},i) => {
         const id = games[i];
         return <article key={id}>
-          <Link to="/mission/$jeu" params={{jeu:id}}>{skills[id][1]}</Link>
+          <Link to="/mission/$jeu" params={{jeu:id}}>{skills[id][1]}{skills[id][0]==='moyenne'?' · MS':''}</Link>
           <strong>{count} partie{count === 1 ? '' : 's'}</strong>
           <small>{skills[id][2]}</small>
           {due > 0 && <small>{due <= Date.now() ? 'À revoir' : 'À revoir dès le ' + new Date(due).toLocaleDateString('fr-FR')}</small>}
         </article>;
       })}
-      <small>{error ? 'Enregistrement indisponible sur cet appareil.' : 'Réglages et compteurs enregistrés dans ce navigateur uniquement. Les voix dépendent de ton appareil.'}</small>
+      <small>Réglages et compteurs enregistrés dans ce navigateur uniquement. Les voix dépendent de ton appareil.</small>
     </section>
   </main>;
 }
