@@ -19,10 +19,18 @@ const groups: [string,Game[]][] = [
   ['Je découvre la nature',['babies','living','sequence','water','bulletin','seasons']]
 ];
 
+const middleGroups: [string,Game[]][] = [
+  ['Je compte et je mesure',['wagon','measure','harvest','split','ordinal']],
+  ['Je me repère',['days','nest','motif']],
+  ['J’écoute et je raconte',['orders','riddles','beats','tell']],
+  ['Les lettres et les tracés',['cases','zigzag']],
+  ['Je découvre le vivant',['butterfly']]
+];
+
 export function Menu({ section }: {section: keyof typeof sections}) {
   const [due, suggest] = useState<Game>();
   useEffect(() => { suggest(review(section)); }, [section]);
-  const rows: [string,Game[]][] = section === 'apprendre' ? groups :
+  const rows: [string,Game[]][] = section === 'apprendre' ? groups : section === 'moyenne' ? middleGroups :
     [['',games.filter(id => skills[id][0] === section)]];
   return <main className="hub activity">
     <Link className="engins-link" to="/">‹ Accueil</Link>

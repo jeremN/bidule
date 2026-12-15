@@ -800,3 +800,46 @@ html:not(.in-world) body,.world-loader{
  .life-options{max-width:min(36svh,310px)}
 }
 .life-end{gap:16px;max-width:510px}
+
+.passenger-car{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;width:min(90%,400px);background:#ff705a;border:4px solid;border-radius:26px;padding:12px 12px 22px;box-shadow:inset 0 -12px #ffda3b,0 5px var(--ink);margin:24px auto 40px}
+.passenger-car:before,.passenger-car:after{content:"";position:absolute;bottom:-29px;width:36px;height:20px;border-radius:0 0 25px 25px;border:5px solid;background:#7d88a9}
+.passenger-car:before{left:12%}
+.passenger-car:after{right:12%}
+.passenger-car span{aspect-ratio:170/150;background:#b9ecff;border-radius:16px;border:3px solid;overflow:hidden}
+.passenger-car svg,.board-animal svg{width:100%;display:block}
+.board-animal svg{width:54px}
+.fares{display:grid;grid-template-columns:repeat(3,1fr);max-width:272px;margin:12px auto}
+.fares:has(:nth-child(4):last-child){grid-template-columns:repeat(4,1fr);max-width:336px}
+.fares button{font-size:38px}
+.workbench{max-width:500px;background:#fff7dc;border:3px solid;border-radius:20px;margin:30px auto 6px;padding:14px;box-shadow:0 5px}
+.plank{height:54px;border:3px solid;border-radius:7px;background:repeating-linear-gradient(3deg,#ffb965 0 9px,#ee934a 10px 12px);box-shadow:inset 0 -6px #b46335;margin-bottom:8px}
+.unit-row{display:grid;grid-template-columns:repeat(6,1fr)}
+.unit-row span{aspect-ratio:1;display:grid;place-items:center;border-radius:7px;font-weight:650}
+.workbench[data-help=true] span{border:2px dashed #aa8862}
+.workbench span[data-full=true]{border:3px solid;background:#62caff;box-shadow:inset 0 -6px #3886d5,inset 0 5px #a0edff}
+.unit-buttons{display:flex;justify-content:center;align-items:center;gap:14px}
+.unit-buttons button[aria-label]{width:58px;height:58px;display:grid;place-items:center;font:700 34px/1 system-ui;padding:0}
+.journey-feedback{gap:12px}
+.day-strip{display:flex;gap:6px;margin:26px auto;max-width:640px}
+.day-strip button,.day-focus{min-width:0;flex:1;background:#fffdf6;border:3px solid;border-radius:15px;overflow:hidden;box-shadow:0 4px var(--ink)}
+.day-strip button{font:600 clamp(13px,3vw,20px)/2 var(--f-display)}
+.day-strip [data-today=true],.day-focus{background:#ffda3b}
+.day-strip [data-answer=true]{outline:4px solid #009663;outline-offset:1px}
+.day-focus{width:min(65%,280px);margin:auto;padding-bottom:5px}
+.day-focus .art{margin-bottom:5px}
+@media(max-width:540px){
+ .day-strip[data-long=true]{gap:3px}
+ .day-strip[data-long=true] button{font-size:11px;border-width:2px;border-radius:9px}
+ .day-strip[data-long=true] button[data-today=true]{flex:1.35}
+ .day-strip[data-long=true] .art{aspect-ratio:3/2}
+}
+@media(prefers-reduced-motion:no-preference){
+ .passenger-car svg,.unit-row span[data-full=true]{transition:scale 180ms ease-out}
+ @starting-style{.passenger-car svg,.unit-row span[data-full=true]{scale:.76}}
+}
+@media(max-width:520px){
+ .passenger-car{width:min(78%,246px);margin:16px auto 34px;padding:8px 8px 18px;gap:6px}
+ .fares{max-width:218px}
+ .activity:has(.passenger-car) h1{margin:12px auto}
+ .activity:has(.passenger-car) .feedback{margin:10px auto}
+}
