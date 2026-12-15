@@ -1,3 +1,4 @@
+import { Balance, Beans, Changes } from '../components/Experiments';
 import { Mix, Week, Phrase } from '../components/Daily';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { games, type Game } from '../components/progress';
@@ -47,6 +48,9 @@ function Mission() {
   if (id === 'magnet') return <Magnet/>;
   if (id === 'melody') return <Melody/>;
   if (id === 'friends' || id === 'organs' || id === 'crossing') return <Together key={id} game={id}/>;
+  if (id === 'balance') return <Balance/>;
+  if (id === 'beans') return <Beans/>;
+  if (id === 'changes') return <Changes/>;
   if (id === 'mix') return <Mix/>;
   if (id === 'week') return <Week/>;
   if (id === 'phrase') return <Phrase/>;

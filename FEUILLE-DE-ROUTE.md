@@ -7,7 +7,7 @@ Bidule s’adresse d’abord à un enfant de 3 ou 4 ans accompagné par un adult
 Chaque ligne correspond à un lot jouable. Les fonctionnalités déjà présentes sont à vérifier et à enrichir avant de créer une activité supplémentaire. Une case cochée indique une livraison vérifiée localement. Le déploiement est traçable dans [GitHub Actions](https://github.com/jeremN/bidule/actions).
 
 - [x] 01 · Mélanges, semaine illustrée, construction de phrases.
-- [ ] 02 · Balance, germination, changements d’état de l’eau.
+- [x] 02 · Balance, germination, changements d’état de l’eau.
 - [ ] 03 · Tangram, symétrie, construction de cubes.
 - [ ] 04 · Petit marché, partage, mémorisation du cartable.
 - [ ] 05 · Approfondir le corps, découvrir les dents et l’alimentation.

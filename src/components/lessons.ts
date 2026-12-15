@@ -11,10 +11,10 @@ export const groups: [string,Game[]][] = [
 ];
 
 export const middleGroups: [string,Game[]][] = [
-  ['Je compte et je mesure',['wagon','measure','harvest','split','ordinal']],
+  ['Je compte et je mesure',['wagon','measure','balance','harvest','split','ordinal']],
   ['Je me repère',['days','week','nest','motif','mosaic']],
   ['J’écoute et je raconte',['orders','riddles','beats','initial','phrase','tell','melody','petCount']],
   ['Les lettres et les tracés',['cases','zigzag','capitals']],
   ['Mon corps et les autres',['friends','organs','crossing']],
-  ['Je découvre le monde',['butterfly','magnet','mix']]
+  ['Je découvre le monde',['butterfly','magnet','mix','beans','changes']]
 ];

@@ -904,3 +904,14 @@ html:not(.in-world) body,.world-loader{
  .lab-scene .spoon{animation:stir-water 620ms ease-in-out 2}
 }
 @keyframes stir-water{0%,100%{transform:translateX(0)}25%{transform:translateX(-36px)}75%{transform:translateX(36px)}}
+
+.sprouting{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:420px;margin:22px auto}
+.sprouting button{font:600 clamp(17px,3vw,22px)/1.8 var(--f-display);border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px var(--ink);overflow:hidden;background:#fff9ed}
+.sprouting svg{display:block;width:100%}
+.sprouting [data-pick=true]{background:#ffdf57}
+.temperature{max-width:320px}
+.temperature svg{height:clamp(64px,11svh,92px);margin-top:5px}
+.scale-beam{transform-origin:180px 123px}
+@media(prefers-reduced-motion:no-preference){
+ .scale-pan,.scale-beam{transition:transform 300ms cubic-bezier(.2,.8,.2,1)}
+}
