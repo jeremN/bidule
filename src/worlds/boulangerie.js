@@ -1,3 +1,4 @@
+import { scale } from './workshop-extras.js';
 import * as THREE from 'three';
 import { grp, box, cylY, cylZ, rbox, add, std, rail } from '../kit/geo.js';
 import { discovery, oval, ring, sides, ink, red, cream, wood, gold } from '../kit/discovery.js';
@@ -15,12 +16,12 @@ function table(g){
 }
 export default discovery('boulangerie','La boulangerie','Du grain de blé au pain tout chaud, découvre la recette du boulanger !',
   ['#ffe293','#e7b265','#cc8240'],(g,ctx)=>{
-    for(let i=0;i<80;i++){
-      const x=-14+i%12*.94,z=2+Math.floor(i/12)*1.23;
+    for(let i=0;i<54;i++){
+      const x=-14+i%8*.87,z=2+Math.floor(i/8)*1.23;
       const h=1+.39*Math.sin(i*27);
       cylY(g,.055,h,wood,x,h/2,z,5);oval(g,gold,x,h,z,.19,.41,.19);
     }
-    for(const x of [7,11])for(let i=0;i<3;i++){
+    for(const x of [12.7])for(let i=0;i<3;i++){
       box(g,4,.21,2.2,wood,x,.7+i*1.44,7);
       loaf(g,x,1.21+i*1.44,7).scale.setScalar(.67);
       for(const s of sides)box(g,.17,4.7,.17,wood,x+s*1.88,2.35,6.1);
@@ -85,7 +86,7 @@ export default discovery('boulangerie','La boulangerie','Du grain de blé au pai
           await play('On laisse reposer la pâte. Elle gonfle !','la pâte',2,k=>dough.scale.y=.23+.61*k);
         };
       }},
-    four:{name:'Le four',verb:'Cuire',at:[0,6],height:5,
+    four:{name:'Le four',verb:'Cuire',at:[-3,5.5],height:5,
       use:'La chaleur du four cuit le pain.',how:'La pâte gonfle encore et sa croûte devient dorée.',
       model(g,label){
         rbox(g,7,4.7,4,.6,0xba4b2b,0,2.35,-1);
@@ -114,5 +115,6 @@ export default discovery('boulangerie','La boulangerie','Du grain de blé au pai
           });
           await play('Le boulanger sort le pain tout chaud.','le pain',1.5,k=>tray.position.z=1.06+2.51*k);
         };
-      }}
+      }},
+    balance:scale
   });

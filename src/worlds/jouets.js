@@ -1,3 +1,4 @@
+import { train } from './workshop-extras.js';
 import { Color } from 'three';
 import { grp, box, cylZ, cylY, rbox, std, freeze } from '../kit/geo.js';
 import { discovery, room, oval, sides, ink, blue, red, cream, gold, green } from '../kit/discovery.js';
@@ -69,7 +70,7 @@ export default discovery('jouets','La fabrique de jouets','De la première roue 
   ['#8ad6ec','#66a6cf','#4386ba'],(g,ctx)=>{
     room(g,0x7fbbd4,blue);
     for(const s of sides){
-      for(let i=0;i<3;i++)present(g,s*(10+2*i),0,6,i%2?green:gold);
+      for(let i=0;i<2;i++)present(g,s*(12+2*i),0,6,i%2?green:gold);
       for(const z of [-8,-1,3])present(g,s*14,0,z,blue);
     }
     const desk=grp(g,0,0,-6);
@@ -115,7 +116,7 @@ export default discovery('jouets','La fabrique de jouets','De la première roue 
           });
         };
       }},
-    cadeau:{name:'Le cadeau',verb:'Emballer',at:[0,6],height:5,
+    cadeau:{name:'Le cadeau',verb:'Emballer',at:[-5,5.5],height:5,
       use:'La boîte protège le jouet pendant son voyage.',how:'On ferme le couvercle puis on ajoute un ruban et un joli nœud.',
       model(g,label){
         belt(g);
@@ -130,6 +131,7 @@ export default discovery('jouets','La fabrique de jouets','De la première roue 
             pack.visible=true;
           });
         };
-      }}
+      }},
+    train:train
   });
 const blueColor=new Color(blue);

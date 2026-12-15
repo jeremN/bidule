@@ -124,12 +124,12 @@ export const worlds = [
   },
   {
     to: '/jouets', title: 'La fabrique de jouets',
-    text: 'Monte les roues de la petite voiture, peins-la et prépare un cadeau !',
+    text: 'Monte les roues, peins la voiture, emballe un cadeau et fais rouler le petit train !',
     page: 5, panel: 2
   },
   {
     to: '/boulangerie', title: 'La boulangerie',
-    text: 'Du blé au pain, fais tourner le moulin, pétris la pâte et regarde le pain gonfler.',
+    text: 'Fais tourner le moulin, pèse la farine, pétris la pâte et regarde le pain gonfler.',
     page: 5, panel: 3
   },
   {
