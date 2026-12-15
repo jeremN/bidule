@@ -15,6 +15,7 @@ export const skills = {
   episodes: ['apprendre','Les histoires du piaf','Ordonner deux ou trois images et raconter ce qui se passe.','jouets'],
   sequence: ['apprendre','Avant et après','Remettre dans l’ordre deux ou trois étapes d’une transformation.','meteo'],
   count: ['apprendre','Je compte les piafs','Associer une quantité de 1 à 3 à une écriture chiffrée.','ferme'],
+  add: ['apprendre','Encore des pommes','Réunir deux collections en manipulant les pommes et compter le total, jusqu’à trois puis quatre en défi.','ferme'],
   compare: ['apprendre','Les plateaux de pommes','Comparer des collections de une à trois pommes, puis quatre en défi. Comprendre plus, moins et autant.','ferme'],
   basket: ['apprendre','Mon panier','Constituer une collection de 1 à 3 pommes, puis jusqu’à 4 en défi.','livraison'],
   snack: ['apprendre','Le goûter','Distribuer un biscuit à chaque piaf.','boulangerie'],

@@ -675,3 +675,18 @@ html:not(.in-world) body,.world-loader{
 .sort-pocket{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1.75;gap:3%;background:#ffbc5f;border:3px solid;border-radius:8px 8px 18px 18px;box-shadow:0 4px var(--ink)}
 .sort-pocket>span{width:45%;border-radius:8px;border-width:2px}
 .sort-boxes [data-guide=true] .sort-pocket{background:#96efac;outline:4px solid #087759}
+.sum-orchard{max-width:400px;margin:18px auto;background:linear-gradient(#a6e6ff 65%,#abe384 65%);border:3px solid;border-radius:22px;padding:14px 6px}
+.sum-pick,.sum-answers,.sum-basket{display:flex;justify-content:center;gap:6px;align-items:center}
+.sum-pick{min-height:74px}
+.sum-pick .tile{width:72px;display:block;padding:4px}
+.sum-pick button:disabled{visibility:hidden}
+.sum-orchard svg{display:block;width:100%}
+.sum-basket{width:94%;margin:12px auto 0;background:repeating-linear-gradient(#ffca79 0 16px,#e39951 16px 21px);border:4px solid;border-radius:12px 12px 40px 40px;padding:6px 0 14px}
+.sum-basket span{width:21%;position:relative}
+.sum-basket b{position:absolute;inset:0;display:grid;place-items:center;padding-top:16%;font-size:clamp(23px,6vw,32px);color:white;text-shadow:0 2px var(--ink)}
+.sum-answers .tile{max-width:110px;flex:1;font-size:clamp(36px,10vw,50px)}
+.sum-answers span{font:16px/1.5 system-ui;color:#26578c}
+@media(prefers-reduced-motion:no-preference){
+ .sum-basket .picked{animation:apple-drop .24s ease-out}
+ @keyframes apple-drop{from{transform:translateY(-65px)}}
+}

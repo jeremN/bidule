@@ -13,7 +13,7 @@ const groups: [string,Game[]][] = [
   ['J’écoute et je parle',['animals','actions','transport','words','syllables','rhymes','echo','episodes','letters']],
   ['Ma journée',['objects','moments']],
   ['Mon corps et mes émotions',['emotions','senses','body']],
-  ['Je compte et je compare',['count','compare','basket','snack','height']],
+  ['Je compte et je compare',['count','compare','basket','add','snack','height']],
   ['Formes et modèles',['shapes','colors','pattern','build','train','rows','socks','sort']],
   ['Je me repère et je trace',['position','trace','arches','loops','guided']],
   ['Je découvre la nature',['babies','living','sequence','water','bulletin','seasons']]

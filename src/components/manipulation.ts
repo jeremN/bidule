@@ -64,3 +64,13 @@ export function comparisons(hard:boolean) {
       clue:'Cherche la rangée avec le même nombre de pommes.'}
   ];
 }
+
+export function additions(hard:boolean) {
+  const sums=hard?[[1,2],[2,2],[3,1]]:[[1,1],[1,2],[2,1]];
+  return mix([0,1,2]).map(i=>{
+    const [start,extra]=sums[i];
+    const total=start+extra;
+    const others=mix((hard?[1,2,3,4]:[1,2,3]).filter(n=>n!==total));
+    return {start,extra,total,options:mix([total,...others.slice(0,hard?2:1)])};
+  });
+}

@@ -10,6 +10,7 @@ import { Guided } from '../components/Guided';
 import { Letters } from '../components/Letters';
 import { Build } from '../components/Build';
 import { Body } from '../components/Body';
+import { Addition } from '../components/Addition';
 import { Compare } from '../components/Compare';
 import { Collections } from '../components/Collections';
 import { Sequence } from '../components/Sequence';
@@ -32,6 +33,7 @@ function Mission() {
   if (id === 'letters') return <Letters/>;
   if (id === 'build') return <Build/>;
   if (id === 'body') return <Body/>;
+  if (id === 'add') return <Addition/>;
   if (id === 'compare') return <Compare/>;
   if (id === 'count') return <Count/>;
   if (id === 'weather') return <English/>;
