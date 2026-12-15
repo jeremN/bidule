@@ -77,7 +77,7 @@ function Mission() {
   if (id === 'sequence' || id === 'episodes') return <Sequence key={id} game={id}/>;
   if (id === 'cases') return <LetterPairs/>;
   if (id === 'butterfly') return <Butterfly/>;
-  if (id === 'initial' || id === 'petCount') return <FirstWords key={id} game={id}/>;
+  if (id === 'firstBeat' || id === 'initial' || id === 'petCount') return <FirstWords key={id} game={id}/>;
   if (id === 'capitals' || id === 'zigzag' || id === 'trace' || id === 'arches' || id === 'loops') return <Trace key={id} game={id}/>;
   if (id === 'water') return <Water/>;
   return <Workshop key={id} game={id}/>;

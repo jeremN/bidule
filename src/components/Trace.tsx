@@ -14,8 +14,8 @@ const prompts = {
   trace: ['Fais glisser le piaf vers l’étoile.', 'Fais monter le piaf sur la pente.', 'Suis les vagues avec le piaf.']
 };
 type Trail = keyof typeof prompts;
-const last = 40;
-function path(game:Trail, step:number, hard:boolean) {
+const alphabet=capitals.slice().sort((a,b)=>a.letter.localeCompare(b.letter));
+function path(game:Trail, step:number, hard:boolean,last:number) {
   const heights=game==='zigzag'?peaks(step,hard):null;
   return Array.from({length:last+1},(_,i) => {
     const t = i/last;
@@ -38,17 +38,19 @@ function path(game:Trail, step:number, hard:boolean) {
 export function Trace({game}:{game:Trail}) {
   const [hard,level] = useState<boolean>();
   const [step,advance] = useState(0);
+  const [letter,setLetter]=useState(0);
   const [stroke,setStroke]=useState(0);
   const [index,move] = useState(0);
   const [hint,show] = useState(false);
   const [helped,assist] = useState(false);
   const pointer = useRef<number | null>(null);
   const cursor = useRef(0);
-  useEffect(() => {level(challenge(game));},[game]);
+  useEffect(() => {const difficult=challenge(game);level(difficult);setLetter(difficult?3:0);},[game]);
   if(hard===undefined)return null;
-  const model=game==='capitals'?capitals[Number(hard)][step]:undefined;
-  const points=model?strokePoints(model.strokes[stroke],last):path(game,step,hard);
-  const prompt=model?(stroke?'Lève le doigt et repars du piaf.':'Trace la lettre '+model.letter+'.'):prompts[game][step];
+  const model=game==='capitals'?capitals[letter]:undefined;
+  const last=model?60:40;
+  const points=model?strokePoints(model.strokes[stroke],last):path(game,step,hard,last);
+  const prompt=model?(stroke?'Lettre '+model.letter+'. Lève le doigt et repars du piaf.':'Trace la lettre '+model.letter+'.'):prompts[game][step];
   const line = points.map(p => p.x+','+p.y).join(' ');
   const bird = points[index];
   const star = points[last];
@@ -68,7 +70,7 @@ export function Trace({game}:{game:Trail}) {
         return;
       }
       if (step === 2) complete(game,helped || guided);
-      else say('Bravo !');
+      else if(!model)say('Bravo !');
     }
   }
   function follow(e:PointerEvent<SVGSVGElement>) {
@@ -86,15 +88,26 @@ export function Trace({game}:{game:Trail}) {
     while (n < last && distance(n+1) < distance(n)) n++;
     if (distance(n) <= radius) update(n>=last-2 && distance(last) < 14 ? last : n);
   }
+  function chooseLetter(n:number){
+    if(n===letter && !done)return;
+    pointer.current=null;cursor.current=0;
+    setLetter(n);move(0);setStroke(0);show(false);
+    if(done){
+      advance(won?0:step+1);
+      if(won){level(challenge(game));assist(false);}
+    }
+  }
   function next() {
     if (cursor.current !== last) return;
+    if(model)return chooseLetter((letter+1)%capitals.length);
     cursor.current = 0;
     pointer.current = null;
     move(0); setStroke(0); show(false);
     if (won) { level(challenge(game)); assist(false); }
     advance(won ? 0 : step + 1);
   }
-  return <Activity game={game} prompt={prompt} won={won} restart={next}>
+  return <Activity game={game} prompt={model && done?'Bravo, voilà la lettre '+model.letter+' !':prompt} won={won} restart={next}
+    praise={model?'Bravo, voilà la lettre '+model.letter+' !':'Bravo !'}>
     <svg className="trace-board" viewBox="0 0 420 230" role="slider" aria-label={model?'Lettre '+model.letter+', trait '+(stroke+1):'Chemin du piaf'}
       tabIndex={0} aria-valuenow={index} aria-valuemin={0} aria-valuemax={last}
       onKeyDown={e => {
@@ -126,7 +139,11 @@ export function Trace({game}:{game:Trail}) {
         <polyline points={points.slice(0,index+1).map(p=>p.x+','+p.y).join(' ')} stroke="#008769" strokeWidth="12"/>
       </g>
       {(!model || !done) && <>
-        <path transform={'translate('+star.x+' '+star.y+')'} d="M0 -26 8 -9 26 -8 13 5 16 24 0 15 -16 24 -13 5 -26 -8 -8 -9Z" stroke="#282443" strokeWidth="4" fill="#ffda3b" strokeLinejoin="round"/>
+        {model && index<8 && Math.hypot(star.x-points[0].x,star.y-points[0].y)<50 &&
+          <path transform={'translate('+points[11].x+' '+points[11].y+') rotate('+
+            Math.atan2(points[12].y-points[10].y,points[12].x-points[10].x)*180/Math.PI+')'}
+            d="M-8 -9L3 0L-8 9" stroke="#282443" strokeWidth="5" strokeLinecap="round" fill="none"/>}
+        {(!model || index>last/2 || Math.hypot(star.x-points[0].x,star.y-points[0].y)>50) && <path transform={'translate('+star.x+' '+star.y+')'} d="M0 -26 8 -9 26 -8 13 5 16 24 0 15 -16 24 -13 5 -26 -8 -8 -9Z" stroke="#282443" strokeWidth="4" fill="#ffda3b" strokeLinejoin="round"/>}
         <Pilot x={bird.x} y={bird.y+(model?21:27)} size={model ? .72 : .91}/>
       </>}
     </svg>
@@ -137,5 +154,9 @@ export function Trace({game}:{game:Trail}) {
           {hint ? 'Repars du piaf !' : 'Pose ton doigt sur le piaf.'}</button>}
     </div>
     <div className="steps">{prompts[game].map((_,i) => <i key={i} data-filled={i<step || (i===step && done)}/>)}</div>
+    {model && <div className="capital-picker" role="group" aria-label="Choisir une lettre">
+      {alphabet.map(item=><button key={item.letter} aria-pressed={model===item}
+        onClick={()=>chooseLetter(capitals.indexOf(item))}>{item.letter}</button>)}
+    </div>}
   </Activity>;
 }

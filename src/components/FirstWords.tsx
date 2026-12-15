@@ -4,14 +4,24 @@ import { Animal } from './Animal';
 import { ObjectCard } from './Everyday';
 import { shuffle } from './Games';
 import { challenge, complete } from './progress';
-import { groups, pets, sounds } from './firstWords';
+import { groups, pets, sounds, syllablePairs } from './firstWords';
 
-type Game='initial'|'petCount';
+import { WildArt } from './WildArt';
+
+type Game='initial'|'petCount'|'firstBeat';
+const pictures={souris:'mouse',lapin:'rabbit',renard:'fox',feuille:'leaf',graine:'seed',abeille:'bee',papillon:'butterfly',mésange:'tit'} as const;
+function wordImage(label:typeof sounds[number][1] | typeof syllablePairs[number][1]){
+  if(label==='parapluie' || label==='brosse à dents')return <ObjectCard index={label==='parapluie'?2:0}/>;
+  if(label==='chat' || label==='mouton' || label==='canard' || label==='vache' || label==='cochon')return <Animal kind={label}/>;
+  return <WildArt id={pictures[label]}/>;
+}
 function rounds(game:Game){
   const hard=challenge(game);
   const counts=shuffle(hard?[1,2,3,4]:[1,2,3]);
   const bag=shuffle(pets.map((_,i)=>i));
-  const words=shuffle([...sounds]);
+  const syllable=game==='firstBeat';
+  const unit=syllable?'la même syllabe':'le même son';
+  const words=shuffle([...(syllable?syllablePairs:sounds)]);
   return counts.map((count,i)=>{
     if(game==='petCount'){
       const choices=groups(bag[i],count,hard);
@@ -22,10 +32,9 @@ function rounds(game:Game){
     }
     const [example,answer]=words[i];
     const choices=[words[i],...shuffle(words.filter(w=>w!==words[i])).slice(0,hard?2:1)];
-    return {prompt:'Quel mot commence par le même son que « '+example+' » ?',answer,
-      clue:'Écoute le début. '+example+'… '+answer+'.',success:example+' et '+answer+' commencent par le même son.',
-      options:shuffle(choices.map(([,label])=>({label,art:label==='parapluie'?<ObjectCard index={2}/>:
-        label==='brosse à dents'?<ObjectCard index={0}/>:<Animal kind={label}/>})))};
+    return {prompt:'Quel mot commence par '+unit+' que « '+example+' » ?',answer,
+      clue:'Écoute le début. '+example+'… '+answer+'.',success:example+' et '+answer+' commencent par '+unit+'.',
+      options:shuffle(choices.map(([,label])=>({label,art:wordImage(label)})))};
   });
 }
 
