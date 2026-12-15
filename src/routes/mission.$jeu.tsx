@@ -1,3 +1,4 @@
+import { Logic } from '../components/Logic';
 import { Wildlife } from '../components/Wildlife';
 import { Health } from '../components/Health';
 import { Errands } from '../components/Errands';
@@ -41,6 +42,7 @@ function Mission() {
   if (id === 'socks' || id === 'rows') return <Collections key={id} game={id}/>;
   if (id === 'echo') return <Echo/>;
   if (id === 'living') return <Living/>;
+  if (id === 'maze' || id === 'dominoes' || id === 'sudoku') return <Logic key={id} game={id}/>;
   if (id === 'memory') return <Memory/>;
   if (id === 'sort') return <Sort/>;
   if (id === 'ordinal' || id === 'harvest' || id === 'beats') return <Middle key={id} game={id}/>;

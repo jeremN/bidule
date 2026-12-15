@@ -1,3 +1,4 @@
+import { Bird, Domino, Star } from './LogicArt';
 import { Link } from '@tanstack/react-router';
 import { useState, useEffect } from 'react';
 import { games, skills, sections, review, type Game } from './progress';
@@ -31,7 +32,10 @@ export function Menu({ section }: {section: keyof typeof sections}) {
         {ids.map(id => {
           const [,title,,scene] = skills[id];
           return <Link key={id} to="/mission/$jeu" params={{jeu:id}} className="world" onClick={() => say(title)}>
-            {isTheme(id) ? <span className="art pets"><EnglishArt game={id} index={0}/><EnglishArt game={id} index={id==='actionWords'?5:1}/></span> :
+            {id==='maze'?<span className="art pets"><Bird/><Star/></span>:
+              id==='dominoes'?<span className="art pets senses"><Domino tile={[1,3]}/><Domino tile={[3,5]}/></span>:
+              id==='sudoku'?<span className="art pets"><Animal kind="cochon"/><Animal kind="canard"/></span>:
+              isTheme(id) ? <span className="art pets"><EnglishArt game={id} index={0}/><EnglishArt game={id} index={id==='actionWords'?5:1}/></span> :
               id==='rhymes' ? <span className="art pets"><Animal kind="mouton"/><Animal kind="canard"/></span> :
               id==='seasons' ? <span className="art pets"><Season index={0}/><Season index={2}/></span> :
               id==='body' ? <span className="art pets body-art"><Child/></span> :
