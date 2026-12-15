@@ -43,6 +43,7 @@ export const skills = {
   echo: ['apprendre','Les tambours','Reproduire une courte suite de sons graves et aigus avec un repère visuel.','musique'],
   arches: ['apprendre','Les petits ponts','Tracer des ponts à l’endroit et à l’envers.','ville'],
   loops: ['apprendre','Tout en rond','Guider le geste autour d’un ovale, d’un cercle et d’une spirale.','orbite'],
+  guided: ['apprendre','Dessin guidé','Dessiner librement en trois étapes avec des pointillés, sans évaluation du tracé.','maison'],
   trace: ['apprendre','Sur le chemin','Suivre un tracé horizontal, oblique ou courbe.','foret'],
   water: ['apprendre','Ça flotte ?','Prévoir puis observer ce qui flotte ou coule.','eau'],
   seasons: ['apprendre','Les quatre saisons','Observer le même pommier au fil des saisons en climat tempéré.','foret'],

@@ -659,3 +659,10 @@ html:not(.in-world) body,.world-loader{
 .name-strip [data-state=current],.letter-choices [data-match=true]{background:#ffda3b}
 .name-strip [data-state=current]{transform:translateY(-8px)}
 .letter-choices button{max-width:126px;font-size:clamp(46px,15vw,80px)}
+.models{display:flex;justify-content:center;gap:8px;margin:12px auto 18px}
+.models button{background:white;border:3px solid var(--ink);border-radius:16px;box-shadow:0 3px var(--ink);width:min(30%,120px);font-size:17px;padding:4px}
+.models button[aria-pressed=true]{background:#ffde60}
+.models button:disabled:not([aria-pressed=true]){opacity:.55}
+.models svg{display:block;width:60px;margin:auto}
+.activity .paper{width:min(100%,520px)}
+.activity .story-end button:disabled{opacity:.5}

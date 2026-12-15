@@ -111,6 +111,7 @@ function Canvas({id}:{id?:string}) {
     <nav className="game-nav"><Link className="engins-link" to="/">‹ Accueil</Link>
       <Link to="/carnet" className="engins-link">Mon carnet</Link></nav>
     <h1>Je crée</h1>
+    <Link className="switch-art" to="/mission/$jeu" params={{jeu:'guided'}}>Dessin guidé →</Link>{' '}
     <Link className="switch-art" to="/composer">Composer une mélodie →</Link>
     <div className="paints" aria-label="Couleurs">
       {palette.map(([name,value])=><button key={name} aria-label={name} aria-pressed={ink===value}
