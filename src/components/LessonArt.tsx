@@ -1,3 +1,4 @@
+import { BeatArt } from './BeatArt';
 import { Accessory, Dish, WashArt } from './RoutineArt';
 import type { ReactNode } from 'react';
 import { Animal } from './Animal';
@@ -57,6 +58,9 @@ function Pattern({ids}:{ids:number[]}){
 
 export function lessonArt(id:Game){
   switch(id){
+    case 'pulse':return <Pair><BeatArt foot={false}/><BeatArt foot/></Pair>;
+    case 'roomWalk':return <Pair><BeatArt foot/><Item id={6}/></Pair>;
+    case 'copyMat':return <Pair><Item id={4}/><Sock id={0}/></Pair>;
     case 'dress':return <Pair><Accessory id={0}/><Bird/></Pair>;
     case 'setTable':return <Pair><Dish id={0}/><Dish id={2}/></Pair>;
     case 'wash':return <Pair><WashArt id={1}/><WashArt id={2}/></Pair>;

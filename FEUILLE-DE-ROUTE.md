@@ -29,7 +29,11 @@ La plupart des activités actuelles invitent à reconnaître une image, choisir 
 
 - [x] Langage oral en duo. Décrire une scène, donner une consigne à un proche et raconter un événement avec un début et une fin.
 - [x] Autonomie. S’habiller selon le temps, mettre la table et ordonner les gestes du lavage des mains.
-- [ ] Motricité et manipulation. Imiter un rythme avec le corps, suivre un trajet dans la pièce et refaire un modèle avec des objets disponibles à la maison.
+- [x] Motricité et manipulation. Imiter un rythme avec le corps, suivre un trajet dans la pièce et refaire un modèle avec des objets disponibles à la maison.
+
+### Bilan de la phase 1
+
+Les neuf compléments portent le catalogue à 45 activités de petite section et 46 de moyenne section. Les jeux hors écran invitent l’enfant à essayer avec un proche. Le carnet garde la trace de la séance sans évaluer les gestes ni la parole. La cartographie de la phase 2 guidera les prochains ajouts en maternelle.
 
 ## Parcours à long terme
 

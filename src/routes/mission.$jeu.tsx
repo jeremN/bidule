@@ -1,3 +1,4 @@
+import { Movement } from '../components/Movement';
 import { Dress, SetTable, Wash } from '../components/Routines';
 import { Describe, Remember, Guide } from '../components/Duo';
 import { Logic } from '../components/Logic';
@@ -48,6 +49,7 @@ function Mission() {
   if (id === 'memory') return <Memory/>;
   if (id === 'sort') return <Sort/>;
   if (id === 'ordinal' || id === 'harvest' || id === 'beats') return <Middle key={id} game={id}/>;
+  if (id === 'pulse' || id === 'roomWalk' || id === 'copyMat') return <Movement key={id} game={id}/>;
   if (id === 'dress') return <Dress/>;
   if (id === 'setTable') return <SetTable/>;
   if (id === 'wash') return <Wash/>;

@@ -1119,3 +1119,16 @@ html:not(.in-world) body,.world-loader{
  .outdoors>svg>g:last-child,.placemats span,.wash-strip button{animation:put-on .21s ease-out;transform-origin:center}
 }
 @keyframes put-on{from{opacity:.3;scale:.88}}
+
+.move-chain{display:flex;justify-content:center;gap:7px;max-width:480px;margin:26px auto}
+.move-chain>*{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-width:0;max-width:148px;padding:8px 2px;background:#fffcf2;border:3px solid var(--ink);border-radius:18px;box-shadow:0 4px var(--ink);font:600 clamp(15px,3vw,20px)/1.15 var(--f-display)}
+.move-chain svg{width:100%;aspect-ratio:1;display:block;margin-bottom:6px}
+.move-chain button:disabled{opacity:1;color:inherit}
+.move-chain button[data-past=true]{background:#a9efc8}
+.move-chain button[aria-current=step]{background:#ffdf49;outline:3px solid white;translate:0 -8px}
+.copy-mat{position:relative;max-width:400px;margin:20px auto;aspect-ratio:1.55;border:3px solid var(--ink);box-shadow:0 4px var(--ink);border-radius:30px;background:repeating-linear-gradient(45deg,#ffe8b6 0 16px,#fff0cb 16px 32px);display:grid;place-items:center;font-size:64px}
+.copy-mat span{position:absolute;width:26%;translate:-50% -50%}
+.copy-mat svg{display:block;width:100%;aspect-ratio:1}
+@media(prefers-reduced-motion:no-preference){
+ .move-chain button{transition:translate .13s ease-out,background-color .13s ease-out}
+}
