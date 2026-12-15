@@ -630,6 +630,26 @@ export default {
       sakuraTree(hill, 2.6, -3.4, 0.8).position.y = HT; sakuraTree(hill, -1.2, -3.8, 0.7).position.y = HT;
       const bot = grp(S, 0, 0, 0); rbox(bot, 3.6, 7.4, 3.6, 0.1, VM.cream, -2.3, 3.7, 0, 0.02); for (let y = 1.5; y < 7; y += 1.6) box(bot, 3.62, 0.08, 3.62, VM.woodD, -2.3, y, 0); ext(bot, [[-2.2, 0], [2.2, 0], [0, 0.9]], 0.05, 4.0, VM.slate, -2.3, 7.4, 0, 0.03).rotation.y = Math.PI / 2;
       const top = grp(S, TOP, HT, 0); rbox(top, 3.2, 2.8, 3.2, 0.1, VM.cream, 1.0, 1.4, 0, 0.02); ext(top, [[-2.0, 0], [2.0, 0], [0, 0.8]], 0.05, 3.6, VM.slate, 1.0, 2.8, 0, 0.03).rotation.y = Math.PI / 2;
+      // Look along the platform from the valley, keeping the cabin clear of the upper roof.
+      st.az = S.rotation.y - .48;
+      const quay = grp(top);
+      box(quay, 5.2, .28, 4.45, VM.concrete, .15, -.14, .2);
+      box(quay, 2.12, .035, .12, VM.orange, -1.38, .02, .99);
+      for (const x of [-2.4, -1.1, .2, 1.5, 2.7]) {
+        box(quay, .09, .88, .09, VM.woodD, x, .44, 2.33);
+      }
+      for (const y of [.42,.87]) box(quay, 5.2, .08, .08, VM.wood, .15, y, 2.33);
+      for (const x of [-.42, 1, 2.42]) box(quay, .14, 2.8, .14, VM.woodD, x, 1.4, 1.62);
+      for (const x of [.28,1.72]) {
+        box(quay, 1.13, 1.2, .1, VM.wood, x, 1.54, 1.63);
+        box(quay, .95, 1.02, .1, MT.glassD, x, 1.54, 1.69);
+        box(quay, .07, 1.09, .1, VM.wood, x, 1.54, 1.75);
+      }
+      box(quay, 3.42, .16, .18, VM.woodD, 1, 2.64, 1.64);
+      box(quay, .09, 2.2, .95, VM.woodD, -.62, 1.1, 1);
+      box(quay, .1, 1, .69, VM.paper, -.67, 1.52, 1);
+      for (const x of [-.37,2.38]) cylY(quay, .18, .46, VM.lantern, x, 2.29, 1.88, 10);
+      freeze(quay);
       const wheelG = grp(bot, -0.3, 7.9, 0); wheelG.rotation.x = Math.PI / 2;
       const bull = grp(wheelG); cylY(bull, 1.0, 0.12, MT.dark, 0, 0, 0, 24); for (let k = 0; k < 6; k++) { const s = box(bull, 1.9, 0.08, 0.1, MT.yel, 0, 0.08, 0); s.rotation.y = (k * Math.PI) / 6; }
       const A = new V3(0.6, 7.9, 0), B = new V3(TOP - 0.6, HT + 3.2, 0), MIDX = TOP / 2;

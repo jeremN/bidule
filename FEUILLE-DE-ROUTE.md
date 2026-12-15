@@ -50,7 +50,7 @@ Les neuf compléments portent le catalogue à 45 activités de petite section et
 Les missions relient les animations de plusieurs postes. Chaque étape se déroule dans sa propre zone du diorama. L’enfant choisit un engin, observe la transformation puis passe à la question suivante. Le [contrôle WebGL](scripts/audit-missions.py) accélère le temps et vérifie aussi l’indice, la reprise et la sortie vers le jeu libre.
 
 - [x] Ferme, chantier et port. Du grain au blé, préparation d’une route et transfert d’un conteneur du bateau au camion.
-- [ ] Transports et logistique. Ville, aéroport, rail, livraison, route et garage.
+- [x] Transports et logistique. Ville, aéroport, rail, livraison, route et garage. Six parcours de trois étapes, repère tactile sur la maquette et quai du téléphérique détaillé.
 - [ ] Météo, cycle de l’eau et énergie. Relier les phénomènes à des changements observables.
 - [ ] Base spatiale, orbite, Lune et Mars, dinosaures. Approfondir les modèles et les interactions.
 - [ ] Milieux et animaux. Forêt, montagne, mer, aquarium, potager et vétérinaire.

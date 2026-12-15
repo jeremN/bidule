@@ -378,7 +378,7 @@ export function createStage(world, root, opts = {}) {
     const artOrder = panels?.order ?? world.artOrder ?? world.order;
     const index = artOrder.indexOf(id);
     const st = stations.find((s) => s.id === id);
-    const b = document.createElement('button'); b.className = 'card'; b.setAttribute('aria-pressed', 'false');
+    const b = document.createElement('button'); b.className = 'card'; b.dataset.station=id; b.setAttribute('aria-pressed', 'false');
     // The SVG remains visible while the strip loads, or if it is unavailable.
     if (strip && index >= 0) b.style.setProperty('--dock-art', `url("${strip}")`);
     b.style.setProperty('--panel-y', `${100 * index / Math.max(1, artOrder.length - 1)}%`);
@@ -392,7 +392,7 @@ export function createStage(world, root, opts = {}) {
     });
   });
   const plan=missions[world.id];
-  let trip=null;
+  let trip=null, clue=null;
   const mission=document.createElement('button');
   mission.className='mission-banner';
   mission.type='button';
@@ -417,6 +417,7 @@ export function createStage(world, root, opts = {}) {
     });
   }
   function ask(){
+    clue=null;
     current=null;activeKey=null;
     sheetEl.hidden=captionEl.hidden=$('#brand').hidden=true;
     mission.hidden=$('#back').hidden=false;
@@ -436,8 +437,9 @@ export function createStage(world, root, opts = {}) {
   }
   function hint(){
     const target=stations.find(s=>s.id===trip.target);
+    clue=target;
     target.card.classList.add('mission-hint');
-    const line='Cherche '+target.short.toLowerCase()+'.';
+    const line='Cherche '+target.short[0].toLowerCase()+target.short.slice(1)+'.';
     mission.querySelector('b').textContent=line;
     say(line);
     target.card.focus({preventScroll:true});
@@ -452,6 +454,7 @@ export function createStage(world, root, opts = {}) {
     if(trip){
       if(trip.phase!=='choose')return;
       if(!trip.choose(st.id)){hint();return;}
+      clue=null;
       root.classList.add('mission-close');
       dockEl.inert=true;
     }
@@ -478,7 +481,7 @@ export function createStage(world, root, opts = {}) {
   function overview() {
     if (busy) return; current = null;
     if(plan){
-      trip=null;
+      trip=null;clue=null;
       root.classList.remove('on-mission','mission-close');
       mission.hidden=false;mission.textContent='★ '+plan.title;
       dockEl.inert=false;
@@ -621,7 +624,13 @@ export function createStage(world, root, opts = {}) {
     const showName = !trip && !current && startEl.hidden;
     if (showName) placeNames();
     stations.forEach((st) => {
-      st.nameTag.classList.toggle('show', showName && st.g.visible);
+      if(clue===st){
+        st.tagAt.getWorldPosition(pv).project(cam);
+        st.nameTag.style.transform='translate('+((pv.x+1)*SW/2)+'px,'+((1-pv.y)*SH/2)+'px)';
+      }
+      const show=(showName || clue===st) && st.g.visible;
+      st.nameTag.classList.toggle('show',show);
+      if(st.nameTag.disabled===show)st.nameTag.disabled=!show;
       let cx = SW * fx;
       if (current === st) { (st.focusAt || st.tagAt).getWorldPosition(pv).project(cam); cx = ((pv.x + 1) / 2) * SW; }
       const occupied = current === st && sheetBounds ? [sheetBounds] : [];

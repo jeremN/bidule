@@ -1,5 +1,53 @@
 // Each scene shows a different part of the process. The child chooses the next machine.
 export const missions = {
+  ville:{
+    title:'En balade en ville',
+    steps:[
+      ['tram','Qui roule sur des rails au milieu des rues ?','Le tramway a transporté ses passagers.'],
+      ['bateau','Qui peut nous emmener sur la rivière ?','Le bateau-bus repart sur l’eau.'],
+      ['telepherique','Quelle cabine voyage sur un câble ?','Bravo ! Tu as voyagé sur les rails, sur l’eau et dans les airs.']
+    ]
+  },
+  aeroport:{
+    title:'Prêt à décoller',
+    steps:[
+      ['bagages','Qui fait monter les valises dans l’avion ?','Les valises sont dans la soute.'],
+      ['pushback','Quel petit tracteur fait reculer l’avion ?','L’avion peut rouler vers la piste.'],
+      ['avion','Qui décolle avec les voyageurs ?','Bravo ! L’avion a quitté la piste. Bon voyage !']
+    ]
+  },
+  rail:{
+    title:'Sur les rails',
+    steps:[
+      ['aiguillage','Qui aide un wagon à changer de voie ?','Le wagon a rejoint les autres.'],
+      ['pn','Où les barrières se baissent-elles pour laisser passer le train ?','Le train est passé. Les voitures peuvent repartir.'],
+      ['tgv','Quel train emmène les voyageurs très vite ?','Bravo ! Les voyageurs sont arrivés en gare.']
+    ]
+  },
+  livraison:{
+    title:'Le cadeau de Léo',
+    steps:[
+      ['robots','Qui apporte les étagères pour trouver le cadeau ?','Le cadeau de Léo est prêt.'],
+      ['trieuse','Qui trie les colis sur un tapis roulant ?','Chaque colis est dans le bon chariot.'],
+      ['livreur','Quel petit robot roule sur le trottoir jusqu’à Léo ?','Bravo ! Léo a reçu son cadeau.']
+    ]
+  },
+  travaux:{
+    title:'Une route toute neuve',
+    steps:[
+      ['finisseur','Qui étale le goudron tout chaud ?','La nouvelle couche recouvre la route.'],
+      ['tandem','Qui tasse la route avec deux rouleaux ?','La chaussée est bien tassée.'],
+      ['traceuse','Qui peint les lignes blanches ?','Bravo ! Les lignes montrent le chemin aux conducteurs.']
+    ]
+  },
+  garage:{
+    title:'Un pneu crevé',
+    steps:[
+      ['depanneuse','Qui vient chercher la voiture en panne ?','La voiture part au garage.'],
+      ['pont','Qui soulève la voiture pour regarder dessous ?','Le mécanicien a pu regarder sous la voiture.'],
+      ['pneus','Où le mécanicien change-t-il le pneu crevé ?','Bravo ! La roue est réparée et bien équilibrée.']
+    ]
+  },
   ferme: {
     title:'Du grain au blé',
     steps:[

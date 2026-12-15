@@ -1180,3 +1180,12 @@ html:not(.in-world) body,.world-loader{
  .world-root:has(.mission-banner) #back{font-size:0;width:44px;justify-content:center;gap:0}
  .world-root:has(.mission-banner) .top:has(#recenter:not([hidden])) #back svg{display:block}
 }
+.on-mission .tag.name.pin.show{width:46px;height:46px;font-size:0;background:transparent;padding:0;box-shadow:none}
+.on-mission .tag.name.pin.show::before{display:block;width:34px;height:34px;border:3px solid #252542;background:linear-gradient(#252542,#252542) center/18px 4px no-repeat,linear-gradient(#252542,#252542) center/4px 18px no-repeat,#ffdf49;box-shadow:0 2px 0 #252542,0 0 0 3px white}
+@media(min-width:366px) and (max-width:470px){
+ .world-root:has(.mission-banner) .top:not(:has(#recenter[hidden])) #back{font-size:0;width:44px;justify-content:center;gap:0}
+ .world-root:has(.mission-banner) .top:has(#recenter:not([hidden])) #back svg{display:block}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-root .tag,.world-root .card{transition:none}
+}
