@@ -1,6 +1,7 @@
 // The stage: DOM shell, renderer + "technicolour" post pass, painterly island, camera, UI and main loop.
 // A world module describes its machines; createStage() does everything else.
 import * as THREE from 'three';
+import { missions, journey } from './missions.js';
 import { studioMap } from './finish.js';
 import { lampBudget } from './props.js';
 import { V3, rad, clamp, rnd, pick, reduceMotion } from './util.js';
@@ -318,7 +319,7 @@ export function createStage(world, root, opts = {}) {
       if (current.focusAt) current.focusAt.getWorldPosition(focusT); // follows a moving machine
       else focusT.copy(current.g.localToWorld(current.focus.clone()));
     } else {
-      T = (captionEl.hidden ? topB : captionEl.getBoundingClientRect().bottom) + 6; B = dockT - 6;
+      T = (!mission.hidden ? mission.getBoundingClientRect().bottom : captionEl.hidden ? topB : captionEl.getBoundingClientRect().bottom) + 6; B = dockT - 6;
       const fw = Math.max(80, R - L), fh = Math.max(80, B - T);
       const frame = orientation ? ov.portrait : ov;
       if (ov.pins && !userMoved) elT = rad(fh > fw ? (ov.portrait?.elevation ?? 49) : (frame.elevation ?? 31));
@@ -390,6 +391,57 @@ export function createStage(world, root, opts = {}) {
       tagsEl.appendChild(el); return { p, el };
     });
   });
+  const plan=missions[world.id];
+  let trip=null;
+  const mission=document.createElement('button');
+  mission.className='mission-banner';
+  mission.type='button';
+  mission.hidden=!plan;
+  if(plan){
+    captionEl.before(mission);
+    mission.textContent='★ '+plan.title;
+    mission.addEventListener('click',()=>{
+      initAudio();
+      if(!trip){
+        trip=journey(plan);
+        root.classList.add('on-mission');
+        // Change the position of the answer between games, keeping it stable during one journey.
+        const first=Math.floor(Math.random()*plan.steps.length);
+        stations.forEach(st=>{
+          const i=plan.steps.findIndex(([id])=>id===st.id);
+          st.card.hidden=i<0;
+          if(i>=0)st.card.style.order=String((first+i)%plan.steps.length);
+        });
+        ask();
+      }else if(trip.phase==='choose')hint();
+    });
+  }
+  function ask(){
+    current=null;activeKey=null;
+    sheetEl.hidden=captionEl.hidden=$('#brand').hidden=true;
+    mission.hidden=$('#back').hidden=false;
+    root.classList.remove('mission-close');
+    dockEl.inert=false;
+    stations.forEach(st=>{
+      st.card.setAttribute('aria-pressed','false');
+      st.card.classList.remove('mission-hint');
+      const i=plan.steps.findIndex(([id])=>id===st.id);
+      st.card.classList.toggle('mission-past',i>=0 && i<trip.index);
+    });
+    mission.innerHTML='<span aria-hidden="true"></span><b></b><small>Indice</small>';
+    mission.querySelector('span').textContent=(trip.index+1)+'/'+plan.steps.length;
+    mission.querySelector('b').textContent=trip.question;
+    resetView();computeView();say(trip.question);
+    mission.focus({preventScroll:true});
+  }
+  function hint(){
+    const target=stations.find(s=>s.id===trip.target);
+    target.card.classList.add('mission-hint');
+    const line='Cherche '+target.short.toLowerCase()+'.';
+    mission.querySelector('b').textContent=line;
+    say(line);
+    target.card.focus({preventScroll:true});
+  }
   function hop(st) {
     const m = st.m; if (!m || st.hopping) return; st.hopping = true; const y0 = m.position.y;
     return tw(0.5, (k) => (m.position.y = y0 + Math.sin(k * Math.PI) * 0.3), lin).then(() => { m.position.y = y0; st.hopping = false; });
@@ -397,6 +449,13 @@ export function createStage(world, root, opts = {}) {
   function select(st) {
     initAudio();
     if (busy || !startEl.hidden) return;
+    if(trip){
+      if(trip.phase!=='choose')return;
+      if(!trip.choose(st.id)){hint();return;}
+      root.classList.add('mission-close');
+      dockEl.inert=true;
+    }
+    mission.hidden=true;
     if (current === st) { say(`${st.full}. ${st.use}`); hop(st); return; }
     if (destinations) destinations.hidden = true;
     current = st; activeKey = null;
@@ -410,10 +469,24 @@ export function createStage(world, root, opts = {}) {
     try { st.card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); } catch (e) { /* */ }
     $('#sName').textContent = st.full; $('#sUse').textContent = st.use; $('#sHow').textContent = st.how; $('#goTxt').textContent = st.verb + ' !';
     sheetEl.hidden = false; captionEl.hidden = true; $('#back').hidden = false; $('#brand').hidden = true;
+    if(trip){
+      $('#sHow').textContent='★ '+plan.title+' · '+(trip.index+1)+'/'+plan.steps.length;
+      goBtn.focus({preventScroll:true});
+    }
     resetView(); computeView(); hop(st); say(`${st.full}. ${st.use} ${st.how}`);
   }
   function overview() {
     if (busy) return; current = null;
+    if(plan){
+      trip=null;
+      root.classList.remove('on-mission','mission-close');
+      mission.hidden=false;mission.textContent='★ '+plan.title;
+      dockEl.inert=false;
+      for(const st of stations){
+        st.card.hidden=false;st.card.style.order='';
+        st.card.classList.remove('mission-hint','mission-past');
+      }
+    }
     panel?.select(null);
     if (destinations) destinations.hidden = false; activeKey = null;
     stations.forEach((s) => s.card.setAttribute('aria-pressed', 'false'));
@@ -422,10 +495,22 @@ export function createStage(world, root, opts = {}) {
   }
   async function runAction() {
     if (!current || busy) return; initAudio();
+    if(trip && (trip.phase==='next'||trip.phase==='done')){
+      trip.next();ask();return;
+    }
     const st = current; busy = true; document.body.classList.add('busy'); goBtn.disabled = true; $('#back').disabled = true;
-    try { await st.action(); } catch (e) { console.error(e); }
+    let finished=false;
+    try { await st.action(); finished=true; } catch (e) { console.error(e); }
+    if(!alive)return;
     engineOff(); busy = false; activeKey = null; document.body.classList.remove('busy'); goBtn.disabled = false; $('#back').disabled = false;
-    $('#goTxt').textContent = 'Encore !';
+    if(trip && finished){
+      trip.finish(st.id);
+      captionEl.hidden=true;
+      $('#sUse').textContent=trip.result;
+      $('#goTxt').textContent=trip.phase==='done'?'Rejouer':'Suite';
+      say(trip.result);computeView();
+      goBtn.focus({preventScroll:true});
+    }else $('#goTxt').textContent = 'Encore !';
   }
   goBtn.addEventListener('click', runAction);
   $('#horn').addEventListener('click', () => { initAudio(); if (current) { hornSound(current.horn); hop(current); } });
@@ -446,7 +531,7 @@ export function createStage(world, root, opts = {}) {
     $('#muteX').setAttribute('opacity', audio.muted ? '1' : '0'); if (audio.muted) { stopVoice(); engineOff(); }
   });
   root.classList.add('at-start');
-  $('#play').addEventListener('click', () => { initAudio(); pickVoice(); startEl.hidden = true; opts.onStart?.(); if (ov.pins) captionEl.hidden = true; root.classList.remove('at-start'); resetView(); computeView(); say(world.welcome); });
+  $('#play').addEventListener('click', () => { initAudio(); pickVoice(); startEl.hidden = true; opts.onStart?.(); if (ov.pins) captionEl.hidden = true; root.classList.remove('at-start'); resetView(); computeView(); say(plan ? world.welcome+" Touche l’étoile pour la mission. "+plan.title+"." : world.welcome); });
 
   /* ---------- moving around: one finger turns (and tilts), two fingers move and zoom; mouse: drag turns, right-drag or shift moves, wheel zooms ---------- */
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let drag = null; const pts = new Map();
@@ -533,7 +618,7 @@ export function createStage(world, root, opts = {}) {
     });
   }
   function placeTags() {
-    const showName = !current && startEl.hidden;
+    const showName = !trip && !current && startEl.hidden;
     if (showName) placeNames();
     stations.forEach((st) => {
       st.nameTag.classList.toggle('show', showName && st.g.visible);
@@ -617,6 +702,7 @@ export function createStage(world, root, opts = {}) {
   raf = requestAnimationFrame(frame);
 
   return function dispose() {
+    if(busy)document.body.classList.remove('busy');
     alive = false; cancelAnimationFrame(raf);
     if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);
     window.removeEventListener('keydown', onKey);

@@ -16,6 +16,8 @@ Les objectifs et les intervalles de révision sont définis dans `src/components
 
 Chaque « monde » est un petit diorama vivant en 3D, dans un style de dessin animé : un vrai quartier en construction, une grande ferme, une ville, une base spatiale. Les voitures roulent, les gens se promènent, les animaux broutent. L'enfant touche une machine : la caméra va la voir, une voix lui dit à quoi elle sert, puis il appuie sur le gros bouton et la regarde travailler étape par étape. À chaque étape, la pièce qui bouge est signalée par une bulle (le vérin, le godet, la charrue…) et la voix explique ce qui se passe. Les bulles peuvent être cachées avec le bouton en forme de bulle.
 
+Après « Jouer », l’étoile de la ferme, du chantier et du port propose une mission. À chaque étape, choisissez une machine parmi trois, observez son action et touchez « Suite ». Touchez la question pour obtenir un indice. La flèche de retour permet de reprendre l’exploration libre entre les actions.
+
 | Monde | Machines |
 | --- | --- |
 | **Le Chantier** | pelleteuse, camion-benne, tractopelle, dumper, chargeuse, grue à tour, pompe à béton, camion toupie, nacelle, et toute la route : bulldozer, niveleuse, rouleau compresseur, finisseur + rouleau tandem |
@@ -151,3 +153,5 @@ Après `npm run build` sans préfixe, lancer `python -m http.server 4232 --bind 
 La variable `CHROMIUM` permet de préciser le chemin du navigateur. Pour enregistrer des captures, définir `BIDULE_SHOTS=mirror,teeth` ou `BIDULE_SHOTS=all` et, si nécessaire, `BIDULE_REPORT` pour le répertoire de sortie. Ces contrôles simulent un écran tactile et complètent les essais de manches entières et la vérification manuelle des dessins.
 
 Pour vérifier les vignettes, lancer `python scripts/audit-cartes.py` avec le même serveur local que pour l’audit de maternelle. Le script contrôle les quatre menus à 320 pixels, recherche les illustrations manquantes ou identiques et produit une planche dans `/tmp/bidule-audit/cartes.png`. Une inspection visuelle permet ensuite de repérer les scènes trop proches ou mal cadrées.
+
+Le contrôle 3D se lance avec `python scripts/audit-missions.py` sur le même serveur local. On peut préciser un ou plusieurs mondes en argument, par exemple `python scripts/audit-missions.py ferme port`. L’horloge est accélérée et le son coupé. Les captures WebGL montrent la question, la première machine et la dernière étape.

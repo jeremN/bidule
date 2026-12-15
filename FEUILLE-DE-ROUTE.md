@@ -45,6 +45,20 @@ Les neuf compléments portent le catalogue à 45 activités de petite section et
 - [x] Les 110 activités disposent de vignettes distinctes, dont 25 scènes BD dédiées au geste ou au sujet du jeu. Le [contrôle des cartes](scripts/audit-cartes.py) couvre les menus de maternelle, de logique et d’anglais.
 - [x] Entrée courte des titres et consignes, geste du piaf sur le bouton de reprise, retour à la bonne carte. Vérification avec et sans réduction des animations dans Chromium.
 
+## Phase 4 · Dioramas
+
+Les missions relient les animations de plusieurs postes. Chaque étape se déroule dans sa propre zone du diorama. L’enfant choisit un engin, observe la transformation puis passe à la question suivante. Le [contrôle WebGL](scripts/audit-missions.py) accélère le temps et vérifie aussi l’indice, la reprise et la sortie vers le jeu libre.
+
+- [x] Ferme, chantier et port. Du grain au blé, préparation d’une route et transfert d’un conteneur du bateau au camion.
+- [ ] Transports et logistique. Ville, aéroport, rail, livraison, route et garage.
+- [ ] Météo, cycle de l’eau et énergie. Relier les phénomènes à des changements observables.
+- [ ] Base spatiale, orbite, Lune et Mars, dinosaures. Approfondir les modèles et les interactions.
+- [ ] Milieux et animaux. Forêt, montagne, mer, aquarium, potager et vétérinaire.
+- [ ] Fabrication. Carrière, usine, recyclage, jouets et boulangerie.
+- [ ] Vie quotidienne et services. Maison, musique, fête, secours et décors de la base.
+
+Le bilan des 32 mondes inclura aussi l’ambiance sonore, les animaux et les détails de décor selon le lieu.
+
 ## Parcours à long terme
 
 1. **Petite et moyenne section.** Compléter les lots ci-dessus, puis combler les besoins de langage, manipulation, motricité et autonomie. Viser environ 60 propositions par niveau si elles présentent des objectifs distincts.
