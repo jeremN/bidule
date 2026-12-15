@@ -740,3 +740,18 @@ html:not(.in-world) body,.world-loader{
  .tokens :is(i,svg){transition:transform 180ms cubic-bezier(.23,1,.32,1),opacity 140ms ease-out}
  @starting-style{.tokens :is(i,svg){transform:translateY(-8px) scale(.92);opacity:0}}
 }
+
+.oral-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,16px);margin:24px auto;max-width:510px}
+.oral-grid .tile{place-content:stretch;align-items:center}
+.oral-grid svg{width:100%;height:auto}
+.oral-grid .art{position:relative;display:block;aspect-ratio:3/2;overflow:hidden}
+.oral-grid .art img{position:absolute;width:201%;height:201%;max-width:none}
+.oral-grid .tile[data-chosen=true]{background:#94efce}
+.oral-grid b{position:absolute;bottom:2px;right:2px;background:#ffdb36;font-size:clamp(18px,4vw,27px);width:1.55em;line-height:1.55;border:2px solid;border-radius:50%}
+.story-strip{max-width:390px}
+.story-strip .tile:disabled{background:#ffffff80;border-style:dashed;font-size:32px;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+  .story-strip .tile:enabled,.oral-grid b{transition:scale 180ms cubic-bezier(.23,1,.32,1)}
+  @starting-style{.story-strip .tile:enabled,.oral-grid b{scale:.85}}
+}
+.instruction button>svg{flex:none}
