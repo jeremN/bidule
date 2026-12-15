@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Activity, say } from './Activity';
 import { shuffle } from './Games';
-import { challenge, complete } from './progress';
+import { challenge, complete, read } from './progress';
 import { Animal, animals } from './Animal';
 import { WorldArt, worlds } from './WorldArt';
 import { actions, transport } from './language';
 import { Face, Sense, babies, emotions, senses } from './Discovery';
 import { objects, moments, ObjectCard, Moment } from './Everyday';
 import { Season, seasons } from './Seasons';
+import { englishCard, isTheme, vocabulary } from './english';
+import { EnglishArt } from './EnglishArt';
 import { Pilot } from './Pilot';
 import { MachineCard, vehicles } from './MachineCard';
 
@@ -25,7 +27,7 @@ const rhymes=[
   [animals[0],'chocolat'],[animals[1],'magicien'],[animals[2],'moustache'],
   [animals[4],'bouton'],[animals[5],'foulard']
 ] as const;
-const bank = {rhymes,seasons,farmWords,homeWords,objects,moments,syllables,position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
+const bank = {...vocabulary,rhymes,seasons,farmWords,homeWords,objects,moments,syllables,position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
 type Listening = keyof typeof bank;
 
 export function isListening(id:string):id is Listening {
@@ -33,6 +35,9 @@ export function isListening(id:string):id is Listening {
 }
 
 function question(game:Listening,i:number) {
+  if(isTheme(game)){
+    return {...englishCard(game,i),image:<EnglishArt game={game} index={i}/>};
+  }
   if (game==='farmWords' || game==='homeWords') {
     const farm=game==='farmWords';
     const label=bank[game][i];
@@ -121,7 +126,8 @@ export function Listen({game}: {game:Listening}) {
   const {target,choices} = tasks[step];
   const current=question(game,target);
   const {prompt,explanation,image}=current;
-  const lang=current.translation?'en-GB':'fr-FR';
+  const translation=current.translation;
+  const lang=translation?'en-GB':'fr-FR';
   const wide = game==='actions' || game==='transport' || game==='words';
   const right = answer === target;
   const won = right && step === tasks.length - 1;
@@ -139,7 +145,7 @@ export function Listen({game}: {game:Listening}) {
     if (won) {setTasks(questions(game)); assist(false);}
     choose(undefined); show(false); advance(won ? 0 : step + 1);
   }
-  return <Activity game={game} prompt={prompt} lang={lang} praise={game==='rhymes'?'Bravo ! '+explanation:undefined} won={won} restart={next}>
+  return <Activity game={game} prompt={prompt} lang={lang} praiseLang={lang} praise={current.translation?'Well done! '+explanation:game==='rhymes'?'Bravo ! '+explanation:undefined} won={won} restart={next}>
     <div key={step} className={'listening ' + (wide ? 'vehicles' : '')}>
       {choices.map(i => {
         const card=question(game,i);
@@ -155,6 +161,9 @@ export function Listen({game}: {game:Listening}) {
           <span><span lang={lang}>{explanation}</span>{current.translation && <small className="gloss">{current.translation}</small>}</span>
         </button> :
         <button className="engins-link" onClick={() => {assist(true);show(true);say(explanation,lang);}}>Un indice ?</button>}
+      {translation && !!window.speechSynthesis && read('voice')!=='off' && (right || hint) && <button className="translate-word" onClick={()=>say(translation)}>
+        Écouter en français
+      </button>}
     </div>
     {!won && right && <div className="feedback"><button className="engins-link" onClick={next}>Suite →</button></div>}
     <div className="steps">{tasks.map((_,i) => <i key={i} data-filled={i<step || (i===step && right)}/>)}</div>

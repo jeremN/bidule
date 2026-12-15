@@ -1007,3 +1007,5 @@ html:not(.in-world) body,.world-loader{
  .activity:has(.capital-picker) .trace-board{max-width:320px}
  .capital-picker{gap:7px 4px;margin:12px auto}
 }
+
+.lesson-note .translate-word{display:flex;margin:8px auto!important;background:#fffaf0;border:2px solid;border-radius:22px;box-shadow:0 3px;padding:6px 16px;font:550 17px/1.1 var(--f-display)}

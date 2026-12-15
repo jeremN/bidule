@@ -1,33 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Activity, say } from './Activity';
-import { Item } from './Errands';
+import { FoodArt } from './ItemArt';
 import { shuffle } from './Games';
 import { challenge, complete } from './progress';
 import { brushing, families, foodChoices, foodNames, route, teethToBrush } from './health';
-
-function Food({id}:{id:number}){
-  if(id===0 || id===1 || id===3)return <Item id={id===3?2:id}/>;
-  return <svg viewBox="0 0 80 80" aria-hidden="true" stroke="#282443" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
-    {id===2 && <g fill="#a97aef">
-      <path d="M37 24Q39 9 52 5M40 17Q18 22 17 6Q36 4 40 17Z" fill="#78cd69"/>
-      {[[40,62],[29,46],[51,46],[18,29],[62,29],[40,29]].map(([x,y])=><circle key={x+'-'+y} cx={x} cy={y} r="12"/>)}
-    </g>}
-    {id===4 && <><path d="M38 31Q4 7 32 13Q44 -9 48 14Q76 8 46 32Z" fill="#6ac770"/>
-      <path d="M39 26C5 23 10 63 36 63L42 75L45 63C75 59 69 21 39 26Z" fill="white"/>
-      <path d="M18 48C12 15 69 18 63 49Q41 58 18 48Z" fill="#ff5179"/></>}
-    {id===5 && <><path d="M16 38L29 54L28 71H51L50 54L64 36Z" fill="#abdf66"/>
-      <path d="M13 44Q0 24 20 21Q20 9 32 12Q46 -2 57 16Q70 15 68 27Q82 42 61 47Q46 42 38 51Q29 42 13 44Z" fill="#4ab972"/>
-      <path d="M26 27Q32 17 42 26M42 35Q46 28 54 32" fill="none"/></>}
-    {id===6 && <g transform="rotate(-32 40 40)"><path fill="#f3a746" d="M4 42C4 10 76 9 76 42Q76 60 40 60Q4 60 4 42Z"/>
-      <path d="M23 27L29 39M38 24L44 36M53 26L59 38" stroke="#ffedaf" strokeWidth="6"/></g>}
-    {id===7 && [0,1,2].map(n=><g key={n} transform={'translate('+(n===1?8:0)+' '+(n*22)+')'}>
-      <path fill="#ffcf48" d="M12 7L35 13L60 7L57 14L61 21L59 26L36 21L12 26L15 20L11 14Z"/>
-      <path d="M32 13V20M39 13V20"/></g>)}
-    {id===8 && <><path fill="#fffdf3" d="M11 42Q8 30 17 29Q15 16 28 18Q38 5 48 17Q65 15 64 29Q73 30 69 42Z"/>
-      <path d="M23 29L27 27M36 22L39 26M51 31L56 28M40 35H44" stroke="#c3a575"/>
-      <path d="M6 39H74Q70 69 40 69Q10 69 6 39Z" fill="#59b9ff"/><path d="M14 48H66" stroke="white"/></>}
-  </svg>;
-}
 
 type Board={remaining:number[];hint:boolean;choose:(i:number)=>void};
 function Digest({current,done,hint,choose}:Omit<Board,"remaining"> & {current:number;done:boolean}){
@@ -124,7 +100,7 @@ export function Health({game}:{game:Game}){
       brush?<Brush {...board} hard={level} step={step}/>:
       <div className="food-grid">{options.map(i=><button key={i} disabled={done || selected.includes(i)}
         aria-label={foodNames[i]} data-guide={hint && remaining[0]===i} data-picked={selected.includes(i)} onClick={()=>choose(i)}>
-        <Food id={i}/></button>)}</div>}
+        <svg viewBox="0 0 80 80" aria-hidden="true"><FoodArt id={i}/></svg></button>)}</div>}
     {won && <p className="health-note">{success}</p>}
     <div className="feedback">{done?!won && <button className="engins-link" onClick={next}>Suite →</button>:
       <button onClick={help}>{hint?clue:'Un indice ?'}</button>}</div>
