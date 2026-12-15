@@ -1,5 +1,5 @@
 import { grp, cylY, cylZ, box, rbox, freeze, rail } from '../kit/geo.js';
-import { discovery, pine, ring, sides, ink, blue, red, cream, wood, gold } from '../kit/discovery.js';
+import { discovery, oval, pine, ring, sides, ink, blue, red, cream, wood, gold } from '../kit/discovery.js';
 import { pilot } from '../kit/pilot.js';
 import { lin } from '../kit/tween.js';
 
@@ -74,6 +74,67 @@ const pump={
 
 export default discovery('eau','Le circuit de l’eau','Suis la rivière ! Fais monter le bateau et tourner la roue du moulin.',
   ['#acda68','#89c95d','#5f9847'],landscape,{
+  cycle:{
+    name:'Le cycle de l’eau',verb:'Observer',at:[0,-4],height:7,width:11,
+    use:'L’eau voyage entre le lac, le ciel et la terre.',
+    how:'Le soleil chauffe le lac. De l’eau s’évapore. En altitude, la vapeur refroidit et forme de minuscules gouttes.',
+    icon:`<rect width="120" height="80" fill="#abe7ff"/><path fill="#72ca68" d="M0 56Q38 44 120 51V80H0Z"/>
+      <g stroke="#243450" stroke-width="3" stroke-linejoin="round"><circle cx="23" cy="21" r="13" fill="#ffda38"/>
+      <ellipse cx="46" cy="65" rx="39" ry="9" fill="#32bbf7"/><path d="M55 32Q39 20 60 17Q76 -6 92 15Q113 10 110 32Z" fill="#fffdf3"/>
+      <path d="M36 54V29L28 38M36 29L44 38" stroke="#1469aa" fill="none"/>
+      <path d="M68 39L64 49M82 42L78 52M96 38L92 48" stroke="#2179cd" stroke-width="5"/></g>`,
+    model(g,label){
+      const bank=grp(g);
+      oval(bank,0xecc684,-1.45,.07,.45,2.52,.17,1.96);
+      const lake=oval(g,water,-1.45,.18,.45,2.25,.18,1.69);
+      for(let i=0;i<8;i++)oval(bank,0xacebff,-1.5+Math.sin(i*42)*1.41,.36,.45+Math.cos(i*13)*.75,.26,.018,.057);
+      oval(bank,0x75b958,2.24,0,-.8,1.77,1.62,1.98);
+      pine(bank,3.24,-1.32,.68);pine(bank,1.66,-1.61,.71);
+      const stream=[[2.24,1.63,-.8],[2.12,1.51,-.08],[1.68,1.1,.62],[1.45,.39,1],[.18,.28,.97]];
+      rail(bank,stream,.17,water);
+      for(let i=0;i<5;i++)oval(bank,0x899aa6,2.32+.34*i,.13,1.02-.21*i,.24,.25,.31);
+      const sun=grp(bank,-2.8,5.55,-.56);
+      oval(sun,gold,0,0,0,.92,.92,.53);
+      for(let i=0;i<10;i++){
+        const ray=grp(sun);ray.rotation.z=i*Math.PI/5;
+        box(ray,.15,.54,.24,gold,0,1.37,0);
+      }
+      freeze(bank);
+      const cloud=grp(g,1.78,5.45,-.66);
+      for(let i=-2;i<=2;i++)oval(cloud,0xf5fbff,i*.78,.31*Math.cos(i*2),0,1.04,1.1-.18*Math.abs(i),.87);
+      freeze(cloud);
+      const arrows=[-1,0,1].map(i=>{
+        const a=grp(g,-1.38+i*.83,1,.45);
+        rail(a,[[0,-.32,0],[0,.32,0]],.057,cream);
+        rail(a,[[-.19,.1,0],[0,.32,0],[.19,.1,0]],.062,cream);
+        freeze(a);a.visible=false;return a;
+      });
+      const rain=Array.from({length:18},(_,i)=>oval(g,blue,1.85+1.46*Math.sin(i*17),3,Math.cos(i*31)*.72,.062,.18,.062));
+      rain.forEach(d=>d.visible=false);
+      const flow=oval(g,0xe1ffff,0,0,0,.15,.15,.15);
+      flow.visible=false;
+      label(lake,'le lac',0,1,0);label(cloud,'le nuage');label(g,'le ruisseau',1.64,.95,.8);
+      return async play=>{
+        cloud.scale.setScalar(.05);
+        await play('Le soleil chauffe le lac. Un peu d’eau monte en vapeur invisible.','le lac',3,k=>{
+          arrows.forEach((a,i)=>{
+            const f=(2*k+i/3)%1;
+            a.visible=k<1;a.position.y=.76+3.46*f;a.position.x=-2.21+i*.83+1.6*f*f;
+          });
+        },lin);
+        await play('En refroidissant, la vapeur forme de petites gouttes. Voilà un nuage !','le nuage',2,k=>cloud.scale.setScalar(.05+.95*k));
+        await play('Les gouttes grossissent. Il pleut sur la colline.','le nuage',2.6,k=>{
+          rain.forEach((d,i)=>{d.visible=k<1;d.position.y=4.82-3.24*((3*k+i/18)%1);});
+        },lin);
+        await play('Le ruisseau ramène une partie de l’eau au lac. Et ça recommence !','le ruisseau',2.6,k=>{
+          const f=(2*k%1)*(stream.length-1),i=Math.floor(f);
+          flow.visible=k<1;
+          const v=stream[i+1];
+          flow.position.set(...stream[i].map((n,j)=>n+(v[j]-n)*(f-i)));
+          flow.position.y+=.13;
+        },lin);
+      };
+    }},
   ecluse:{name:'L’écluse',verb:'Monter',at:[0,6],height:5,width:18,
     use:'Elle aide le bateau à changer de hauteur.',how:'Quand l’eau remplit le bassin, le bateau monte avec elle, comme dans un ascenseur.',
     model(g,label,ctx){

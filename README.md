@@ -8,7 +8,9 @@ L’accueil donne accès aux 32 mondes dans **J’explore**, à neuf jeux de log
 
 **Je lis** propose trois aventures à deux fins. Le lecteur mémorise la page en cours et utilise les voix disponibles dans le navigateur. Dans **Je crée**, dessine, ajoute des tampons et compose une mélodie de 24 notes maximum. « Garder » ajoute la création au carnet local, où elle reste modifiable. Le dessin est téléchargeable en SVG.
 
-Dans **J’explore → La météo**, choisis le temps, la saison et le jour ou la nuit. La station permet de modifier le vent, la température et la quantité de pluie avec un curseur. Les valeurs illustrent la scène et ne proviennent pas de relevés réels.
+Dans **J’explore → La météo**, choisis le temps, la saison et le jour ou la nuit. La station permet de modifier le vent, la température et la quantité de pluie avec un curseur. Les valeurs illustrent la scène et ne proviennent pas de relevés réels. La pluie et le vent ont de courts effets sonores. La mission « Les secrets du ciel » permet de retrouver la pluie, l’arc-en-ciel et la neige. En revenant à la vallée, tu retrouves le temps que tu avais choisi.
+
+Dans **Le circuit de l’eau**, les flèches représentent l’évaporation invisible. Regarde le nuage se former puis la pluie alimenter le ruisseau. Dans **L’énergie**, suis l’électricité de l’éolienne à la veilleuse de la maison.
 
 **Mon carnet** regroupe les mondes lancés depuis son installation et les activités terminées, y compris les parties précédentes encore enregistrées dans le navigateur. Une suggestion par rubrique apparaît quand une révision est prévue.
 
@@ -16,7 +18,7 @@ Les objectifs et les intervalles de révision sont définis dans `src/components
 
 Chaque « monde » est un petit diorama vivant en 3D, dans un style de dessin animé : un vrai quartier en construction, une grande ferme, une ville, une base spatiale. Les voitures roulent, les gens se promènent, les animaux broutent. L'enfant touche une machine : la caméra va la voir, une voix lui dit à quoi elle sert, puis il appuie sur le gros bouton et la regarde travailler étape par étape. À chaque étape, la pièce qui bouge est signalée par une bulle (le vérin, le godet, la charrue…) et la voix explique ce qui se passe. Les bulles peuvent être cachées avec le bouton en forme de bulle.
 
-Après « Jouer », l’étoile propose une mission dans neuf mondes (ferme, chantier, port, ville, aéroport, chemin de fer, colis, route et garage). À chaque étape, choisissez une machine parmi trois, observez son action et touchez « Suite ». Touchez la question pour obtenir un indice. La bonne carte est surlignée et, si les bulles sont activées, un repère jaune permet de toucher directement le bon engin sur la maquette. La flèche de retour permet de reprendre l’exploration libre entre les actions.
+Après « Jouer », l’étoile propose une mission dans douze mondes (ferme, chantier, port, ville, aéroport, chemin de fer, colis, route, garage, météo, eau et énergie). À chaque étape, choisissez une image parmi trois, observez son action et touchez « Suite ». Touchez la question pour obtenir un indice. La bonne carte est surlignée et, si les bulles sont activées, un repère jaune permet de toucher directement le bon élément sur la maquette. La flèche de retour permet de reprendre l’exploration libre entre les actions.
 
 | Monde | Machines |
 | --- | --- |

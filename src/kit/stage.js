@@ -6,7 +6,7 @@ import { studioMap } from './finish.js';
 import { lampBudget } from './props.js';
 import { V3, rad, clamp, rnd, pick, reduceMotion } from './util.js';
 import { updateTweens, clearTweens, tw, lin } from './tween.js';
-import { audio, say, stopVoice, initAudio, pickVoice, engineOff, hornSound, beep } from './audio.js';
+import { audio, say, stopWeatherSound, stopVoice, initAudio, pickVoice, engineOff, hornSound, beep } from './audio.js';
 import { C, ICO, mat, add, grp, instanced, shadows, toonMat } from './geo.js';
 
 // Worlds can reuse several strips of comic panels within one continuous dock.
@@ -417,6 +417,7 @@ export function createStage(world, root, opts = {}) {
     });
   }
   function ask(){
+    panel?.prepareMission?.();
     clue=null;
     current=null;activeKey=null;
     sheetEl.hidden=captionEl.hidden=$('#brand').hidden=true;
@@ -531,7 +532,7 @@ export function createStage(world, root, opts = {}) {
   $('#mute').addEventListener('click', (e) => {
     audio.muted = !audio.muted; const b = e.currentTarget;
     b.setAttribute('aria-pressed', String(audio.muted)); b.setAttribute('aria-label', audio.muted ? 'Remettre le son' : 'Couper le son');
-    $('#muteX').setAttribute('opacity', audio.muted ? '1' : '0'); if (audio.muted) { stopVoice(); engineOff(); }
+    $('#muteX').setAttribute('opacity', audio.muted ? '1' : '0'); if (audio.muted) { stopVoice(); engineOff(); stopWeatherSound(); }
   });
   root.classList.add('at-start');
   $('#play').addEventListener('click', () => { initAudio(); pickVoice(); startEl.hidden = true; opts.onStart?.(); if (ov.pins) captionEl.hidden = true; root.classList.remove('at-start'); resetView(); computeView(); say(plan ? world.welcome+" Touche l’étoile pour la mission. "+plan.title+"." : world.welcome); });
@@ -657,7 +658,11 @@ export function createStage(world, root, opts = {}) {
           left = l; below = b;
           break;
         }
-        const u = left ? x - 16 - w : x + 16, v = below ? y + 16 : y - 16 - h;
+        // On narrow displays all four positions can be blocked. Keep the text
+        // inside the viewport without moving the dot off the model.
+        const preferred = left ? x - 16 - w : x + 16;
+        const u = Math.max(5, Math.min(preferred, SW - w - 5)), v = below ? y + 16 : y - 16 - h;
+        el.lastElementChild.style.translate = u === preferred ? '' : `${u - preferred}px`;
         occupied.push({ left: u - 4, right: u + w + 4, top: v - 4, bottom: v + h + 4 });
         el.style.transform = `translate(${x}px,${y}px)`;
         el.classList.toggle('left', left);
@@ -715,7 +720,7 @@ export function createStage(world, root, opts = {}) {
     alive = false; cancelAnimationFrame(raf);
     if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);
     window.removeEventListener('keydown', onKey);
-    clearTweens(); stopVoice(); engineOff();
+    clearTweens(); stopVoice(); engineOff(); stopWeatherSound();
     scene.traverse((o) => {
       if (o.geometry && !o.geometry.parameters?.shared) o.geometry.dispose?.();
       const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];

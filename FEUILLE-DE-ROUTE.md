@@ -51,7 +51,7 @@ Les missions relient les animations de plusieurs postes. Chaque étape se dérou
 
 - [x] Ferme, chantier et port. Du grain au blé, préparation d’une route et transfert d’un conteneur du bateau au camion.
 - [x] Transports et logistique. Ville, aéroport, rail, livraison, route et garage. Six parcours de trois étapes, repère tactile sur la maquette et quai du téléphérique détaillé.
-- [ ] Météo, cycle de l’eau et énergie. Relier les phénomènes à des changements observables.
+- [x] Météo, cycle de l’eau et énergie. Trois missions, une scène du cycle naturel de l’eau et de courts sons de vent et de pluie.
 - [ ] Base spatiale, orbite, Lune et Mars, dinosaures. Approfondir les modèles et les interactions.
 - [ ] Milieux et animaux. Forêt, montagne, mer, aquarium, potager et vétérinaire.
 - [ ] Fabrication. Carrière, usine, recyclage, jouets et boulangerie.

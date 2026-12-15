@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { grp, box, cylY, cylZ, rail, add, freeze, shadows } from '../kit/geo.js';
 import { oval, pine, ink, cream, blue, red, wood, gold, sides } from '../kit/discovery.js';
-import { say, tone } from '../kit/audio.js';
+import { say, tone, weatherSound, stopWeatherSound } from '../kit/audio.js';
 import { forecasts, weatherSymbol } from './forecast.js';
 import { lin } from '../kit/tween.js';
 
@@ -333,7 +333,7 @@ export function weatherControls(ctx,reduceMotion){
     if(forecast==='soleil')night=false;
     const [,,text,speed,depth]=forecasts[forecast];
     readings=[speed,temperature(),depth];
-    render();say(text);
+    render();weatherSound(forecast);say(text);
   };
   seasonBtn.onclick=()=>{
     season=(season+1)%4;readings[1]=temperature();render();
@@ -354,7 +354,14 @@ export function weatherControls(ctx,reduceMotion){
     range.setAttribute('aria-valuetext',find('output').textContent);
   };
   ctx.onUpdate(dt=>effects.update(dt,reduceMotion));
-  return {element,select(id){
+  return {element,prepareMission(){
+    stopWeatherSound();
+    element.hidden=true;
+    houses.visible=false;
+    effects.change('soleil',5,0,false);
+    for(const st of ctx.stations)st.g.visible=st.id!=='station';
+  },select(id){
+    stopWeatherSound();
     if(selected==='station'&&id!=='station')readings=[forecasts[forecast][3],temperature(),forecasts[forecast][4]];
     selected=id;instrument=0;render();
   }};

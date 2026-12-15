@@ -89,3 +89,34 @@ export function engineOff() {
   } catch (e) { /* */ }
   eng = null;
 }
+
+// A brief filtered gust or shower on selection. Stop it on mute, navigation or a new forecast.
+let weatherSource=null;
+export function stopWeatherSound(){
+  if(!weatherSource)return;
+  weatherSource.stop();
+  weatherSource=null;
+}
+export function weatherSound(id){
+  stopWeatherSound();
+  if(!ac||audio.muted)return;
+  const wind=['vent','tornade','tempete'].includes(id);
+  if(!wind&&!['pluie','grele','orage'].includes(id))return;
+  const buffer=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);
+  const samples=buffer.getChannelData(0);
+  for(let i=0;i<samples.length;i++)samples[i]=2*Math.random()-1;
+  const source=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();
+  source.buffer=buffer;
+  const t=ac.currentTime;
+  filter.type='bandpass';
+  filter.frequency.setValueAtTime(wind?230:2300,t);
+  filter.frequency.linearRampToValueAtTime(wind?640:3400,t+.65);
+  filter.frequency.linearRampToValueAtTime(wind?190:2100,t+1.9);
+  gain.gain.setValueAtTime(0,t);
+  gain.gain.linearRampToValueAtTime(wind?.18:.064,t+.36);
+  gain.gain.linearRampToValueAtTime(0,t+1.95);
+  source.connect(filter).connect(gain).connect(ac.destination);
+  source.onended=()=>{if(weatherSource===source)weatherSource=null;};
+  weatherSource=source;
+  source.start();
+}

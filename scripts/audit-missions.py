@@ -56,6 +56,11 @@ with sync_playwright() as pw:
    p.evaluate('for(let i=0;i<6;i++)frame();preview()')
    p.wait_for_timeout(300)
    p.screenshot(path=report/(slug+'-'+k+'.png'))
+   clipped=p.locator('.tag.part.show span').evaluate_all('''labels=>labels.filter(label=>{
+     const rect=label.getBoundingClientRect()
+     return rect.left < -1 || rect.right > innerWidth+1
+   }).map(label=>label.textContent)''')
+   assert not clipped,(slug,k,clipped)
    assert p.evaluate("""[...document.querySelectorAll('.top>*:not(.spacer),.mission-banner,.sheet,.on-mission .dock .card')].filter(e=>e.getBoundingClientRect().width && getComputedStyle(e).visibility==='visible').every(e=>{let r=e.getBoundingClientRect();return r.left>=-1 && r.right<=innerWidth+1 && r.bottom<=innerHeight+1})"""),k
   banner.tap()
   assert p.locator('.card:visible').count()==3

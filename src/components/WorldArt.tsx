@@ -114,7 +114,7 @@ export const worlds = [
   },
   {
     to: '/eau', title: 'Le circuit de l’eau',
-    text: 'Pompe de l’eau, fais monter le bateau dans l’écluse, tourne la roue du moulin et ouvre le barrage.',
+    text: 'Suis l’eau du lac au nuage, ouvre le barrage et fais tourner le moulin.',
     page: 5, panel: 0
   },
   {

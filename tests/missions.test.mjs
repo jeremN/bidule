@@ -4,12 +4,12 @@ import { readFileSync } from 'node:fs';
 import { journey, missions } from '../src/kit/missions.js';
 
 for(const [world,plan] of Object.entries(missions)){
-  test(world+' · les trois engins existent et chaque action doit finir avant la suite',()=>{
+  test(world+' · les trois scènes existent et chaque action doit finir avant la suite',()=>{
     const source=readFileSync(new URL('../src/worlds/'+world+'.js',import.meta.url),'utf8');
     assert.equal(new Set(plan.steps.map(([id])=>id)).size,3);
     const trip=journey(plan);
     for(const [index,[id,question,result]] of plan.steps.entries()){
-      assert.match(source,new RegExp('\\b'+id+'\\s*:\\s*\\{\\s*short:'));
+      assert.match(source,new RegExp('\\b'+id+'\\s*:\\s*\\{\\s*(?:short|name):'));
       assert.ok(question.endsWith('?') && result);
       assert.equal(trip.index,index);
       assert.equal(trip.phase,'choose');

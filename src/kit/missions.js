@@ -1,5 +1,29 @@
 // Each scene shows a different part of the process. The child chooses the next machine.
 export const missions = {
+  meteo:{
+    title:'Les secrets du ciel',
+    steps:[
+      ['pluie','Qu’est-ce qui tombe en gouttes et arrose les fleurs ?','La pluie a arrosé le jardin.'],
+      ['couleurs','Quand le soleil revient, quel arc coloré peut apparaître ?','La lumière traverse les gouttes et révèle les couleurs.'],
+      ['neige','Quand il fait froid, que peut-on attraper en flocons ?','Bravo ! Avec la neige, on a fait un bonhomme.']
+    ]
+  },
+  eau:{
+    title:'Le voyage de l’eau',
+    steps:[
+      ['cycle','Où voit-on l’eau du lac monter vers un nuage ?','La pluie alimente le ruisseau.'],
+      ['barrage','Qui garde de l’eau derrière un grand mur ?','Les vannes laissent passer l’eau puis se referment.'],
+      ['roue','Où la rivière fait-elle tourner une grande roue ?','Bravo ! Le courant fait tourner la roue du moulin.']
+    ]
+  },
+  energie:{
+    title:'Du vent à la lumière',
+    steps:[
+      ['eolienne','Qui tourne avec le vent pour fabriquer de l’électricité ?','L’éolienne transforme le vent en électricité.'],
+      ['ligne','Qui porte les câbles au-dessus des champs ?','Les câbles amènent l’électricité vers le village.'],
+      ['maison','Où l’électricité allume-t-elle la veilleuse ?','Bravo ! Du vent jusqu’à la veilleuse, tu as suivi l’électricité.']
+    ]
+  },
   ville:{
     title:'En balade en ville',
     steps:[
