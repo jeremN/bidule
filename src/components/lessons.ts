@@ -16,5 +16,5 @@ export const middleGroups: [string,Game[]][] = [
   ['J’écoute et je raconte',['orders','riddles','beats','initial','phrase','tell','melody','petCount']],
   ['Les lettres et les tracés',['cases','zigzag','capitals']],
   ['Mon corps et les autres',['friends','organs','digestion','teeth','foods','crossing']],
-  ['Je découvre le monde',['butterfly','magnet','mix','beans','changes']]
+  ['Je découvre le monde',['butterfly','habitats','animalGroups','foodChain','magnet','mix','beans','changes']]
 ];

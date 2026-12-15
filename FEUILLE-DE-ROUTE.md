@@ -11,7 +11,7 @@ Chaque ligne correspond à un lot jouable. Les fonctionnalités déjà présente
 - [x] 03 · Tangram, symétrie, construction de cubes.
 - [x] 04 · Petit marché, partage, mémorisation du cartable.
 - [x] 05 · Approfondir le corps, découvrir les dents et l’alimentation.
-- [ ] 06 · Chaînes alimentaires, familles animales, habitats.
+- [x] 06 · Chaînes alimentaires, familles animales, habitats.
 - [ ] 07 · Compléter les 26 capitales, enrichir les activités phonologiques.
 - [ ] 08 · Anglais des vêtements, aliments, actions et émotions.
 - [ ] 09 · Labyrinthes, dominos, sudoku illustré.

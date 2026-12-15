@@ -1,3 +1,4 @@
+import { Wildlife } from '../components/Wildlife';
 import { Health } from '../components/Health';
 import { Errands } from '../components/Errands';
 import { Geometry } from '../components/Geometry';
@@ -54,6 +55,7 @@ function Mission() {
   if (id === 'balance') return <Balance/>;
   if (id === 'beans') return <Beans/>;
   if (id === 'changes') return <Changes/>;
+  if (id === 'habitats' || id === 'animalGroups' || id === 'foodChain') return <Wildlife key={id} game={id}/>;
   if (id === 'digestion' || id === 'teeth' || id === 'foods') return <Health key={id} game={id}/>;
   if (id === 'market' || id === 'share' || id === 'satchel') return <Errands key={id} game={id}/>;
   if (id === 'tangram' || id === 'mirror' || id === 'cubes') return <Geometry key={id} game={id}/>;
