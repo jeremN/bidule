@@ -382,7 +382,7 @@ export default {
       part(st, 'portique', 'la grue en A', anchor(af, 0, 4.3, 1.4), true);
       part(st, 'rosette', 'la rosette', anchor(ros, 0, 1.0, 0.6), true);
       part(st, 'labo', 'le laboratoire', anchor(m, -1.8, 3.2, 1.4), true);
-      st.focus = new V3(-4, 6, 0); st.size = { w: 24, h: 18 }; st.tagAt = anchor(m, 2, 8.4, 0);
+      st.focusAt = anchor(m, -1, 6 - Y0, 0); st.size = { w: 24, h: 18 }; st.tagAt = anchor(m, 2, 8.4, 0);
       let T = 0, sw0 = 0;
       st.update = (dt) => {
         T += dt; m.position.y = Y0 + Math.sin(T * 1.3) * 0.05; m.rotation.x = Math.sin(T * 0.8) * 0.012; rad.rotation.y += dt * 1.6;
@@ -390,7 +390,23 @@ export default {
         if (st.moving) wake(m, -8.3);
         if (swath.visible) swath.scale.x = Math.max(0.01, m.position.x + 3 - sw0);
       };
-      const pingOnce = async () => { ping.visible = true; pingSnd(); await tw(1.1, (k) => { ping.scale.set(0.3 + k, k * (Y0 - 0.2), 0.3 + k); pm.opacity = 0.45 * (1 - k); }, lin); ping.visible = false; };
+      const echo=add(S,new THREE.TorusGeometry(1,.052,6,40),new THREE.MeshBasicMaterial({color:0xffe354}));
+      echo.rotation.x=PI/2;echo.visible=false;
+      const pingOnce = async () => {
+        ping.visible=true;pingSnd();
+        await tw(.62,k=>{
+          ping.scale.set(.3+k,k*(Y0-.2),.3+k);
+          pm.opacity=.45-.27*k;
+        },lin);
+        ping.visible=false;
+        echo.visible=true;
+        const origin=m.position.x+3;
+        await tw(.55,k=>{
+          echo.position.set(origin+(m.position.x+3-origin)*k,.12+(Y0-.35)*k,0);
+          echo.scale.setScalar(3.35-3*k);
+        },lin);
+        echo.visible=false;
+      };
       st.action = async function () {
         if (st.done) { m.position.x = X0; af.rotation.z = -0.3; len = L0; caps.forEach((c) => (c.rotation.x = 0.9)); swath.visible = false; pop(m, 0.5); st.done = false; await sleep(0.6); }
         engineOn(48); st.moving = true;

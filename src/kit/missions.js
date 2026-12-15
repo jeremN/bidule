@@ -1,5 +1,53 @@
 // Each scene shows a different part of the process. The child chooses the next machine.
 export const missions = {
+  foret:{
+    title:'Du tronc à la planche',
+    steps:[
+      ['grumier','Quel camion emporte les troncs vers la scierie ?','Le grumier transporte les troncs sur la route.'],
+      ['scierie','Où découpe-t-on les troncs en planches ?','Avec ces planches, on peut fabriquer une table.'],
+      ['planteur','Qui replante de petits arbres dans la forêt ?','Bravo ! Les jeunes arbres vont grandir au fil des années.']
+    ]
+  },
+  montagne:{
+    title:'En haut de la piste',
+    steps:[
+      ['canon','Qui souffle de la neige sur la piste ?','Quand il fait très froid, les gouttes d’eau gèlent.'],
+      ['dameuse','Qui lisse la neige avec sa grande lame ?','La dameuse a effacé les bosses.'],
+      ['telesiege','Qui fait monter les skieurs sur des sièges ?','Bravo ! Les skieurs ont pu redescendre sur la piste.']
+    ]
+  },
+  mer:{
+    title:'Mission sous la mer',
+    steps:[
+      ['navire','Quel bateau étudie la mer avec son laboratoire ?','Les bouteilles ont rapporté de l’eau des profondeurs.'],
+      ['rov','Qui filme le fond avec sa caméra au bout d’un câble ?','Le robot a aussi ramassé un caillou avec sa pince.'],
+      ['nautile','Quel engin jaune emmène des gens sous l’eau ?','Bravo ! Le sous-marin de recherche est remonté avec une pierre.']
+    ]
+  },
+  aquarium:{
+    title:'La chasse au trésor',
+    steps:[
+      ['poissons','Qui vient manger les petits grains dans l’eau ?','Les poissons avancent en remuant la queue.'],
+      ['sousmarin','Qui peut plonger avec une hélice et un périscope ?','Le sous-marin a exploré le fond.'],
+      ['epave','Où se cache le coffre du bateau qui a coulé ?','Bravo ! Le petit poisson t’a montré le trésor de l’épave.']
+    ]
+  },
+  potager:{
+    title:'Au-dessus et en dessous',
+    steps:[
+      ['abeille','Qui vole de fleur en fleur ?','L’abeille a déposé du pollen sur une autre fleur.'],
+      ['ver','Qui creuse des galeries sous la terre ?','Dans les galeries du ver, l’air et l’eau peuvent passer.'],
+      ['carotte','Quelle racine orange se cache sous les feuilles ?','Bravo ! Tu as récolté la carotte en tirant sur ses feuilles.']
+    ]
+  },
+  veterinaire:{
+    title:'Les petits patients',
+    steps:[
+      ['chien','De quel petit chien va-t-on écouter le cœur ?','Boum, boum ! Le cœur du chiot bat.'],
+      ['chat','Qui saute sur la balance avec ses moustaches ?','L’aiguille a bougé sous le poids du chaton.'],
+      ['lapin','Qui a de longues oreilles et une patte à soigner ?','Bravo ! Le bandage protège la patte du lapin.']
+    ]
+  },
   dinosaures:{
     title:'Compte sur l’île',
     steps:[

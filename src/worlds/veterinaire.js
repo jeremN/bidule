@@ -98,7 +98,7 @@ export default discovery('veterinaire','Chez le vétérinaire','Bienvenue à la 
         const heart=grp(g,-2.61,4.46,0);
         for(const s of sides)oval(heart,red,s*.31,0,0,.48,.8,.29).rotation.z=-s*.53;
         heart.visible=false;
-        label(scope,'le stéthoscope');label(pup,'la poitrine',0,1.28,1);
+        label(scope,'le stéthoscope',1.62,.45,.5);label(pup,'la poitrine',0,1.28,1);
         return async play=>{
           await play('On pose le stéthoscope sur la poitrine.','le stéthoscope',1.65,k=>{
             scope.position.set(2.4-1.96*k,3.8-.49*k,1.47-.43*k);head.rotation.z=-.16*k;
@@ -126,15 +126,26 @@ export default discovery('veterinaire','Chez le vétérinaire','Bienvenue à la 
           const tick=grp(g,0,1.14,2.28);tick.rotation.z=i*.48;
           box(tick,.073,.19,.04,ink,0,.68,0);
         }
+        for(let i=-4;i<4;i++){
+          const tick=grp(g,0,1.14,2.28);tick.rotation.z=(i+.5)*.48;
+          box(tick,.036,.105,.04,blue,0,.72,0);
+        }
+        cylZ(g,.115,.1,ink,0,1.14,2.4);
         const needle=grp(g,0,1.14,2.34);
         rbox(needle,.13,.8,.08,.04,red,0,.28,0);
         const tray=grp(g,0,2.31,0);
         rbox(tray,6.52,.4,4.58,.2,cream,0,0,0);
-        const kitten=grp(g,0,2.5,0);
+        const kitten=grp(g,-4.6,.1,0);
         const head=face(kitten,'cat');
         rail(kitten,[[.68,.46,-.53],[1.64,.29,-.3],[2.12,.8,0],[1.88,1.36,0]],.22,0xff9634);
         oval(kitten,white,1.88,1.36,0,.26,.32,.25);
-        needle.rotation.z=-.9;
+        const paws=grp(tray);
+        for(const s of sides){
+          oval(paws,mint,2.26*s,.21,.33,.37,.025,.32);
+          for(let j=-1;j<=1;j++)oval(paws,mint,2.26*s+j*.31,.21,-.19+.11*j*j,.118,.025,.135);
+        }
+        freeze(paws);
+        tray.position.y=2.61;needle.rotation.z=1.6;
         label(tray,'le plateau',2.45,.15,1);label(needle,'l’aiguille',0,.49,0);
         return async play=>{
           tray.position.y=2.61;needle.rotation.z=1.6;
@@ -157,6 +168,7 @@ export default discovery('veterinaire','Chez le vétérinaire','Bienvenue à la 
         const head=face(bunny,'rabbit');
         oval(bunny,white,-1.16,.65,-.88,.5,.47,.53);
         const bandages=Array.from({length:5},(_,i)=>cylY(bunny,.448,.17,i%2?blue:0x4ab7f7,.56,.45+i*.14,.55));
+        bandages.forEach(o=>o.visible=false);
         const roll=ring(bunny,blue,2.3,.46,.91,.39,.19);
         label(bunny,'la patte',.55,.25,1.32);label(roll,'le bandage');
         return async play=>{

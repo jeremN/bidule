@@ -171,6 +171,17 @@ export default {
     /* ---- la dameuse : la nuit, elle lisse la piste ---- */
     (function () {
       const st = makeStation('dameuse'), S = st.g;
+      // Paired markers outline the groomed strip even when night falls.
+      const markers=grp(S);
+      for(const x of [1,8,15,22])for(const s of [-1,1]){
+        const post=grp(markers,x,gy(S,x,3.8*s),3.8*s);
+        cylY(post,.064,1.93,0x1654a9,0,.95,0);
+        for(const y of [1.32,1.68])cylY(post,.072,.15,0xfff8d7,0,y,0);
+        cylZ(post,.36,.13,0x154789,0,2,0);
+        cylZ(post,.29,.145,0x40b6ff,0,2,0);
+        for(const t of [-1,1])box(post,.21,.066,.16,0xffffff,t*.069,2,.0).rotation.z=t*.65;
+      }
+      freeze(markers);
       const D = groomer(st, S); const m = D.g; st.m = m; st.tracks = D.tracks; st.wheels = D.wheels; st.lastX = 0;
       operator(D.cab, -0.1, 0.45, 0.3, PM.redD);
       // two bumps of loose snow on the run, and the fresh corduroy left behind the tiller
@@ -182,7 +193,7 @@ export default {
       part(st, 'lame', 'la lame', anchor(D.blade, 0.3, 0.9, 1.6), true);
       part(st, 'fraise', 'la fraise', anchor(D.tiller, -2.2, 0.2, -1.6), true);
       part(st, 'phares', 'les phares', anchor(D.cab, 1.0, 1.95, 0), false);
-      part(st, 'piste', 'la piste toute lisse', anchor(S, 6, gy(S, 6, 0) + 0.6, 2.2), false);
+      part(st, 'piste', 'la piste toute lisse', anchor(S, 14, gy(S, 14, 0) + 0.1, 1.1), false);
       const cam = anchor(m, 1.5, 1.5, 0); st.focusAt = cam; st.size = { w: 17, h: 10 }; st.az = YAW + 0.25; st.el = 0.8; st.tagAt = anchor(m, 0, 4.2, 0);
       // night falls only while the story plays: back to daylight at the end, on replay, and if the story stops for any reason
       let nightK = 0; const setNight = (k) => { nightK = k; night(k); D.lights(k); };

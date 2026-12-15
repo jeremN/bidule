@@ -90,7 +90,7 @@ with sync_playwright() as pw:
    else:card(i).click()
    assert p.locator('#sName').is_visible()
    if i==0:snap('focus')
-   elif tabs.count() or slug=='dinosaures':snap(name)
+   else:snap(name)
    p.locator('#go').tap()
    assert p.locator('#go').is_disabled()
    if slug=='dinosaures':
@@ -109,6 +109,7 @@ with sync_playwright() as pw:
    assert p.locator('#goTxt').inner_text()==('Suite' if i<2 else 'Rejouer'),(errors,p.locator('#goTxt').inner_text())
    assert p.locator('#sUse').inner_text()==result
    if i==2:snap('end')
+   elif slug in ('mer','potager','montagne','veterinaire'):snap(name+'-done')
    p.locator('#go').tap()
    print(slug,name,'ok',flush=True)
   assert p.locator('.mission-past').count()==0

@@ -146,6 +146,20 @@ export default discovery('aquarium','L’aquarium','Plonge avec les poissons et 
       for(let i=-2;i<=2;i++)ring(hull,gold,1.36*i,1.11,1.61,.29,.054);
       for(let i=-1;i<=1;i++)box(hull,.29,1.69,.024,red,-1+i*.78,3.62,.056);
       freeze(hull);
+      const crab=grp(g,-.68,.46,1.58);
+      oval(crab,red,0,0,0,.61,.36,.46);
+      const claws=sides.map(s=>{
+        for(let i=0;i<4;i++){
+          const z=.31-i*.2;
+          rail(crab,[[.39*s,0,z],[.76*s,.07,z],[.93*s,-.37,z*1.6]],.055,0xff8a32);
+        }
+        oval(crab,cream,.23*s,.33,.23,.132,.18,.12);
+        oval(crab,ink,.23*s,.35,.33,.066,.094,.046);
+        const claw=grp(crab,.42*s,0,.31);
+        rail(claw,[[0,0,0],[.45*s,.31,.16]],.086,red);
+        for(const t of sides)oval(claw,red,(.48+t*.105)*s,.42,.16,.118,.24,.14).rotation.z=-t*s*.39;
+        return freeze(claw);
+      });
       const chest=grp(g,2,0,1.8);
       rbox(chest,2.55,1.26,1.62,.16,wood,0,.65,0);
       for(const s of sides)box(chest,.18,1.32,1.7,gold,s*.87,.66,0);
@@ -161,9 +175,14 @@ export default discovery('aquarium','L’aquarium','Plonge avec les poissons et 
       const coins=grp(chest,0,1.15,0);
       for(let i=0;i<22;i++)cylY(coins,.23,.09,gold,.91*Math.sin(i*31),i*.008,.56*Math.cos(i*13),12);
       const little=fish(g,-1,1.69,.06,gold);little.f.scale.setScalar(.49);
+      label(crab,'le crabe',0,.32,0,false);
       label(chest,'le coffre',0,1,.75);label(hull,'la coque',-2,.94,1.5);
       return async play=>{
         lid.rotation.x=0;coins.position.y=1.15;
+        await play('Un crabe marche de côté près de l’épave.','le crabe',2.3,k=>{
+          crab.position.x=-.68-2.25*k;
+          claws.forEach((c,i)=>c.rotation.z=.38*Math.sin(k*6*Math.PI)*sides[i]);
+        });
         await play('Un petit poisson sort de sa cachette.','la coque',2.2,k=>{
           little.f.position.set(-1+4*k,1.7+1.33*k,2.2*k);little.tail.rotation.y=Math.sin(k*24);
         },lin);

@@ -406,13 +406,19 @@ export default {
       // rows already planted last year, behind
       const sc = grp(S); for (let z = -2.6; z >= -6.2; z -= 1.2) for (let x = -11; x <= 10; x += 1.4) { const t = sapling(sc, x + rnd(-0.2, 0.2), z + rnd(-0.15, 0.15)); t.scale.setScalar(rnd(1.4, 2.1)); }
       [[-11, 3.4], [6, 3.6], [11, -1.5]].forEach(([x, z]) => stump(sc, x, z, 0.26)); bake(sc);
+      const robin=bird(S,0x88573e);
+      robin.scale.setScalar(2.1);
+      sph(robin,.09,0xff682c,.12,-.012,0).scale.set(.117,.098,.112);
+      for(const s of [-1,1])sph(robin,.019,0x1d2332,.223,.083,s*.07);
+      robin.position.set(6,.61,3.6);
+      part(st,'oiseau','le rouge-gorge',anchor(robin,0,.1,0),false);
       const furrows = [0.55, -0.55].map((z) => { const f = box(S, 1, 0.03, 0.22, FM.earth, 0, 0.02, z); f.visible = false; return f; });
       const kids = []; let nextX = 0;
       part(st, 'tracteur', 'le tracteur', anchor(m, 1.3, 2.9, 0.4), true);
       part(st, 'planteurs', 'les planteurs', anchor(m, -2.5, 1.6, 0.7), true);
       part(st, 'disques', 'les disques', anchor(m, -3.1, 0.4, 0.75), false);
       const tAt = anchor(S, 0, 1.0, 0.55); part(st, 'arbres', 'les jeunes arbres', tAt, false);
-      st.focusAt = anchor(S, -0.5, 1.3, -0.5); st.size = { w: 19, h: 8 }; st.tagAt = anchor(m, 0, 3.8, 0);
+      st.focusAt = anchor(S, -3, 1.3, -.5); st.size = { w: 24, h: 10 }; st.tagAt = anchor(m, 0, 3.8, 0);
       const plantAlong = () => {
         const x = m.position.x + BACK;
         furrows.forEach((f) => { const x0 = X0 + BACK + 0.3; f.visible = x > x0; f.scale.x = Math.max(0.01, x - x0); f.position.x = (x + x0) / 2; });
@@ -421,6 +427,7 @@ export default {
       st.update = (dt) => { roll(st, dt); if (st.planting) plantAlong(); if (st.moving && Math.random() < 0.25) exhaust(m, 2.6, 2.6, 0.32); };
       st.action = async function () {
         if (st.done) { clean(kids); furrows.forEach((f) => (f.visible = false)); m.position.x = X0; st.lastX = X0; pop(m, 0.5); await sleep(0.6); st.done = false; }
+        robin.position.set(6,.61,3.6);robin.rotation.y=0;
         nextX = X0 + BACK + 1.5;
         await Promise.all([step('Ici, on a coupé des arbres. Alors maintenant, on en replante !', 'arbres'), sleep(1.2)]);
         engineOn(50); st.moving = true;
@@ -430,7 +437,13 @@ export default {
         st.planting = false; st.moving = false; engineOff();
         tAt.position.x = kids.length ? kids[Math.floor(kids.length / 2)].position.x : 0;
         await Promise.all([step('Avec la pluie et le soleil, ils vont grandir, grandir...', 'arbres'), tw(3.4, (k) => kids.forEach((t, i) => t.scale.setScalar(1 + 1.6 * clamp(k * 1.3 - (i % 5) * 0.06, 0, 1))), easeSine)]);
-        await Promise.all([step('Dans quelques années, ce sera de nouveau une belle forêt !', 'arbres'), sleep(1.4)]);
+        robin.rotation.y=Math.PI;
+        tone(1480,0,.19,'sine',.041,2140);
+        tone(1720,.22,.21,'sine',.035,1260);
+        await Promise.all([step('Un rouge-gorge vient visiter les jeunes arbres !','oiseau'),tw(3,k=>{
+          robin.position.set(6-8*k,.61+3*Math.sin(k*Math.PI)+1.08*k,3.6-3.05*k);
+          robin.userData.flap(.72*Math.sin(k*18*Math.PI));
+        },lin)]);
         chime(); st.done = true;
       };
     })();

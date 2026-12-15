@@ -54,7 +54,7 @@ Les missions relient les animations de plusieurs postes. Chaque étape se dérou
 - [x] Météo, cycle de l’eau et énergie. Trois missions, une scène du cycle naturel de l’eau et de courts sons de vent et de pluie.
 - [x] Base spatiale, orbite, Lune et Mars. Trois missions, ateliers et équipements détaillés, verrou mobile du sas et gros plan sur le satellite libéré.
 - [x] Dinosaures. Une île commune à 22 espèces. Repères mobiles pour compter deux ailes, trois cornes et quatre nageoires. Relief des membranes, cornes incurvées et mouvements de nage décalés.
-- [ ] Milieux et animaux. Forêt, montagne, mer, aquarium, potager et vétérinaire.
+- [x] Milieux et animaux. Six missions en forêt, montagne, mer, aquarium, au potager et chez le vétérinaire. Rouge-gorge, piste balisée, écho du sonar, crabe, transport du pollen et pesée du chaton.
 - [ ] Fabrication. Carrière, usine, recyclage, jouets et boulangerie.
 - [ ] Vie quotidienne et services. Maison, musique, fête, secours et décors de la base.
 

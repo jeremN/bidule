@@ -20,7 +20,9 @@ Chaque « monde » est un petit diorama vivant en 3D, dans un style de dessin an
 
 Dans **Les dinosaures**, « Compte sur l’île » permet de montrer du doigt les deux ailes du ptéranodon, les trois cornes du tricératops et les quatre nageoires du plésiosaure. Les bulles numérotées suivent chaque partie en mouvement. Activez les bulles d’info pour les voir. Les 22 espèces, l’œuf et le fossile restent disponibles sur une seule île en exploration libre.
 
-Après « Jouer », l’étoile propose une mission dans seize mondes (ferme, chantier, port, ville, aéroport, chemin de fer, colis, route, garage, météo, eau, énergie, base spatiale, orbite, Lune et Mars, dinosaures). À chaque étape, choisissez une image parmi trois, observez son action et touchez « Suite ». Touchez la question pour obtenir un indice. La bonne carte est surlignée et, si les bulles sont activées, un repère jaune permet de toucher directement le bon élément sur la maquette. La flèche de retour permet de reprendre l’exploration libre entre les actions.
+Dans **La forêt**, suis le bois jusqu’à la scierie puis cherche le rouge-gorge près des jeunes arbres. Dans **La montagne**, prépare la piste avant l’arrivée des skieurs. Dans **La mer**, le cône bleu et l’anneau jaune représentent le trajet du son et de son écho. **L’aquarium**, **Le potager** et **Chez le vétérinaire** invitent à chercher un trésor, observer ce qui se passe sous terre et prendre soin de trois animaux.
+
+Après « Jouer », l’étoile propose une mission dans 22 mondes (ferme, chantier, port, ville, aéroport, chemin de fer, colis, route, garage, météo, eau, énergie, base spatiale, orbite, Lune et Mars, dinosaures, forêt, montagne, mer, aquarium, potager et vétérinaire). À chaque étape, choisissez une image parmi trois, observez son action et touchez « Suite ». Touchez la question pour obtenir un indice. La bonne carte est surlignée et, si les bulles sont activées, un repère jaune permet de toucher directement le bon élément sur la maquette. La flèche de retour permet de reprendre l’exploration libre entre les actions.
 
 | Monde | Machines |
 | --- | --- |

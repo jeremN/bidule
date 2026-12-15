@@ -107,23 +107,34 @@ export default discovery('potager','Le potager','Au-dessus et sous la terre, qui
           oval(bee,ink,1.3,.24,s*.51,.17,.22,.11);
           oval(bee,cream,1.35,.31,s*.6,.05,.06,.04);
           rail(bee,[[1.18,.52,s*.22],[1.41,.97,s*.46]],.046,ink);
+          oval(bee,ink,1.41,.97,s*.46,.079,.079,.079);
+          for(let j=-1;j<=1;j++){
+            const x=j*.48;
+            rail(bee,[[x,-.39,s*.38],[x-.15,-.68,s*.66],[x-.36,-.9,s*.6]],.048,ink);
+          }
           const wing=grp(bee,-.12,.52,.23*s);
           oval(wing,0xbaf8ff,-.13,.53,s*.44,.65,.82,.16).rotation.x=s*.72;
-          return wing;
+          oval(wing,0x8cddf4,-.71,.31,s*.31,.43,.48,.12).rotation.x=s*.72;
+          return freeze(wing);
         });
         ctx.onUpdate((dt,t)=>wings.forEach((o,i)=>o.rotation.x=sides[i]*.42*Math.sin(17*t)));
         const pollen=grp(bee);
         for(let i=0;i<7;i++)oval(pollen,0xffbe15,.39*Math.sin(i),-.71,.51*Math.cos(i),.15,.15,.15);
-        label(bee,'les ailes',0,1,0);label(g,'la fleur',3.75,3.6,.7);
+        const deposited=grp(g,3.76,3.63,.88);
+        for(let i=0;i<8;i++)oval(deposited,0xfff897,.36*Math.cos(i*2.4),.31*Math.sin(i*2.4),.08,.14,.14,.14);
+        freeze(deposited);
+        deposited.visible=pollen.visible=false;
+        label(bee,'les ailes',0,1,0);label(g,'la fleur',3.75,4.14,.11);
         return async play=>{
-          pollen.visible=false;
+          deposited.visible=pollen.visible=false;
           await play('Un peu de pollen se colle à l’abeille.','les ailes',2,k=>{
             bee.position.set(-3.6,5.35-1.09*k,1.45);pollen.visible=k>.7;
           });
           await play('Elle emporte le pollen sur une autre fleur.','la fleur',3.4,k=>{
             bee.position.set(-3.6+7.25*k,4.26+2.54*Math.sin(k*Math.PI),1.45);pollen.visible=k<.96;
           });
-          await play('Et elle repart !','les ailes',2.6,k=>{
+          deposited.visible=true;
+          await play('Le pollen reste sur la fleur.','la fleur',2.6,k=>{
             bee.rotation.y=Math.PI*Math.min(1,k*6)+Math.PI*Math.max(0,6*k-5);
             bee.position.set(3.65-7.25*k,4.26+1.09*k+1.53*Math.sin(Math.PI*k),1.45);
           });
