@@ -3,9 +3,11 @@ import { Activity, ContinueButton, say } from './Activity';
 import { challenge, complete } from './progress';
 import { Pilot } from './Pilot';
 
+import { capitals, strokePoints } from './firstWords';
 import { peaks, zigzag } from './discover';
 
 const prompts = {
+  capitals: ['Trace la première lettre.', 'Trace la deuxième lettre.', 'Trace la dernière lettre.'],
   zigzag: ['Monte et redescends en ligne droite.', 'Trace les sommets pointus.', 'Descends dans les creux et remonte.'],
   arches: ['Monte et redescends le grand pont.', 'Passe sur les petits ponts.', 'Descends et remonte avec le piaf.'],
   loops: ['Fais le tour de l’ovale.', 'Suis le rond avec le piaf.', 'Tourne comme une coquille d’escargot.'],
@@ -34,21 +36,25 @@ function path(game:Trail, step:number, hard:boolean) {
 }
 
 export function Trace({game}:{game:Trail}) {
-  const [hard,level] = useState(false);
+  const [hard,level] = useState<boolean>();
   const [step,advance] = useState(0);
+  const [stroke,setStroke]=useState(0);
   const [index,move] = useState(0);
   const [hint,show] = useState(false);
   const [helped,assist] = useState(false);
   const pointer = useRef<number | null>(null);
   const cursor = useRef(0);
   useEffect(() => {level(challenge(game));},[game]);
-  const points = path(game,step,hard);
+  if(hard===undefined)return null;
+  const model=game==='capitals'?capitals[Number(hard)][step]:undefined;
+  const points=model?strokePoints(model.strokes[stroke],last):path(game,step,hard);
+  const prompt=model?(stroke?'Lève le doigt et repars du piaf.':'Trace la lettre '+model.letter+'.'):prompts[game][step];
   const line = points.map(p => p.x+','+p.y).join(' ');
   const bird = points[index];
   const star = points[last];
   const done = index === last;
   const won = done && step === 2;
-  const radius = hard ? 23 : 32;
+  const radius = model ? (hard ? 16 : 22) : hard ? 23 : 32;
 
   function update(n:number, guided=false) {
     if (cursor.current === last) return;
@@ -56,6 +62,11 @@ export function Trace({game}:{game:Trail}) {
     move(n); show(false);
     if (n === last) {
       pointer.current = null;
+      if(model && stroke+1<model.strokes.length){
+        cursor.current=0;move(0);setStroke(stroke+1);
+        if(stroke>0)say(prompt);
+        return;
+      }
       if (step === 2) complete(game,helped || guided);
       else say('Bravo !');
     }
@@ -79,12 +90,12 @@ export function Trace({game}:{game:Trail}) {
     if (cursor.current !== last) return;
     cursor.current = 0;
     pointer.current = null;
-    move(0); show(false);
+    move(0); setStroke(0); show(false);
     if (won) { level(challenge(game)); assist(false); }
     advance(won ? 0 : step + 1);
   }
-  return <Activity game={game} prompt={prompts[game][step]} won={won} restart={next}>
-    <svg className="trace-board" viewBox="0 0 420 230" role="slider" aria-label="Chemin du piaf"
+  return <Activity game={game} prompt={prompt} won={won} restart={next}>
+    <svg className="trace-board" viewBox="0 0 420 230" role="slider" aria-label={model?'Lettre '+model.letter+', trait '+(stroke+1):'Chemin du piaf'}
       tabIndex={0} aria-valuenow={index} aria-valuemin={0} aria-valuemax={last}
       onKeyDown={e => {
         if (!done && ['ArrowRight','ArrowUp'].includes(e.key)) {
@@ -104,14 +115,22 @@ export function Trace({game}:{game:Trail}) {
       <path d="M0 176Q85 120 207 190T420 157V230H0Z" fill="#77c997"/>
       <path d="M0 205Q150 230 280 187T420 194V230H0Z" fill="#b9e890"/>
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points={line} stroke="#282443" strokeWidth={radius*2+5}/>
-        <polyline points={line} stroke="#fff6d8" strokeWidth={radius*2}/>
-        <polyline points={line} stroke="#b28861" strokeWidth="5" strokeDasharray="3 13"/>
+        {model?.strokes.map((segment,i)=>i!==stroke && <polyline key={i}
+          points={segment.map(p=>p.join(',')).join(' ')} stroke={i<stroke?'#008769':'#fff6d8'}
+          strokeWidth={i<stroke?12:radius*2} opacity={i<stroke?1:.75}/>)}
+        <g visibility={model && done?'hidden':'visible'}>
+          <polyline data-trail="active" points={line} stroke="#282443" strokeWidth={radius*2+5}/>
+          <polyline points={line} stroke="#fff6d8" strokeWidth={radius*2}/>
+          <polyline points={line} stroke="#b28861" strokeWidth="5" strokeDasharray="3 13"/>
+        </g>
         <polyline points={points.slice(0,index+1).map(p=>p.x+','+p.y).join(' ')} stroke="#008769" strokeWidth="12"/>
       </g>
-      <path transform={'translate('+star.x+' '+star.y+')'} d="M0 -26 8 -9 26 -8 13 5 16 24 0 15 -16 24 -13 5 -26 -8 -8 -9Z" stroke="#282443" strokeWidth="4" fill="#ffda3b" strokeLinejoin="round"/>
-      <Pilot x={bird.x} y={bird.y+27} size={.91}/>
+      {(!model || !done) && <>
+        <path transform={'translate('+star.x+' '+star.y+')'} d="M0 -26 8 -9 26 -8 13 5 16 24 0 15 -16 24 -13 5 -26 -8 -8 -9Z" stroke="#282443" strokeWidth="4" fill="#ffda3b" strokeLinejoin="round"/>
+        <Pilot x={bird.x} y={bird.y+(model?21:27)} size={model ? .72 : .91}/>
+      </>}
     </svg>
+    {model && <strong>Lettre {model.letter} · Trait {stroke+1} sur {model.strokes.length}</strong>}
     <div className="feedback" aria-live="polite">
       {done ? !won && <ContinueButton next={next}/> :
         <button onClick={() => say('Pose ton doigt sur le piaf et suis le chemin.')}>

@@ -22,8 +22,8 @@ const groups: [string,Game[]][] = [
 const middleGroups: [string,Game[]][] = [
   ['Je compte et je mesure',['wagon','measure','harvest','split','ordinal']],
   ['Je me repère',['days','nest','motif','mosaic']],
-  ['J’écoute et je raconte',['orders','riddles','beats','tell','melody']],
-  ['Les lettres et les tracés',['cases','zigzag']],
+  ['J’écoute et je raconte',['orders','riddles','beats','initial','tell','melody','petCount']],
+  ['Les lettres et les tracés',['cases','zigzag','capitals']],
   ['Je découvre le monde',['butterfly','magnet']]
 ];
 

@@ -11,6 +11,7 @@ import { Maths } from '../components/Maths';
 import { LetterPairs, Butterfly } from '../components/Discover';
 import { Journey } from '../components/Journey';
 import { Mosaic, Magnet, Melody } from '../components/Lab';
+import { FirstWords } from '../components/FirstWords';
 import { Middle } from '../components/Middle';
 import { Guided } from '../components/Guided';
 import { Letters } from '../components/Letters';
@@ -58,7 +59,8 @@ function Mission() {
   if (id === 'sequence' || id === 'episodes') return <Sequence key={id} game={id}/>;
   if (id === 'cases') return <LetterPairs/>;
   if (id === 'butterfly') return <Butterfly/>;
-  if (id === 'zigzag' || id === 'trace' || id === 'arches' || id === 'loops') return <Trace key={id} game={id}/>;
+  if (id === 'initial' || id === 'petCount') return <FirstWords key={id} game={id}/>;
+  if (id === 'capitals' || id === 'zigzag' || id === 'trace' || id === 'arches' || id === 'loops') return <Trace key={id} game={id}/>;
   if (id === 'water') return <Water/>;
   return <Workshop key={id} game={id}/>;
 }

@@ -1,0 +1,29 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { sounds, pets, groups, capitals, strokePoints } from '../src/components/firstWords.ts';
+
+test('Each sound has a unique starting phoneme and a distinct example',()=>{
+  assert.equal(new Set(sounds.map(pair=>pair[2])).size,sounds.length);
+  assert.equal(new Set(sounds.flatMap(([a,b])=>[a,b])).size,sounds.length*2);
+});
+test('Every English request has one match among plausible alternatives',()=>{
+  for(const hard of [false,true])for(let n=1;n<=(hard?4:3);n++)pets.forEach(([kind],i)=>{
+    const choices=groups(i,n,hard);
+    assert.equal(new Set(choices.map(c=>c.label)).size,hard?3:2);
+    assert.equal(choices.filter(c=>c.kind===kind && c.count===n).length,1);
+    assert.ok(choices.some(c=>c.kind===kind && c.count!==n));
+    if(hard)assert.ok(choices.some(c=>c.kind!==kind && c.count===n));
+  });
+  assert.equal(groups(4,1,true)[0].translation,'une vache');
+});
+test('Six capital letters have continuous reachable strokes, including separate crossbars',()=>{
+  assert.deepEqual(capitals.flat().map(m=>m.strokes.length),[1,1,1,2,3,3]);
+  for(const {strokes} of capitals.flat())for(const segment of strokes){
+    const points=strokePoints(segment,40);
+    assert.deepEqual(Object.values(points[0]),segment[0]);
+    assert.deepEqual(Object.values(points.at(-1)),segment.at(-1));
+    points.forEach(({x,y},i)=>{
+      if(i)assert.ok(Math.hypot(x-points[i-1].x,y-points[i-1].y)<16);
+    });
+  }
+});

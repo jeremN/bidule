@@ -20,16 +20,16 @@ export function ContinueButton({next,replay=false}:{next:()=>void;replay?:boolea
   }}>{replay?'Bravo ! Rejouer ↻':'Bravo ! Suite →'}</button>;
 }
 
-export function Activity({ game, prompt, spoken=prompt, lang, children, won, praise='Bravo !', restart }: {
-  game: Game; prompt: string; spoken?: string; lang?: string; children: ReactNode; won: boolean; praise?: string; restart: () => void
+export function Activity({ game, prompt, spoken=prompt, lang, children, won, praise='Bravo !', praiseLang='fr-FR', restart }: {
+  game: Game; prompt: string; spoken?: string; lang?: string; children: ReactNode; won: boolean; praise?: string; praiseLang?: string; restart: () => void
 }) {
   const [voice, setVoice] = useState(false);
   useEffect(() => {
     setVoice(!!window.speechSynthesis && read('voice') !== 'off');
-    if (won) say(praise);
+    if (won) say(praise,praiseLang);
     else say(spoken, lang);
     return () => window.speechSynthesis?.cancel();
-  }, [spoken, lang, won, praise]);
+  }, [spoken, lang, won, praise, praiseLang]);
   return <main className="hub activity">
     <nav className="game-nav">
       <Link to={`/${skills[game][0]}`} className="engins-link">‹ Activités</Link>
