@@ -50,6 +50,7 @@ import { Route as RecyclageRouteImport } from './routes/recyclage'
 import { Route as SecoursRouteImport } from './routes/secours'
 import { Route as TravauxRouteImport } from './routes/travaux'
 import { Route as UsineRouteImport } from './routes/usine'
+import { Route as VeterinaireRouteImport } from './routes/veterinaire'
 import { Route as VilleRouteImport } from './routes/ville'
 import { Route as LivreIdRouteImport } from './routes/livre.$id'
 import { Route as MissionJeuRouteImport } from './routes/mission.$jeu'
@@ -259,6 +260,11 @@ const UsineRoute = UsineRouteImport.update({
   path: '/usine',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VeterinaireRoute = VeterinaireRouteImport.update({
+  id: '/veterinaire',
+  path: '/veterinaire',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VilleRoute = VilleRouteImport.update({
   id: '/ville',
   path: '/ville',
@@ -317,6 +323,7 @@ export interface FileRoutesByFullPath {
   '/secours': typeof SecoursRoute
   '/travaux': typeof TravauxRoute
   '/usine': typeof UsineRoute
+  '/veterinaire': typeof VeterinaireRoute
   '/ville': typeof VilleRoute
   '/livre/$id': typeof LivreIdRoute
   '/mission/$jeu': typeof MissionJeuRoute
@@ -363,6 +370,7 @@ export interface FileRoutesByTo {
   '/secours': typeof SecoursRoute
   '/travaux': typeof TravauxRoute
   '/usine': typeof UsineRoute
+  '/veterinaire': typeof VeterinaireRoute
   '/ville': typeof VilleRoute
   '/livre/$id': typeof LivreIdRoute
   '/mission/$jeu': typeof MissionJeuRoute
@@ -410,6 +418,7 @@ export interface FileRoutesById {
   '/secours': typeof SecoursRoute
   '/travaux': typeof TravauxRoute
   '/usine': typeof UsineRoute
+  '/veterinaire': typeof VeterinaireRoute
   '/ville': typeof VilleRoute
   '/livre/$id': typeof LivreIdRoute
   '/mission/$jeu': typeof MissionJeuRoute
@@ -458,6 +467,7 @@ export interface FileRouteTypes {
     | '/secours'
     | '/travaux'
     | '/usine'
+    | '/veterinaire'
     | '/ville'
     | '/livre/$id'
     | '/mission/$jeu'
@@ -504,6 +514,7 @@ export interface FileRouteTypes {
     | '/secours'
     | '/travaux'
     | '/usine'
+    | '/veterinaire'
     | '/ville'
     | '/livre/$id'
     | '/mission/$jeu'
@@ -550,6 +561,7 @@ export interface FileRouteTypes {
     | '/secours'
     | '/travaux'
     | '/usine'
+    | '/veterinaire'
     | '/ville'
     | '/livre/$id'
     | '/mission/$jeu'
@@ -597,6 +609,7 @@ export interface RootRouteChildren {
   SecoursRoute: typeof SecoursRoute
   TravauxRoute: typeof TravauxRoute
   UsineRoute: typeof UsineRoute
+  VeterinaireRoute: typeof VeterinaireRoute
   VilleRoute: typeof VilleRoute
   LivreIdRoute: typeof LivreIdRoute
   MissionJeuRoute: typeof MissionJeuRoute
@@ -891,6 +904,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsineRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/veterinaire': {
+      id: '/veterinaire'
+      path: '/veterinaire'
+      fullPath: '/veterinaire'
+      preLoaderRoute: typeof VeterinaireRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ville': {
       id: '/ville'
       path: '/ville'
@@ -957,6 +977,7 @@ const rootRouteChildren: RootRouteChildren = {
   SecoursRoute: SecoursRoute,
   TravauxRoute: TravauxRoute,
   UsineRoute: UsineRoute,
+  VeterinaireRoute: VeterinaireRoute,
   VilleRoute: VilleRoute,
   LivreIdRoute: LivreIdRoute,
   MissionJeuRoute: MissionJeuRoute,

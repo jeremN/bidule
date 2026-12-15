@@ -157,6 +157,11 @@ export const worlds = [
     text: 'Arrose les tomates, suis une abeille, récolte une carotte et regarde le ver de terre creuser.',
     image: 'potager'
   },
+  {
+    to: '/veterinaire', title: 'Chez le vétérinaire',
+    text: 'Écoute le cœur du chiot, pèse le chaton, soigne le lapin et observe les ailes du perroquet.',
+    image: 'veterinaire'
+  },
 ] as const;
 
 export function WorldArt({ world: w, eager = false }: { world: typeof worlds[number], eager?: boolean }) {
