@@ -3,9 +3,15 @@ import assert from 'node:assert/strict';
 import { targets, beatWords, ranks } from '../src/components/middle.ts';
 import { games, skills } from '../src/components/progress.ts';
 
+import { groups, middleGroups } from '../src/components/lessons.ts';
+
+test('Each school activity appears exactly once in the right menu',()=>{
+  for(const [section,rows] of [['apprendre',groups],['moyenne',middleGroups]]){
+    assert.deepEqual(rows.flatMap(([,ids])=>ids).sort(),games.filter(id=>skills[id][0]===section).sort());
+  }
+});
+
 test('Each middle section round has a reachable answer and distinct spoken words',()=>{
-  const section=games.filter(id=>skills[id][0]==='moyenne');
-  assert.deepEqual(section.sort(),['beats','butterfly','capitals','cases','crossing','days','friends','harvest','initial','magnet','measure','melody','mosaic','motif','nest','orders','ordinal','organs','petCount','riddles','split','tell','wagon','zigzag']);
   for(const hard of [false,true]){
     const words=[...beatWords];
     for(const n of targets('beats',hard)){

@@ -1,0 +1,43 @@
+# Bidule grandit avec l’enfant
+
+Bidule s’adresse d’abord à un enfant de 3 ou 4 ans accompagné par un adulte. Il doit pouvoir apprendre en explorant un monde, retrouver ce qu’il y a vu dans une activité puis l’essayer en dehors de l’écran. La progression visée va de la petite section au CM2. Les nombres d’activités restent indicatifs.
+
+## Suivi de la maternelle
+
+Chaque ligne correspond à un lot jouable. Les fonctionnalités déjà présentes sont à vérifier et à enrichir avant de créer une activité supplémentaire. Une case cochée indique une livraison vérifiée localement. Le déploiement est traçable dans [GitHub Actions](https://github.com/jeremN/bidule/actions).
+
+- [x] 01 · Mélanges, semaine illustrée, construction de phrases.
+- [ ] 02 · Balance, germination, changements d’état de l’eau.
+- [ ] 03 · Tangram, symétrie, construction de cubes.
+- [ ] 04 · Petit marché, partage, mémorisation du cartable.
+- [ ] 05 · Approfondir le corps, découvrir les dents et l’alimentation.
+- [ ] 06 · Chaînes alimentaires, familles animales, habitats.
+- [ ] 07 · Compléter les 26 capitales, enrichir les activités phonologiques.
+- [ ] 08 · Anglais des vêtements, aliments, actions et émotions.
+- [ ] 09 · Labyrinthes, dominos, sudoku illustré.
+- [ ] 10 · Audit petite et moyenne section, équilibrage, illustrations et finition des interfaces.
+
+## Parcours à long terme
+
+1. **Petite et moyenne section.** Compléter les lots ci-dessus, puis combler les besoins de langage, manipulation, motricité et autonomie. Viser environ 60 propositions par niveau si elles présentent des objectifs distincts.
+2. **Programmes.** Cartographier les compétences et les manques avec les programmes français en vigueur par classe. Dater les sources, distinguer sensibilisation et apprentissage et vérifier les droits des ressources utilisées. S’inspirer de la progression concret, image, abstraction et de l’apprentissage par l’observation.
+3. **Illustrations.** Donner à chaque activité une vignette reconnaissable et soigner les scènes BD, les gestes du piaf et les transitions. Conserver des animations courtes et respecter la réduction des mouvements.
+4. **Dioramas.** Réviser les 32 mondes, enrichir décors, sons, animaux et missions. Priorité aux chaînes d’actions de la ferme, du chantier, du port, des transports, de la météo et aux modèles spatiaux et préhistoriques.
+5. **Garage.** Explorer les véhicules à 360°, manipuler leurs pièces, piloter et accomplir une mission. Commencer par une pelleteuse et un camion. Vérifier les performances sur tablette.
+6. **Laboratoire.** Relier prédiction, manipulation, observation et explication autour de l’eau, l’air, la lumière, les couleurs, le son, les aimants, la mécanique, l’énergie, le vivant et la Terre. Adapter les questions au niveau.
+7. **Mascotte.** Décliner le piaf original en BD et en 3D articulée, avec des tenues et des gestes utiles aux consignes.
+8. **Grande section.** Préparer le CP avec le langage, la préparation à la lecture et à l’écriture, les quantités, les problèmes concrets, les formes, le repérage et les sciences.
+9. **Bibliothèque et langues.** Aventures à choix, documentaires, récits inventés, premières lectures, synchronisation vocale et immersion en anglais dans les dioramas.
+10. **Carnet et accompagnement.** Conserver créations et découvertes, personnaliser les révisions, proposer des activités physiques et hors écran. Prévoir profils locaux, export, sauvegarde, mode hors connexion et fiches familles.
+11. **Nouveaux mondes.** École, hôpital, commerces et métiers, milieux naturels, industrie et transports, puis histoire et civilisations. Choisir les scènes selon leur apport pédagogique et le coût sur tablette.
+12. **Encyclopédies.** Anatomie interactive, animaux, fossiles et espèces préhistoriques, astronomie, grandes questions et liens vers les mondes.
+13. **Ateliers.** Dessin, musique, construction libre en 3D, circuits, programmation par blocs, logique et mémoire.
+14. **CP, CE1, CE2.** Développer lecture, écriture, langue, nombres, calcul et résolution de problèmes avec des outils manipulables. Situer les événements, explorer la matière, le vivant et l’espace.
+15. **CM1, CM2.** Approfondir compréhension, rédaction, fractions, décimaux, géométrie, sciences, histoire, géographie, citoyenneté et langues. Préparer l’autonomie au collège.
+
+## Vérification d’un lot
+
+- Tester les consignes, le toucher, la souris, le clavier, les aides et la reprise. En maternelle, privilégier les scènes illustrées et les consignes réécoutables. Laisser le temps d’observer, sans chronomètre ni pression.
+- Respecter les réglages, les données locales et les progrès existants. Éviter publicité, collecte de voix et diagnostic scolaire.
+- Vérifier le catalogue et les parcours, lancer les tests, compiler avec le chemin GitHub Pages et examiner les écrans. Signaler les limites des simulations.
+- Publier sur main par lots cohérents, vérifier GitHub Pages, puis poursuivre le prochain lot. Les décisions importantes et le résultat des contrôles restent consultables dans l’historique.

@@ -1,0 +1,20 @@
+import type { Game } from './progress';
+
+export const groups: [string,Game[]][] = [
+  ['J’écoute et je parle',['animals','actions','transport','words','syllables','rhymes','echo','episodes','letters']],
+  ['Ma journée',['objects','moments']],
+  ['Mon corps et mes émotions',['emotions','senses','body']],
+  ['Je compte et je compare',['count','compare','basket','add','snack','height']],
+  ['Formes et modèles',['shapes','colors','pattern','build','train','rows','socks','sort']],
+  ['Je me repère et je trace',['position','trace','arches','loops','guided']],
+  ['Je découvre la nature',['babies','living','sequence','water','bulletin','seasons']]
+];
+
+export const middleGroups: [string,Game[]][] = [
+  ['Je compte et je mesure',['wagon','measure','harvest','split','ordinal']],
+  ['Je me repère',['days','week','nest','motif','mosaic']],
+  ['J’écoute et je raconte',['orders','riddles','beats','initial','phrase','tell','melody','petCount']],
+  ['Les lettres et les tracés',['cases','zigzag','capitals']],
+  ['Mon corps et les autres',['friends','organs','crossing']],
+  ['Je découvre le monde',['butterfly','magnet','mix']]
+];
