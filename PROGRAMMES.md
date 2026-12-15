@@ -1,0 +1,64 @@
+# Repères pédagogiques de Bidule · 2026–2027
+
+État du catalogue et consultation des sources le 15 décembre 2026. L’[espace parents](https://jeremn.github.io/bidule/parents/) propose des pistes par classe. Les [fiches](src/components/curriculum.ts) donnent un objectif, une expérience à faire avec un proche et, quand il existe, un jeu utilisable. Ce guide sélectionne des apprentissages et ne prétend pas couvrir chaque attendu du Bulletin officiel.
+
+**Pour s’entraîner** indique qu’un geste central est répété dans le jeu ou avec un adulte. **Pour découvrir** désigne un prérequis, une illustration ou une situation de départ. Une fiche qui propose uniquement une idée familiale attend encore un support approprié. Le nombre de parties ne permet jamais de conclure à un acquis. En maternelle, les repères avant quatre ans, à partir de quatre ans et à partir de cinq ans restent souples selon les acquis observés.
+
+## Textes applicables cette année
+
+| Classes | Textes retenus selon les tableaux Éduscol |
+|---|---|
+| [PS, MS, GS](https://eduscol.education.fr/83/j-enseigne-au-cycle-1) | [Programme consolidé](https://eduscol.education.fr/sites/default/files/document/programme-cycle-1-consolide-127565.pdf). Langage et mathématiques du BO 41 du 31 octobre 2024 en vigueur depuis 2025. Les quatre autres domaines relèvent du BO 19 du 7 mai 2026 depuis la rentrée 2026. |
+| [CP, CE1, CE2](https://eduscol.education.fr/4347/enseigner-au-cycle-2) | Français et mathématiques du BO 41 de 2024. Au CP, langues du BO 12 du 19 mars 2026, EPS et histoire-géographie du BO 22 du 28 mai 2026, sciences et technologie du BO 24 du 11 juin 2026. Au CE1 et au CE2, conserver les textes de 2020 pour langues, EPS et Questionner le monde. |
+| [CM1, CM2](https://eduscol.education.fr/4356/enseigner-au-cycle-3) | Français et mathématiques du BO 16 du 17 avril 2025 pour les deux classes. CM1 seul pour les nouveaux textes de langues, EPS, histoire-géographie et sciences de 2026. Au CM2, utiliser le BO 31 du 30 juillet 2020 pour les trois premiers et le BO 25 du 22 juin 2023 pour les sciences. La sixième reste hors périmètre. |
+| Transversal | Éducation à la vie affective et relationnelle (EVAR), BO 6 du 6 février 2025. En élémentaire, enseignement moral et civique (EMC), BO 24 du 13 juin 2024, et enseignements artistiques, BO 31 de 2020. |
+
+Avant chaque rentrée, reprendre les tableaux par **classe**, y compris les déploiements progressifs, puis réviser les fiches et les tests. Les liens Éduscol donnent accès aux annexes par discipline. Le découpage ci-dessous est un choix de conception pour Bidule.
+
+## Inventaire de départ
+
+Les identifiants correspondent aux [activités jouables](src/components/progress.ts). Un seul rattachement principal par jeu facilite le contrôle des oublis. Les domaines se recoupent, par exemple un récit fait aussi travailler le temps. Les jeux de logique sont des supports complémentaires. Les mondes, histoires et créations libres ne sont pas décomptés comme des exercices scolaires.
+
+| Domaine | Activités ou supports | Ce qu’il reste à travailler |
+|---|---|---|
+| Oral et récits | animals actions transport objects words describe remember episodes guide orders riddles tell phrase | Reformulation avec un adulte, connecteurs, compréhension implicite |
+| Sons, écrit, gestes | letters syllables rhymes beats firstBeat initial cases capitals trace arches loops zigzag | Écritures cursives, liens entre sons et lettres, premières tentatives d’écriture sur papier |
+| Nombre, problèmes | count compare basket add snack ordinal harvest split wagon market share dominoes | Dénombrer avec des dispositions variées, expliquer une solution, chercher une partie cachée |
+| Formes, mesures, motifs | height rows socks build train shapes colors pattern sort motif measure mosaic balance tangram mirror cubes | Comparer des stratégies, reproduire avec du matériel réel, verbaliser la règle |
+| Activité physique | pulse roomWalk | Coopération et équilibre en présence d’un adulte |
+| Arts | guided echo melody | Chant, écoute d’œuvres et invention d’une scène |
+| Temps et espace | moments sequence position days week nest copyMat maze | Carte d’un trajet vécu, durée et changement d’échelle |
+| Vivant et santé | body senses living babies butterfly habitats animalGroups foodChain beans organs digestion teeth foods wash | Observer sur plusieurs jours, créer un carnet d’observations |
+| Matière et objets | dress setTable water seasons bulletin magnet mix changes | Concevoir un essai, isoler une variable, dessiner un mécanisme |
+| Relations et sécurité | emotions friends crossing | Droit de refuser un contact, entraide et identification des adultes de confiance avec un proche |
+| Langues | farmWords homeWords clothesWords foodWords actionWords feelingWords sky weather rainbow numbers petCount | Diversité linguistique, dialogues, récits et culture au-delà de la reconnaissance de mots |
+| Observation et logique | satchel sudoku memory puzzle search odd shadow missing | Dire comment on a procédé, proposer une autre solution |
+
+## Prochaines situations par classe
+
+Chaque ligne associe une limite observée et une façon de vérifier le futur jeu. Les exemples sont originaux. Les situations physiques ou relationnelles se vivent avec un adulte, qui peut arrêter ou adapter le jeu. Ne solliciter ni confidence, ni image, ni enregistrement de l’enfant.
+
+| Classe | Ressources disponibles | Priorités et vérification proposée |
+|---|---|---|
+| PS | Jeux de quantités, scène à décrire, rythmes et observation | Reprendre trois objets réels et leur image. L’enfant peut refaire la collection après déplacement. Faire nommer un besoin et choisir un proche à qui demander de l’aide. |
+| MS | Partages, consignes, formes, cycle du vivant et trajet réel | Proposer deux solutions à un partage, dicter une phrase à l’adulte puis l’écouter. Comparer les dessins successifs d’une pousse. Organiser une création à deux. |
+| GS | Les activités MS donnent des points de départ. Aucun parcours GS dédié. | Phase 8. Passer de syllabes à des sons, essayer d’écrire, relier trois graphies, chercher le complément jusqu’à dix, représenter un parcours et raconter une expérience. Vérifier le transfert du matériel au dessin. |
+| CP | Reconnaissance des sons, petites collections et repérage | Phase 14. Décoder une phrase avec les correspondances déjà rencontrées, encoder et relire. Échanger dix unités contre une dizaine jusqu’à 100. Tracer le chemin de l’école, observer les saisons et mesurer la température. |
+| CE1 | Partage et changements d’état en introduction | Phase 14. Comprendre un court récit, produire et corriger des phrases. Composer jusqu’à 1 000, représenter les parts égales puis écrire une fraction. Comparer deux observations du même objet à des dates différentes. |
+| CE2 | Milieux et chaînes alimentaires comme supports | Phase 14. Repérer le référent d’un pronom et réviser les accords. Résoudre un problème en deux étapes jusqu’à 10 000, mesurer et construire une figure. Décrire ce qui change entre deux paysages. |
+| CM1 | Les mondes et les chaînes alimentaires donnent un contexte | Phase 15. Justifier une interprétation, réviser un paragraphe, passer d’une fraction à un décimal et tracer une figure à partir de consignes. Lire une source médiévale, comparer des modes de vie et expliquer un réseau alimentaire. |
+| CM2 | Les expériences guidées illustrent une question de départ | Phase 15. Confronter deux textes, rédiger un avis sourcé, traiter un problème de proportionnalité, vérifier une construction. Relier industrie et déplacements, analyser des mesures et expliquer les limites d’une expérience. |
+
+En élémentaire, les cinq parcours scolaires restent à construire. Les idées familiales de l’espace parents permettent de commencer sans attendre. En anglais, passer de l’action sur consigne au CP à une question-réponse au CE1, un bulletin oral au CE2, une description interactive au CM1 et une présentation suivie de questions au CM2. Il s’agit d’une progression proposée pour les phases 9, 14 et 15.
+
+Pour les mêmes phases, prévoir des situations transversales. Au CP, décider d’une règle de jeu équitable et la mimer. Au CE1, écouter une proposition différente et composer un motif en duo. Au CE2, répartir les rôles d’une création collective. Au CM1, débattre d’une règle commune et comparer deux œuvres à l’aide de leur contexte. Au CM2, vérifier une information et concevoir une exposition. L’EPS, l’EVAR et la pratique artistique nécessitent aussi des interactions réelles. L’application peut guider une activité, sans valider une compétence physique ou sociale.
+
+## Inspirations et droits
+
+| Source consultée le 15 décembre 2026 | Application originale dans Bidule |
+|---|---|
+| [Singapour, ministère de l’Éducation, Mathematics Syllabus, Primary One to Six](https://www.moe.gov.sg/media/files/primary/92bff26d-b2b4-4535-b868-b8415c744b91.pdf) | Représenter un même problème de plusieurs façons. Au marché, manipuler des fruits, tracer des groupes, choisir une opération et expliquer le résultat. La notice © 2025 limite la reproduction à l’intégralité pour usage personnel et non commercial. Aucun extrait ni exercice importé. |
+| [Angleterre, Education Endowment Foundation, Improving Mathematics in the Early Years and Key Stage 1](https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/early-maths) | Lier explicitement chaque objet au signe qui le représente. Demander ce que représente chaque point du dessin. |
+| [Finlande, Agence nationale de l’éducation, programme de la petite enfance](https://www.oph.fi/en/education-and-qualifications/national-core-curriculum-for-ecec-nutshell) | Partir du jeu et des observations de l’enfant. Dans le potager, laisser choisir une plante à suivre puis comparer les observations en famille. |
+
+Les documents sont accessibles en consultation. Bidule conserve des références et des formulations originales. Aucune autorisation générale de réutilisation des fiches, illustrations, vidéos, textes ou enregistrements tiers n’est supposée. Avant tout import, consigner l’auteur, l’URL, la version, la licence, les conditions d’adaptation et l’attribution. À défaut de droit adapté, garder le lien et créer le contenu localement.

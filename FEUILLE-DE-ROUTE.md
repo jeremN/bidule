@@ -35,6 +35,11 @@ La plupart des activités actuelles invitent à reconnaître une image, choisir 
 
 Les neuf compléments portent le catalogue à 45 activités de petite section et 46 de moyenne section. Les jeux hors écran invitent l’enfant à essayer avec un proche. Le carnet garde la trace de la séance sans évaluer les gestes ni la parole. La cartographie de la phase 2 guidera les prochains ajouts en maternelle.
 
+## Phase 2 · Programmes scolaires
+
+- [x] [Cartographie 2026–2027](PROGRAMMES.md) des huit classes et des 110 activités du catalogue, priorités par niveau, sources et droits de réutilisation.
+- [x] Repères dans l’espace parents avec jeux de découverte, entraînements et propositions hors écran. Les parcours dédiés de GS et d’élémentaire restent prévus aux phases 8, 14 et 15.
+
 ## Parcours à long terme
 
 1. **Petite et moyenne section.** Compléter les lots ci-dessus, puis combler les besoins de langage, manipulation, motricité et autonomie. Viser environ 60 propositions par niveau si elles présentent des objectifs distincts.

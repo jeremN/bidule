@@ -1132,3 +1132,13 @@ html:not(.in-world) body,.world-loader{
 @media(prefers-reduced-motion:no-preference){
  .move-chain button{transition:translate .13s ease-out,background-color .13s ease-out}
 }
+
+.grade-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}
+.grade-buttons button{font:600 18px var(--f-display);min-height:46px;color:var(--ink);background:#fff;border:2px solid;border-radius:14px;box-shadow:0 3px var(--ink)}
+.grade-buttons button[aria-pressed=true]{background:#ffdf49;box-shadow:0 1px var(--ink);translate:0 2px}
+.cycle h3{margin:24px 0 0;font-size:21px}
+.cycle p{display:block;min-height:0;border-bottom:0}
+.cycle strong{display:block;font-weight:600}
+.cycle .grade-links a{background:#dff4ff;border:2px solid;border-radius:14px;padding:6px 10px;text-decoration:none;margin:6px 6px 0 0;font-weight:600}
+.cycle summary{line-height:1.2}
+@media(min-width:840px){.grade-buttons{grid-template-columns:repeat(8,1fr)}}
