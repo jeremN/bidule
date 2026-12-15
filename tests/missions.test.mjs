@@ -11,7 +11,7 @@ for(const [world,plan] of Object.entries(missions)){
     assert.equal(new Set(plan.steps.map(([id])=>id)).size,3);
     const trip=journey(plan);
     for(const [index,[id,question,result]] of plan.steps.entries()){
-      assert.match(source,new RegExp('\\b'+id+'\\s*:\\s*(?:\\{\\s*(?:short|name):|mission\\()'));
+      assert.match(source,new RegExp('\\b'+id+'\\s*:\\s*(?:\\{\\s*(?:short|name):|(?:mission|flight|swim)\\()'));
       assert.ok(question.endsWith('?') && result);
       assert.equal(trip.index,index);
       assert.equal(trip.phase,'choose');

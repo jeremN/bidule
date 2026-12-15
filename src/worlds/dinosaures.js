@@ -47,15 +47,13 @@ const valley = {
     model(g, label) {
       const { head } = pack(g, land(g, 'tri'));
       label(head, 'les cornes', 1.14, 1.63, 0.5);
+      label(head, '1', 1.51, 1.04, 0, false);
+      for (const s of sides) label(head, s < 0 ? '2' : '3', 1.38, 1.765, s * .56, false);
       return async (play) => {
-        await play('Une petite corne sur le nez…', 'les cornes', 1.6, (k) => (head.rotation.y = -1.12 * k));
-        await play(
-          'Et deux grandes au-dessus des yeux. Ça fait trois !',
-          'les cornes',
-          2.4,
-          (k) => (head.rotation.z = -0.24 * Math.sin(k * 4 * Math.PI)),
-        );
-        await play('Bravo !', null, 1, (k) => (head.rotation.y = -1.12 * (1 - k)));
+        await play('Une petite corne sur le nez.', '1', 1.65, k => head.rotation.y = -1.12 * k);
+        await play('Deux…', '2', 1.25, k => head.rotation.z = .09 * wave(k));
+        await play('Et trois ! Deux grandes cornes au-dessus des yeux.', '3', 1.85, k => head.rotation.z = -.1 * wave(k));
+        await play('Trois cornes en tout !', 'les cornes', 1.4, k => head.rotation.y = -1.12 * (1 - k));
       };
     },
   },
@@ -351,20 +349,32 @@ function flight(kind, name, use, how, action) {
     verb: glide ? 'Planer' : 'Voler',
     height: 5.4,
     width: 11,
-    elevation: kind === 'micro' ? 0.86 : 0.55,
+    elevation: kind === 'micro' || kind === 'ptera' ? 0.86 : 0.55,
     model(g, label) {
       const animal = grp(g, 0, 3.1, 0);
       animal.rotation.y = -0.62;
       const { wings } = pack(animal, flyer(animal, kind));
       label(wings[1], 'les ailes', 0.16, 0.31, 2.28);
-      return async (play) =>
-        play(action, 'les ailes', 4, (k) => {
-          animal.position.set(0.9 * sway(k), 3.1 + 1.1 * wave(k), 0);
-          animal.rotation.y = -0.62 + 0.49 * wave(k);
-          wings.forEach(
-            (wing, i) => (wing.rotation.x = sides[i] * (glide ? 0.12 * sway(k) : 0.42 * Math.sin(8 * Math.PI * k))),
-          );
+      const count = kind === 'ptera';
+      if (count) wings.forEach((wing,i) => label(wing, String(i+1), -.15, .55, sides[i]*3, false));
+      return async (play) => {
+        if (count) {
+          for (const [i,wing] of wings.entries()) {
+            await play(i ? 'Et deux ailes !' : 'Une aile…', String(i+1), 1.35,
+              k => wing.rotation.x = -sides[i] * .24 * wave(k));
+          }
+        }
+        await play(action, 'les ailes', 4, (k) => {
+          animal.position.set(.9 * sway(k), 3.1 + 1.1 * wave(k), 0);
+          animal.rotation.y = -.62 + .49 * wave(k);
+          animal.rotation.x = .16 * sway(k);
+          wings.forEach((wing,i) => {
+            const beat = glide ? .12 * sway(k) : .42 * Math.sin(8*Math.PI*k);
+            wing.rotation.x = sides[i] * beat;
+            wing.rotation.z = .09 * Math.sin(8*Math.PI*k) * wave(k);
+          });
         });
+      };
     },
   };
 }
@@ -408,7 +418,7 @@ function swim(kind, name, index, use, how, action) {
     verb: 'Nager',
     height: 3.6,
     width: 10 * scale,
-    elevation: 0.47,
+    elevation: kind === 'plesio' ? .86 : .47,
     model(g, label, ctx) {
       const current = grp(g);
       if (!reduceMotion)
@@ -426,15 +436,26 @@ function swim(kind, name, index, use, how, action) {
       if (paddle) label(fins[3].fin, part, -0.44, -0.3, 1.8);
       else label(tail, part, -1.76, 0.31, 0);
       const rings = sides.map((s) => oval(g, 0x8befef, -2, 2.87, s * 0.76, 0.8, 0.016, 0.06));
-      return async (play) =>
-        play(action, part, 4, (k) => {
+      const pairs = kind === 'plesio' ? [...fins].sort((a,b) => b.x-a.x) : [];
+      pairs.forEach(({fin,s},i) => label(fin, String(i+1), -.51, -.18, s*1.98, false));
+      return async (play) => {
+        const words = ['Une devant…','Deux devant !','Trois…','Et quatre avec celle de derrière !'];
+        for (const [i,{fin,s}] of pairs.entries()) {
+          await play(words[i], String(i+1), 1.2, k => fin.rotation.x = -.3 * s * wave(k));
+        }
+        await play(action, part, 4, (k) => {
           const beat = Math.sin(k * 6 * Math.PI);
           body.position.set(0.79 * sway(k), 1.65 + 0.19 * beat, 0.62 * wave(k));
           body.rotation.y = 0.3 * sway(k);
           if (!paddle) tail.bend(0.61 * beat, 'y');
-          for (const { fin, s, x } of fins) fin.rotation.x = s * (paddle ? 0.39 : 0.18) * beat * x;
+          for (const { fin, s, x } of fins) {
+            const phase = k * 6 * Math.PI - (x < 0 ? Math.PI/2 : 0);
+            fin.rotation.x = paddle ? s * .42 * Math.sin(phase) * wave(k) : s * .18 * beat * x;
+            if (paddle) fin.rotation.y = s * .24 * Math.cos(phase) * wave(k);
+          }
           rings.forEach((r, i) => (r.position.x = -2 + 0.38 * Math.sin(k * 12 + i) * wave(k)));
         });
+      };
     },
   };
 }
@@ -550,8 +571,10 @@ const world = discovery(
   stations,
   { halfWidth: 32, halfDepth: 24, corner: 8 },
 );
-for (const id of world.order)
+for (const id of world.order) {
+  world.data[id].hintName = stations[id].name;
   world.data[id].short = stations[id].name.replace(/^(Le |L’)/, '').replace(/^./, (c) => c.toUpperCase());
+}
 
 export default {
   ...world,

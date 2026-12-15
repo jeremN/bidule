@@ -1,5 +1,13 @@
 // Each scene shows a different part of the process. The child chooses the next machine.
 export const missions = {
+  dinosaures:{
+    title:'Compte sur l’île',
+    steps:[
+      ['ptera','Qui vole avec deux grandes ailes ?','Le ptéranodon avait deux ailes de peau tendue.'],
+      ['triceratops','Quel dinosaure porte trois cornes ?','Une sur le nez et deux au-dessus des yeux. Ça fait trois !'],
+      ['plesio','Qui nage avec quatre grandes nageoires ?','Bravo ! Deux devant et deux derrière, ça fait quatre nageoires.']
+    ]
+  },
   espace:{
     title:'Prêt au décollage',
     steps:[

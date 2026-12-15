@@ -271,7 +271,17 @@ function skull(head, c, kind) {
       oval(frill, 0xf8a63e, 0.274, 0.94 * y + 0.16, 0.9 * z, 0.048, 0.09, 0.09);
       horn(frill, 0.01, 1.19 * y + 0.16, 1.113 * z, -0.14, 0.18 * y, 0.18 * z, 0.104);
     }
-    for (const s of sides) horn(head, 0.27, 0.745, 0.4 * s, 1.11, 1.02, 0.16 * s, 0.215);
+    for (const s of sides) {
+      // Thick brow bosses flow into the lighter, curved tips.
+      oval(head, c[1], .27, .7, .4*s, .34, .24, .26);
+      form(head, 0xffe6b7, [
+        [.19,.67,.4*s,.25,.24,.58],
+        [.42,.97,.45*s,.215,.206,.58],
+        [.68,1.29,.49*s,.16,.154,.53],
+        [1.01,1.57,.53*s,.097,.092,.44],
+        [1.38,1.765,.56*s,0,0,.38],
+      ], 'x', 4, 16);
+    }
     horn(head, 1.19, 0.43, 0, 0.32, 0.61, 0, 0.18);
   }
   return jaw;

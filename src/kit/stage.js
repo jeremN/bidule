@@ -441,7 +441,8 @@ export function createStage(world, root, opts = {}) {
     const target=stations.find(s=>s.id===trip.target);
     clue=target;
     target.card.classList.add('mission-hint');
-    const line='Cherche '+target.short[0].toLowerCase()+target.short.slice(1)+'.';
+    const name=target.hintName ?? target.short;
+    const line='Cherche '+name[0].toLowerCase()+name.slice(1)+'.';
     mission.querySelector('b').textContent=line;
     say(line);
     target.card.focus({preventScroll:true});

@@ -76,7 +76,7 @@ export function discovery(id,title,welcome,paint,decorate,activities,{halfWidth=
         st.focusAt=anchor(st.g,0,height*.43,0);
         st.tagAt=anchor(st.g,0,height+.5,0);
         st.az=yaw+.32*facing+tilt*.5;st.el=elevation;
-        const label=(obj,name,x=0,y=0,z=0)=>ctx.part(st,name,name,anchor(obj,x,y,z),true);
+        const label=(obj,name,x=0,y=0,z=0,idle=true)=>ctx.part(st,name,name,anchor(obj,x,y,z),idle);
         const play=model(g,label,ctx);
         shadows(g);
         st.action=async()=>{

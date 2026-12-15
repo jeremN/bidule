@@ -79,6 +79,12 @@ export function flyer(g, kind) {
         'z',
         7,
       );
+      // Raised leading edge and skin folds follow the wrist into the wing tip.
+      rail(wing, [[.48,.41,2.1*s],[.32,.56,2.83*s],[-.4,.57,4.4*s]], .057, c[1]);
+      for (let j=0;j<4;j++) {
+        const d=j*.19;
+        rail(wing, [[.37,.41,2.1*s],[-.67+d,.32,1.8*s],[-1.28+d,.17,1.15*s]], .016, 0xca732b);
+      }
       for (let j = 0; j < 3; j++) horn(wing, 0.51, 0.37, s * 2.04, 0.26, 0.18, s * j * 0.11, 0.054, claw);
     } else {
       for (let j = 0; j < 22; j++) {
@@ -105,6 +111,11 @@ export function flyer(g, kind) {
       [-1.33, -0.105, s * 0.47, 0.11, 0.105],
       [-0.65, -0.04, s * 0.18, 0.24, 0.21],
     ]);
+    if (!bird) {
+      for (let j=-1;j<=1;j++)
+        horn(g,-1.7,-.29,.59*s,-.36,-.09,.12*s+j*.11,.052,c[1]);
+      oval(head, c[1], .85, .115, .217*s, .097,.041,.046);
+    }
     if (micro)
       for (let j = 0; j < 10; j++)
         feather(
@@ -301,6 +312,20 @@ export function marine(g, kind) {
         ],
         'z',
       );
+      if (long) {
+        // Pale leading edge and tapered spots stay on each moving flipper.
+        form(fin, 0xe6b3db, [
+          [.195,-.14,.36*s,0,0],
+          [.26,-.12,.74*s,.05,.058],
+          [.11,-.22,1.36*s,.047,.061],
+          [-.25,-.3,1.94*s,.035,.044],
+          [-.98,-.38,2.61*s,0,0],
+        ], 'z');
+        for (let i=0;i<5;i++) {
+          const t=i/5;
+          oval(fin, c[1], -.1-.5*t, .025-.265*t, s*(.68+1.68*t), .093-.042*t,.033,.112-.037*t);
+        }
+      }
       fins.push({ fin, s, x });
     }
   return { tail, fins, head };

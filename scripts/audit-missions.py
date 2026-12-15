@@ -90,9 +90,21 @@ with sync_playwright() as pw:
    else:card(i).click()
    assert p.locator('#sName').is_visible()
    if i==0:snap('focus')
-   elif tabs.count():snap(name)
+   elif tabs.count() or slug=='dinosaures':snap(name)
    p.locator('#go').tap()
    assert p.locator('#go').is_disabled()
+   if slug=='dinosaures':
+    numbers=[]
+    for tick in range(90):
+     p.evaluate('frame()')
+     number=p.locator('.tag.part.on span').all_text_contents()
+     if number and number[0].isdigit() and number[0] not in numbers:
+      numbers.append(number[0])
+      if number[0]==str(i+2):
+       p.evaluate('preview()')
+       p.screenshot(path=report/(slug+'-count-'+number[0]+'.png'))
+     if not p.locator('#go').is_disabled():break
+    assert numbers==[str(n) for n in range(1,i+3)],(name,numbers,errors)
    finish_action()
    assert p.locator('#goTxt').inner_text()==('Suite' if i<2 else 'Rejouer'),(errors,p.locator('#goTxt').inner_text())
    assert p.locator('#sUse').inner_text()==result
@@ -103,6 +115,14 @@ with sync_playwright() as pw:
   p.locator('#back').tap()
   assert p.locator('.card:visible').count()==before
   if tabs.count():assert tabs.is_visible()
+  if slug=='dinosaures':
+   assert before==24
+   p.set_viewport_size({'width':850,'height':530})
+   p.wait_for_timeout(300)
+   snap('island')
+   card(0).tap()
+   snap('wings')
+   p.locator('#back').tap()
   card(2).tap()
   assert not banner.is_visible()
   if slug=='espace':
