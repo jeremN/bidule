@@ -1,5 +1,29 @@
 // Each scene shows a different part of the process. The child chooses the next machine.
 export const missions = {
+  espace:{
+    title:'Prêt au décollage',
+    steps:[
+      ['atelier','Qui soulève le haut de la fusée pour l’assembler ?','Les deux étages sont emboîtés.'],
+      ['transporteur','Qui transporte la fusée sur ses chenilles ?','La fusée est arrivée au pas de tir.'],
+      ['fusee','Qui va décoller vers l’espace ?','Bravo ! La fusée a emporté le satellite.']
+    ]
+  },
+  orbite:{
+    title:'Au-dessus de la Terre',
+    steps:[
+      ['station','Où les astronautes peuvent-ils habiter dans l’espace ?','La capsule a rejoint la station.'],
+      ['satellite','Qui envoie un message avec sa grande antenne ?','Les ondes radio voyagent jusqu’à la Terre.'],
+      ['telescope','Qui regarde les étoiles avec ses miroirs dorés ?','Bravo ! Les miroirs ont guidé la lumière jusqu’à la caméra.']
+    ]
+  },
+  'lune-mars':{
+    title:'Un jardin sur Mars',
+    steps:[
+      ['habitat','Sur la Lune, de quelle maison sort l’astronaute ?','Le sas permettrait de sortir en combinaison.'],
+      ['rover','Sur Mars, qui roule sur les cailloux avec six roues ?','Le rover a étudié le sol de Mars.'],
+      ['serre','Où pourrait-on faire pousser des tomates sur Mars ?','Bravo ! Dans la serre, les plantes auraient de l’eau et de la lumière.']
+    ]
+  },
   meteo:{
     title:'Les secrets du ciel',
     steps:[

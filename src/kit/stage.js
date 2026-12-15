@@ -391,7 +391,7 @@ export function createStage(world, root, opts = {}) {
       tagsEl.appendChild(el); return { p, el };
     });
   });
-  const plan=missions[world.id];
+  const plan=missions[world.missionId ?? world.id];
   let trip=null, clue=null;
   const mission=document.createElement('button');
   mission.className='mission-banner';
@@ -417,6 +417,7 @@ export function createStage(world, root, opts = {}) {
     });
   }
   function ask(){
+    if (destinations) destinations.hidden = true;
     panel?.prepareMission?.();
     clue=null;
     current=null;activeKey=null;

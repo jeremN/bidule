@@ -62,7 +62,15 @@ with sync_playwright() as pw:
    }).map(label=>label.textContent)''')
    assert not clipped,(slug,k,clipped)
    assert p.evaluate("""[...document.querySelectorAll('.top>*:not(.spacer),.mission-banner,.sheet,.on-mission .dock .card')].filter(e=>e.getBoundingClientRect().width && getComputedStyle(e).visibility==='visible').every(e=>{let r=e.getBoundingClientRect();return r.left>=-1 && r.right<=innerWidth+1 && r.bottom<=innerHeight+1})"""),k
+  def finish_action():
+   p.evaluate("""async()=>{for(let i=0;i<420 && document.body.classList.contains('busy');i++){frame();if(i%3===0)await new Promise(r=>timer(r,3))}}""")
+   assert not p.locator('#go').is_disabled(),errors
+  tabs=p.locator('#destinations')
+  if tabs.count():
+   assert tabs.is_visible()
+   snap('destinations')
   banner.tap()
+  assert tabs.is_hidden()
   assert p.locator('.card:visible').count()==3
   steps=plans[slug]['steps']
   def card(i):return p.locator('.card[data-station="'+steps[i][0]+'"]')
@@ -82,9 +90,10 @@ with sync_playwright() as pw:
    else:card(i).click()
    assert p.locator('#sName').is_visible()
    if i==0:snap('focus')
+   elif tabs.count():snap(name)
    p.locator('#go').tap()
    assert p.locator('#go').is_disabled()
-   p.evaluate("""async()=>{for(let i=0;i<420 && document.body.classList.contains('busy');i++){frame();if(i%3===0)await new Promise(r=>timer(r,3))}}""")
+   finish_action()
    assert p.locator('#goTxt').inner_text()==('Suite' if i<2 else 'Rejouer'),(errors,p.locator('#goTxt').inner_text())
    assert p.locator('#sUse').inner_text()==result
    if i==2:snap('end')
@@ -93,8 +102,15 @@ with sync_playwright() as pw:
   assert p.locator('.mission-past').count()==0
   p.locator('#back').tap()
   assert p.locator('.card:visible').count()==before
+  if tabs.count():assert tabs.is_visible()
   card(2).tap()
   assert not banner.is_visible()
+  if slug=='espace':
+   # Launch again after the mission. The satellite must return to the fairing first.
+   p.locator('#go').tap()
+   finish_action()
+   p.evaluate('for(let i=0;i<20;i++)frame()')
+   assert p.locator('.tag.part.show span').all_text_contents()==['le satellite']
   p.locator('#back').tap()
   assert banner.is_visible()
   assert not errors,errors

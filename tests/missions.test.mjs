@@ -5,11 +5,13 @@ import { journey, missions } from '../src/kit/missions.js';
 
 for(const [world,plan] of Object.entries(missions)){
   test(world+' · les trois scènes existent et chaque action doit finir avant la suite',()=>{
-    const source=readFileSync(new URL('../src/worlds/'+world+'.js',import.meta.url),'utf8');
+    const space=['espace','orbite','lune-mars'].includes(world);
+    const files=space?['espace','space-missions']:[world];
+    const source=files.map(file=>readFileSync(new URL('../src/worlds/'+file+'.js',import.meta.url),'utf8')).join('\n');
     assert.equal(new Set(plan.steps.map(([id])=>id)).size,3);
     const trip=journey(plan);
     for(const [index,[id,question,result]] of plan.steps.entries()){
-      assert.match(source,new RegExp('\\b'+id+'\\s*:\\s*\\{\\s*(?:short|name):'));
+      assert.match(source,new RegExp('\\b'+id+'\\s*:\\s*(?:\\{\\s*(?:short|name):|mission\\()'));
       assert.ok(question.endsWith('?') && result);
       assert.equal(trip.index,index);
       assert.equal(trip.phase,'choose');

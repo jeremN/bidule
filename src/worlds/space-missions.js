@@ -64,6 +64,23 @@ function hangar(g,h) {
     box(frame,16,.22,.21,orange,0,h-.3,s*.58);
   }
   box(frame,16,.65,1.1,gold,0,h,0);
+  // Walkway, inspection ladder and a console beside the assembly bay.
+  for(const s of sides){
+    box(frame,1.35,.17,6.6,steel,s*6.66,h-2.7,-.4);
+    for(let i=0;i<5;i++)cylY(frame,.045,.93,gold,s*6,h-2.2,-3.45+i*1.52);
+    for(const dy of [1.73,2.2])cylZ(frame,.05,6.14,gold,s*6,h-dy,-.4);
+    for(const x of [6.3,7.1])cylY(frame,.055,h-2.2,white,s*x,(h-1.4)/2,3);
+    for(let y=.8;y<h-2.6;y+=.53)cylX(frame,.045,.82,gold,s*6.7,y,3);
+  }
+  rbox(frame,2.38,1.65,1.18,.13,steel,-4.5,1.24,3.54);
+  const panel=grp(frame,-4.5,2.34,3.54);
+  panel.rotation.x=-.44;
+  rbox(panel,2.56,1.44,.32,.13,ink,0,0,0);
+  box(panel,1.5,.92,.05,0x68eaff,-.29,0,.18);
+  for(let i=0;i<3;i++){
+    box(panel,.21+.27*i,.12,.04,blue,-.81+.135*i,-.24+i*.23,.22);
+    cylZ(panel,.108,.12,[orange,gold,0x47e490][i],.84,.32*i-.32,.2);
+  }
   freeze(frame);
 }
 
@@ -83,9 +100,18 @@ function satellite(g) {
   freeze(core);
   const dish=grp(g,0,1.34,0);
   cylY(dish,.25,.8,steel,0,.4,0);
-  add(dish,new THREE.CylinderGeometry(1.24,.32,.6,24),white,0,.87,0);
+  // A hollow reflector, with a rolled rim and radial stiffeners underneath.
+  const profile=Array.from({length:10},(_,i)=>new THREE.Vector2(1.24*i/9,.62+.55*(i/9)**2));
+  add(dish,new THREE.LatheGeometry(profile,32),std(white,.4,.15,{side:THREE.DoubleSide}));
+  add(dish,new THREE.TorusGeometry(1.24,.046,6,32),steel,0,1.17,0).rotation.x=Math.PI/2;
+  for(let i=0;i<8;i++){
+    const brace=grp(dish);
+    brace.rotation.y=i*Math.PI/4;
+    rod(brace,new V3(0,.37,0),new V3(1.21,1.12,0),.039,steel);
+  }
   for(const s of sides) rod(dish,new V3(s,1.17,0),new V3(0,1.86,0),.045,steel);
   sph(dish,.18,orange,0,1.86,0);
+  freeze(dish);
   dish.rotation.x=.52;
   const wings=sides.map(s=>{
     const wing=grp(g,1.8*s,0,0);
@@ -108,6 +134,15 @@ export function workshops(ctx,buildRocket) {
   const trolley=grp(hall.m,3,17.4,0);
   rbox(trolley,2,1.4,2,.18,orange,0,0,0);
   cylZ(trolley,.42,2.2,ink,0,0,0);
+  const drum=grp(trolley,0,0,1.14);
+  cylZ(drum,.53,.2,steel,0,0,0);
+  cylZ(drum,.19,.3,ink,0,0,0);
+  for(let i=0;i<6;i++){
+    const spoke=grp(drum);
+    spoke.rotation.z=i*Math.PI/3;
+    box(spoke,.105,.32,.09,gold,0,.34,.12);
+  }
+  freeze(drum);
   const cable=cylY(trolley,.065,1,ink,0,0,0);
   const hook=grp(trolley);
   cylY(hook,.24,.46,gold,0,.22,0);
@@ -117,6 +152,7 @@ export function workshops(ctx,buildRocket) {
     upper.position.set(x,y,0);
     trolley.position.x=x-3;
     const length=17.4-1.52-y-5.7;
+    drum.rotation.z=y/.53;
     hook.position.y=-length;
     cable.scale.y=length;
     cable.position.y=-length/2;
@@ -196,6 +232,15 @@ export function observatory(ctx) {
   }
   rbox(shield,3,1.2,2,.22,gold,0,-1.28,0);
   cylZ(shield,.45,.5,ink,0,-1.27,1.1);
+  for(const s of sides){
+    // Hinged spreaders tension the stacked sunshield membranes.
+    for(const z of [-1,1]){
+      const tip=new V3(4.98*s,-.8,1.91*z);
+      rod(shield,new V3(s,-1.45,z*.7),tip,.075,steel);
+      rod(shield,tip,new V3(5.1*s,0,1.94*z),.056,orange);
+    }
+    for(let i=0;i<6;i++)box(shield,.76,.063,.1,ink,.96*s,-1.57+i*.12,1.01);
+  }
   freeze(shield);
   const mirror=grp(scope.m,0,1,-.8);
   const leaves=sides.map(s=>grp(mirror,s*1.94,0,0));
@@ -252,6 +297,20 @@ export function outposts(ctx,moonHabitat,astronaut) {
   const hatch=grp(seal,-.95,0,.15);
   cylZ(hatch,.93,.21,white,.95,0,0);
   cylZ(hatch,.59,.22,blue,.95,0,.02);
+  for(let i=0;i<12;i++){
+    const rim=grp(hatch,.95,0,.12);
+    rim.rotation.z=i*Math.PI/6;
+    cylZ(rim,.061,.08,steel,0,.78,0,6);
+  }
+  const lock=grp(hatch,.95,0,.34);
+  cylZ(lock,.14,.41,ink,0,0,-.08);
+  add(lock,new THREE.TorusGeometry(.43,.066,8,24),orange);
+  for(let i=0;i<3;i++){
+    const spoke=grp(lock);
+    spoke.rotation.z=i*2*Math.PI/3;
+    box(spoke,.078,.43,.075,gold,0,.215,0);
+  }
+  freeze(lock);
   const crew=astronaut(home.m,3.6,.02,8,1.18);
   crew.visible=false;
   crew.rotation.y=-Math.PI/2;
@@ -265,11 +324,13 @@ export function outposts(ctx,moonHabitat,astronaut) {
     await Promise.all([step('Les panneaux se tourneraient vers le Soleil.','panneaux'),tw(1.6,k=>panels.forEach(p=>p.rotation.x=1.4-k*.95))]);
     await Promise.all([step('On déplierait le sas pour sortir sans perdre l’air de la base.','sas'),
       tw(1.4,k=>{tube.scale.z=.12+.88*k;seal.position.z=4+4*tube.scale.z;})]);
+    await to(lock.rotation,'z',Math.PI,.7);
     await to(hatch.rotation,'y',-1.6,1);
     crew.visible=true;
     await Promise.all([step('En combinaison, on pourrait sortir explorer la Lune !','sortie'),
       tw(2,k=>{crew.position.z=8+3*k;crew.position.y=.02+.27*Math.abs(Math.sin(k*4*Math.PI));})]);
     await to(hatch.rotation,'y',0,1);
+    await to(lock.rotation,'z',0,.7);
     chime();
   };
   shadows(home.m);
@@ -293,6 +354,12 @@ export function outposts(ctx,moonHabitat,astronaut) {
     rbox(frame,11,.76,1.8,.18,white,0,1.32,s*1.5);
     box(frame,10.6,.12,1.52,ink,0,1.72,s*1.5);
     cylX(frame,.12,12,blue,0,1.9,s*2.44);
+    const tank=grp(frame,-5.98,1,s*2.44);
+    cylY(tank,.52,1.32,blue,0,.72,0);
+    for(const y of [.23,1.19])cylY(tank,.56,.11,white,0,y,0);
+    cylY(tank,.28,.22,steel,0,1.48,0);
+    cylY(tank,.15,.13,orange,0,1.64,0);
+    for(let i=-3;i<=3;i++)cylZ(frame,.08,.36,steel,i*1.52,1.9,s*2.28);
   }
   freeze(frame);
   const lamps=std(0xffc9ec,.4,.1,{emissive:0xff77c4,emissiveIntensity:.1});

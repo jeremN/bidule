@@ -234,12 +234,20 @@ const base = {
       part(st, 'etage', 'le premier étage', anchor(R.core, 0, 5, 1), false);
       part(st, 'coiffe', 'la coiffe', anchor(R.upper, 0, 4.5, 1), true);
       part(st, 'satellite', 'le satellite', anchor(R.sat, 0, 1.5, 0), false);
+      const satelliteFocus = anchor(R.sat, 0, .8, 0);
+      const launchLabels = st.parts.filter(p => p.idle);
+      function showPayload(deployed) {
+        st.size = deployed ? { w: 5, h: 5 } : { w: 12, h: 20 };
+        st.focusAt = deployed ? satelliteFocus : follow;
+        for (const p of launchLabels) p.idle = !deployed;
+        st.parts.find(p => p.key === 'satellite').idle = deployed;
+      }
       const follow = anchor(R.g, 0, 7, 0); st.focusAt = follow; st.size = { w: 12, h: 20 }; st.tagAt = anchor(S, 0, 17, 0);
       st.update = () => {
         if (st.firing) { burn(st.nozz, 1); plume.scale.set(1 + rnd(-0.1, 0.1), 1 + rnd(-0.15, 0.15), 1); if (R.g.position.y < 6) groundSmoke(S.position, 1); }
       };
       st.action = async function () {
-        if (st.done) { await Promise.all([step('Une nouvelle fusée est prête !', 'tour'), sleep(0.3)]); restore(saved); R.panels.forEach((p) => (p.rotation.x = 0)); arms.forEach((a) => (a.rotation.y = 0)); st.focusAt = follow; pop(R.g, 0.8); st.done = false; }
+        if (st.done) { restore(saved); showPayload(false); await Promise.all([step('Une nouvelle fusée est prête !', 'tour'), sleep(0.3)]); R.panels.forEach((p) => (p.rotation.x = 0)); arms.forEach((a) => (a.rotation.y = 0)); pop(R.g, 0.8); st.done = false; }
         await Promise.all([step('Les bras de la tour s’écartent.', 'tour'), ...arms.map((a) => to(a.rotation, 'y', -1.4, 1.6))]);
         await countdown();
         engineOn(34); st.nozz = [...R.nozzles]; st.firing = true; plume.visible = true;
@@ -256,6 +264,9 @@ const base = {
         R.core.visible = false; st.firing = false; plume.visible = false; engineOff();
         await Promise.all([step('La coiffe s’ouvre... voilà le satellite !', 'coiffe'), ...R.fair.map((f, i) => tw(1.8, (k) => { f.rotation.z = (i ? -1 : 1) * k * 1.3; f.position.x = (i ? -1 : 1) * k * 1.4; f.scale.setScalar(Math.max(0.01, 1 - k * 0.6)); }))]);
         R.fair.forEach((f) => (f.visible = false));
+        showPayload(true);
+        await Promise.all([step('Le satellite se sépare de la fusée.', 'satellite'),
+          to(R.sat.position, 'y', 6, 1.8), to(R.sat.rotation, 'y', Math.PI / 2, 1.8)]);
         await Promise.all([step('Il déplie ses panneaux solaires pour prendre l’énergie du Soleil.', 'satellite'), ...R.panels.map((p, i) => to(p.rotation, 'x', (i ? 1 : -1) * Math.PI / 2, 1.6, easeBack))]);
         chime(); st.done = true;
       };
@@ -347,6 +358,7 @@ const base = {
     /* ---- transporteur à chenilles ---- */
     if (this.order.includes('transporteur')) (function () {
       const st = makeStation('transporteur'), S = st.g, START = 0.6, END = 11;
+      st.az = S.rotation.y + Math.PI - .58;
       const vab = grp(S, START - 0.5, 0, 8); // the hangar sits behind the crawler, away from the camera
       rbox(vab, 7, 15, 7.5, 0.1, SM.off, 0, 7.5, 0); for (let z = -3; z <= 3; z += 1) box(vab, 7.05, 14.8, 0.06, 0xc9ccd8, 0, 7.4, z);
       rbox(vab, 7.2, 0.3, 7.7, 0.08, SM.panel, 0, 15.1, 0);
@@ -409,7 +421,7 @@ const base = {
       part(st, 'chenilles', 'les huit chenilles', anchor(st.tracks[0].g, 0, 0.5, 0.4), true);
       part(st, 'verins', 'les vérins', anchor(m, 2.8, 1.4, 2.8), true);
       part(st, 'fusee', 'la fusée', anchor(R.g, 0, 8, 0), true);
-      part(st, 'hangar', 'le hangar', anchor(vab, 3.6, 12, 0), true);
+      part(st, 'hangar', 'le hangar', anchor(vab, 3.6, 12, 0), false);
       part(st, 'pas', 'le pas de tir', anchor(pad, 0, 2, 0), false);
       st.focusAt = anchor(m, 0, 4, 0); st.size = { w: 15, h: 15 }; st.tagAt = anchor(m, 0, 12, 0);
       st.update = (dt) => roll(st, dt);
@@ -870,7 +882,7 @@ const base = {
 export default base;
 export function spaceWorld(zone) {
   if (zone === 'orbit') return {
-    ...base, zone, order: ['station','satellite','telescope'],
+    ...base, zone, missionId:'orbite', order: ['station','satellite','telescope'],
     title: 'En orbite', titleHtml: 'En <span>orbite</span>',
     subtitle: 'Observe les étoiles avec le télescope et rejoins la station au-dessus de la Terre !',
     welcome: 'Nous voilà en orbite autour de la Terre ! Déplie les panneaux du satellite.',
@@ -879,7 +891,7 @@ export function spaceWorld(zone) {
     ground: { surface: () => null, floorY: -20 }
   };
   if (zone === 'explore') return {
-    ...base, zone, order: ['rover','serre','module','habitat'],
+    ...base, zone, missionId:'lune-mars', order: ['rover','serre','module','habitat'],
     title: 'La Lune et Mars', titleHtml: 'La Lune et <span>Mars</span>',
     subtitle: 'Fais rouler le rover sur Mars et explore une future base sur la Lune !',
     welcome: 'À gauche, le sol rouge de Mars. À droite, la Lune. Imagine ta future maison !',
