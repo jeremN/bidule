@@ -44,6 +44,7 @@ import { Route as MusiqueRouteImport } from './routes/musique'
 import { Route as OrbiteRouteImport } from './routes/orbite'
 import { Route as ParentsRouteImport } from './routes/parents'
 import { Route as PortRouteImport } from './routes/port'
+import { Route as PotagerRouteImport } from './routes/potager'
 import { Route as RailRouteImport } from './routes/rail'
 import { Route as RecyclageRouteImport } from './routes/recyclage'
 import { Route as SecoursRouteImport } from './routes/secours'
@@ -228,6 +229,11 @@ const PortRoute = PortRouteImport.update({
   path: '/port',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PotagerRoute = PotagerRouteImport.update({
+  id: '/potager',
+  path: '/potager',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RailRoute = RailRouteImport.update({
   id: '/rail',
   path: '/rail',
@@ -305,6 +311,7 @@ export interface FileRoutesByFullPath {
   '/orbite': typeof OrbiteRoute
   '/parents': typeof ParentsRoute
   '/port': typeof PortRoute
+  '/potager': typeof PotagerRoute
   '/rail': typeof RailRoute
   '/recyclage': typeof RecyclageRoute
   '/secours': typeof SecoursRoute
@@ -350,6 +357,7 @@ export interface FileRoutesByTo {
   '/orbite': typeof OrbiteRoute
   '/parents': typeof ParentsRoute
   '/port': typeof PortRoute
+  '/potager': typeof PotagerRoute
   '/rail': typeof RailRoute
   '/recyclage': typeof RecyclageRoute
   '/secours': typeof SecoursRoute
@@ -396,6 +404,7 @@ export interface FileRoutesById {
   '/orbite': typeof OrbiteRoute
   '/parents': typeof ParentsRoute
   '/port': typeof PortRoute
+  '/potager': typeof PotagerRoute
   '/rail': typeof RailRoute
   '/recyclage': typeof RecyclageRoute
   '/secours': typeof SecoursRoute
@@ -443,6 +452,7 @@ export interface FileRouteTypes {
     | '/orbite'
     | '/parents'
     | '/port'
+    | '/potager'
     | '/rail'
     | '/recyclage'
     | '/secours'
@@ -488,6 +498,7 @@ export interface FileRouteTypes {
     | '/orbite'
     | '/parents'
     | '/port'
+    | '/potager'
     | '/rail'
     | '/recyclage'
     | '/secours'
@@ -533,6 +544,7 @@ export interface FileRouteTypes {
     | '/orbite'
     | '/parents'
     | '/port'
+    | '/potager'
     | '/rail'
     | '/recyclage'
     | '/secours'
@@ -579,6 +591,7 @@ export interface RootRouteChildren {
   OrbiteRoute: typeof OrbiteRoute
   ParentsRoute: typeof ParentsRoute
   PortRoute: typeof PortRoute
+  PotagerRoute: typeof PotagerRoute
   RailRoute: typeof RailRoute
   RecyclageRoute: typeof RecyclageRoute
   SecoursRoute: typeof SecoursRoute
@@ -836,6 +849,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/potager': {
+      id: '/potager'
+      path: '/potager'
+      fullPath: '/potager'
+      preLoaderRoute: typeof PotagerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rail': {
       id: '/rail'
       path: '/rail'
@@ -931,6 +951,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrbiteRoute: OrbiteRoute,
   ParentsRoute: ParentsRoute,
   PortRoute: PortRoute,
+  PotagerRoute: PotagerRoute,
   RailRoute: RailRoute,
   RecyclageRoute: RecyclageRoute,
   SecoursRoute: SecoursRoute,

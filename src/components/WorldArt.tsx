@@ -152,6 +152,11 @@ export const worlds = [
     text: 'Ouvre le robinet, lave et étends le linge, puis passe l’aspirateur.',
     page: 6, panel: 3
   },
+  {
+    to: '/potager', title: 'Le potager',
+    text: 'Arrose les tomates, suis une abeille, récolte une carotte et regarde le ver de terre creuser.',
+    image: 'potager'
+  },
 ] as const;
 
 export function WorldArt({ world: w, eager = false }: { world: typeof worlds[number], eager?: boolean }) {
