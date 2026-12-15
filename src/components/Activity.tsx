@@ -1,3 +1,4 @@
+import { Pilot } from './Pilot';
 import { Link } from '@tanstack/react-router';
 import { useEffect, useState, type ReactNode } from 'react';
 
@@ -17,7 +18,7 @@ export function ContinueButton({next,replay=false}:{next:()=>void;replay?:boolea
   return <button className="engins-link" onClick={next} onPointerUp={e=>{
     if (e.pointerType==='touch' && e.isPrimary &&
         document.elementFromPoint(e.clientX,e.clientY)===e.currentTarget) next();
-  }}>{replay?'Bravo ! Rejouer ↻':'Bravo ! Suite →'}</button>;
+  }}>{replay && <svg className="bravo-bird" aria-hidden="true" viewBox="0 0 100 80" width="46"><Pilot x={56} y={74} angle={-9}/></svg>}{replay?'Bravo ! Rejouer ↻':'Bravo ! Suite →'}</button>;
 }
 
 export function Activity({ game, prompt, spoken=prompt, lang, children, won, praise='Bravo !', praiseLang='fr-FR', restart }: {

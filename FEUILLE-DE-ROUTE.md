@@ -40,6 +40,11 @@ Les neuf compléments portent le catalogue à 45 activités de petite section et
 - [x] [Cartographie 2026–2027](PROGRAMMES.md) des huit classes et des 110 activités du catalogue, priorités par niveau, sources et droits de réutilisation.
 - [x] Repères dans l’espace parents avec jeux de découverte, entraînements et propositions hors écran. Les parcours dédiés de GS et d’élémentaire restent prévus aux phases 8, 14 et 15.
 
+## Phase 3 · Illustrations et transitions
+
+- [x] Les 110 activités disposent de vignettes distinctes, dont 25 scènes BD dédiées au geste ou au sujet du jeu. Le [contrôle des cartes](scripts/audit-cartes.py) couvre les menus de maternelle, de logique et d’anglais.
+- [x] Entrée courte des titres et consignes, geste du piaf sur le bouton de reprise, retour à la bonne carte. Vérification avec et sans réduction des animations dans Chromium.
+
 ## Parcours à long terme
 
 1. **Petite et moyenne section.** Compléter les lots ci-dessus, puis combler les besoins de langage, manipulation, motricité et autonomie. Viser environ 60 propositions par niveau si elles présentent des objectifs distincts.

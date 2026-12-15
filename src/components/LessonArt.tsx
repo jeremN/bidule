@@ -1,10 +1,15 @@
+import { comicCard } from './ComicCard';
+import { Face, Sense } from './Discovery';
+import { Season } from './Seasons';
+import { Child } from './Body';
+import { EnglishArt } from './EnglishArt';
 import { BeatArt } from './BeatArt';
-import { Accessory, Dish, WashArt } from './RoutineArt';
+import { Dish, WashArt } from './RoutineArt';
 import type { ReactNode } from 'react';
 import { Animal } from './Animal';
 import { WildArt } from './WildArt';
 import { Pilot } from './Pilot';
-import { Bird } from './LogicArt';
+import { Bird, Domino, Star } from './LogicArt';
 import { Apple, Fir } from './Manipulate';
 import { Item } from './ItemArt';
 import { ObjectCard, Moment } from './Everyday';
@@ -61,10 +66,8 @@ export function lessonArt(id:Game){
     case 'pulse':return <Pair><BeatArt foot={false}/><BeatArt foot/></Pair>;
     case 'roomWalk':return <Pair><BeatArt foot/><Item id={6}/></Pair>;
     case 'copyMat':return <Pair><Item id={4}/><Sock id={0}/></Pair>;
-    case 'dress':return <Pair><Accessory id={0}/><Bird/></Pair>;
     case 'setTable':return <Pair><Dish id={0}/><Dish id={2}/></Pair>;
     case 'wash':return <Pair><WashArt id={1}/><WashArt id={2}/></Pair>;
-    case 'describe':return <Pair><Bird/><Item id={5}/><Apple/></Pair>;
     case 'remember':return <Pair><Item id={6}/><Item id={8}/></Pair>;
     case 'guide':return <Pair><Table place={1}/><Item id={4}/></Pair>;
     case 'syllables':return <Pair><Animal kind="chat" cutout/><Animal kind="mouton" cutout/></Pair>;
@@ -98,7 +101,6 @@ export function lessonArt(id:Game){
     case 'share':return <Pair><WildArt id="rabbit"/><Item id={2}/></Pair>;
     case 'ordinal':return <Pair><Animal kind="chat" cutout/><Animal kind="cochon" cutout/><Animal kind="chien" cutout/></Pair>;
     case 'days':return <Pair><Moment index={0}/><Moment index={1}/></Pair>;
-    case 'satchel':return <Pair><Item id={4}/><Item id={5}/></Pair>;
     case 'nest':return <Scene><StoryPanel scene={2} stage={0}/></Scene>;
     case 'motif':return <Pattern ids={[2,0,1,2]}/>;
     case 'mosaic':return <Scene><Picture scene={0} done={false}/></Scene>;
@@ -136,6 +138,19 @@ export function lessonArt(id:Game){
       <rect x="0" y="16" width="60" height="55" rx="7" fill={paint[i]}/><path d="M11 27H49V47H11Z" fill="#fffbec"/>
       <circle cx="13" cy="73" r="9" fill="#687c9d"/><circle cx="47" cy="73" r="9" fill="#687c9d"/>
     </g>)}<path d="M6 114H204"/></Drawing>;
-    default:return null;
+    case 'maze':return <span className="art pets"><Bird/><Star/></span>;
+    case 'dominoes':return <span className="art pets senses"><Domino tile={[1,3]}/><Domino tile={[3,5]}/></span>;
+    case 'sudoku':return <span className="art pets"><Animal kind="cochon"/><Animal kind="canard"/></span>;
+    case 'foodWords':case 'actionWords':case 'feelingWords':case 'clothesWords':return <span className="art pets"><EnglishArt game={id} index={id==='feelingWords'?2:0}/><EnglishArt game={id} index={id==='actionWords'?5:1}/></span> ;
+    case 'rhymes':return <span className="art pets"><Animal kind="mouton"/><Animal kind="canard"/></span> ;
+    case 'seasons':return <span className="art pets"><Season index={0}/><Season index={2}/></span> ;
+    case 'body':return <span className="art pets body-art"><Child/></span> ;
+    case 'objects':return <span className="art pets senses"><ObjectCard index={2}/><ObjectCard index={5}/></span> ;
+    case 'moments':return <span className="art pets"><Moment index={0}/><Moment index={2}/></span> ;
+    case 'friends':return <span className="art pets"><Face mood={3}/><Face mood={0}/></span> ;
+    case 'emotions':return <span className="art pets"><Face mood={0}/><Face mood={1}/></span> ;
+    case 'senses':return <span className="art pets senses"><Sense index={0}/><Sense index={1}/></span> ;
+    case 'animals':return <span className="art pets"><Animal kind="chat"/><Animal kind="chien"/></span> ;
+    default:return comicCard(id);
   }
 }

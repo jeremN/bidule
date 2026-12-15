@@ -149,3 +149,5 @@ Le script `scripts/audit-maternelle.py` utilise Python 3.10 ou plus récent, Pla
 Après `npm run build` sans préfixe, lancer `python -m http.server 4232 --bind 127.0.0.1 --directory dist/client` puis, dans un autre terminal, `BIDULE_URL=http://127.0.0.1:4232/ python scripts/audit-maternelle.py`. Avec la compilation GitHub Pages, servir le dossier compilé sous `/bidule/` et conserver l’adresse par défaut du script.
 
 La variable `CHROMIUM` permet de préciser le chemin du navigateur. Pour enregistrer des captures, définir `BIDULE_SHOTS=mirror,teeth` ou `BIDULE_SHOTS=all` et, si nécessaire, `BIDULE_REPORT` pour le répertoire de sortie. Ces contrôles simulent un écran tactile et complètent les essais de manches entières et la vérification manuelle des dessins.
+
+Pour vérifier les vignettes, lancer `python scripts/audit-cartes.py` avec le même serveur local que pour l’audit de maternelle. Le script contrôle les quatre menus à 320 pixels, recherche les illustrations manquantes ou identiques et produit une planche dans `/tmp/bidule-audit/cartes.png`. Une inspection visuelle permet ensuite de repérer les scènes trop proches ou mal cadrées.
