@@ -1,3 +1,4 @@
+import { Describe, Remember, Guide } from '../components/Duo';
 import { Logic } from '../components/Logic';
 import { Wildlife } from '../components/Wildlife';
 import { Health } from '../components/Health';
@@ -46,6 +47,9 @@ function Mission() {
   if (id === 'memory') return <Memory/>;
   if (id === 'sort') return <Sort/>;
   if (id === 'ordinal' || id === 'harvest' || id === 'beats') return <Middle key={id} game={id}/>;
+  if (id === 'describe') return <Describe/>;
+  if (id === 'remember') return <Remember/>;
+  if (id === 'guide') return <Guide/>;
   if (id === 'tell') return <Tell/>;
   if (id === 'orders' || id === 'riddles') return <ListenAndSpeak key={id} game={id}/>;
   if (id === 'split' || id === 'motif' || id === 'nest') return <Maths key={id} game={id}/>;

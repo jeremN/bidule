@@ -56,6 +56,9 @@ function Pattern({ids}:{ids:number[]}){
 
 export function lessonArt(id:Game){
   switch(id){
+    case 'describe':return <Pair><Bird/><Item id={5}/><Apple/></Pair>;
+    case 'remember':return <Pair><Item id={6}/><Item id={8}/></Pair>;
+    case 'guide':return <Pair><Table place={1}/><Item id={4}/></Pair>;
     case 'syllables':return <Pair><Animal kind="chat" cutout/><Animal kind="mouton" cutout/></Pair>;
     case 'episodes':return <Pair><StoryPanel scene={1} stage={0}/><StoryPanel scene={1} stage={2}/></Pair>;
     case 'letters':return <Letters text="ABC"/>;

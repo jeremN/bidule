@@ -27,7 +27,7 @@ Le [contrôle mobile](scripts/audit-maternelle.py) examine les écrans de dépar
 
 La plupart des activités actuelles invitent à reconnaître une image, choisir ou tracer. Les compléments viseront la parole spontanée, les gestes de la vie quotidienne et les manipulations avec un proche. Chaque séance doit être possible sans microphone ni notation.
 
-- [ ] Langage oral en duo. Décrire une scène, donner une consigne à un proche et raconter un événement avec un début et une fin.
+- [x] Langage oral en duo. Décrire une scène, donner une consigne à un proche et raconter un événement avec un début et une fin.
 - [ ] Autonomie. S’habiller selon le temps, mettre la table et ordonner les gestes du lavage des mains.
 - [ ] Motricité et manipulation. Imiter un rythme avec le corps, suivre un trajet dans la pièce et refaire un modèle avec des objets disponibles à la maison.
 
