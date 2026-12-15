@@ -24,6 +24,7 @@ const middleGroups: [string,Game[]][] = [
   ['Je me repère',['days','nest','motif','mosaic']],
   ['J’écoute et je raconte',['orders','riddles','beats','initial','tell','melody','petCount']],
   ['Les lettres et les tracés',['cases','zigzag','capitals']],
+  ['Mon corps et les autres',['friends','organs','crossing']],
   ['Je découvre le monde',['butterfly','magnet']]
 ];
 
@@ -50,6 +51,7 @@ export function Menu({ section }: {section: keyof typeof sections}) {
               id==='body' ? <span className="art pets body-art"><Child/></span> :
               id==='objects' || id==='homeWords' ? <span className="art pets senses"><ObjectCard index={2}/><ObjectCard index={5}/></span> :
               id==='moments' ? <span className="art pets"><Moment index={0}/><Moment index={2}/></span> :
+              id==='friends' ? <span className="art pets"><Face mood={3}/><Face mood={0}/></span> :
               id==='emotions' ? <span className="art pets"><Face mood={0}/><Face mood={1}/></span> :
               id==='senses' ? <span className="art pets senses"><Sense index={0}/><Sense index={1}/></span> :
               id==='animals' || id==='farmWords' ? <span className="art pets"><Animal kind="chat"/><Animal kind="chien"/></span> :

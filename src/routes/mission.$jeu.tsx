@@ -12,6 +12,7 @@ import { LetterPairs, Butterfly } from '../components/Discover';
 import { Journey } from '../components/Journey';
 import { Mosaic, Magnet, Melody } from '../components/Lab';
 import { FirstWords } from '../components/FirstWords';
+import { Together } from '../components/Together';
 import { Middle } from '../components/Middle';
 import { Guided } from '../components/Guided';
 import { Letters } from '../components/Letters';
@@ -44,6 +45,7 @@ function Mission() {
   if (id === 'mosaic') return <Mosaic/>;
   if (id === 'magnet') return <Magnet/>;
   if (id === 'melody') return <Melody/>;
+  if (id === 'friends' || id === 'organs' || id === 'crossing') return <Together key={id} game={id}/>;
   if (id === 'guided') return <Guided/>;
   if (id === 'letters') return <Letters/>;
   if (id === 'build') return <Build/>;

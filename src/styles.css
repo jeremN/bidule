@@ -872,3 +872,18 @@ html:not(.in-world) body,.world-loader{
 .word-picks[data-pets=true] .tile svg{width:21%;border-radius:14px}
 .sound-key{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px;margin:14px auto 0;background:#fffdf6;border:2px solid;border-radius:16px;box-shadow:0 3px;padding:5px;width:100%;min-height:48px;font:550 clamp(15px,3vw,20px)/1.1 var(--f-display)}
 .word-answer{gap:12px}
+
+.together-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:min(100%,52svh,440px);margin:20px auto}
+.together-actions button,.friend-face{border:3px solid var(--ink);border-radius:20px;background:#fffdf6;box-shadow:0 4px var(--ink);overflow:hidden}
+.together-actions button{font:600 clamp(16px,3vw,21px)/1.15 var(--f-display);padding-bottom:8px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.together-actions button[data-right=true]{background:#92edc7}
+.together-actions svg,.friend-face svg{width:100%;display:block}
+.together-actions svg{margin-bottom:5px;max-height:17svh}
+.friend-face{width:min(36vw,155px);margin:18px auto}
+@media(max-width:520px){
+ .activity:has(.street-options) h1{margin:12px auto}
+ .activity:has(.street-options) .lab-scene{margin:10px auto;max-width:39svh}
+ .street-options{margin:14px auto}
+ .street-options svg{max-height:11svh}
+ .activity:has(.street-options) .feedback{margin:10px auto}
+}
