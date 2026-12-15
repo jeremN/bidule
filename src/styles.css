@@ -666,3 +666,12 @@ html:not(.in-world) body,.world-loader{
 .models svg{display:block;width:60px;margin:auto}
 .activity .paper{width:min(100%,520px)}
 .activity .story-end button:disabled{opacity:.5}
+.sort-item,.sort-example,.sort-pocket>span{display:grid;place-items:center;overflow:hidden;border:3px solid var(--ink);border-radius:16px;background:#fff3cd;aspect-ratio:17/15}
+.sort-item{width:min(50%,185px);margin:18px auto;box-shadow:0 4px var(--ink)}
+.sort-boxes{display:flex;justify-content:center;gap:10px;margin:26px auto;max-width:530px}
+.sort-boxes button{flex:1;min-width:0;max-width:172px}
+.sort-example{margin:0 3% -7px}
+.sort-boxes svg,.sort-item svg,.sort-boxes .machine-hint,.sort-item .machine-hint{display:block;width:100%;border-radius:0}
+.sort-pocket{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1.75;gap:3%;background:#ffbc5f;border:3px solid;border-radius:8px 8px 18px 18px;box-shadow:0 4px var(--ink)}
+.sort-pocket>span{width:45%;border-radius:8px;border-width:2px}
+.sort-boxes [data-guide=true] .sort-pocket{background:#96efac;outline:4px solid #087759}

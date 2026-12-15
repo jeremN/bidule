@@ -39,6 +39,8 @@ export const skills = {
   letters: ['apprendre','Mes lettres','Reconnaître les premières lettres d’un prénom ou du mot PIAF en capitales.','jouets'],
   words: ['apprendre','Les mots du chantier','Associer le nom d’un engin à son image et à son rôle.','travaux'],
   position: ['apprendre','Où est le piaf ?','Comprendre « sur », « sous » et « à côté ».','maison'],
+  rhymes: ['apprendre','Les rimes','Écouter la fin de deux mots et repérer un son commun.','ferme'],
+  sort: ['apprendre','Chacun sa boîte','Classer des animaux, des engins et des objets du quotidien à partir d’un exemple.','jouets'],
   syllables: ['apprendre','Ça commence pareil','Écouter la première syllabe de deux mots avec un adulte.','ferme'],
   echo: ['apprendre','Les tambours','Reproduire une courte suite de sons graves et aigus avec un repère visuel.','musique'],
   arches: ['apprendre','Les petits ponts','Tracer des ponts à l’endroit et à l’envers.','ville'],

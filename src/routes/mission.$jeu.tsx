@@ -5,6 +5,7 @@ import { Listen, isListening } from '../components/Listen';
 import { Living } from '../components/Living';
 import { Manipulate } from '../components/Manipulate';
 import { Observation } from '../components/Observation';
+import { Sort } from '../components/Sort';
 import { Guided } from '../components/Guided';
 import { Letters } from '../components/Letters';
 import { Build } from '../components/Build';
@@ -26,6 +27,7 @@ function Mission() {
   if (id === 'echo') return <Echo/>;
   if (id === 'living') return <Living/>;
   if (id === 'memory') return <Memory/>;
+  if (id === 'sort') return <Sort/>;
   if (id === 'guided') return <Guided/>;
   if (id === 'letters') return <Letters/>;
   if (id === 'build') return <Build/>;

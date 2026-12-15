@@ -9,16 +9,8 @@ import { Face, Sense, babies, emotions, senses } from './Discovery';
 import { objects, moments, ObjectCard, Moment } from './Everyday';
 import { Season, seasons } from './Seasons';
 import { Pilot } from './Pilot';
-import machines from '../art/dock/chantier.webp';
+import { MachineCard, vehicles } from './MachineCard';
 
-const vehicles = [
-  [0,'la pelleteuse','Elle creuse avec son godet.'],
-  [1,'le camion-benne','Il transporte la terre dans sa benne.'],
-  [5,'la grue','Elle soulève les charges avec son crochet.'],
-  [7,'la bétonnière','Sa cuve tourne pour mélanger le béton.'],
-  [9,'le bulldozer','Il pousse la terre avec sa grande lame.'],
-  [11,'le rouleau compresseur','Il tasse le sol avec son rouleau.']
-] as const;
 const places = ['sur la table','sous la table','à côté de la table'];
 const syllables = [
   [animals[0],'chapeau','cha'],
@@ -28,7 +20,12 @@ const syllables = [
 ] as const;
 const farmWords=['cat','dog','cow','pig','sheep','duck'] as const;
 const homeWords=['toothbrush','spoon','umbrella','comb','pencil','key'] as const;
-const bank = {seasons,farmWords,homeWords,objects,moments,syllables,position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
+// Only one animal per ending. Mouton and cochon would both rhyme with bouton.
+const rhymes=[
+  [animals[0],'chocolat'],[animals[1],'magicien'],[animals[2],'moustache'],
+  [animals[4],'bouton'],[animals[5],'foulard']
+] as const;
+const bank = {rhymes,seasons,farmWords,homeWords,objects,moments,syllables,position:places,words:vehicles,animals,actions,transport,babies,emotions,senses};
 type Listening = keyof typeof bank;
 
 export function isListening(id:string):id is Listening {
@@ -56,6 +53,11 @@ function question(game:Listening,i:number) {
     const prompt=game==='emotions' ? line+' Trouve le piaf.' : line;
     return {label,prompt,explanation,image:game==='emotions'?<Face mood={i}/>:<Sense index={i}/>};
   }
+  if (game==='rhymes') {
+    const [[kind,label],word]=rhymes[i];
+    return {label,prompt:'Quel animal rime avec « '+word+' » ?',
+      explanation:label+' rime avec '+word+'. Écoute la fin. '+kind+', '+word+' !',image:<Animal kind={kind}/>};
+  }
   if (game==='syllables') {
     const [[kind,label],word,sound]=syllables[i];
     return {label,prompt:'Quel animal commence comme « '+word+' » ?',
@@ -72,9 +74,9 @@ function question(game:Listening,i:number) {
     return {label,prompt:'Trouve le piaf '+places[i]+' !',explanation:label+'.',image:<Table place={i}/>};
   }
   if (game==='words') {
-    const [panel,label,explanation]=vehicles[i];
+    const [,label,explanation]=vehicles[i];
     return {label,prompt:'Trouve '+label+' !',explanation,
-      image:<span className="machine-hint"><img src={machines} alt="" style={{top:-100*panel+'%'}}/></span>};
+      image:<MachineCard index={i}/>};
   }
   if (game==='animals') {
     const [kind,label,cry,explanation]=animals[i];
@@ -137,7 +139,7 @@ export function Listen({game}: {game:Listening}) {
     if (won) {setTasks(questions(game)); assist(false);}
     choose(undefined); show(false); advance(won ? 0 : step + 1);
   }
-  return <Activity game={game} prompt={prompt} lang={lang} won={won} restart={next}>
+  return <Activity game={game} prompt={prompt} lang={lang} praise={game==='rhymes'?'Bravo ! '+explanation:undefined} won={won} restart={next}>
     <div key={step} className={'listening ' + (wide ? 'vehicles' : '')}>
       {choices.map(i => {
         const card=question(game,i);
