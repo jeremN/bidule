@@ -1,3 +1,4 @@
+import { Errands } from '../components/Errands';
 import { Geometry } from '../components/Geometry';
 import { Balance, Beans, Changes } from '../components/Experiments';
 import { Mix, Week, Phrase } from '../components/Daily';
@@ -52,6 +53,7 @@ function Mission() {
   if (id === 'balance') return <Balance/>;
   if (id === 'beans') return <Beans/>;
   if (id === 'changes') return <Changes/>;
+  if (id === 'market' || id === 'share' || id === 'satchel') return <Errands key={id} game={id}/>;
   if (id === 'tangram' || id === 'mirror' || id === 'cubes') return <Geometry key={id} game={id}/>;
   if (id === 'mix') return <Mix/>;
   if (id === 'week') return <Week/>;

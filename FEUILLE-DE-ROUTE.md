@@ -9,7 +9,7 @@ Chaque ligne correspond à un lot jouable. Les fonctionnalités déjà présente
 - [x] 01 · Mélanges, semaine illustrée, construction de phrases.
 - [x] 02 · Balance, germination, changements d’état de l’eau.
 - [x] 03 · Tangram, symétrie, construction de cubes.
-- [ ] 04 · Petit marché, partage, mémorisation du cartable.
+- [x] 04 · Petit marché, partage, mémorisation du cartable.
 - [ ] 05 · Approfondir le corps, découvrir les dents et l’alimentation.
 - [ ] 06 · Chaînes alimentaires, familles animales, habitats.
 - [ ] 07 · Compléter les 26 capitales, enrichir les activités phonologiques.

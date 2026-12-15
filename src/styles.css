@@ -940,3 +940,23 @@ html:not(.in-world) body,.world-loader{
 .cube-controls button:nth-child(3){grid-column:3}
 .cube-controls button:last-child{grid-column:2}
 .cube-controls button:disabled{opacity:.45}
+
+.errand{max-width:460px;margin:20px auto;text-align:center}
+.errand svg{display:block;width:100%}
+.goods,.stalls button{background:#fffcf2;border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px var(--ink)}
+.goods{display:flex;align-items:center;justify-content:center;gap:3px;padding:8px;margin:16px auto}
+.goods span{display:grid;place-items:center;aspect-ratio:1;flex:1;max-width:62px;font:700 30px/1 var(--f-display)}
+.goods [data-used=true],.satchel .stalls button:disabled{opacity:.22}
+.goods.basket{background:#ffbd68;border-top-width:7px;border-radius:10px 10px 32px 32px}
+.goods.basket span,.satchel .goods span{background:#fffaf0;border-radius:50%}
+.stalls{display:grid;gap:10px}
+.stalls button{padding:5px}
+.stalls button>svg{max-height:clamp(72px,13svh,125px)}
+.stalls button[data-guide=true]{outline:5px solid #087c60;outline-offset:-5px}
+.market .stalls button{background:linear-gradient(#fff9e6 74%,#f1ab54 74%)}
+.share .stalls button{background:linear-gradient(#dcf8ff 52%,#b1e984 52%)}
+.share .stalls span{display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid var(--ink);border-radius:20px;height:44px}
+.share .stalls span svg{width:33%;max-width:40px}
+.satchel .goods{margin:38px auto 22px;background:#6399ef;border-bottom-width:10px;max-width:310px;position:relative;padding:16px;gap:12px}
+.satchel .goods:before{content:"";position:absolute;bottom:100%;left:34%;right:34%;height:19px;border:6px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0}
+.satchel .goods span{max-width:80px}
