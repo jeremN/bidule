@@ -1,3 +1,4 @@
+import { Dress, SetTable, Wash } from '../components/Routines';
 import { Describe, Remember, Guide } from '../components/Duo';
 import { Logic } from '../components/Logic';
 import { Wildlife } from '../components/Wildlife';
@@ -47,6 +48,9 @@ function Mission() {
   if (id === 'memory') return <Memory/>;
   if (id === 'sort') return <Sort/>;
   if (id === 'ordinal' || id === 'harvest' || id === 'beats') return <Middle key={id} game={id}/>;
+  if (id === 'dress') return <Dress/>;
+  if (id === 'setTable') return <SetTable/>;
+  if (id === 'wash') return <Wash/>;
   if (id === 'describe') return <Describe/>;
   if (id === 'remember') return <Remember/>;
   if (id === 'guide') return <Guide/>;
