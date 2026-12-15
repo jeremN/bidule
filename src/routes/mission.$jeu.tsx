@@ -10,6 +10,7 @@ import { ListenAndSpeak, Tell } from '../components/Oral';
 import { Maths } from '../components/Maths';
 import { LetterPairs, Butterfly } from '../components/Discover';
 import { Journey } from '../components/Journey';
+import { Mosaic, Magnet, Melody } from '../components/Lab';
 import { Middle } from '../components/Middle';
 import { Guided } from '../components/Guided';
 import { Letters } from '../components/Letters';
@@ -39,6 +40,9 @@ function Mission() {
   if (id === 'orders' || id === 'riddles') return <ListenAndSpeak key={id} game={id}/>;
   if (id === 'split' || id === 'motif' || id === 'nest') return <Maths key={id} game={id}/>;
   if (id === 'days' || id === 'measure' || id === 'wagon') return <Journey key={id} game={id}/>;
+  if (id === 'mosaic') return <Mosaic/>;
+  if (id === 'magnet') return <Magnet/>;
+  if (id === 'melody') return <Melody/>;
   if (id === 'guided') return <Guided/>;
   if (id === 'letters') return <Letters/>;
   if (id === 'build') return <Build/>;

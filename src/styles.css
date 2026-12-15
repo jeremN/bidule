@@ -843,3 +843,19 @@ html:not(.in-world) body,.world-loader{
  .activity:has(.passenger-car) h1{margin:12px auto}
  .activity:has(.passenger-car) .feedback{margin:10px auto}
 }
+
+.lab-scene,.pitch-board{display:block;width:min(100%,52svh,450px);margin:18px auto;border:3px solid;border-radius:22px;box-shadow:0 5px var(--ink);background:#fffdf6}
+.shape-tray{max-width:380px;margin:20px auto}
+.shape-tray .tile[data-active=true],.pitch-options .tile[data-active=true]{background:#ffde56}
+.lab-vote{display:flex;justify-content:center;gap:12px}
+.lab-vote .engins-link{margin:0;padding:0 14px;min-height:56px}
+.magnet-answer{gap:12px}
+.pitch-board{width:min(54%,240px)}
+.pitch-board svg,.pitch-options svg{display:block;width:100%}
+.pitch-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px auto;max-width:min(100%,48svh,420px)}
+.pitch-options button{place-content:stretch;aspect-ratio:1.55}
+.pitch-options button:disabled:not([data-active=true]){opacity:.64}
+@media(prefers-reduced-motion:no-preference){
+ .magnet-item{transition:transform 370ms cubic-bezier(.55,.02,.78,.45)}
+ .pitch-board circle{transition:r 120ms ease-out}
+}

@@ -21,10 +21,10 @@ const groups: [string,Game[]][] = [
 
 const middleGroups: [string,Game[]][] = [
   ['Je compte et je mesure',['wagon','measure','harvest','split','ordinal']],
-  ['Je me repère',['days','nest','motif']],
-  ['J’écoute et je raconte',['orders','riddles','beats','tell']],
+  ['Je me repère',['days','nest','motif','mosaic']],
+  ['J’écoute et je raconte',['orders','riddles','beats','tell','melody']],
   ['Les lettres et les tracés',['cases','zigzag']],
-  ['Je découvre le vivant',['butterfly']]
+  ['Je découvre le monde',['butterfly','magnet']]
 ];
 
 export function Menu({ section }: {section: keyof typeof sections}) {
