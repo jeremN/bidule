@@ -410,7 +410,7 @@ export default {
       part(st, 'engrenages', 'la roue dentée', anchor(S, 0.4, 0.75, 1.5), false);
       part(st, 'manivelles', 'les manivelles', anchor(S, 0, 3.6, 3.6), false);
       part(st, 'chevaux', 'les chevaux', anchor(S, 2.5, 2.2, 2.5), true);
-      st.focus = V(0, 3.2, 0); st.size = { w: 12, h: 9 }; st.tagAt = anchor(S, 0, 8.2, 0);
+      st.el = .27; st.focus = V(0, 3.2, 0); st.size = { w: 12, h: 9 }; st.tagAt = anchor(S, 0, 8.2, 0);
       st.w = 0; let nt = 0, ni = 0; const TUNE = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1047, 988, 784, 659, 587];
       st.update = (dt) => {
         ROT.rotation.y += st.w * dt; const a = ROT.rotation.y;
@@ -900,6 +900,11 @@ export default {
       cylY(K, 0.1, 0.25, FM.glassD, -0.5, 1.05, 0.8, 12);
       const stick = grp(K, -0.5, 1.72, 0.8); cylY(stick, 0.012, 0.62, FM.cream, 0, -0.3, 0, 5);
       const cloud = grp(stick, 0, 0, 0); [[0, 0, 0, 0.2], [0.12, 0.06, 0.04, 0.14], [-0.1, 0.08, -0.05, 0.15], [0.02, 0.16, 0.06, 0.13], [0.04, -0.1, -0.08, 0.12], [-0.06, -0.05, 0.1, 0.13]].forEach(([x, y, z, r]) => ball(cloud, r, FM.sugar, x, y, z));
+      for(let i=0;i<7;i++){
+        const thread=add(cloud,new THREE.TorusGeometry(.23-.006*Math.abs(i-3),.007,5,28),i%2?FM.cream:FM.pink,0,.043*i-.09,0);
+        thread.rotation.x=Math.PI/2+.18*Math.cos(2*i);
+        thread.rotation.y=.17*i;
+      }
       cloud.scale.setScalar(0.01);
       const kid = walker(S, 0.7, 2.0, { kid: true, top: 0xf27aa8 }); kid.rotation.y = Math.PI / 2; const par = walker(S, 1.5, 2.3, {}); par.rotation.y = Math.PI / 2 + 0.3;
       const kidHand = new V3(0.62, 1.22, 1.72);
@@ -907,7 +912,7 @@ export default {
       part(st, 'bassine', 'la bassine', anchor(K, 0.85, 1.65, 0.75), false);
       part(st, 'baton', 'le bâton', anchor(stick, 0, 0.6, 0), false);
       part(st, 'marchand', 'le marchand', anchor(ven, 0, 1.6, 0), true);
-      st.focus = V(0.2, 1.6, 0.5); st.size = { w: 6.5, h: 4.6 }; st.tagAt = anchor(S, 0, 4.0, 0);
+      st.el = .27; st.az = S.rotation.y + .12; st.focus = V(0.2, 1.6, 0.5); st.size = { w: 6.5, h: 4.6 }; st.tagAt = anchor(S, 0, 4.0, 0);
       let spin = 0, ft = 0;
       st.update = (dt) => {
         HD.rotation.y += spin * dt;

@@ -108,18 +108,23 @@ function buildCutaway(fixed,room,span) {
   };
 }
 
+import { caveData, caveArt, exploreCave } from './cave.js';
+
 export default {
   id: 'militaire', title: 'La Base militaire', titleHtml: 'La Base <span>militaire</span>',
   subtitle: 'Des chars qui passent partout, un pont qui se déplie, des hélicoptères et des avions très rapides.',
   welcome: 'Bienvenue sur la base ! Touche un engin pour voir comment il marche.',
   hint: 'Touche un engin pour le découvrir.', backLabel: 'Toute la base',
   brandIcon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="18" width="24" height="7" rx="3.5"/><path d="M6 18l3-5h12l3 5M14 13V9h5M19 11h10"/></svg>',
-  data: DATA, order: ORDER, icons: ICONS, cfg: CFG,
+  data: { ...DATA, ...caveData }, artOrder: ORDER, order: [...ORDER, ...Object.keys(caveData)],
+  icons: { ...ICONS, ...caveArt },
+  cfg: { ...CFG, goutte: CF(-16,52), cristaux: CF(0,52), salamandre: CF(16,52) },
   ...modelBase.settings,
   ground: { ...modelBase.ground, base: ['#7c8a6a', '#5d6a50', '#3e4a38'], rects: GR, blobs: GB, paths: GP },
 
   build(ctx) {
     modelBase.build(ctx, buildCutaway);
+    exploreCave(ctx);
     const { scene, makeStation, part, roll, step, throwClod, onUpdate } = ctx;
     const fx = createFx(scene, 180); onUpdate((dt) => fx.update(dt));
     freeze(buildBase(grp(scene)));

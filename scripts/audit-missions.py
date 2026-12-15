@@ -93,6 +93,10 @@ with sync_playwright() as pw:
    else:snap(name)
    p.locator('#go').tap()
    assert p.locator('#go').is_disabled()
+   if slug=='militaire' or slug=='musique':
+    p.evaluate('for(let i=0;i<2;i++)frame();preview()')
+    p.wait_for_timeout(225)
+    p.screenshot(path=report/(slug+'-'+name+'-motion.png'))
    if slug=='dinosaures' or (slug=='jouets' and name=='roues'):
     count=4 if slug=='jouets' else i+2
     numbers=[]
@@ -110,7 +114,7 @@ with sync_playwright() as pw:
    assert p.locator('#goTxt').inner_text()==('Suite' if i<2 else 'Rejouer'),(errors,p.locator('#goTxt').inner_text())
    assert p.locator('#sUse').inner_text()==result
    if i==2:snap('end')
-   elif slug in ('mer','potager','montagne','veterinaire','jouets','usine','boulangerie','recyclage'):snap(name+'-done')
+   elif slug in ('militaire','maison','musique','secours','fete','mer','potager','montagne','veterinaire','jouets','usine','boulangerie','recyclage'):snap(name+'-done')
    p.locator('#go').tap()
    print(slug,name,'ok',flush=True)
   assert p.locator('.mission-past').count()==0
@@ -144,6 +148,10 @@ with sync_playwright() as pw:
      group.traverseVisible(o=>{if(o.material?.color?.getHex()===0x2f7de0)blue=true})
      return blue
    }'''),errors
+  if slug=='secours':
+   p.locator('#go').tap()
+   finish_action()
+   snap('replay')
   if slug=='espace':
    # Launch again after the mission. The satellite must return to the fairing first.
    p.locator('#go').tap()

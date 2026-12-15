@@ -63,6 +63,13 @@ function keyboard(g,label,piano){
     if(!piano)for(const s of sides)cylY(key,.084,.051,cream,0,.21,s*(length/2-.31));
     return key;
   });
+  // The moving note follows pitch, even when sound is off.
+  const note=grp(base);
+  oval(note,blue,0,0,0,.34,.23,.17).rotation.z=.34;
+  cylY(note,.058,.98,ink,.27,.46,0);
+  oval(note,gold,.46,.78,0,.35,.13,.11).rotation.z=-.49;
+  freeze(note);
+  note.visible=false;
   const hammer=grp(base,0,1.6,0);
   oval(hammer,red,0,0,0,.33,.33,.33);rail(hammer,[[0,0,0],[0,1,1.32]],.082,wood);
   hammer.visible=!piano;
@@ -74,6 +81,8 @@ function keyboard(g,label,piano){
         tone(notes[i],.14,.44,piano?'triangle':'sine',.21);
         tone(notes[i]*(piano?2:3),.14,.19,'sine',.044);
       },(i,v)=>{
+        note.visible=v>.015;
+        note.position.set(i-3.5,(piano?1.64:2.6)+.19*i+.45*v,.72);
         keys.forEach((o,j)=>o.position.y=.58-(j===i?.22*v:0));
         hammer.position.set(i-3.5,1.95-1.08*v,0);
       }),lin);

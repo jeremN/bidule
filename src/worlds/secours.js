@@ -87,6 +87,15 @@ function brancard(p, x = 0, y = 0, z = 0, M) {
 }
 function kitty(p) {
   const g = grp(p), M = SM.cat;
+  for(const s of [-1,1]){
+    for(let i=-1;i<=1;i++){
+      sph(g,.05,0x964827,i*.113,.25,s*.133).scale.set(.032,.086,.02);
+      rod(g,new V3(.39,.326,s*.04),new V3(.44,.33+.03*i,s*.18),.006,0xfff9e3,5);
+    }
+    sph(g,.05,0xfff7dc,.16,.04,s*.08).scale.set(.067,.041,.046);
+  }
+  cylY(g,.13,.041,0x318acc,.24,.286,0);
+  sph(g,.036,0xffce36,.362,.258,0);
   sph(g, 1, M, 0, 0.2, 0).scale.set(0.3, 0.17, 0.16); sph(g, 0.14, M, 0.27, 0.36, 0);
   [0.06, -0.06].forEach((z) => { const e = add(g, new THREE.ConeGeometry(0.05, 0.1, 4), M, 0.29, 0.5, z); e.rotation.x = z * 2; sph(g, 0.025, MT.black, 0.39, 0.39, z); });
   sph(g, 0.03, std(0xf07a9a, 0.6, 0), 0.41, 0.34, 0);
@@ -803,7 +812,8 @@ export default {
       part(st, 'pieds', 'les pieds', anchor(m, 0.6, 0.5, 1.9), false);
       part(st, 'chat', 'le petit chat', anchor(cat, 0, 0.7, 0), true);
       part(st, 'camion', 'le camion', anchor(m, -1.5, 2.3, 1.3), false);
-      st.focus = new V3(1.5, 4.2, -1); st.size = { w: 24, h: 14 }; st.tagAt = anchor(m, 0, 4.6, 0);
+      const reunion=anchor(S,GIRL.x-.2,.69,GIRL.z);
+      st.focus = new V3(-3.9, 4.2, -1); st.size = { w: 27, h: 15 }; st.tagAt = anchor(m, 0, 4.6, 0);
       const ld = { yaw: 0, el: 0, e: 0 };
       const setL = () => { E.tt.rotation.y = ld.yaw; E.elev.rotation.z = ld.el; for (let i = 1; i < 4; i++) E.secs[i].position.x = 0.15 + ld.e; E.cage.rotation.z = -ld.el; };
       /** ladder state that puts the cage floor centre on point P (station space), truck at x = 0 */
@@ -815,12 +825,16 @@ export default {
       st.update = (dt) => { roll(st, dt); E.ram.update(); flash(E.L, st.flash, T); };
       const reset = () => { ld.yaw = 0; ld.el = 0; ld.e = 0; setL(); E.setOut(0); m.position.x = X0; st.lastX = X0; S.attach(cat); cat.position.copy(CAT); cat.rotation.set(0, -0.5, 0); girl.position.copy(GIRL); girl.rotation.y = 1.05; girl.userData.arms.forEach((a) => (a.rotation.z = 0)); E.fig.userData.arms.forEach((a) => (a.rotation.z = 0)); };
       st.action = async function () {
-        if (st.done) { reset(); pop(m, 0.5); st.done = false; await sleep(0.5); }
+        if (st.done) {
+          st.focusAt=null;st.focus.x=-3.9;st.size={w:27,h:15};
+          st.parts.forEach(p=>p.idle=['chat','echelle'].includes(p.key));
+          reset();pop(m,.5);st.done=false;await sleep(.5);
+        }
         meow(); girl.userData.arms[0].rotation.z = 2.6;
         await Promise.all([step("Miaou ! Un petit chat est monté tout en haut de l'arbre. Il n'ose plus descendre.", 'chat'), tw(1.5, (k) => (cat.rotation.z = Math.sin(k * 18) * 0.06))]);
         girl.userData.arms[0].rotation.z = 0;
         engineOn(55); st.flash = true; const stop = siren('pompiers', 4.5);
-        await Promise.all([step('Pin-pon ! La grande échelle des pompiers arrive.', 'camion'), to(m.position, 'x', 0, 4.2, easeOut)]);
+        await Promise.all([step('Pin-pon ! La grande échelle des pompiers arrive.', 'camion'), to(st.focus,'x',.5,4.2,easeOut), to(m.position, 'x', 0, 4.2, easeOut)]);
         stop(); thud();
         await Promise.all([step('Elle sort ses grands pieds, pour bien tenir et ne pas tomber.', 'pieds'), tw(2.6, (k) => E.setOut(k), lin)]);
         thud(); engineOn(140);
@@ -838,6 +852,9 @@ export default {
         engineOff(); S.attach(cat);
         girl.rotation.y = Math.PI; girl.userData.arms.forEach((a) => (a.rotation.z = 1.3));
         await Promise.all([step('Voilà ! Le chat retrouve la petite fille. Merci les pompiers !', 'chat'), arc(cat, new V3(GIRL.x - 0.35, 0.55, GIRL.z), 1.0, 0.5)]);
+        st.focusAt=reunion;
+        st.size={w:3.65,h:3.4};
+        st.parts.forEach(p=>p.idle=p.key==='chat');
         ding(); E.fig.userData.arms.forEach((a) => (a.rotation.z = 0));
         engineOn(140);
         await lad({ yaw: B.yaw, el: 0.42, e: 0 }, 2.2); await lad({ yaw: 0, el: 0.42, e: 0 }, 1.8); await lad({ yaw: 0, el: 0, e: 0 }, 1.4);

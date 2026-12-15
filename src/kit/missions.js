@@ -1,5 +1,45 @@
 // Each scene shows a different part of the process. The child chooses the next machine.
 export const missions = {
+  maison:{
+    title:'Un brin de toilette',
+    steps:[
+      ['lavabo','Où peut-on se laver les mains ?','On ferme le robinet pour économiser l’eau.'],
+      ['linge','Qui lave les chaussettes en les faisant tourner ?','Après le lavage, le tambour tourne plus vite pour essorer le linge.'],
+      ['etendoir','Où accroche-t-on le linge avec des pinces ?','Bravo ! Les vêtements sèchent à l’air.']
+    ]
+  },
+  musique:{
+    title:'Le petit concert',
+    steps:[
+      ['tambour','Quel instrument fait boum avec deux baguettes ?','Tu peux refaire le rythme en tapant dans tes mains.'],
+      ['xylophone','Qui a des lames de toutes les couleurs ?','De la grande lame à la petite, le son devient plus aigu.'],
+      ['piano','Qui a des touches blanches et noires ?','Bravo ! Tu peux fredonner Au clair de la lune.']
+    ]
+  },
+  fete:{
+    title:'Un tour à la fête',
+    steps:[
+      ['carrousel','Où tournent les chevaux de bois ?','Les chevaux montent et descendent en tournant.'],
+      ['roue','Qui nous emmène tout en haut dans une nacelle ?','De là-haut, on voit toute la fête.'],
+      ['barbapapa','Qui transforme le sucre en nuage rose ?','Bravo ! Les fils de sucre se sont enroulés sur le bâton.']
+    ]
+  },
+  secours:{
+    title:'Qui vient aider ?',
+    steps:[
+      ['police','Qui aide les enfants à traverser la rue ?','Pour traverser, donne la main à un adulte.'],
+      ['bateau','Qui peut aller chercher le ballon sur la rivière ?','Le ballon est revenu. Toi, reste loin du bord et appelle un adulte.'],
+      ['echelle','Qui peut monter chercher le chat dans l’arbre ?','Bravo ! Le petit chat a retrouvé son amie.']
+    ]
+  },
+  militaire:{
+    title:'Sous la terre',
+    steps:[
+      ['goutte','Qui tombe du plafond de la grotte et fait ploc ?','Une goutte tombe et des ronds se forment dans l’eau.'],
+      ['cristaux','Quelles pierres brillent sous la lumière ?','Les faces des cristaux renvoient la lumière.'],
+      ['salamandre','Qui se cache sous un rocher avec ses taches jaunes ?','Bravo ! La salamandre aime les endroits frais et humides.']
+    ]
+  },
   carriere:{
     title:'Du rocher au sable',
     steps:[

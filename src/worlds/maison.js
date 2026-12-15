@@ -1,5 +1,6 @@
 import { grp, box, freeze, cylY, cylZ, rbox, rail } from '../kit/geo.js';
 import { discovery, room, oval, sides, ink, blue, red, cream, wood, gold, ring } from '../kit/discovery.js';
+import { tone } from '../kit/audio.js';
 import { drying } from './drying.js';
 import { lin } from '../kit/tween.js';
 
@@ -81,7 +82,7 @@ export default discovery('maison','La maison','De l’eau dans le lavabo, du lin
         cylZ(g,.266,.14,cream,1.88,5.18,2.24);
         box(g,.064,.22,.07,red,1.94,5.28,2.33).rotation.z=-.49;
         for(let i=0;i<3;i++)cylZ(g,.115,.15,i===2?gold:ink,.13+i*.43,5.18,2.18);
-        for(let i=0;i<5;i++)box(g,.117,.17,.05,cream,-1.67+i*.21,5.18,2.26);
+
         rbox(g,.31,.94,.33,.15,cream,1.91,2.53,2.44);
         for(const x of [-1.94,1.94])rbox(g,.67,.23,3.4,.11,ink,x,.115,0);
         rbox(g,1.46,.65,.14,.06,steel,-1.67,.67,2.04);
@@ -92,6 +93,9 @@ export default discovery('maison','La maison','De l’eau dans le lavabo, du lin
           for(const s of sides)box(g,.11,.305,2.27,mint,-.86+s*.89,6.11+i*.35,0);
         }
         freeze(g);
+        const progress=Array.from({length:5},(_,i)=>box(g,.13,.2,.05,cream,-1.67+i*.21,5.18,2.26));
+        const indicate=k=>progress.forEach((lamp,i)=>lamp.visible=k*5>i);
+        indicate(0);
         const drum=grp(g,0,2.53,2.27);
         for(const [i,color] of [red,gold,blue].entries()){
           const sock=grp(drum);sock.rotation.z=i*2.09;
@@ -100,14 +104,18 @@ export default discovery('maison','La maison','De l’eau dans le lavabo, du lin
           box(sock,.56,.14,.21,cream,0,1.32,0);
         }
         const foam=Array.from({length:14},(_,i)=>oval(drum,0xa6e7ff,1.43*Math.cos(i*2.4),1.43*Math.sin(i*2.4),.15,.19,.19,.13));
+        foam.forEach(o=>o.visible=false);
         label(drum,'le tambour');
         return async play=>{
           await play('Les chaussettes tournent dans l’eau savonneuse.','le tambour',3,k=>{
-            foam.forEach(o=>o.visible=true);drum.rotation.z=k*6.28;
+            indicate(k/2);foam.forEach((o,i)=>o.visible=i<k*28);drum.rotation.z=k*2*Math.PI;
           });
           await play('Et maintenant, on essore !','le tambour',3,k=>{
-            drum.rotation.z=6.28+25*k;foam.forEach((o,i)=>o.visible=i>k*14);
+            indicate(.5+k/2);drum.rotation.z=(1+4*k)*2*Math.PI;foam.forEach((o,i)=>o.visible=i>k*14);
           });
+          tone(659,0,.18,'sine',.055);
+          tone(880,.19,.25,'sine',.05);
+          await play('Le linge est prêt à étendre !',null,.7,()=>{});
         };
       }},
     aspirateur:{name:'L’aspirateur',verb:'Aspirer',at:[-5.3,6],height:4.7,width:14,

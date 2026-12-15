@@ -56,9 +56,17 @@ Les missions relient les animations de plusieurs postes. Chaque étape se dérou
 - [x] Dinosaures. Une île commune à 22 espèces. Repères mobiles pour compter deux ailes, trois cornes et quatre nageoires. Relief des membranes, cornes incurvées et mouvements de nage décalés.
 - [x] Milieux et animaux. Six missions en forêt, montagne, mer, aquarium, au potager et chez le vétérinaire. Rouge-gorge, piste balisée, écho du sonar, crabe, transport du pollen et pesée du chaton.
 - [x] Fabrication. Cinq missions pour trier les graviers, assembler une voiture, suivre les bouteilles recyclables, fabriquer un jouet et faire du pain. Comptage des roues et suivi de la couleur au montage.
-- [ ] Vie quotidienne et services. Maison, musique, fête, secours et décors de la base.
+- [x] Vie quotidienne et services. Linge et étendoir, notes et rythme, manèges, secours et exploration de la grotte sous la base.
 
-Le bilan des 32 mondes inclura aussi l’ambiance sonore, les animaux et les détails de décor selon le lieu.
+Les 32 mondes proposent chacun une mission de trois étapes. Le test du catalogue compare les itinéraires de « J’explore » aux missions. Les essais dans Chromium couvrent le tactile simulé, le clavier et la souris. Le mode accéléré et silencieux ne permet pas de juger la fluidité sur une tablette physique ni la synchronisation avec la voix.
+
+## Phase 5 · Garage interactif
+
+La page « Les engins » contient déjà 18 modèles à faire pivoter et une commande par véhicule. Conserver cette exploration libre.
+
+- [ ] Pelleteuse et camion-benne. Manipuler les pièces et déplacer les véhicules pour charger, transporter et vider de la terre.
+- [ ] Rendre les missions accessibles sans lecture avec des consignes vocales, des cibles visibles et des commandes au toucher, à la souris et au clavier.
+- [ ] Vérifier les 18 engins, les changements de modèle, le retour au jeu libre et la fluidité sur tablette dans les conditions disponibles.
 
 ## Parcours à long terme
 

@@ -24,7 +24,9 @@ Dans **La forêt**, suis le bois jusqu’à la scierie puis cherche le rouge-gor
 
 Dans **La carrière**, suis les rochers jusqu’aux trois tas triés par taille. Dans **L’usine**, retrouve la couleur de la voiture peinte sur la chaîne de montage. Dans **Le recyclage**, suis les bouteilles en plastique du tri au chargement du camion. **La fabrique de jouets** propose de compter les roues, puis de peindre et emballer la voiture. Dans **La boulangerie**, regarde tomber la farine, gonfler la pâte et dorer la croûte.
 
-Après « Jouer », l’étoile propose une mission dans 27 mondes (ferme, chantier, port, ville, aéroport, chemin de fer, colis, route, garage, météo, eau, énergie, base spatiale, orbite, Lune et Mars, dinosaures, forêt, montagne, mer, aquarium, potager, vétérinaire, carrière, usine, recyclage, jouets et boulangerie). À chaque étape, choisissez une image parmi trois, observez son action et touchez « Suite ». Touchez la question pour obtenir un indice. La bonne carte est surlignée et, si les bulles sont activées, un repère jaune permet de toucher directement le bon élément sur la maquette. La flèche de retour permet de reprendre l’exploration libre entre les actions.
+À **La maison**, suis le lavage et le séchage du linge. Dans **La musique**, tape le rythme et suis les notes, même sans le son. À **La fête**, découvre les manèges puis la fabrication de la barbe à papa. Dans **Les secours**, retrouve le chaton avec les pompiers. Sous la maquette de **La base**, cherche une goutte, des cristaux et une salamandre dans la grotte.
+
+Après « Jouer », l’étoile propose une mission dans chacun des 32 mondes. À chaque étape, choisissez une image parmi trois, observez son action et touchez « Suite ». Touchez la question pour obtenir un indice. La bonne carte est surlignée et, si les bulles sont activées, un repère jaune permet de toucher directement le bon élément sur la maquette. La flèche de retour permet de reprendre l’exploration libre entre les actions.
 
 | Monde | Machines |
 | --- | --- |
