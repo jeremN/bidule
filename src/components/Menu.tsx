@@ -10,7 +10,7 @@ import { Child } from './Body';
 import { Animal } from './Animal';
 
 const groups: [string,Game[]][] = [
-  ['J’écoute et je parle',['animals','actions','transport','words','syllables','echo','episodes']],
+  ['J’écoute et je parle',['animals','actions','transport','words','syllables','echo','episodes','letters']],
   ['Ma journée',['objects','moments']],
   ['Mon corps et mes émotions',['emotions','senses','body']],
   ['Je compte et je compare',['count','compare','basket','snack','height']],

@@ -10,7 +10,7 @@ function Parents() {
   const [error, failed] = useState(false);
   useEffect(() => {
     refresh(games.map(progress));
-    update(Object.fromEntries(['voice','pairs','level'].map(k => [k, read(k) || ''])));
+    update(Object.fromEntries(['voice','pairs','level','firstName'].map(k => [k, read(k) || ''])));
   }, []);
   function change(key: string, value: string) {
     failed(!save(key,value));
@@ -22,6 +22,10 @@ function Parents() {
     <h1>Espace parents</h1>
     <section className="settings">
       <h2>Premiers jeux · Petite section</h2>
+      <label>Prénom ou surnom<input className="first-name" type="text" autoComplete="off" spellCheck={false}
+        maxLength={32} placeholder="PIAF" value={settings.firstName || ''}
+        onChange={e=>change('firstName',e.target.value)}/></label>
+      <small>Facultatif pour « Mes lettres ». Les trois premières lettres latines sont utilisées, ou cinq en défi. Efface le champ pour revenir à PIAF. Le prénom reste dans ce navigateur.</small>
       <label>Voix des activités et des histoires<input type="checkbox" checked={settings.voice !== 'off'}
         onChange={e => change('voice',e.target.checked ? 'on' : 'off')}/></label>
       <label>Difficulté<select value={settings.level || 'auto'} onChange={e => change('level',e.target.value)}>

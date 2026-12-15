@@ -651,3 +651,11 @@ html:not(.in-world) body,.world-loader{
 .construction button[data-guide=true]{outline:4px solid #087759;background:#beff9c;z-index:1}
 .construction svg,.construction span{width:50px;height:50px}
 .construction span{display:grid;place-items:center;font:600 36px/1 var(--f-display);color:#365381}
+.settings .first-name{width:48%;min-width:0;height:44px;background:white;border:2px solid;border-radius:12px;padding:6px 10px;font:inherit;color:inherit}
+.name-strip,.letter-choices{display:flex;justify-content:center;gap:6px;max-width:480px;margin:36px auto}
+.name-strip span,.letter-choices button{font:700 clamp(32px,9vw,54px)/1 system-ui;display:grid;place-items:center;min-width:0;flex:1}
+.name-strip span{max-width:82px;aspect-ratio:4/5;border:3px solid;border-radius:14px;background:white;box-shadow:0 4px var(--ink)}
+.name-strip [data-state=found]{background:#98efb7}
+.name-strip [data-state=current],.letter-choices [data-match=true]{background:#ffda3b}
+.name-strip [data-state=current]{transform:translateY(-8px)}
+.letter-choices button{max-width:126px;font-size:clamp(46px,15vw,80px)}

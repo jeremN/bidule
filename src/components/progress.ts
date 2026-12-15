@@ -36,6 +36,7 @@ export const skills = {
   moments: ['apprendre','La journée du piaf','Distinguer le matin, midi et le soir à partir du ciel et des activités.','meteo'],
   actions: ['apprendre','Que fait-on ?','Comprendre et réutiliser les verbes du quotidien.','maison'],
   transport: ['apprendre','Qui suis-je ?','Identifier un véhicule à partir de sa description.','port'],
+  letters: ['apprendre','Mes lettres','Reconnaître les premières lettres d’un prénom ou du mot PIAF en capitales.','jouets'],
   words: ['apprendre','Les mots du chantier','Associer le nom d’un engin à son image et à son rôle.','travaux'],
   position: ['apprendre','Où est le piaf ?','Comprendre « sur », « sous » et « à côté ».','maison'],
   syllables: ['apprendre','Ça commence pareil','Écouter la première syllabe de deux mots avec un adulte.','ferme'],
