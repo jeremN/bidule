@@ -5,7 +5,7 @@ import { games, skills } from '../src/components/progress.ts';
 
 test('Each middle section round has a reachable answer and distinct spoken words',()=>{
   const section=games.filter(id=>skills[id][0]==='moyenne');
-  assert.deepEqual(section.sort(),['beats','harvest','motif','nest','orders','ordinal','riddles','split','tell']);
+  assert.deepEqual(section.sort(),['beats','butterfly','cases','harvest','motif','nest','orders','ordinal','riddles','split','tell','zigzag']);
   for(const hard of [false,true]){
     const words=[...beatWords];
     for(const n of targets('beats',hard)){

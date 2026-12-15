@@ -781,3 +781,22 @@ html:not(.in-world) body,.world-loader{
 .activity :is(.meadow,.garland,.flight-pad) [data-guide=true]{outline:4px solid #ffc900;outline-offset:-3px;background-color:#fff1a0}
 .activity .apple-crates [data-guide=true]{outline:4px solid #ffc900;outline-offset:1px}
 .activity:has(.meadow,.garland,.apple-crates) .feedback{gap:10px}
+
+.twins.name-strip span{font-size:clamp(54px,14vw,72px);transform:none}
+.twins.letter-choices button{font-size:clamp(40px,12vw,70px)}
+.life-strip,.life-options{display:grid;gap:10px;max-width:500px;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px auto}
+.life-options{max-width:min(42svh,360px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.life-strip .tile,.life-options .tile{place-content:stretch;align-items:center}
+.life-strip .tile:disabled{background:#ffffff80;border-style:dashed;font-size:30px;box-shadow:none}
+.life-options button:disabled{opacity:.42}
+.life-options button[data-match=true]{background:#ffdf62}
+.life-strip svg,.life-options svg{width:100%;display:block}
+@media(prefers-reduced-motion:no-preference){
+ .life-strip svg{transition:scale 180ms ease-out}
+ @starting-style{.life-strip svg{scale:.8}}
+}
+@media(max-width:520px){
+ .life-strip,.life-options{margin:14px auto}
+ .life-options{max-width:min(36svh,310px)}
+}
+.life-end{gap:16px;max-width:510px}

@@ -3,7 +3,10 @@ import { Activity, ContinueButton, say } from './Activity';
 import { challenge, complete } from './progress';
 import { Pilot } from './Pilot';
 
+import { peaks, zigzag } from './discover';
+
 const prompts = {
+  zigzag: ['Monte et redescends en ligne droite.', 'Trace les sommets pointus.', 'Descends dans les creux et remonte.'],
   arches: ['Monte et redescends le grand pont.', 'Passe sur les petits ponts.', 'Descends et remonte avec le piaf.'],
   loops: ['Fais le tour de l’ovale.', 'Suis le rond avec le piaf.', 'Tourne comme une coquille d’escargot.'],
   trace: ['Fais glisser le piaf vers l’étoile.', 'Fais monter le piaf sur la pente.', 'Suis les vagues avec le piaf.']
@@ -11,8 +14,10 @@ const prompts = {
 type Trail = keyof typeof prompts;
 const last = 40;
 function path(game:Trail, step:number, hard:boolean) {
+  const heights=game==='zigzag'?peaks(step,hard):null;
   return Array.from({length:last+1},(_,i) => {
     const t = i/last;
+    if (heights) return {x:52+316*t,y:zigzag(heights,t)};
     if (game === 'arches') {
       const count = step===0 ? 1 : hard ? 3 : 2;
       const rise = 120*Math.abs(Math.sin(count*Math.PI*t));

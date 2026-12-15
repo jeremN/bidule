@@ -8,6 +8,7 @@ import { Observation } from '../components/Observation';
 import { Sort } from '../components/Sort';
 import { ListenAndSpeak, Tell } from '../components/Oral';
 import { Maths } from '../components/Maths';
+import { LetterPairs, Butterfly } from '../components/Discover';
 import { Middle } from '../components/Middle';
 import { Guided } from '../components/Guided';
 import { Letters } from '../components/Letters';
@@ -49,7 +50,9 @@ function Mission() {
   if (id === 'basket' || id === 'snack' || id === 'height' || id === 'train') return <Manipulate key={id} game={id}/>;
   if (id === 'missing' || id === 'shadow') return <Observation key={id} game={id}/>;
   if (id === 'sequence' || id === 'episodes') return <Sequence key={id} game={id}/>;
-  if (id === 'trace' || id === 'arches' || id === 'loops') return <Trace key={id} game={id}/>;
+  if (id === 'cases') return <LetterPairs/>;
+  if (id === 'butterfly') return <Butterfly/>;
+  if (id === 'zigzag' || id === 'trace' || id === 'arches' || id === 'loops') return <Trace key={id} game={id}/>;
   if (id === 'water') return <Water/>;
   return <Workshop key={id} game={id}/>;
 }
