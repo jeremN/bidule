@@ -46,10 +46,13 @@ export function discovery(id,title,welcome,paint,decorate,activities,{halfWidth=
     const {name,verb,use,how,at}=activities[key];
     cfg[key]=position(...at);
     data[key]={short:name,full:name,verb,use,how,horn:'bell'};
-    icons[key]='<circle cx="60" cy="40" r="20" fill="#ffda3b"/>';
+    icons[key]=activities[key].icon || '<circle cx="60" cy="40" r="20" fill="#ffda3b"/>';
   });
   return {
-    id,title,subtitle:welcome,welcome,order,data,icons,cfg,forest:false,tufts:false,
+    id,title,subtitle:welcome,welcome,order,data,icons,cfg,
+    // New illustrated SVG cards do not occupy a row in the original sprite strip.
+    artOrder:order.filter(key=>!activities[key].icon),
+    forest:false,tufts:false,
     radius:26,outerColor:0x1d385a,sky:0x1d385a,backLabel:'Tout voir',
     overview:{w:37,h:25,focus:[0,2,0],az:yaw+.08,elevation:32,pins:true},
     ground:{base:paint,floorY:-3.24,surface:(scene,r)=>board(scene,r,halfWidth,halfDepth,corner,0,(_,layer)=>{

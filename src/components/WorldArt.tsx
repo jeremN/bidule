@@ -134,7 +134,7 @@ export const worlds = [
   },
   {
     to: '/aquarium', title: 'L’aquarium',
-    text: 'Nourris les poissons, pilote le sous-marin et découvre une épave.',
+    text: 'Nourris les poissons, explore l’épave en sous-marin et regarde la tortue remonter respirer.',
     page: 6, panel: 0
   },
   {
@@ -149,7 +149,7 @@ export const worlds = [
   },
   {
     to: '/maison', title: 'La maison',
-    text: 'Suis le chemin de l’eau, fais tourner la machine à laver et passe l’aspirateur.',
+    text: 'Ouvre le robinet, lave et étends le linge, puis passe l’aspirateur.',
     page: 6, panel: 3
   },
 ] as const;

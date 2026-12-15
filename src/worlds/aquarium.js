@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { grp, box, cylX, cylY, cylZ, rbox, add, freeze, rail, ICO } from '../kit/geo.js';
 import { discovery, oval, sides, ink, blue, red, cream, wood, gold, green, ring } from '../kit/discovery.js';
+import { turtle } from './turtle.js';
 import { pilot } from '../kit/pilot.js';
 import { lin } from '../kit/tween.js';
 
@@ -42,6 +43,19 @@ function reef(g,ctx){
       const ray=grp(star);ray.rotation.y=i*2*Math.PI/5;
       oval(ray,0xf96839,.46,0,0,.68,.21,.286);
       for(let j=1;j<=3;j++)oval(ray,gold,.27*j,.18,0,.064,.06,.065);
+    }
+  }
+  // A small coral garden in the gap between the school and the submarine.
+  for(const [x,z,height,color] of [[-2,-6,2.4,0xff8167],[.2,-7,3.8,0xc96cdf],[2,-5.7,1.9,0xffb52c]]){
+    const coral=grp(g,x,0,z);
+    add(coral,ICO,0x55749b,0,.26,0).scale.set(1.63,.65,1.26);
+    for(let i=0;i<5;i++){
+      const branch=grp(coral,0,.38,0);branch.rotation.y=i*2.4;
+      const h=height*(1-.12*i);
+      rail(branch,[[0,0,0],[.57,h*.55,0],[.66,h,0]],.19,color);
+      rail(branch,[[.57,h*.55,0],[1,h*.68,0],[1.14,h*.86,0]],.13,color);
+      oval(branch,0xffddb5,.66,h,0,.2,.26,.2);
+      oval(branch,color,1.14,h*.86,0,.14,.18,.14);
     }
   }
   const bubbles=grp(g);bubbles.userData.dynamic=true;
@@ -115,7 +129,7 @@ export default discovery('aquarium','L’aquarium','Plonge avec les poissons et 
         });
       };
     }},
-  epave:{name:'L’épave',verb:'Explorer',at:[0,5],height:5,width:14,
+  epave:{name:'L’épave',verb:'Explorer',at:[-5,5],height:5,width:14,
     use:'Une épave est ce qui reste d’un bateau qui a coulé.',how:'De petits poissons peuvent se cacher dans la coque.',
     model(g,label){
       const hull=grp(g,-1,.81,-1.1);hull.rotation.z=-.19;
@@ -157,5 +171,6 @@ export default discovery('aquarium','L’aquarium','Plonge avec les poissons et 
           lid.rotation.x=1.84*k;coins.position.y=1.15+.24*k;
         });
       };
-    }}
+    }},
+  tortue:turtle
 });

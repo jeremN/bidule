@@ -1,5 +1,6 @@
 import { grp, box, freeze, cylY, cylZ, rbox, rail } from '../kit/geo.js';
 import { discovery, room, oval, sides, ink, blue, red, cream, wood, gold, ring } from '../kit/discovery.js';
+import { drying } from './drying.js';
 import { lin } from '../kit/tween.js';
 
 const mint=0x5bc7ac,steel=0xaac0d7;
@@ -7,13 +8,27 @@ export default discovery('maison','La maison','De l’eau dans le lavabo, du lin
   ['#eac88c','#dda974','#b67851'],g=>{
     room(g,0xffbf84,wood);
     for(const s of sides){
-      rbox(g,2,.63,2,.18,cream,s*12,1,4);
-      for(const x of [-.7,.7])for(const z of [-.7,.7])box(g,.19,1,.19,wood,s*12+x,.5,4+z);
-      cylY(g,.61,.92,red,s*12,1.77,4);
+      const stand=grp(g,0,0,s<0?-2:0);
+      rbox(stand,2,.63,2,.18,cream,s*12,1,4);
+      for(const x of [-.7,.7])for(const z of [-.7,.7])box(stand,.19,1,.19,wood,s*12+x,.5,4+z);
+      cylY(stand,.61,.92,red,s*12,1.77,4);
       for(let j=0;j<7;j++){
-        const plant=grp(g,s*12,2.16,4);plant.rotation.y=j*2.4;
+        const plant=grp(stand,s*12,2.16,4);plant.rotation.y=j*2.4;
         oval(plant,0x4baf57,.52,.62,0,.41,1.15,.25).rotation.z=-.66;
       }
+    }
+    // Une étagère basse entre le lavabo et la machine.
+    const shelf=grp(g,0,0,-6.8);
+    for(const s of sides)rbox(shelf,.22,3.1,2.1,.09,wood,s*2.15,1.55,0);
+    for(const y of [.24,1.68,3.1])rbox(shelf,4.52,.23,2.16,.09,cream,0,y,0);
+    for(let i=0;i<3;i++){
+      rbox(shelf,2.2,.36,1.57,.14,[red,gold,mint][i],-.72,.56+i*.36,0);
+      cylZ(shelf,.46,1.51,[mint,cream,blue][i],(i-1)*1.21,2.26,0);
+      ring(shelf,ink,(i-1)*1.21,2.26,.759,.23,.033);
+      const x=1.5-i*.67;
+      cylY(shelf,.29,.88,[mint,blue,gold][i],x,3.66,0);
+      cylY(shelf,.16,.2,cream,x,4.19,0);
+      box(shelf,.37,.31,.06,cream,x,3.64,.27);
     }
     rail(g,[[-7,.56,-6],[-7,.56,-9],[7,.56,-9],[7,.56,-6]],.18,blue);
   },{
@@ -95,7 +110,7 @@ export default discovery('maison','La maison','De l’eau dans le lavabo, du lin
           });
         };
       }},
-    aspirateur:{name:'L’aspirateur',verb:'Aspirer',at:[0,6],height:4.7,width:14,
+    aspirateur:{name:'L’aspirateur',verb:'Aspirer',at:[-5.3,6],height:4.7,width:14,
       use:'Il ramasse les miettes et la poussière.',how:'Un ventilateur aspire l’air. L’air entraîne les miettes dans le tuyau jusqu’au bac.',
       model(g,label){
         rbox(g,11,.12,6,.06,blue,0,.08,0);
@@ -133,5 +148,6 @@ export default discovery('maison','La maison','De l’eau dans le lavabo, du lin
           },lin);
           await play('Les miettes sont dans le bac !','le tuyau',1.7,k=>vac.position.x=2.64*(1-k));
         };
-      }}
+      }},
+    etendoir:drying
   });
