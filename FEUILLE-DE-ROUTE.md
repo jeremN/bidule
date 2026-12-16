@@ -146,7 +146,7 @@ Les tests vérifient les liens entre les mots et les actions. Les scripts `scrip
 - [x] Permettre aux parents de sauvegarder, exporter et restaurer le carnet.
 - [x] Personnaliser les révisions selon le profil, les centres d’intérêt et les activités récentes.
 - [x] Relier les découvertes à des jeux physiques et à des fiches familiales utilisables hors écran.
-- [ ] Rendre le contenu disponible hors connexion et vérifier les mises à jour.
+- [x] Rendre le contenu disponible hors connexion et vérifier les mises à jour.
 
 Le premier lot de la phase 10 propose six personnages dans l’espace parents. Le piaf conserve les données des versions précédentes sans déplacer les clés. Les nouveaux carnets sont vides et indépendants. À partir du deuxième profil, l’accueil propose de choisir qui joue. Un onglet ouvert conserve son joueur jusqu’au prochain choix ou rechargement. Les profils sont accessibles à toute la famille sur le même navigateur.
 
@@ -165,6 +165,20 @@ Les scripts `scripts/audit-revisions.py` et `scripts/audit-backups.py` contrôle
 Le quatrième lot relie les six thèmes du carnet aux fiches « En famille ». Les jeux de déplacement, de transport, d’observation du vent, de rythme, d’assemblage et de tri se pratiquent avec un adulte et du matériel courant. Chaque fiche présente trois variantes, un objectif, une question pour discuter et une zone à compléter au crayon. La première proposition suit le profil. Le choix du niveau sur la fiche est temporaire. On peut écouter la consigne, imprimer une fiche ou le livret et retrouver un jeu de la même section.
 
 Le script `scripts/audit-family.py` vérifie les 18 variantes au toucher simulé et au clavier, le choix du carnet, les liens, les consignes avec une voix simulée et la programmation des quatre sons du rythme. Les PDF produits dans Chromium comptent une page A4 par fiche. L’essai des jeux en famille, la restitution sonore et l’impression sur papier restent à apprécier sur place.
+
+Le dernier lot de la phase 10 rend le téléchargement facultatif dans l’espace parents. Le site, les illustrations et les polices sont copiés pour tous les profils du navigateur. Les liens externes et certaines voix peuvent nécessiter Internet. La copie du site et la sauvegarde des carnets ont des usages distincts. Le navigateur peut libérer son stockage.
+
+La compilation produit un service worker avec une liste versionnée des fichiers. Les octets de chaque ressource sont vérifiés pendant le téléchargement. La copie précédente reste disponible si la mise à jour est interrompue. Le script `scripts/audit-offline.py` utilise un serveur temporaire et un contexte Chromium isolé pour essayer une ouverture sans réseau, la 3D, la lecture, les mises à jour et la réparation de la copie. Il reste à observer les politiques de conservation du navigateur sur les appareils de la famille.
+
+## Phase 11 · Nouveaux mondes
+
+- [ ] École et hôpital. Reconnaître les lieux, les gestes et les personnes qui accompagnent l’enfant.
+- [ ] Commerces et métiers. Suivre les produits et les échanges du quotidien.
+- [ ] Milieux naturels. Observer les habitants et les transformations d’un milieu complémentaire des scènes existantes.
+- [ ] Industrie et transports. Montrer les étapes d’une fabrication et leurs liens avec le transport.
+- [ ] Histoire et civilisations. Découvrir des scènes de vie quotidienne situées dans le temps et dans l’espace.
+
+Pour chaque lot, vérifier les illustrations, les missions, l’accès tactile, la lisibilité des éléments 3D et le coût de la scène. Garder les nouvelles routes accessibles aux carnets et au téléchargement hors connexion.
 
 ## Parcours à long terme
 

@@ -14,6 +14,10 @@ Dans **Le circuit de l’eau**, les flèches représentent l’évaporation invi
 
 **Mon laboratoire** est accessible depuis les trois sections de « J’apprends ». Il regroupe six activités de sciences existantes et sept nouvelles expériences à deux essais. L’enfant peut proposer une idée, déclencher un mouvement ou utiliser le curseur, puis écouter le résultat. Le bouton « Pourquoi ? » donne une explication. La dernière étape de chaque nouvelle expérience est enregistrée localement.
 
+**Jouer sans Internet** se trouve dans l’espace parents. Sur le site publié, touche « Télécharger Bidule » pendant que tu es connecté et attends « Disponible hors connexion » avant de partir. La copie contient le site complet, y compris les dioramas, les livres, les fiches et les polices. Elle est partagée entre les profils du navigateur. Les liens externes et les voix qui ne sont pas installées sur l’appareil peuvent nécessiter une connexion.
+
+De retour en ligne, utilise « Vérifier les mises à jour ». Une nouvelle version peut aussi être téléchargée par le navigateur en arrière-plan. Termine les parties ouvertes, ferme les autres onglets de Bidule puis choisis « Appliquer et recharger ». Si le navigateur a libéré du stockage, retourne dans l’espace parents pour réparer ou télécharger à nouveau la copie. Exporte les carnets avant tout effacement des données du site.
+
 **Profils de la famille** se trouve dans l’espace parents. Le piaf garde les anciennes données. Choisis « Ajouter un profil » puis un personnage pour ouvrir un carnet vide. Jusqu’à six enfants peuvent avoir leurs propres créations, visites, réglages et révisions. Le prénom est facultatif. Dès le deuxième profil, les personnages apparaissent sur l’accueil. Les profils sont partagés sur cet appareil dans ce navigateur et accessibles sans code. Le dernier choix est repris à l’ouverture ou au rechargement. Un autre onglet déjà ouvert conserve le joueur avec lequel la partie a commencé.
 
 **En famille** est accessible depuis le carnet et l’espace parents. Le défilé des animaux, le chantier des coussins, l’arbre dans le vent, l’écho du piaf, les vitraux de papier et la tournée des chaussettes se jouent sans imprimante. Le sélecteur met en évidence la variante de petite, moyenne ou grande section et adapte la consigne vocale pour cette séance. « Imprimer la fiche » garde les trois niveaux sur une page A4. « Imprimer les 6 fiches » prépare le livret entier.
@@ -202,3 +206,7 @@ Le script `python scripts/audit-backups.py` contrôle les téléchargements, les
 Le script `python scripts/audit-revisions.py` teste les thèmes, les choix de section, les suggestions illustrées et le lien avec les menus des jeux.
 
 Le script `python scripts/audit-family.py` parcourt les fiches et contrôle la pagination et le texte des PDF avec `pdfinfo` et `pdftotext`.
+
+### Tester le mode hors connexion
+
+`npm run build` exécute aussi `scripts/offline.mjs` après le prérendu. Ce script produit `dist/client/sw.js` à partir de `scripts/worker.js` et des empreintes des fichiers. Le mode hors connexion est disponible en production sur HTTPS ou sur un serveur local de test. Après une compilation avec `BASE_PATH=/bidule/`, lance `python scripts/audit-offline.py`. Le script copie le site dans un dossier temporaire et simule plusieurs publications sans modifier le dossier de compilation.

@@ -1,3 +1,4 @@
+import { Offline } from '../components/Offline';
 import { Backups } from '../components/Backups';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
@@ -31,6 +32,7 @@ function ParentReport({changed,restored}:{changed:(done?:boolean)=>void;restored
     <h1>Espace parents</h1>
     {restored&&<p role="status">Carnet restauré. <Link to="/carnet">Ouvrir le carnet →</Link></p>}
     <Profiles changed={changed} name={settings.firstName}/>
+    <Offline/>
     <section className="settings">
       <h2>Réglages · Maternelle</h2>
       <label>Prénom ou surnom<input className="first-name" type="text" autoComplete="off" spellCheck={false}

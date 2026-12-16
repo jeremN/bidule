@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "postbuild": "node scripts/offline.mjs",
     "preview": "vite preview",
     "lint": "eslint src",
     "typecheck": "tsc -p .",
@@ -14,6 +15,7 @@
   },
   "dependencies": {
     "@fontsource-variable/fredoka": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
     "@tanstack/react-router": "^1.170.46",
     "@tanstack/react-start": "^1.169.4",
     "react": "^19.3.1",

@@ -17,8 +17,6 @@ export const Route = createRootRoute({
       { rel: 'icon', type: 'image/png', sizes: '32x32', href: import.meta.env.BASE_URL + 'favicon.png' },
       { rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: import.meta.env.BASE_URL + 'favicon.svg' },
       { rel: 'apple-touch-icon', sizes: '180x180', href: import.meta.env.BASE_URL + 'apple-touch-icon.png' },
-      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap' },
       { rel: 'stylesheet', href: appCss }
     ]
   }),

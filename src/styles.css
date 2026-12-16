@@ -1,3 +1,4 @@
+@import '@fontsource-variable/nunito';
 @import '@fontsource-variable/fredoka';
 /* Shared look for every Bidule world. Single dark theme on purpose: the 3D scene is a dusk scene. */
 /* Layout: full-bleed isometric 3D site at dusk (painterly "technicolour" grade), light sticker-card UI floating on top: top bar, caption, machine sheet, machine dock */
@@ -9,7 +10,7 @@
   --m-yel:#f4b42a; --m-yeld:#d88f14; --m-dark:#2b3040; --m-steel:#9aa4b6; --m-glass:#7fcdee; --m-blue:#4f72f2;
   --m-orange:#f06a2a; --m-red:#e5452c; --m-white:#ffffff; --m-dirt:#a8653a; --m-brick:#d2593a; --m-concrete:#b4b6c2;
   --f-display:'Fredoka Variable','Baloo 2','Trebuchet MS',system-ui,sans-serif;
-  --f-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-body:'Nunito Variable',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 html,body{min-height:100%}
 body{background:var(--night);color:var(--cream);font-family:var(--f-body);margin:0}
@@ -1510,3 +1511,11 @@ html:not(.in-world) body,.world-loader{
  .family-levels p{margin:0}
  .family-sheet .family-talk{margin:3mm 0}
 }
+
+.offline-state{display:flex;align-items:center;gap:12px;background:#d9f3ff;border:2px solid;border-radius:18px;padding:8px 10px;font-size:19px;font-weight:600;line-height:1.15}
+.offline-state svg{width:clamp(54px,13vw,83px);flex:none}
+.offline-state span{display:block;font-size:16px;font-weight:500;margin-top:5px}
+.offline-pack[data-state=ready] .offline-state{background:#aaf3d2}
+.offline-pack:is([data-state=failed],[data-state=missing]) .offline-state{background:#ffdfbd}
+.offline-pack progress{margin-top:16px;width:100%;height:20px;accent-color:#25886e}
+.offline-pack .engins-link{max-width:100%;text-wrap:balance;padding:6px 12px}
