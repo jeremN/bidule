@@ -1,12 +1,13 @@
 // The stage: DOM shell, renderer + "technicolour" post pass, painterly island, camera, UI and main loop.
 // A world module describes its machines; createStage() does everything else.
 import * as THREE from 'three';
+import { immersion, englishPlan } from './immersion.js';
 import { missions, journey } from './missions.js';
 import { studioMap } from './finish.js';
 import { lampBudget } from './props.js';
 import { V3, rad, clamp, rnd, pick, reduceMotion } from './util.js';
 import { updateTweens, clearTweens, tw, lin } from './tween.js';
-import { audio, say, stopWeatherSound, stopVoice, initAudio, pickVoice, engineOff, hornSound, beep } from './audio.js';
+import { audio, say, speakIn, stopWeatherSound, stopVoice, initAudio, pickVoice, engineOff, hornSound, beep } from './audio.js';
 import { C, ICO, mat, add, grp, instanced, shadows, toonMat } from './geo.js';
 
 // Worlds can reuse several strips of comic panels within one continuous dock.
@@ -21,12 +22,13 @@ const ICON_HORN = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" st
 const ICON_HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
 const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>';
 
-function shell(world, root, homeHref) {
+function shell(world, root, homeHref, english) {
+  const homeLabel=english?'Anglais':'Mondes';
   root.innerHTML = `
 <div class="stage" id="stage"><canvas id="c" aria-label="${world.title} en 3D. Glisse un doigt pour tourner, deux doigts pour te déplacer et zoomer."></canvas><div class="tags" id="tags"></div></div>
 <div class="hud" id="hud">
   <header class="top" id="top">
-    <a class="icon-btn home" data-home href="${homeHref}" aria-label="Mondes" title="Mondes">${ICON_HOME}</a>
+    <a class="icon-btn home" data-home href="${homeHref}" aria-label="${homeLabel}" title="${homeLabel}">${ICON_HOME}</a>
     <a class="brand" id="brand" href="${homeHref}">${world.brandIcon || ''}<span>${world.title}</span></a>
     <button class="pill" id="back" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>${world.backLabel || 'Tout voir'}</button>
     <span class="spacer"></span>
@@ -45,7 +47,7 @@ function shell(world, root, homeHref) {
   <nav class="dock" id="dock" aria-label="Les engins"></nav>
 </div>
 <div class="start" id="start">
-  <a class="pill start-home" data-home href="${homeHref}">${ICON_HOME}Mondes</a>
+  <a class="pill start-home" data-home href="${homeHref}">${ICON_HOME}${homeLabel}</a>
   <p class="kicker">Bidule</p>
   <h1>${world.titleHtml || world.title}</h1>
   <p>${world.subtitle}</p>
@@ -96,7 +98,7 @@ function segDist(px, pz, ax, az, bx, bz) {
  */
 export function createStage(world, root, opts = {}) {
   const $ = (s) => root.querySelector(s);
-  shell(world, root, opts.homeHref || import.meta.env.BASE_URL || '/');
+  shell(world, root, opts.homeHref || import.meta.env.BASE_URL || '/', opts.english);
   const stageEl = $('#stage'), canvas = $('#c');
   let renderer = null;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
@@ -275,7 +277,20 @@ export function createStage(world, root, opts = {}) {
     destinations.append(button);
   }
   let current = null, busy = false, activeKey = null;
-  function step(text, key) { captionEl.textContent = text; captionEl.hidden = false; activeKey = key || null; return say(text); }
+  let english=false,commandSpoken=false;
+  function lessonVoice(text,lang='en-GB'){
+    if(opts.lessonVoice===false)return Promise.resolve();
+    return speakIn(text,lang);
+  }
+  function step(text, key) {
+    if(english){
+      // Keep the original machine choreography, with one short command per action.
+      if(commandSpoken)return new Promise(resolve=>setTimeout(resolve,350));
+      commandSpoken=true;
+      return lessonVoice(words[trip.index][3]);
+    }
+    captionEl.textContent = text; captionEl.hidden = false; activeKey = key || null; return say(text);
+  }
 
   const updaters = [];
   const ctx = { THREE, scene, renderer, makeStation, part, roll, step, throwClod, isClear, stations, radius: RAD, onUpdate: (fn) => updaters.push(fn) };
@@ -391,7 +406,16 @@ export function createStage(world, root, opts = {}) {
       tagsEl.appendChild(el); return { p, el };
     });
   });
-  const plan=missions[world.missionId ?? world.id];
+  const slug=world.missionId ?? world.id;
+  const words=immersion[slug], french=missions[slug];
+  let plan=french;
+  function updateStationLanguage(){
+    for(const st of stations){
+      const noun=english&&words.find(w=>w[0]===st.id)?.[1];
+      st.card.querySelector('b').textContent=st.nameTag.textContent=noun||st.short;
+      st.card.lang=st.nameTag.lang=noun?'en':'fr';
+    }
+  }
   let trip=null, clue=null;
   const mission=document.createElement('button');
   mission.className='mission-banner';
@@ -433,8 +457,9 @@ export function createStage(world, root, opts = {}) {
     });
     mission.innerHTML='<span aria-hidden="true"></span><b></b><small>Indice</small>';
     mission.querySelector('span').textContent=(trip.index+1)+'/'+plan.steps.length;
+    mission.querySelector('b').lang=english?'en':'fr';
     mission.querySelector('b').textContent=trip.question;
-    resetView();computeView();say(trip.question);
+    resetView();computeView();if(english)lessonVoice(trip.question);else say(trip.question);
     mission.focus({preventScroll:true});
   }
   function hint(){
@@ -442,9 +467,10 @@ export function createStage(world, root, opts = {}) {
     clue=target;
     target.card.classList.add('mission-hint');
     const name=target.hintName ?? target.short;
-    const line='Cherche '+name[0].toLowerCase()+name.slice(1)+'.';
+    const line=english?'Cherche '+words[trip.index][2]+'.':'Cherche '+name[0].toLowerCase()+name.slice(1)+'.';
+    mission.querySelector('b').lang='fr';
     mission.querySelector('b').textContent=line;
-    say(line);
+    if(english)lessonVoice(line,'fr-FR');else say(line);
     target.card.focus({preventScroll:true});
   }
   function hop(st) {
@@ -479,11 +505,27 @@ export function createStage(world, root, opts = {}) {
       $('#sHow').textContent='★ '+plan.title+' · '+(trip.index+1)+'/'+plan.steps.length;
       goBtn.focus({preventScroll:true});
     }
-    resetView(); computeView(); hop(st); say(`${st.full}. ${st.use} ${st.how}`);
+    resetView(); computeView(); hop(st);
+    if(english){
+      const [,word,translation,command]=words[trip.index];
+      $('#sName').textContent=word;
+      $('#sUse').textContent=command;
+      $('#sHow').textContent=(trip.index+1)+'/3 · '+translation;
+      $('#goTxt').textContent='Go!';
+      lessonVoice(word+'. '+command);
+      computeView();
+      return;
+    }
+    say(`${st.full}. ${st.use} ${st.how}`);
   }
   function overview() {
     if (busy) return; current = null;
     if(plan){
+      if(english){
+        english=false;plan=french;updateStationLanguage();stopVoice();audio.lastLine='';
+        root.classList.remove('in-english');
+        sheetEl.lang='fr';
+      }
       trip=null;clue=null;
       root.classList.remove('on-mission','mission-close');
       mission.hidden=false;mission.textContent='★ '+plan.title;
@@ -505,6 +547,7 @@ export function createStage(world, root, opts = {}) {
       trip.next();ask();return;
     }
     const st = current; busy = true; document.body.classList.add('busy'); goBtn.disabled = true; $('#back').disabled = true;
+    commandSpoken=false;
     let finished=false;
     try { await st.action(); finished=true; } catch (e) { console.error(e); }
     if(!alive)return;
@@ -514,7 +557,12 @@ export function createStage(world, root, opts = {}) {
       captionEl.hidden=true;
       $('#sUse').textContent=trip.result;
       $('#goTxt').textContent=trip.phase==='done'?'Rejouer':'Suite';
-      say(trip.result);computeView();
+      if(english){
+        $('#sHow').textContent='À toi de répéter !';
+        $('#goTxt').textContent=trip.phase==='done'?'Again!':'Next';
+        lessonVoice('Your turn! '+trip.result);
+      }else say(trip.result);
+      computeView();
       goBtn.focus({preventScroll:true});
     }else $('#goTxt').textContent = 'Encore !';
   }
@@ -522,7 +570,7 @@ export function createStage(world, root, opts = {}) {
   $('#horn').addEventListener('click', () => { initAudio(); if (current) { hornSound(current.horn); hop(current); } });
   $('#back').addEventListener('click', overview);
   root.querySelectorAll('#brand,[data-home]').forEach((a) => a.addEventListener('click', (e) => { if (opts.onHome) { e.preventDefault(); opts.onHome(); } }));
-  $('#again').addEventListener('click', () => { initAudio(); if (audio.lastLine) say(audio.lastLine); });
+  $('#again').addEventListener('click', () => { initAudio(); if (audio.lastLine && !(english && opts.lessonVoice===false)) speakIn(audio.lastLine,audio.lastLanguage); });
   // info bubbles on/off, remembered on this device
   const setTags = (off) => {
     root.classList.toggle('no-tags', off); const b = $('#tagsBtn');
@@ -537,7 +585,38 @@ export function createStage(world, root, opts = {}) {
     $('#muteX').setAttribute('opacity', audio.muted ? '1' : '0'); if (audio.muted) { stopVoice(); engineOff(); stopWeatherSound(); }
   });
   root.classList.add('at-start');
-  $('#play').addEventListener('click', () => { initAudio(); pickVoice(); startEl.hidden = true; opts.onStart?.(); if (ov.pins) captionEl.hidden = true; root.classList.remove('at-start'); resetView(); computeView(); say(plan ? world.welcome+" Touche l’étoile pour la mission. "+plan.title+"." : world.welcome); });
+  function launch(inEnglish){
+    initAudio(); pickVoice(); startEl.hidden = true; opts.onStart?.();
+    if (ov.pins) captionEl.hidden = true;
+    root.classList.remove('at-start');
+    if(inEnglish){
+      english=true;
+      audio.lastLine='';
+      plan=englishPlan(words);
+      root.classList.add('in-english');
+      sheetEl.lang='en';$('#sHow').lang='fr';
+      updateStationLanguage();
+      mission.click();
+      return;
+    }
+    resetView(); computeView();
+    say(plan ? world.welcome+" Touche l’étoile pour la mission. "+plan.title+"." : world.welcome);
+  }
+  const preferEnglish=!!words&&opts.english;
+  const play=$('#play');
+  if(words){
+    if(preferEnglish){
+      startEl.querySelector('p:last-of-type').textContent='Trouve les trois images et répète les mots en anglais.';
+      play.querySelector('b').textContent='Jouer en anglais';
+      play.setAttribute('aria-label','Jouer en anglais');
+    }
+    const other=document.createElement('button');
+    other.className='other-language';
+    other.textContent=preferEnglish?'Jouer en français':'Jouer en anglais';
+    other.addEventListener('click',()=>launch(!preferEnglish));
+    startEl.append(other);
+  }
+  play.addEventListener('click',()=>launch(preferEnglish));
 
   /* ---------- moving around: one finger turns (and tilts), two fingers move and zoom; mouse: drag turns, right-drag or shift moves, wheel zooms ---------- */
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let drag = null; const pts = new Map();

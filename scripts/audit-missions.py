@@ -11,6 +11,12 @@ import subprocess
 import sys
 from playwright.sync_api import sync_playwright
 
+english='--english' in sys.argv
+if english:
+ sys.argv.remove('--english')
+ words=json.loads(subprocess.check_output(['node','--input-type=module','-e',
+  "import {immersion} from './src/kit/immersion.js';console.log(JSON.stringify(immersion))"],
+  cwd=Path(__file__).resolve().parents[1]))
 base=os.environ.get('BIDULE_URL','http://127.0.0.1:4232/bidule/').rstrip('/')+'/'
 report=Path(os.environ.get('BIDULE_REPORT','/tmp/bidule-audit'))
 report.mkdir(exist_ok=True,parents=True)
@@ -20,8 +26,9 @@ plans=json.loads(subprocess.check_output([
 ],cwd=Path(__file__).resolve().parents[1]))
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'), args=['--no-sandbox','--enable-unsafe-swiftshader'])
- for slug in sys.argv[1:] or plans:
+ for slug in sys.argv[1:] or (words if english else plans):
   p=b.new_page(has_touch=True,viewport={'width':320,'height':650} if slug not in ('chantier','aeroport','travaux') else {'width':850,'height':530},reduced_motion='reduce')
+  if english and slug=='ville':p.set_viewport_size({'width':850,'height':530})
   print(slug,flush=True)
   p.set_default_timeout(60000)
   errors=[]
@@ -45,11 +52,26 @@ with sync_playwright() as pw:
     if(cb===window.draw)return 0;
     return raf(cb)
   }''')
-  p.goto(base+slug+'/?debug&fast',timeout=90000)
+  if english:
+   p.add_init_script('''window.lines=[];
+     speechSynthesis.speak=u=>{lines.push([u.lang,u.text]);u.onend?.()}''')
+   if slug=='maison':p.add_init_script("localStorage.setItem('bidule.voice','off')")
+  p.goto(base+slug+'/?debug&fast'+('#english' if english and slug!='ferme' else ''),timeout=90000)
   p.wait_for_function('!!window.draw',polling=100)
   p.evaluate('window.__bidule.renderer.render=()=>{};frame()')
-  p.locator('#play').tap()
-  p.locator('#mute').tap()
+  if english:
+   start=p.get_by_role('button',name='Jouer en anglais',exact=True)
+   start.wait_for()
+   assert start.get_attribute('id')==('play' if slug!='ferme' else None)
+   assert start.bounding_box()['height']>=44
+   p.evaluate('preview()')
+   p.screenshot(path=report/(slug+'-entry.png'))
+   assert p.locator('.start-home').inner_text()==('Mondes' if slug=='ferme' else 'Anglais')
+   original=p.locator('.card b').all_text_contents()
+   start.tap()
+  else:
+   p.locator('#play').tap()
+   p.locator('#mute').tap()
   banner=p.locator('.mission-banner')
   before=p.locator('.card:visible').count()
   def snap(k):
@@ -65,6 +87,45 @@ with sync_playwright() as pw:
   def finish_action():
    p.evaluate("""async()=>{for(let i=0;i<420 && document.body.classList.contains('busy');i++){frame();if(i%3===0)await new Promise(r=>timer(r,3))}}""")
    assert not p.locator('#go').is_disabled(),errors
+  if english:
+   def spoken(text,lang='en'):
+    lines=p.evaluate('lines')
+    if slug=='maison':assert not lines,lines
+    else:assert lines[-1][0].startswith(lang) and lines[-1][1]==text,(text,lines[-3:])
+   assert p.locator('.card:visible').count()==3
+   for i,(name,noun,clue,command,phrase) in enumerate(words[slug]):
+    card=p.locator('.card[data-station="'+name+'"]')
+    assert card.inner_text().lower()==noun
+    spoken('Find the '+noun+'.')
+    if i==0:
+     snap('english')
+     p.locator('.card[data-station="'+words[slug][1][0]+'"]').tap()
+    else:banner.tap()
+    spoken('Cherche '+clue+'.','fr')
+    assert 'mission-hint' in card.get_attribute('class')
+    p.locator('#again').tap()
+    spoken('Cherche '+clue+'.','fr')
+    if i==1:card.press('Enter')
+    else:card.tap()
+    spoken(noun+'. '+command)
+    p.locator('#again').tap()
+    spoken(noun+'. '+command)
+    p.locator('#go').tap()
+    finish_action()
+    spoken('Your turn! '+phrase)
+    assert p.locator('#sUse').inner_text()==phrase
+    if i==2:snap('repeat')
+    p.locator('#go').tap()
+   spoken('Find the '+words[slug][0][1]+'.')
+   p.locator('#back').tap()
+   assert p.locator('.card b').all_text_contents()==original
+   assert p.locator('.card:visible').count()==len(original)
+   banner.tap()
+   assert plans[slug]['steps'][0][1] in banner.inner_text()
+   assert not errors,errors
+   print(slug,'English OK',flush=True)
+   p.close()
+   continue
   tabs=p.locator('#destinations')
   if tabs.count():
    assert tabs.is_visible()

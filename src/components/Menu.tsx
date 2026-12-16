@@ -1,12 +1,12 @@
 import { lessonArt } from './LessonArt';
 import { Link } from '@tanstack/react-router';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { games, skills, sections, review, type Game } from './progress';
 import { say } from './Activity';
 
 import { groups, middleGroups, upperGroups } from './lessons';
 
-export function Menu({ section }: {section: keyof typeof sections}) {
+export function Menu({ section, children }: {section: keyof typeof sections; children?:ReactNode}) {
   const [due, suggest] = useState<Game>();
   useEffect(() => { suggest(review(section)); }, [section]);
   const rows: [string,Game[]][] = section === 'apprendre' ? groups : section === 'moyenne' ? middleGroups : section === 'grande' ? upperGroups :
@@ -26,6 +26,7 @@ export function Menu({ section }: {section: keyof typeof sections}) {
         <path d="M9 26Q17 22 22 26T33 26L39 35Q42 43 33 43H9Q0 43 3 35Z" fill="#50deb2"/>
         <rect x="11" y="2" width="20" height="6" rx="3"/><circle cx="17" cy="33" r="2"/><circle cx="24" cy="19" r="1"/>
       </svg>Mon laboratoire →</Link>}
+    {children}
     {rows.map(([heading,ids])=><section className="lessons" key={heading}>
       {heading && <h2>{heading}</h2>}
       <nav aria-label={heading || 'Activités'} className="doors library">

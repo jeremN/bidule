@@ -4,7 +4,7 @@
 
 Des machines en 3D qu'on fait fonctionner pour comprendre comment marchent les choses. Pour les petits, dès la maternelle.
 
-L’accueil donne accès aux 32 mondes dans **J’explore**, à neuf jeux de logique, d’observation et de mémoire dans **Je joue**, à 45 activités de petite section, 46 de moyenne section et 11 de grande section dans **J’apprends** et à dix jeux d’anglais dans **Je parle**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix, la difficulté et le nombre de paires. Un prénom ou surnom facultatif, enregistré dans le navigateur, personnalise « Mes lettres ». Les compteurs et les dates de révision restent dans le navigateur. L’espace parents présente des repères de la petite section au CM2 et des idées à essayer hors écran, sans évaluer le niveau scolaire.
+L’accueil donne accès aux 32 mondes dans **J’explore**, à neuf jeux de logique, d’observation et de mémoire dans **Je joue**, à 45 activités de petite section, 46 de moyenne section et 11 de grande section dans **J’apprends** et à dix jeux de mots et huit missions en 3D dans **Je parle anglais**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix, la difficulté et le nombre de paires. Un prénom ou surnom facultatif, enregistré dans le navigateur, personnalise « Mes lettres ». Les compteurs et les dates de révision restent dans le navigateur. L’espace parents présente des repères de la petite section au CM2 et des idées à essayer hors écran, sans évaluer le niveau scolaire.
 
 **Je lis** propose trois aventures à deux fins, trois premières lectures avec écoute mot par mot et trois documentaires illustrés qui débouchent sur un monde en 3D. Dans **J’invente une histoire**, quatre choix en images donnent 81 récits possibles à retrouver dans la bibliothèque et le carnet sur cet appareil. Le lecteur mémorise la page en cours et utilise les voix disponibles dans le navigateur. Dans **Je crée**, dessine, ajoute des tampons et compose une mélodie de 24 notes maximum. « Garder » ajoute la création au carnet local, où elle reste modifiable. Le dessin est téléchargeable en SVG.
 
@@ -177,3 +177,7 @@ Le script `scripts/audit-upper-discovery.py` contrôle les vitraux, le plan du p
 Le script `scripts/audit-albums.py` parcourt les premières lectures et les documentaires avec et sans voix simulée. Il vérifie la reprise, les mots à toucher, la navigation au clavier et la présence des albums lus dans le carnet.
 
 Le script `scripts/audit-tales.py` teste la création et la relecture des histoires inventées, les changements de fin et le stockage local sur deux formats d’écran.
+
+Depuis **Je parle anglais**, les cartes ouvrent huit mondes avec « Jouer en anglais » au premier plan. La même option est disponible depuis chaque monde concerné. Le bouton de réécoute reprend le mot ou la phrase dans sa langue. Une erreur affiche un indice en français. La voix des missions en anglais respecte le réglage des activités dans l’espace parents. Le micro n’est pas utilisé.
+
+Le script `python scripts/audit-missions.py --english` vérifie les 24 actions en anglais avec une voix simulée. On peut ajouter des noms de mondes après l’option. Le script `python scripts/audit-english-menu.py` vérifie la navigation depuis le menu et le retour.

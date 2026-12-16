@@ -1,5 +1,5 @@
-// Voice (speech synthesis, French) and procedural sound effects (WebAudio).
-export const audio = { muted: false, lastLine: '' };
+// Voice (speech synthesis, French and English) and procedural sound effects (WebAudio).
+export const audio = { muted: false, lastLine: '', lastLanguage: 'fr-FR' };
 let ac = null, eng = null, voice = null;
 
 export function pickVoice() {
@@ -13,7 +13,9 @@ export function pickVoice() {
 try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) { /* no speech */ }
 
 /** Speak a line. Resolves when finished (or after a safety timeout). */
-export function say(t) {
+export function say(t) {return speakIn(t,'fr-FR');}
+export function speakIn(t,lang) {
+  audio.lastLanguage=lang;
   audio.lastLine = t;
   return new Promise((res) => {
     let done = false;
@@ -22,8 +24,13 @@ export function say(t) {
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(t);
-      u.lang = 'fr-FR'; if (voice) u.voice = voice;
-      u.rate = 0.95; u.pitch = 1.08; u.onend = fin; u.onerror = fin;
+      u.lang = lang;
+      if(lang==='en-GB'){
+        const voices=speechSynthesis.getVoices();
+        const english=voices.find(v=>/^en[-_]GB$/i.test(v.lang)) || voices.find(v=>/^en[-_]/i.test(v.lang));
+        if(english){u.lang=english.lang;u.voice=english;}
+      }else if(voice)u.voice=voice;
+      u.rate = lang==='en-GB' ? .8 : .95; u.pitch = 1.08; u.onend = fin; u.onerror = fin;
       speechSynthesis.speak(u);
     } catch (e) { fin(); }
     setTimeout(fin, 900 + t.length * 80);

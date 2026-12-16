@@ -1,4 +1,4 @@
-import { save } from './progress';
+import { read, save } from './progress';
 import { moveCard } from './worldTransition';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { WorldArt, worlds } from './WorldArt';
@@ -19,6 +19,7 @@ export function WorldStage({ load, onDestination, skipStart, visitPath }: {
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const path = useLocation({ select: location => location.pathname.replace(/\/$/, '') });
+  const english=useLocation({select:location=>location.hash==='english'});
   const world = worlds.find(w => w.to === path);
   const [phase, setPhase] = useState<'loading' | 'ready' | 'error' | 'unavailable'>('loading');
 
@@ -41,10 +42,10 @@ export function WorldStage({ load, onDestination, skipStart, visitPath }: {
     Promise.all([import('../kit/stage.js'), load(), painted]).then(([{ createStage }, module]) => {
       if (cancelled || !ref.current) return;
       dispose = createStage(module.default, ref.current, {
-        onDestination, skipStart,
+        onDestination, skipStart, english, lessonVoice:read('voice')!=='off',
         onStart: () => save('visit.' + (visitPath ?? path), String(Date.now())),
-        homeHref: import.meta.env.BASE_URL + "explorer/",
-        onHome: () => navigate({ to: "/explorer" }),
+        homeHref: import.meta.env.BASE_URL + (english?"anglais/":"explorer/"),
+        onHome: () => navigate({ to: english?"/anglais":"/explorer" }),
         onReady: () => {
           const show = () => { if (!cancelled) setPhase('ready'); };
           if (motion.current?.playState === 'running') motion.current.finished.then(show, show);
@@ -63,7 +64,7 @@ export function WorldStage({ load, onDestination, skipStart, visitPath }: {
       dispose?.();
       document.documentElement.classList.remove('in-world');
     };
-  }, [load, navigate, onDestination, skipStart, path, visitPath]);
+  }, [english, load, navigate, onDestination, skipStart, path, visitPath]);
 
   return (
     <>

@@ -1381,3 +1381,26 @@ html:not(.in-world) body,.world-loader{
   .tale-options span{flex:1;border:0}
   .my-tales .stickers{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.english-worlds{margin:28px auto 38px}
+.english-worlds h2{margin-bottom:8px}
+.english-worlds p{margin:0 auto 18px;font-size:18px;text-wrap:balance}
+.english-worlds .stickers{grid-template-columns:repeat(4,minmax(0,1fr))}
+.english-worlds .world{border-radius:18px}
+.english-worlds .world strong{font-size:17px}
+@media(max-width:620px){.english-worlds .stickers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.other-language{min-height:46px;background:#fffcf2;color:#292447;border:3px solid #292447;box-shadow:0 3px #292447;border-radius:26px;font:600 18px var(--f-display);padding:6px 18px}
+.in-english .tag.part{display:none}
+.in-english .card b{white-space:normal;overflow-wrap:anywhere;line-height:1.04;font-size:14px}
+.in-english .sheet h2::first-letter{text-transform:uppercase}
+@media(max-height:560px){
+  .start:has(.other-language){gap:8px;padding-top:62px;overflow:auto;justify-content:safe center}
+  .start:has(.other-language) .kicker{display:none}
+  .start:has(.other-language) h1{font-size:32px}
+  .start:has(.other-language) p{font-size:15px;max-width:48ch}
+  .start:has(.other-language) .play{flex-direction:row;gap:14px;margin:0 0 6px}
+  .start:has(.other-language) .disc{width:62px;height:62px}
+  .start:has(.other-language) .disc svg{width:28px}
+}
+.start:has(.other-language){background:radial-gradient(ellipse at 50% 45%,rgba(11,18,34,.64),rgba(11,18,34,.88) 75%)}
+.start:has(.other-language) p:not(.kicker){color:white}
