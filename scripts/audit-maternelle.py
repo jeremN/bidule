@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     illustrations = {}
     checks = 0
     issues = []
-    for section in ['apprendre','moyenne']:
+    for section in ['apprendre','moyenne','grande']:
         assert p.goto(base+section+'/').ok
         p.locator('.library a').first.wait_for()
         p.evaluate("localStorage.setItem('bidule.voice','off')")

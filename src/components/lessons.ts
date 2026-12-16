@@ -18,3 +18,8 @@ export const middleGroups: [string,Game[]][] = [
   ['Mon corps et les autres',['friends','organs','digestion','teeth','wash','foods','crossing']],
   ['Je découvre le monde',['butterfly','habitats','animalGroups','foodChain','magnet','mix','beans','changes']]
 ];
+
+export const upperGroups: [string,Game[]][] = [
+  ['J’écoute et je raconte',['soundHunt','joinParts','retell']],
+  ['Je découvre l’écrit',['scripts','movable']]
+];

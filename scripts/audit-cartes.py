@@ -1,4 +1,4 @@
-"""Contrôle les quatre menus et génère une planche des illustrations à leur taille mobile."""
+"""Contrôle les cinq menus et génère une planche des illustrations à leur taille mobile."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     p.route('https://**', lambda r:r.abort() if not r.request.url.startswith(base) else r.continue_())
     cards = {}
     pictures = {}
-    for section in ['apprendre','moyenne','jouer','anglais']:
+    for section in ['apprendre','moyenne','grande','jouer','anglais']:
         assert p.goto(base+section+'/').ok
         p.locator('.library a').first.wait_for()
         p.evaluate('document.fonts.ready.then(()=>true)')

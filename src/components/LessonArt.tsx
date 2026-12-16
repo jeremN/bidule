@@ -1,3 +1,4 @@
+import {Hand, TrainArt, WordArt} from './UpperArt';
 import { comicCard } from './ComicCard';
 import { Face, Sense } from './Discovery';
 import { Season } from './Seasons';
@@ -63,6 +64,11 @@ function Pattern({ids}:{ids:number[]}){
 
 export function lessonArt(id:Game){
   switch(id){
+    case 'joinParts':return <Scene><TrainArt/></Scene>;
+    case 'soundHunt':return <Scene><WordArt word="tuba"/></Scene>;
+    case 'retell':return <Scene><StoryPanel scene={1} stage={2}/></Scene>;
+    case 'scripts':return <Pair><svg viewBox="0 0 96 88"><text x="48" y="69" fill="#282443" fontSize="68" textAnchor="middle">A</text></svg><Hand letter="a"/></Pair>;
+    case 'movable':return <Letters text="MOT"/>;
     case 'pulse':return <Pair><BeatArt foot={false}/><BeatArt foot/></Pair>;
     case 'roomWalk':return <Pair><BeatArt foot/><Item id={6}/></Pair>;
     case 'copyMat':return <Pair><Item id={4}/><Sock id={0}/></Pair>;

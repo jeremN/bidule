@@ -2,11 +2,17 @@ export const sections = {
   jouer: 'Je joue',
   apprendre: 'J’apprends',
   moyenne: 'J’apprends',
+  grande: 'J’apprends',
   anglais: 'Je parle anglais'
 };
 
 // Cycle 1. Des objectifs d'activité, sans diagnostic de maîtrise.
 export const skills = {
+  soundHunt: ['grande','Où est le son ?','Dire un mot en détachant ses syllabes et localiser un son voyelle, à deux puis trois syllabes.','musique'],
+  joinParts: ['grande','Le train des syllabes','Recomposer un mot illustré avec deux puis trois syllabes à écouter et à déplacer.','rail'],
+  retell: ['grande','La suite du récit','Remettre trois scènes dans l’ordre et raconter avec des mots de liaison. Inventer une suite en défi.','jouets'],
+  scripts: ['grande','Trois écritures','Reconnaître une même lettre en capitale, en script puis en cursive. Reproduire le geste avec le doigt et sur papier.','maison'],
+  movable: ['grande','Les lettres mobiles','Composer un mot court avec un modèle, puis essayer de l’écrire de mémoire en défi. Le modèle reste disponible sur demande.','jouets'],
   ordinal: ['moyenne','La file des animaux','Repérer un rang depuis un départ indiqué, parmi trois puis six animaux.','veterinaire'],
   harvest: ['moyenne','Ma récolte','Constituer une collection de deux à quatre pommes, puis jusqu’à six sans modèle.','potager'],
   beats: ['moyenne','Je tape les syllabes','Scander un mot et dénombrer les syllabes orales, avec puis sans modèle.','musique'],

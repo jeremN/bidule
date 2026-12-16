@@ -99,13 +99,18 @@ Le script `scripts/audit-pilot.py` teste le toucher et le clavier, puis les huit
 
 ## Phase 8 · Grande section
 
-- [ ] Ouvrir la grande section dans « J’apprends », les suggestions du carnet et le guide parents. Conserver les données de petite et de moyenne section.
-- [ ] Langage et premières lectures. Repérer un son dans un mot, assembler les syllabes, raconter une histoire illustrée et relier les trois écritures.
-- [ ] Écriture. Composer de petits mots avec des lettres mobiles, puis préparer les gestes de l’écriture sur support réel et à l’écran.
+- [x] Ouvrir la grande section dans « J’apprends », les suggestions du carnet et le guide parents. Conserver les données de petite et de moyenne section.
+- [x] Langage et premières lectures. Repérer un son dans un mot, assembler les syllabes, raconter une histoire illustrée et relier les trois écritures.
+- [x] Écriture. Composer de petits mots avec des lettres mobiles, avec ou sans modèle, et observer le tracé de huit minuscules cursives.
+- [ ] Préparer les gestes de l’écriture par le tracé au doigt sur l’écran et de courtes activités sur feuille.
 - [ ] Quantités et problèmes. Chercher la partie cachée jusqu’à dix, représenter un ajout ou un retrait, expliquer son raisonnement avec du matériel puis un dessin.
 - [ ] Formes et repérage. Reproduire un assemblage, suivre un plan, expliquer le trajet et le jouer avec un proche.
 - [ ] Sciences. Distinguer une prédiction d’une observation, comparer des objets qui roulent et garder une trace des essais. Relier le laboratoire aux activités.
 - [ ] Vérifier les liens avec le programme et proposer aux familles des prolongements de mouvement, d’expression artistique et d’éveil aux langues.
+
+Le premier lot de grande section comprend cinq jeux. « Où est le son ? » localise une voyelle dans un mot de deux puis trois syllabes. Le train et les lettres mobiles utilisent neuf illustrations originales. Pour le récit, l’enfant ordonne trois images, raconte et invente une suite avec un proche, sans enregistrement ni analyse de sa voix. « Trois écritures » relie huit capitales aux minuscules en script et en cursive. Les lettres tracées sont des modèles à observer et à reproduire, sans évaluation automatique.
+
+Le script `scripts/audit-upper-words.py` joue les parcours de découverte et de défi, vérifie le retour à la bonne rubrique, la conservation de compteurs PS et MS, une suggestion de révision et les liens du guide parents. Les gestes sont simulés dans Chromium. La qualité de prononciation reste dépendante de la voix locale.
 
 ## Parcours à long terme
 

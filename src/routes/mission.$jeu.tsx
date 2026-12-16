@@ -1,3 +1,4 @@
+import { UpperWords } from '../components/UpperWords';
 import { Movement } from '../components/Movement';
 import { Dress, SetTable, Wash } from '../components/Routines';
 import { Describe, Remember, Guide } from '../components/Duo';
@@ -42,6 +43,7 @@ export const Route = createFileRoute('/mission/$jeu')({ component: Mission });
 function Mission() {
   const id = Route.useParams().jeu as Game;
   if (!games.includes(id)) return <Link to="/">Retour à l’accueil</Link>;
+  if(id==='scripts'||id==='soundHunt'||id==='joinParts'||id==='movable'||id==='retell')return <UpperWords key={id} game={id}/>;
   if (id === 'socks' || id === 'rows') return <Collections key={id} game={id}/>;
   if (id === 'echo') return <Echo/>;
   if (id === 'living') return <Living/>;

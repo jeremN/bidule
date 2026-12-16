@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { targets, beatWords, ranks } from '../src/components/middle.ts';
 import { games, skills } from '../src/components/progress.ts';
 
-import { groups, middleGroups } from '../src/components/lessons.ts';
+import { groups, middleGroups, upperGroups } from '../src/components/lessons.ts';
 
 test('Each school activity appears exactly once in the right menu',()=>{
-  for(const [section,rows] of [['apprendre',groups],['moyenne',middleGroups]]){
+  for(const [section,rows] of [['apprendre',groups],['moyenne',middleGroups],['grande',upperGroups]]){
     assert.deepEqual(rows.flatMap(([,ids])=>ids).sort(),games.filter(id=>skills[id][0]===section).sort());
   }
 });

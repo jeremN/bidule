@@ -45,7 +45,7 @@ function Parents() {
       {report.map(({count,due},i) => {
         const id = games[i];
         return <article key={id}>
-          <Link to="/mission/$jeu" params={{jeu:id}}>{skills[id][1]}{skills[id][0]==='moyenne'?' · MS':''}</Link>
+          <Link to="/mission/$jeu" params={{jeu:id}}>{skills[id][1]}{skills[id][0]==='moyenne'?' · MS':skills[id][0]==='grande'?' · GS':''}</Link>
           <strong>{count} partie{count === 1 ? '' : 's'}</strong>
           <small>{skills[id][2]}</small>
           {due > 0 && <small>{due <= Date.now() ? 'À revoir' : 'À revoir dès le ' + new Date(due).toLocaleDateString('fr-FR')}</small>}

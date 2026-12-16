@@ -18,7 +18,7 @@ function collect() {
   const visits = worlds.map(world => ({world, date:Number(read('visit.'+world.to))}))
     .filter(entry => entry.date > 0).sort((a,b) => b.date-a.date);
   const played = games.filter(id => progress(id).count > 0);
-  const revisit = (['jouer','apprendre','moyenne','anglais'] as const).flatMap(section => {
+  const revisit = (['jouer','apprendre','moyenne','grande','anglais'] as const).flatMap(section => {
     const id = review(section);
     return id ? [id] : [];
   });

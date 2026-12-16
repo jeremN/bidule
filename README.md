@@ -4,7 +4,7 @@
 
 Des machines en 3D qu'on fait fonctionner pour comprendre comment marchent les choses. Pour les petits, dès la maternelle.
 
-L’accueil donne accès aux 32 mondes dans **J’explore**, à neuf jeux de logique, d’observation et de mémoire dans **Je joue**, à 45 activités de petite section et 46 activités de moyenne section dans **J’apprends** et à dix jeux d’anglais dans **Je parle**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix, la difficulté et le nombre de paires. Un prénom ou surnom facultatif, enregistré dans le navigateur, personnalise « Mes lettres ». Les compteurs et les dates de révision restent dans le navigateur. L’espace parents présente des repères de la petite section au CM2 et des idées à essayer hors écran, sans évaluer le niveau scolaire.
+L’accueil donne accès aux 32 mondes dans **J’explore**, à neuf jeux de logique, d’observation et de mémoire dans **Je joue**, à 45 activités de petite section, 46 de moyenne section et 5 de grande section dans **J’apprends** et à dix jeux d’anglais dans **Je parle**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix, la difficulté et le nombre de paires. Un prénom ou surnom facultatif, enregistré dans le navigateur, personnalise « Mes lettres ». Les compteurs et les dates de révision restent dans le navigateur. L’espace parents présente des repères de la petite section au CM2 et des idées à essayer hors écran, sans évaluer le niveau scolaire.
 
 **Je lis** propose trois aventures à deux fins. Le lecteur mémorise la page en cours et utilise les voix disponibles dans le navigateur. Dans **Je crée**, dessine, ajoute des tampons et compose une mélodie de 24 notes maximum. « Garder » ajoute la création au carnet local, où elle reste modifiable. Le dessin est téléchargeable en SVG.
 
@@ -12,7 +12,7 @@ Dans **J’explore → La météo**, choisis le temps, la saison et le jour ou l
 
 Dans **Le circuit de l’eau**, les flèches représentent l’évaporation invisible. Regarde le nuage se former puis la pluie alimenter le ruisseau. Dans **L’énergie**, suis l’électricité de l’éolienne à la veilleuse de la maison.
 
-**Mon laboratoire** est accessible depuis les deux sections de « J’apprends ». Il regroupe six activités de sciences existantes et sept nouvelles expériences à deux essais. L’enfant peut proposer une idée, déclencher un mouvement ou utiliser le curseur, puis écouter le résultat. Le bouton « Pourquoi ? » donne une explication. La dernière étape de chaque nouvelle expérience est enregistrée localement.
+**Mon laboratoire** est accessible depuis les trois sections de « J’apprends ». Il regroupe six activités de sciences existantes et sept nouvelles expériences à deux essais. L’enfant peut proposer une idée, déclencher un mouvement ou utiliser le curseur, puis écouter le résultat. Le bouton « Pourquoi ? » donne une explication. La dernière étape de chaque nouvelle expérience est enregistrée localement.
 
 **Mon carnet** regroupe les mondes lancés depuis son installation et les activités terminées, y compris les parties précédentes encore enregistrées dans le navigateur. Une suggestion par rubrique apparaît quand une révision est prévue.
 
@@ -158,12 +158,14 @@ Puis une route dans `src/routes/` (copier `ferme.tsx`) et une entrée dans la li
 
 ## Audit de la maternelle
 
-Le script `scripts/audit-maternelle.py` utilise Python 3.10 ou plus récent, Playwright pour Python et Chromium. Il parcourt les menus des deux sections et les écrans de départ en découverte à 360 × 740 et en défi à 320 × 640. Il signale les illustrations identiques, les erreurs JavaScript, le défilement horizontal, les commandes actives sous 44 pixels CSS et les retours vers une mauvaise carte. Le seuil tactile est un choix de conception pour Bidule.
+Le script `scripts/audit-maternelle.py` utilise Python 3.10 ou plus récent, Playwright pour Python et Chromium. Il parcourt les menus des trois sections et les écrans de départ en découverte à 360 × 740 et en défi à 320 × 640. Il signale les illustrations identiques, les erreurs JavaScript, le défilement horizontal, les commandes actives sous 44 pixels CSS et les retours vers une mauvaise carte. Le seuil tactile est un choix de conception pour Bidule.
 
 Après `npm run build` sans préfixe, lancer `python -m http.server 4232 --bind 127.0.0.1 --directory dist/client` puis, dans un autre terminal, `BIDULE_URL=http://127.0.0.1:4232/ python scripts/audit-maternelle.py`. Avec la compilation GitHub Pages, servir le dossier compilé sous `/bidule/` et conserver l’adresse par défaut du script.
 
 La variable `CHROMIUM` permet de préciser le chemin du navigateur. Pour enregistrer des captures, définir `BIDULE_SHOTS=mirror,teeth` ou `BIDULE_SHOTS=all` et, si nécessaire, `BIDULE_REPORT` pour le répertoire de sortie. Ces contrôles simulent un écran tactile et complètent les essais de manches entières et la vérification manuelle des dessins.
 
-Pour vérifier les vignettes, lancer `python scripts/audit-cartes.py` avec le même serveur local que pour l’audit de maternelle. Le script contrôle les quatre menus à 320 pixels, recherche les illustrations manquantes ou identiques et produit une planche dans `/tmp/bidule-audit/cartes.png`. Une inspection visuelle permet ensuite de repérer les scènes trop proches ou mal cadrées.
+Pour vérifier les vignettes, lancer `python scripts/audit-cartes.py` avec le même serveur local que pour l’audit de maternelle. Le script contrôle les cinq menus à 320 pixels, recherche les illustrations manquantes ou identiques et produit une planche dans `/tmp/bidule-audit/cartes.png`. Une inspection visuelle permet ensuite de repérer les scènes trop proches ou mal cadrées.
+
+Le script `scripts/audit-upper-words.py` joue les deux niveaux des cinq activités de langage de grande section. Il contrôle aussi le retour au menu, la reprise des suggestions du carnet et le guide parents.
 
 Le contrôle 3D lit les étapes dans `src/kit/missions.js` avec Node.js et se lance avec `python scripts/audit-missions.py` sur le même serveur local. On peut préciser un ou plusieurs mondes en argument, par exemple `python scripts/audit-missions.py ferme port`. L’horloge est accélérée et le son coupé. Les captures WebGL montrent la question, la première machine et la dernière étape.
