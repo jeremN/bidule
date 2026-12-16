@@ -1,3 +1,5 @@
+import {subjects as scienceTopics} from '../components/cm1Science';
+import {FieldLabArt} from '../components/FieldLabArt';
 import {discoveryStep} from '../components/ce1Discovery';
 import {subjects as culture} from '../components/cm1Culture';
 import {CultureArt} from '../components/CultureArt';
@@ -19,6 +21,8 @@ export const Route=createFileRoute('/cm1')({
 });
 
 function Primary(){
+  const [sciences,setSciences]=useState<number[]>([]);
+  useEffect(()=>setSciences(scienceTopics.map((_,i)=>discoveryStep(read('cm1.sciences.'+i)))),[]);
   const [progress,setProgress]=useState<number[]>([]);
   useEffect(()=>setProgress(culture.map((_,i)=>discoveryStep(read('cm1.culture.'+i)))),[]);
   const [maths,setMaths]=useState<number[]>([]);
@@ -30,7 +34,7 @@ function Primary(){
       <Link to="/carnet" className="engins-link">Mon carnet</Link></nav>
     <h1>Mon CM1</h1>
     <SchoolNav/>
-    <nav className="subject-tabs" aria-label="Matières"><a href="#francais">Français</a><a href="#maths">Maths</a><a href="#culture">Histoire, géo et arts</a></nav>
+    <nav className="subject-tabs" aria-label="Matières"><a href="#francais">Français</a><a href="#maths">Maths</a><a href="#culture">Histoire, géo et arts</a><a href="#sciences">Sciences, débat et anglais</a></nav>
     <h2 id="francais">Français</h2>
     <p>Lis entre les lignes et raconte la scène avec les mots du personnage.</p>
     <nav className="atlas-books" aria-label="Français">
@@ -57,6 +61,15 @@ function Primary(){
         <CultureArt topic={i}/>
         <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
         <p>{progress[i]===4?'Terminé · Rejouer':'Étape '+((progress[i]||0)+1)+' sur 4'}</p>
+      </Link>)}
+    </nav>
+    <h2 id="sciences">Sciences, citoyenneté et anglais</h2>
+    <p>Explore le pré, participe au conseil de classe et joue en anglais.</p>
+    <nav className="atlas-books" aria-label="Sciences, citoyenneté et anglais">
+      {scienceTopics.map((title,i)=><Link className="world" key={title} to="/cm1-sciences" search={{theme:i+1}} onClick={()=>say(title,i===3?'en-GB':'fr-FR')}>
+        <FieldLabArt topic={i}/>
+        <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
+        <p>{sciences[i]===4?'Terminé · Rejouer':'Étape '+((sciences[i]||0)+1)+' sur 4'}</p>
       </Link>)}
     </nav>
   </main>;

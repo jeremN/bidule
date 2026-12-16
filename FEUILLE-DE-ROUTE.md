@@ -307,7 +307,7 @@ S’appuyer sur les [repères par classe](PROGRAMMES.md). Garder les parcours pr
 - [x] CM1 · Français. Interpréter le point de vue d’un personnage, choisir deux indices, rédiger et réviser un paragraphe.
 - [x] CM1 · Mathématiques. Manipuler fractions et décimaux, calculer, mesurer et construire une figure à partir de consignes.
 - [x] CM1 · Histoire, géographie et arts. Lire une source médiévale, comparer des modes de vie et replacer deux œuvres dans leur contexte.
-- [ ] CM1 · Sciences, citoyenneté et anglais. Décrire des mouvements, expliquer un réseau alimentaire, débattre d’une règle et interagir en anglais à partir d’une description.
+- [x] CM1 · Sciences, citoyenneté et anglais. Décrire des mouvements, expliquer un réseau alimentaire, débattre d’une règle et interagir en anglais à partir d’une description.
 - [ ] CM2 · Français. Confronter deux textes, citer des indices et rédiger un avis argumenté.
 - [ ] CM2 · Mathématiques. Résoudre des problèmes de proportionnalité, calculer avec des fractions et des décimaux, vérifier une construction et expliquer sa méthode.
 - [ ] CM2 · Histoire, géographie et sciences. Relier industrie, transports et territoires. Tester une hypothèse, analyser des mesures et expliquer les limites d’une expérience.
@@ -324,6 +324,10 @@ Les 229 tests vérifient notamment les conversions en centièmes, les calculs, l
 **CM1 · Histoire, géographie et arts.** Quatre thèmes de quatre étapes. Le lexique et la traduction du chapitre 70 du *Capitulaire de villis* permettent de distinguer consigne et pratique réelle. Deux trajets scolaires fictifs comparent contraintes de transport, temps et distance. Les reproductions de Hokusai et Winslow Homer disposent chacune de trois agrandissements et d’une notice pour comparer techniques et contextes. Dans le musée, l’enfant associe les étiquettes, distingue information et interprétation, puis classe quatre documents sur une frise. [Sources et droits](PROGRAMMES.md) consignés pour les deux images et le texte.
 
 Les 233 tests vérifient notamment le lexique, les durées, les détails, les étiquettes, la chronologie et les sauvegardes. Lint, typage, compilation et présence des deux images dans le paquet hors connexion contrôlés. Le script `python scripts/audit-cm1-culture.py` vérifie les seize étapes, le zoom, les erreurs, la reprise et le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Déclenchement de la synthèse vocale contrôlé sans écoute réelle.
+
+**CM1 · Sciences, citoyenneté et anglais.** Quatre thèmes de quatre étapes. Le chariot montre des positions à intervalles réguliers sur une droite ou un arc de cercle pour décrire la trajectoire puis comparer les vitesses. Cinq flèches relient les aliments aux consommateurs du pré. Les questions distinguent concurrence, effet indirect possible et prévision certaine. Au conseil de classe, les deux partenaires reformulent deux avis, choisissent une règle et son argument puis discutent d’une difficulté. Les devinettes en anglais combinent description, questions au choix, réponses lues ou écoutées et changement de rôle. Les activités orales se pratiquent avec un proche, sans enregistrement ni évaluation automatique.
+
+Les 238 tests vérifient notamment les trajectoires, les relations alimentaires et les descriptions. Lint, typage, compilation et paquet hors connexion contrôlés. Le script `python scripts/audit-cm1-science.py` parcourt les seize étapes, les erreurs, les deux règles de chaque débat, les questions anglaises, la reprise et le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Langue et texte de la synthèse contrôlés sans écoute réelle.
 
 ## Parcours à long terme
 

@@ -30,6 +30,8 @@ Dans **Mon CM1 → Maths**, colorie des carrés de cent cases pour écrire les f
 
 Dans **Mon CM1 → Histoire, géo et arts**, déchiffre un ordre royal avec le lexique latin, compare deux trajets scolaires et explore deux scènes de mer du Metropolitan Museum of Art. Touche les détails pour les agrandir. Dans « Mon petit musée », associe les étiquettes aux documents, distingue les faits des interprétations puis classe le tout sur une frise. Les deux œuvres sont disponibles hors connexion après installation du paquet.
 
+Dans **Mon CM1 → Sciences, débat et anglais**, déplace le chariot seconde par seconde et construis le réseau alimentaire d’un pré. Au conseil de classe, reformule le point de vue de ton partenaire puis proposez une règle ensemble. En anglais, pose des questions pour identifier un animal avant d’échanger les rôles. Les réponses peuvent se lire avec le son coupé.
+
 **Mon encyclopédie** s’ouvre depuis « J’apprends » ou « Je lis ». Dans « Le corps humain », touche la silhouette ou les grandes pastilles. Chaque fiche propose une explication, un geste à essayer, un complément pour les plus grands et des liens vers une activité et l’hôpital. Les six devinettes se jouent sans chronomètre. Les illustrations schématiques reprennent les repères visuels des activités de maternelle.
 
 Dans « Les animaux », neuf illustrations accompagnent les fiches du lapin, du renard, de la souris, du canard, de la chouette, de la mésange, de l’abeille, du papillon et de la coccinelle. Choisis une fiche, puis « Comparer » pour observer deux espèces côte à côte. « Qui suis-je ? » propose une devinette sur les animaux choisis.
