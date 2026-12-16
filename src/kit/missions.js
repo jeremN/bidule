@@ -1,5 +1,21 @@
 // Each scene shows a different part of the process. The child chooses the next machine.
 export const missions = {
+  laiterie:{
+    title:'Du lait pour le magasin',
+    steps:[
+      ['cuve','Où chauffe-t-on le lait de la ferme ?','Le lait a été chauffé puis refroidi. On dit qu’il est pasteurisé.'],
+      ['bouteille','Que remplit-on avant de mettre un bouchon ?','La bouteille est fermée. Il faut garder le lait au froid.'],
+      ['fourgon','Quel véhicule livre les bouteilles au magasin ?','Bravo ! Les bouteilles voyagent au frais dans le fourgon.']
+    ]
+  },
+  gaule:{
+    title:'Une cruche pour la maison',
+    steps:[
+      ['potier','Qui fabrique une cruche en argile ?','Après le séchage et la cuisson, la cruche est prête. Allons chercher de l’eau !'],
+      ['aqueduc','Qui transporte l’eau au-dessus des arches ?','L’eau coule dans le canal jusqu’à la ville.'],
+      ['fontaine','Où peut-on remplir la cruche dans le quartier ?','Bravo ! Tu peux rapporter l’eau à la maison.']
+    ]
+  },
   marche:{
     title:'Deux pommes, s’il vous plaît !',
     steps:[

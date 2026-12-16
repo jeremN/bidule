@@ -175,8 +175,8 @@ La compilation produit un service worker avec une liste versionnée des fichiers
 - [x] École et hôpital. Reconnaître les lieux, les gestes et les personnes qui accompagnent l’enfant.
 - [x] Commerces et métiers. Suivre les produits et les échanges du quotidien.
 - [x] Milieux naturels. Observer les habitants et les transformations d’un milieu complémentaire des scènes existantes.
-- [ ] Industrie et transports. Montrer les étapes d’une fabrication et leurs liens avec le transport.
-- [ ] Histoire et civilisations. Découvrir des scènes de vie quotidienne situées dans le temps et dans l’espace.
+- [x] Industrie et transports. Montrer les étapes d’une fabrication et leurs liens avec le transport.
+- [x] Histoire et civilisations. Découvrir des scènes de vie quotidienne situées dans le temps et dans l’espace.
 
 Pour chaque lot, vérifier les illustrations, les missions, l’accès tactile, la lisibilité des éléments 3D et le coût de la scène. Garder les nouvelles routes accessibles aux carnets et au téléchargement hors connexion.
 
@@ -187,6 +187,20 @@ Contrôles du lot avec 150 tests, analyse statique, compilation et vérification
 **Le marché et la mare.** Le marchand prépare deux pommes, la balance indique la différence de masse et la caissière rend un ticket. La fleuriste compose un bouquet en exploration libre. À la mare, suivre l’éclosion, la pousse des pattes et le raccourcissement de la queue avant le saut de la grenouille. La libellule invite à compter ses ailes. Hors écran, jouer au marchand avec un panier et deux fruits ou remettre dans l’ordre les dessins de l’œuf, du têtard et de la grenouille.
 
 Les deux cartes BD, le carnet et le paquet hors connexion intègrent ces mondes. Vérifications du lot avec 152 tests, analyse statique, compilation, cartes à 390 px, deux missions et deux scènes libres dans Chromium à 320 × 650 et 960 × 750. En vue d’ensemble, 83 appels de rendu et 72 654 triangles au marché, 78 appels et 78 414 triangles à la mare après allègement du décor. Toucher simulé et son coupé, sans mesure de fluidité sur appareil réel.
+
+**La laiterie et la Gaule romaine.** Le lait pasteurisé passe de la cuve à la bouteille, puis au fourgon réfrigéré. Une baratte illustre la transformation de la crème en beurre. Dans une ville de Gaule romaine imaginée il y a près de deux millénaires, le potier façonne une cruche, l’eau suit le canal d’un aqueduc et la cruche se remplit à la fontaine. En exploration libre, un motif de tesselles apparaît sur le sol. À faire ensemble, chercher où ranger le lait pasteurisé en rentrant des courses, ou reproduire le losange de la mosaïque avec des carrés de papier.
+
+Les deux cartes et les deux missions portent le catalogue à 38 mondes. Contrôles sur la compilation GitHub Pages avec 154 tests, lint, typage, cartes à 390 px, huit animations en WebGL (110 appels et 48 426 triangles pour la vue d’ensemble de la laiterie, 54 appels et 39 146 triangles pour la Gaule) et vérification des routes dans le paquet hors connexion. Toucher simulé à 320 × 650 et 960 × 750, souris et clavier, son coupé.
+
+## Phase 12 · Encyclopédies
+
+- [ ] Le corps humain. Explorer une silhouette par le toucher, écouter le nom et le rôle des organes et les relier aux gestes du quotidien.
+- [ ] Les animaux. Comparer les milieux, les façons de se déplacer, les régimes alimentaires et les petits.
+- [ ] Les fossiles et la préhistoire. Distinguer traces observées et reconstitutions, comparer des espèces et retrouver le diorama.
+- [ ] Le ciel et l’espace. Distinguer étoiles, planètes et satellites, relier les observations aux trois mondes spatiaux.
+- [ ] Les grandes questions. Partir d’une question d’enfant, proposer une réponse courte à écouter et une observation à essayer ensemble.
+
+Relier les fiches aux mondes et aux activités existantes, garder les entrées illustrées accessibles sans lecture et proposer un approfondissement facultatif avec des références pour les adultes.
 
 ## Parcours à long terme
 

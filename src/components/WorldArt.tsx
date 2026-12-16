@@ -182,6 +182,16 @@ export const worlds = [
     text: 'Suis le têtard qui devient grenouille et observe les quatre ailes de la libellule.',
     image: 'mare'
   },
+  {
+    to: '/laiterie', title: 'La laiterie',
+    text: 'Suis le lait de la cuve au fourgon, puis découvre comment la crème devient du beurre.',
+    image: 'laiterie'
+  },
+  {
+    to: '/gaule', title: 'La Gaule romaine',
+    text: 'Façonne une cruche, suis l’eau jusqu’à la fontaine et décore le sol en mosaïque.',
+    image: 'gaule'
+  },
 ] as const;
 
 export function WorldArt({ world: w, eager = false }: { world: typeof worlds[number], eager?: boolean }) {

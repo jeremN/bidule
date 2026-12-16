@@ -277,13 +277,13 @@ export function complete(id: Game, helped = false) {
 export const interests=[
   {name:'Animaux',cover:'/veterinaire',worlds:['veterinaire','ferme','dinosaures','aquarium','mare'],
     games:['babies','animals','count','rhymes','ordinal','habitats','animalGroups','foodChain','butterfly','wagon','petCount','burrow','farmWords','puzzle','sudoku','missing','search']},
-  {name:'Engins',cover:'/chantier',worlds:['chantier','garage','carriere','travaux','ville','rail','aeroport','port','secours','livraison','usine'],
+  {name:'Engins',cover:'/chantier',worlds:['chantier','garage','carriere','travaux','ville','rail','aeroport','port','secours','livraison','usine','laiterie'],
     games:['words','transport','train','pattern','build','crossing','measure','cubes','magnet','wagon','busStop','joinParts','rolling','maze']},
   {name:'Nature',cover:'/potager',worlds:['foret','potager','montagne','mer','meteo','eau','energie','recyclage'],
     games:['seasons','bulletin','water','height','living','harvest','beans','changes','butterfly','nest','mix','parkMap','weather','sky','shadow']},
   {name:'Musique',cover:'/musique',worlds:['musique','fete'],
     games:['echo','pulse','syllables','rhymes','melody','beats','firstBeat','soundHunt','actionWords']},
-  {name:'Création',cover:'/jouets',worlds:['jouets','espace','orbite','lune-mars'],
+  {name:'Création',cover:'/jouets',worlds:['jouets','espace','orbite','lune-mars','gaule'],
     games:['guided','colors','loops','build','shapes','arches','tell','mosaic','motif','tangram','mirror','stainedGlass','retell','rainbow','odd','dominoes']},
   {name:'Quotidien',cover:'/maison',worlds:['maison','boulangerie','ecole','hopital','marche'],
     games:['setTable','socks','snack','body','senses','actions','objects','dress','moments','wash','days','teeth','foods','market','roomWalk','cursive','homeWords','clothesWords','foodWords','memory']}

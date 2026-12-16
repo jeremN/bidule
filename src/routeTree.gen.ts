@@ -33,12 +33,14 @@ import { Route as FeteRouteImport } from './routes/fete'
 import { Route as FeuillesGsRouteImport } from './routes/feuilles-gs'
 import { Route as ForetRouteImport } from './routes/foret'
 import { Route as GarageRouteImport } from './routes/garage'
+import { Route as GauleRouteImport } from './routes/gaule'
 import { Route as GrandeRouteImport } from './routes/grande'
 import { Route as HopitalRouteImport } from './routes/hopital'
 import { Route as InventerRouteImport } from './routes/inventer'
 import { Route as JouerRouteImport } from './routes/jouer'
 import { Route as JouetsRouteImport } from './routes/jouets'
 import { Route as LaboratoireRouteImport } from './routes/laboratoire'
+import { Route as LaiterieRouteImport } from './routes/laiterie'
 import { Route as LireRouteImport } from './routes/lire'
 import { Route as LivraisonRouteImport } from './routes/livraison'
 import { Route as LuneMarsRouteImport } from './routes/lune-mars'
@@ -186,6 +188,11 @@ const GarageRoute = GarageRouteImport.update({
   path: '/garage',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GauleRoute = GauleRouteImport.update({
+  id: '/gaule',
+  path: '/gaule',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GrandeRoute = GrandeRouteImport.update({
   id: '/grande',
   path: '/grande',
@@ -214,6 +221,11 @@ const JouetsRoute = JouetsRouteImport.update({
 const LaboratoireRoute = LaboratoireRouteImport.update({
   id: '/laboratoire',
   path: '/laboratoire',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaiterieRoute = LaiterieRouteImport.update({
+  id: '/laiterie',
+  path: '/laiterie',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LireRoute = LireRouteImport.update({
@@ -372,12 +384,14 @@ export interface FileRoutesByFullPath {
   '/feuilles-gs': typeof FeuillesGsRoute
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
+  '/gaule': typeof GauleRoute
   '/grande': typeof GrandeRoute
   '/hopital': typeof HopitalRoute
   '/inventer': typeof InventerRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
   '/laboratoire': typeof LaboratoireRoute
+  '/laiterie': typeof LaiterieRoute
   '/lire': typeof LireRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
@@ -430,12 +444,14 @@ export interface FileRoutesByTo {
   '/feuilles-gs': typeof FeuillesGsRoute
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
+  '/gaule': typeof GauleRoute
   '/grande': typeof GrandeRoute
   '/hopital': typeof HopitalRoute
   '/inventer': typeof InventerRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
   '/laboratoire': typeof LaboratoireRoute
+  '/laiterie': typeof LaiterieRoute
   '/lire': typeof LireRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
@@ -489,12 +505,14 @@ export interface FileRoutesById {
   '/feuilles-gs': typeof FeuillesGsRoute
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
+  '/gaule': typeof GauleRoute
   '/grande': typeof GrandeRoute
   '/hopital': typeof HopitalRoute
   '/inventer': typeof InventerRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
   '/laboratoire': typeof LaboratoireRoute
+  '/laiterie': typeof LaiterieRoute
   '/lire': typeof LireRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
@@ -549,12 +567,14 @@ export interface FileRouteTypes {
     | '/feuilles-gs'
     | '/foret'
     | '/garage'
+    | '/gaule'
     | '/grande'
     | '/hopital'
     | '/inventer'
     | '/jouer'
     | '/jouets'
     | '/laboratoire'
+    | '/laiterie'
     | '/lire'
     | '/livraison'
     | '/lune-mars'
@@ -607,12 +627,14 @@ export interface FileRouteTypes {
     | '/feuilles-gs'
     | '/foret'
     | '/garage'
+    | '/gaule'
     | '/grande'
     | '/hopital'
     | '/inventer'
     | '/jouer'
     | '/jouets'
     | '/laboratoire'
+    | '/laiterie'
     | '/lire'
     | '/livraison'
     | '/lune-mars'
@@ -665,12 +687,14 @@ export interface FileRouteTypes {
     | '/feuilles-gs'
     | '/foret'
     | '/garage'
+    | '/gaule'
     | '/grande'
     | '/hopital'
     | '/inventer'
     | '/jouer'
     | '/jouets'
     | '/laboratoire'
+    | '/laiterie'
     | '/lire'
     | '/livraison'
     | '/lune-mars'
@@ -724,12 +748,14 @@ export interface RootRouteChildren {
   FeuillesGsRoute: typeof FeuillesGsRoute
   ForetRoute: typeof ForetRoute
   GarageRoute: typeof GarageRoute
+  GauleRoute: typeof GauleRoute
   GrandeRoute: typeof GrandeRoute
   HopitalRoute: typeof HopitalRoute
   InventerRoute: typeof InventerRoute
   JouerRoute: typeof JouerRoute
   JouetsRoute: typeof JouetsRoute
   LaboratoireRoute: typeof LaboratoireRoute
+  LaiterieRoute: typeof LaiterieRoute
   LireRoute: typeof LireRoute
   LivraisonRoute: typeof LivraisonRoute
   LuneMarsRoute: typeof LuneMarsRoute
@@ -928,6 +954,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GarageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gaule': {
+      id: '/gaule'
+      path: '/gaule'
+      fullPath: '/gaule'
+      preLoaderRoute: typeof GauleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/grande': {
       id: '/grande'
       path: '/grande'
@@ -968,6 +1001,13 @@ declare module '@tanstack/react-router' {
       path: '/laboratoire'
       fullPath: '/laboratoire'
       preLoaderRoute: typeof LaboratoireRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laiterie': {
+      id: '/laiterie'
+      path: '/laiterie'
+      fullPath: '/laiterie'
+      preLoaderRoute: typeof LaiterieRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lire': {
@@ -1180,12 +1220,14 @@ const rootRouteChildren: RootRouteChildren = {
   FeuillesGsRoute: FeuillesGsRoute,
   ForetRoute: ForetRoute,
   GarageRoute: GarageRoute,
+  GauleRoute: GauleRoute,
   GrandeRoute: GrandeRoute,
   HopitalRoute: HopitalRoute,
   InventerRoute: InventerRoute,
   JouerRoute: JouerRoute,
   JouetsRoute: JouetsRoute,
   LaboratoireRoute: LaboratoireRoute,
+  LaiterieRoute: LaiterieRoute,
   LireRoute: LireRoute,
   LivraisonRoute: LivraisonRoute,
   LuneMarsRoute: LuneMarsRoute,
