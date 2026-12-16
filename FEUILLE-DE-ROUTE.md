@@ -143,7 +143,7 @@ Les tests vérifient les liens entre les mots et les actions. Les scripts `scrip
 
 - [x] Conserver les visites, les activités, les dessins, les mélodies, les histoires et les essais sur la pente dans le carnet local.
 - [x] Ajouter des profils locaux en préservant les données déjà présentes sur l’appareil.
-- [ ] Permettre aux parents de sauvegarder, exporter et restaurer le carnet.
+- [x] Permettre aux parents de sauvegarder, exporter et restaurer le carnet.
 - [ ] Personnaliser les révisions selon le profil, les centres d’intérêt et les activités récentes.
 - [ ] Relier les découvertes à des jeux physiques et à des fiches familiales utilisables hors écran.
 - [ ] Rendre le contenu disponible hors connexion et vérifier les mises à jour.
@@ -151,6 +151,10 @@ Les tests vérifient les liens entre les mots et les actions. Les scripts `scrip
 Le premier lot de la phase 10 propose six personnages dans l’espace parents. Le piaf conserve les données des versions précédentes sans déplacer les clés. Les nouveaux carnets sont vides et indépendants. À partir du deuxième profil, l’accueil propose de choisir qui joue. Un onglet ouvert conserve son joueur jusqu’au prochain choix ou rechargement. Les profils sont accessibles à toute la famille sur le même navigateur.
 
 Le script `scripts/audit-profiles.py` teste le passage d’un carnet à l’autre au toucher simulé et au clavier, la reprise des anciennes données, les changements dans deux onglets et le refus d’écriture. Il contrôle aussi les visites et les bulles d’un diorama avec un rendu WebGL logiciel.
+
+Le deuxième lot ajoute un export JSON par profil depuis l’espace parents. Le fichier contient les réglages, les activités, les échéances, les visites, les lectures et les créations, y compris les brouillons. La restauration affiche un aperçu et demande une confirmation. Le navigateur prépare la copie avant de changer de carnet. Une seule version précédente est conservée localement et peut être rétablie. Un autre onglet ouvert sur le même carnet invite à recharger la page.
+
+Les tests couvrent les fichiers incompatibles, les interruptions d’écriture et la séparation des profils. `scripts/audit-backups.py` reproduit le transfert entre deux contextes Chromium indépendants, l’annulation, le retour arrière et la reprise après rechargement. La sauvegarde reste un fichier privé à conserver par la famille.
 
 ## Parcours à long terme
 

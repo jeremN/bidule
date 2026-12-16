@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
-import type { ReactNode } from 'react';
+import { replaced } from '../components/progress';
+import { useState, useEffect, type ReactNode } from 'react';
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 import appCss from '../styles.css?url';
 
@@ -22,8 +23,27 @@ export const Route = createRootRoute({
     ]
   }),
   shellComponent: RootDocument,
-  component: Outlet
+  component: CurrentBook
 });
+
+function CurrentBook(){
+  const [stale,flag]=useState(false);
+  useEffect(()=>{
+    function check(){if(replaced())flag(true);}
+    window.addEventListener('storage',check);
+    window.addEventListener('pageshow',check);
+    return ()=>{
+      window.removeEventListener('storage',check);
+      window.removeEventListener('pageshow',check);
+    };
+  },[]);
+  if(!stale)return <Outlet/>;
+  return <main className="hub activity">
+    <h1>Mon carnet</h1>
+    <p role="status">Le carnet a été restauré dans un autre onglet. Recharge la page pour retrouver tes activités.</p>
+    <button className="engins-link" onClick={()=>window.location.reload()}>Recharger la page</button>
+  </main>;
+}
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (

@@ -1,0 +1,67 @@
+// The file contains relative keys only. Never accept a profile selector from a file.
+export type Entries=Record<string,string>;
+export const sizeLimit=16*1024*1024;
+type Archive={format:'bidule';version:1;date:number;entries:Entries};
+const numeric=/^\d{1,15}$/;
+const list=(s:string)=>{const a=JSON.parse(s);if(!Array.isArray(a))throw Error();return a;};
+function strokes(data:unknown){
+  return Array.isArray(data)&&data.every(s=>s && typeof s.ink==='string' && /^(piaf|#[a-fA-F0-9]{6})$/.test(s.ink)
+    && Number.isInteger(s.size)&&s.size>0&&s.size<=64&&typeof s.points==='string'
+    && (s.ink!=='piaf'||!s.points.includes(' '))&&s.points.split(' ').every((p:string)=>/^-?\d{1,7},-?\d{1,7}$/.test(p)));
+}
+
+function valid(key:string,v:string,games:readonly string[]){
+  if(typeof v!=='string')return false;
+  if(games.includes(key.replace(/^(series|review)\./,'')))return numeric.test(v);
+  if(/^visit\.\/[a-z0-9-]+$/.test(key))return numeric.test(v);
+  if(/^page\.[a-z0-9-]+$/.test(key))return /^[0-3]:[01]$/.test(v);
+  if(/^story\.[a-z0-9-]+$/.test(key))return v==='1';
+  if(/^draft\.(new|art-\d+)$/.test(key))return v==='null'||strokes(JSON.parse(v));
+  if(/^lab\.[a-zA-Z]+\.done$/.test(key))return v==='yes';
+  if(/^lab\.[a-zA-Z]+$/.test(key)){
+    const t=JSON.parse(v);
+    return typeof t?.second==='boolean'&&typeof t.observed==='boolean'&&
+      (t.guess===0||t.guess===1||(!t.observed&&t.guess===null));
+  }
+  switch(key){
+    case 'firstName':return v.length<=32;
+    case 'voice':case 'tags':return ['on','off'].includes(v);
+    case 'level':return ['auto','easy','plus'].includes(v);
+    case 'pairs':return ['auto','2','3'].includes(v);
+    case 'music-draft':return /^[0-7]{0,24}$/.test(v);
+    case 'tales':return v===''||v.split(',').every(t=>/^t[0-2]{4}$/.test(t));
+    case 'rolls':return list(v).every((e,i)=>i<4&&e?.id===i&&typeof e.guess==='boolean');
+    case 'tunes':return list(v).every(t=>typeof t?.id==='string'&&/^air-\d+$/.test(t.id)
+      &&Array.isArray(t.keys)&&t.keys.length<=24&&t.keys.every((k:number)=>Number.isInteger(k)&&k>=0&&k<8));
+    case 'drawings':return list(v).every(d=>typeof d?.id==='string'&&/^art-\d+$/.test(d.id)&&strokes(d.strokes));
+    default:return false;
+  }
+}
+
+export function parseBackup(text:string,games:readonly string[]):Archive{
+  if(text.length>sizeLimit)throw Error();
+  const data=JSON.parse(text);
+  if(data?.format!=='bidule'||data.version!==1||!Number.isSafeInteger(data.date)||data.date<=0||
+    data.date>8640000000000000||!data.entries||typeof data.entries!=='object'||Array.isArray(data.entries))throw Error();
+  for(const [key,value] of Object.entries(data.entries)){
+    if(typeof value!=='string'||!valid(key,value,games))throw Error();
+  }
+  return data;
+}
+
+export function encodeBackup(entries:Entries,games:readonly string[]){
+  const text=JSON.stringify({format:'bidule',version:1,date:Date.now(),entries});
+  parseBackup(text,games);
+  if(new TextEncoder().encode(text).length>sizeLimit)throw Error();
+  return text;
+}
+
+export function totals(entries:Entries,games:readonly string[]){
+  return [
+    ['Parties',games.reduce((n,id)=>n+Number(entries[id]||0),0)],
+    ['Mondes',Object.keys(entries).filter(k=>k.startsWith('visit.')).length],
+    ['Dessins',list(entries.drawings||'[]').length],
+    ['Mélodies',list(entries.tunes||'[]').length],
+    ['Histoires inventées',entries.tales?.split(',').filter(Boolean).length||0]
+  ] as const;
+}

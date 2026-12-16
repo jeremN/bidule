@@ -16,6 +16,13 @@ Dans **Le circuit de l’eau**, les flèches représentent l’évaporation invi
 
 **Profils de la famille** se trouve dans l’espace parents. Le piaf garde les anciennes données. Choisis « Ajouter un profil » puis un personnage pour ouvrir un carnet vide. Jusqu’à six enfants peuvent avoir leurs propres créations, visites, réglages et révisions. Le prénom est facultatif. Dès le deuxième profil, les personnages apparaissent sur l’accueil. Les profils sont partagés sur cet appareil dans ce navigateur et accessibles sans code. Le dernier choix est repris à l’ouverture ou au rechargement. Un autre onglet déjà ouvert conserve le joueur avec lequel la partie a commencé.
 
+**Sauvegarde du carnet** dans l’espace parents permet de transférer un profil vers un autre appareil.
+
+1. Sélectionne le personnage et touche « Télécharger le carnet ». Le fichier JSON contient le surnom éventuel et les créations en clair. Conserve-le dans un endroit privé.
+2. Sur l’appareil de destination, choisis le profil qui doit recevoir la copie ou crée un profil vide. Dans « Sauvegarde du carnet », touche « Ouvrir un fichier » et sélectionne le fichier Bidule de 16 Mo maximum.
+3. Vérifie le résumé et le nom du profil de destination avant de confirmer. La restauration remplace les données de ce personnage. Pour revenir en arrière, utilise « Version précédente ». Un nouvel import conserve seulement le carnet actif avant cet import.
+4. Si l’appareil manque de place, la copie est interrompue. Le fichier téléchargé reste disponible même si les données du navigateur sont effacées.
+
 **Mon carnet** regroupe les mondes lancés depuis son installation et les activités terminées, y compris les parties précédentes encore enregistrées dans le navigateur. Une suggestion par rubrique apparaît quand une révision est prévue.
 
 Les objectifs et les intervalles de révision sont définis dans `src/components/progress.ts`. Pour vérifier la progression locale, lancer `node --test tests/progress.test.mjs`.
@@ -185,3 +192,5 @@ Depuis **Je parle anglais**, les cartes ouvrent huit mondes avec « Jouer en ang
 Le script `python scripts/audit-missions.py --english` vérifie les 24 actions en anglais avec une voix simulée. On peut ajouter des noms de mondes après l’option. Le script `python scripts/audit-english-menu.py` vérifie la navigation depuis le menu et le retour.
 
 Le script `python scripts/audit-profiles.py` vérifie les profils sur deux formats d’écran, dans deux onglets et dans le diorama du vétérinaire.
+
+Le script `python scripts/audit-backups.py` contrôle les téléchargements, les transferts de carnet, les restaurations et la reprise depuis un autre onglet.

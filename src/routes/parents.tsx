@@ -1,3 +1,4 @@
+import { Backups } from '../components/Backups';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { Profiles } from '../components/Profiles';
@@ -8,10 +9,11 @@ export const Route = createFileRoute('/parents')({ component: Parents });
 
 function Parents(){
   const [generation,reset]=useState(0);
-  return <ParentReport key={generation} changed={()=>reset(n=>n+1)}/>;
+  const [restored,notify]=useState(false);
+  return <ParentReport key={generation} restored={restored} changed={(done=false)=>{notify(done);reset(n=>n+1);}}/>;
 }
 
-function ParentReport({changed}:{changed:()=>void}) {
+function ParentReport({changed,restored}:{changed:(done?:boolean)=>void;restored:boolean}) {
   const [report, refresh] = useState<ReturnType<typeof progress>[]>([]);
   const [settings, update] = useState<Record<string,string>>({});
   const [error, failed] = useState(false);
@@ -27,6 +29,7 @@ function ParentReport({changed}:{changed:()=>void}) {
   return <main className="hub activity">
     <Link to="/" className="engins-link">‹ Accueil</Link>
     <h1>Espace parents</h1>
+    {restored&&<p role="status">Carnet restauré. <Link to="/carnet">Ouvrir le carnet →</Link></p>}
     <Profiles changed={changed} name={settings.firstName}/>
     <section className="settings">
       <h2>Réglages · Maternelle</h2>
@@ -45,6 +48,7 @@ function ParentReport({changed}:{changed:()=>void}) {
       <small>En mode automatique, deux parties de suite sans aide ni erreur augmentent la difficulté. Le jeu des paires autorise quelques essais. Le comptage et la météo gardent trois choix. Le tracé se resserre en mode défi. Pour l’eau, seule l’observation compte, quelle que soit la prédiction.</small>
       {error && <small role="alert">Enregistrement indisponible sur cet appareil.</small>}
     </section>
+    <Backups changed={()=>{changed(true);window.scrollTo(0,0);}}/>
     <Cycle/>
     <section className="settings">
       <h2>À imprimer · Grande section</h2>

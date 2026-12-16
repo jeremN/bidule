@@ -1425,3 +1425,15 @@ html:not(.in-world) body,.world-loader{
  .profile-row button{transition:transform 150ms ease-out}
  .profile-row button:active{transform:scale(.96)}
 }
+
+.backup-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px}
+.hub .backup-actions .engins-link{margin:0;max-width:100%;text-wrap:balance;padding:6px 12px}
+.backup-actions button:not(:first-child),.backup-preview .backup-actions button:first-child{background:white}
+.backup-preview .backup-actions button:last-child{background:#ffda3b}
+.backup [role=alert]{color:#8e2c29}
+.backup [role=status]:not(:empty){margin-top:20px;font-size:16px}
+.backup-preview{margin-top:24px;padding-top:16px;border-top:2px dashed #73718b;overflow-wrap:anywhere}
+.backup-preview h3{margin:0 0 8px}
+.backup-preview dl{background:#dcf4ff;border-radius:14px;padding:12px 14px}
+.backup-preview dl div{display:flex;justify-content:space-between;gap:4px}
+.backup-preview dd{margin:0;font-weight:600}

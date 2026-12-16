@@ -138,8 +138,68 @@ export const games = Object.keys(skills) as Game[];
 export const avatars=['Piaf','Lapin','Renarde','Dragon','Robot','Crabe'] as const;
 const directory='bidule.profiles';
 const validId=(id:unknown):id is number=>typeof id==='number' && Number.isInteger(id) && id>=0 && id<avatars.length;
-const prefix=(id:number)=>id===0?'bidule.':'bidule.child.'+id+'.';
-let tab:{storage:Storage;id:number}|undefined;
+// Slot zero uses the original keys. The other two let us stage a restore
+// without writing to either the live notebook or its last recoverable copy.
+const pointer=(id:number)=>'bidule.slots.'+id;
+function slots(id:number){
+  const value=localStorage.getItem(pointer(id))??'0';
+  if(!/^[012]{1,2}$/.test(value)||value[0]===value[1])throw Error();
+  return value;
+}
+function prefix(id:number,slot=slots(id)[0]){
+  if(slot!=='0')return 'bidule.copy.'+id+'.'+slot+'.';
+  return id===0?'bidule.':'bidule.child.'+id+'.';
+}
+function keysFor(base:string){
+  const keys:string[]=[];
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);
+    if(!key?.startsWith(base))continue;
+    if(base==='bidule.'&&/^bidule\.(profiles$|child\.|slots\.|copy\.)/.test(key))continue;
+    keys.push(key);
+  }
+  return keys;
+}
+export function snapshot(){
+  const base=prefix(active(localStorage));
+  return Object.fromEntries(keysFor(base).map(k=>[k.slice(base.length),localStorage.getItem(k)!]));
+}
+export function canSwap(){
+  try{return slots(active(localStorage)).length===2;}catch{return false;}
+}
+export function swapBooks(){
+  const id=active(localStorage), pair=slots(id);
+  if(pair.length!==2)throw Error();
+  commit(id,pair[1]+pair[0]);
+}
+export function installBook(entries:Record<string,string>){
+  const id=active(localStorage), pair=slots(id);
+  const target=['1','2','0'].find(slot=>!pair.includes(slot))!;
+  const base=prefix(id,target);
+  const clear=(key:string)=>localStorage.removeItem(key);
+  keysFor(base).forEach(clear);
+  try{
+    for(const [k,v] of Object.entries(entries))localStorage.setItem(base+k,v);
+    commit(id,target+pair[0]);
+  }catch(error){
+    keysFor(base).forEach(clear);
+    throw error;
+  }
+  if(pair[1])keysFor(prefix(id,pair[1])).forEach(clear);
+}
+
+let tab:{storage:Storage;id:number;pair:string}|undefined;
+
+function commit(id:number,pair:string){
+  localStorage.setItem(pointer(id),pair);
+  tab={storage:localStorage,id,pair};
+}
+
+// A form or drawing left open elsewhere must not save over a restored copy.
+export function replaced(){
+  try{return !!tab && tab.storage===localStorage && slots(tab.id)!==tab.pair;}
+  catch{return false;}
+}
 
 function roster(storage:Storage){
   const raw=storage.getItem(directory);
@@ -152,7 +212,11 @@ function roster(storage:Storage){
 }
 
 function active(storage:Storage){
-  if(tab?.storage!==storage)tab={storage,id:roster(storage)[0]};
+  if(tab?.storage!==storage){
+    const id=roster(storage)[0];
+    tab={storage,id,pair:slots(id)};
+  }
+  if(replaced())throw Error('Carnet remplacé');
   return tab.id;
 }
 
@@ -172,7 +236,7 @@ export function chooseProfile(id:number,create=false){
     const ids=roster(localStorage);
     if(ids.includes(id)===create)return false;
     localStorage.setItem(directory,JSON.stringify([id,...ids.filter(i=>i!==id)]));
-    tab={storage:localStorage,id};
+    tab={storage:localStorage,id,pair:slots(id)};
     return true;
   }catch{return false;}
 }
