@@ -1,0 +1,33 @@
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {useEffect,useState} from 'react';
+import {SchoolNav} from '../components/SchoolNav';
+import {say} from '../components/Activity';
+import {read} from '../components/progress';
+import {QuestionArt} from '../components/QuestionArt';
+import {phases,storyStep,tales} from '../components/ce1French';
+
+export const Route=createFileRoute('/ce1')({
+  head:()=>({meta:[{title:'Bidule · Cours élémentaire 1'}]}),
+  component:Primary
+});
+
+function Primary(){
+  const [steps,show]=useState<number[]>([]);
+  useEffect(()=>show(tales.map((_,i)=>storyStep(read('ce1.fr.'+i)))),[]);
+  return <main className="hub activity atlas primary">
+    <nav className="game-nav"><Link className="engins-link" to="/">‹ Accueil</Link>
+      <Link to="/carnet" className="engins-link">Mon carnet</Link></nav>
+    <h1>Mon CE1</h1>
+    <SchoolNav/>
+    <h2 id="francais">Français</h2>
+    <p>Lis une aventure du piaf et invente la suite.</p>
+    <nav className="atlas-books" aria-label="Français">
+      {tales.map(({title,art},i)=><Link className="world" key={title} to="/ce1-francais" search={{recit:i+1}}
+        onClick={()=>say(title)}>
+        <QuestionArt id={art}/>
+        <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
+        <p>{i+1} · {steps[i]===5?'Terminé · Rejouer':phases[steps[i]||0]}</p>
+      </Link>)}
+    </nav>
+  </main>;
+}

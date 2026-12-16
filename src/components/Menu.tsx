@@ -1,3 +1,4 @@
+import {SchoolNav} from './SchoolNav';
 import { AtlasEntry } from './Atlas';
 import { lessonArt } from './LessonArt';
 import { Link } from '@tanstack/react-router';
@@ -16,12 +17,7 @@ export function Menu({ section, children }: {section: keyof typeof sections; chi
   return <main className="hub activity">
     <Link className="engins-link" to="/">‹ Accueil</Link>
     <h1>{sections[section]}</h1>
-    {school && <nav className="school-level" aria-label="Classe">
-      <Link to="/apprendre" activeProps={{'aria-current':'page'}} onClick={()=>say('Petite section')}>Petite section</Link>
-      <Link to="/moyenne" activeProps={{'aria-current':'page'}} onClick={()=>say('Moyenne section')}>Moyenne section</Link>
-      <Link to="/grande" activeProps={{'aria-current':'page'}} onClick={()=>say('Grande section')}>Grande section</Link>
-      <Link to="/cp" onClick={()=>say('Cours préparatoire')}>CP</Link>
-    </nav>}
+    {school&&<SchoolNav/>}
     {school&&<div className="school-discover"><Link className="engins-link lab-entry" to="/laboratoire" onClick={()=>say('Mon laboratoire')}>
       <svg width="32" height="36" viewBox="0 0 42 46" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" fill="white" aria-hidden="true">
         <path d="M14 4H28V17L39 35Q42 43 33 43H9Q0 43 3 35L14 17Z"/>

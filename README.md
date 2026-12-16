@@ -12,6 +12,8 @@ En **mathématiques au CP**, quatre ateliers proposent vingt exercices au verger
 
 Dans **Monde et anglais au CP**, suis le chemin de l’école, range des événements et observe un pommier au fil des saisons. Lis les graduations d’un thermomètre et compare deux pots de même volume sur une balance. Dans « Listen and play », écoute les consignes en anglais et touche les images dans l’ordre. Chaque thème propose une activité à essayer en famille.
 
+**Mon CE1** s’ouvre depuis « J’apprends » et les repères de l’espace parents. Lis ou écoute six aventures du piaf. Les indices surlignent les passages utiles. Retrouve la chronologie, corrige les accords et invente la suite au clavier ou avec les étiquettes. Le carnet garde ta progression. Télécharge ta rédaction après relecture pour la garder sur ton appareil.
+
 **Mon encyclopédie** s’ouvre depuis « J’apprends » ou « Je lis ». Dans « Le corps humain », touche la silhouette ou les grandes pastilles. Chaque fiche propose une explication, un geste à essayer, un complément pour les plus grands et des liens vers une activité et l’hôpital. Les six devinettes se jouent sans chronomètre. Les illustrations schématiques reprennent les repères visuels des activités de maternelle.
 
 Dans « Les animaux », neuf illustrations accompagnent les fiches du lapin, du renard, de la souris, du canard, de la chouette, de la mésange, de l’abeille, du papillon et de la coccinelle. Choisis une fiche, puis « Comparer » pour observer deux espèces côte à côte. « Qui suis-je ? » propose une devinette sur les animaux choisis.

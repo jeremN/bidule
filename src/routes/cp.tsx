@@ -1,3 +1,4 @@
+import {SchoolNav} from '../components/SchoolNav';
 import {trailProgress,trails} from '../components/cpDiscovery';
 import {FieldCover} from '../components/CPFieldArt';
 import {mathStep,tracks} from '../components/cpMaths';
@@ -25,6 +26,7 @@ function Primary(){
     <nav className="game-nav"><Link className="engins-link" to="/apprendre">‹ Maternelle</Link>
       <Link to="/" className="engins-link">Accueil</Link></nav>
     <h1>Mon CP</h1>
+    <SchoolNav/>
     <nav className="subject-tabs" aria-label="Matières"><a href="#francais">Français</a><a href="#maths">Maths</a><a href="#monde">Monde et anglais</a></nav>
     <h2 id="francais">Français</h2>
     <p>Des syllabes à la phrase, en cinq étapes.</p>

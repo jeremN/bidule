@@ -1908,3 +1908,31 @@ html:not(.in-world) body,.world-loader{
 .gauges{display:flex;justify-content:center;gap:18px}
 .gauges>div{width:min(42%,134px)}
 .field-trip .block-tools button{font-size:17px;padding-inline:8px}
+
+.school-level{max-width:640px}
+.primary .world>img,.stickers .world>img,.ce-story>img{display:block;width:100%;height:auto;border-bottom:3px solid var(--ink)}
+.ce-story{display:flex;align-items:flex-start;gap:14px}
+.ce-story>img{width:34%;border:3px solid var(--ink);border-radius:16px}
+.ce-story>div{flex:1}
+.ce-story p,.ce-copy,.ce-reader textarea{font:500 19px/1.55 Arial,sans-serif;text-align:left;overflow-wrap:anywhere}
+.ce-story .proof{background:#ffea8e}
+.ce-controls{display:flex;align-items:center;justify-content:center;gap:12px}
+.ce-options{display:grid;gap:10px;max-width:510px;margin:12px auto}
+.ce-options button,.ce-controls button:first-child{min-height:48px;background:#d9f1ff;border:3px solid var(--ink);box-shadow:0 3px var(--ink);border-radius:14px;font:500 18px/1.25 var(--f-display);padding:7px 12px}
+.ce-controls button:first-child{background:#fff2b3}
+.ce-reader .cp-sheet h2{margin:17px auto 10px;font:600 25px var(--f-display)}
+.ce-reader .ce-fix button,.ce-reader .ce-words button{font:500 19px Arial,sans-serif;background:#ffea91}
+.ce-reader .ce-fix button:disabled{opacity:1;background:#aaf1ce}
+.ce-reader textarea,.ce-copy{width:100%;padding:10px;border:2px solid var(--ink);border-radius:14px;resize:vertical;color:var(--ink);background:#effaff}
+.ce-copy{white-space:pre-wrap}
+.ce-reader .ce-notice{font-size:16px}
+@media(max-width:600px){
+  .ce-story{display:block}
+  .ce-story>img{width:min(180px,68%);margin:0 auto 12px}
+  .ce-story p{font-size:17px;line-height:1.45}
+}
+@media(max-width:520px){
+  .school-level{grid-template-columns:repeat(6,1fr)}
+  .school-level a{grid-column:span 2}
+  .school-level a:nth-child(n+4){grid-column:span 3}
+}

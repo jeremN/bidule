@@ -19,6 +19,8 @@ import { Route as AteliersRouteImport } from './routes/ateliers'
 import { Route as BoulangerieRouteImport } from './routes/boulangerie'
 import { Route as CarnetRouteImport } from './routes/carnet'
 import { Route as CarriereRouteImport } from './routes/carriere'
+import { Route as Ce1RouteImport } from './routes/ce1'
+import { Route as Ce1FrancaisRouteImport } from './routes/ce1-francais'
 import { Route as ChantierRouteImport } from './routes/chantier'
 import { Route as CielRouteImport } from './routes/ciel'
 import { Route as CircuitsRouteImport } from './routes/circuits'
@@ -131,6 +133,16 @@ const CarnetRoute = CarnetRouteImport.update({
 const CarriereRoute = CarriereRouteImport.update({
   id: '/carriere',
   path: '/carriere',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Ce1Route = Ce1RouteImport.update({
+  id: '/ce1',
+  path: '/ce1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Ce1FrancaisRoute = Ce1FrancaisRouteImport.update({
+  id: '/ce1-francais',
+  path: '/ce1-francais',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChantierRoute = ChantierRouteImport.update({
@@ -460,6 +472,8 @@ export interface FileRoutesByFullPath {
   '/boulangerie': typeof BoulangerieRoute
   '/carnet': typeof CarnetRoute
   '/carriere': typeof CarriereRoute
+  '/ce1': typeof Ce1Route
+  '/ce1-francais': typeof Ce1FrancaisRoute
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
   '/circuits': typeof CircuitsRoute
@@ -535,6 +549,8 @@ export interface FileRoutesByTo {
   '/boulangerie': typeof BoulangerieRoute
   '/carnet': typeof CarnetRoute
   '/carriere': typeof CarriereRoute
+  '/ce1': typeof Ce1Route
+  '/ce1-francais': typeof Ce1FrancaisRoute
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
   '/circuits': typeof CircuitsRoute
@@ -611,6 +627,8 @@ export interface FileRoutesById {
   '/boulangerie': typeof BoulangerieRoute
   '/carnet': typeof CarnetRoute
   '/carriere': typeof CarriereRoute
+  '/ce1': typeof Ce1Route
+  '/ce1-francais': typeof Ce1FrancaisRoute
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
   '/circuits': typeof CircuitsRoute
@@ -688,6 +706,8 @@ export interface FileRouteTypes {
     | '/boulangerie'
     | '/carnet'
     | '/carriere'
+    | '/ce1'
+    | '/ce1-francais'
     | '/chantier'
     | '/ciel'
     | '/circuits'
@@ -763,6 +783,8 @@ export interface FileRouteTypes {
     | '/boulangerie'
     | '/carnet'
     | '/carriere'
+    | '/ce1'
+    | '/ce1-francais'
     | '/chantier'
     | '/ciel'
     | '/circuits'
@@ -838,6 +860,8 @@ export interface FileRouteTypes {
     | '/boulangerie'
     | '/carnet'
     | '/carriere'
+    | '/ce1'
+    | '/ce1-francais'
     | '/chantier'
     | '/ciel'
     | '/circuits'
@@ -914,6 +938,8 @@ export interface RootRouteChildren {
   BoulangerieRoute: typeof BoulangerieRoute
   CarnetRoute: typeof CarnetRoute
   CarriereRoute: typeof CarriereRoute
+  Ce1Route: typeof Ce1Route
+  Ce1FrancaisRoute: typeof Ce1FrancaisRoute
   ChantierRoute: typeof ChantierRoute
   CielRoute: typeof CielRoute
   CircuitsRoute: typeof CircuitsRoute
@@ -1049,6 +1075,20 @@ declare module '@tanstack/react-router' {
       path: '/carriere'
       fullPath: '/carriere'
       preLoaderRoute: typeof CarriereRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ce1': {
+      id: '/ce1'
+      path: '/ce1'
+      fullPath: '/ce1'
+      preLoaderRoute: typeof Ce1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ce1-francais': {
+      id: '/ce1-francais'
+      path: '/ce1-francais'
+      fullPath: '/ce1-francais'
+      preLoaderRoute: typeof Ce1FrancaisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chantier': {
@@ -1506,6 +1546,8 @@ const rootRouteChildren: RootRouteChildren = {
   BoulangerieRoute: BoulangerieRoute,
   CarnetRoute: CarnetRoute,
   CarriereRoute: CarriereRoute,
+  Ce1Route: Ce1Route,
+  Ce1FrancaisRoute: Ce1FrancaisRoute,
   ChantierRoute: ChantierRoute,
   CielRoute: CielRoute,
   CircuitsRoute: CircuitsRoute,
