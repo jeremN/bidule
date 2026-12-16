@@ -1751,3 +1751,19 @@ html:not(.in-world) body,.world-loader{
   .wonder-grid button,.wonder-scene{transition:scale .16s ease-out}
   .wonder-grid button:active,.wonder-scene:active{scale:.97}
 }
+
+.atlas-books + .engins-link{display:inline-flex;margin-top:24px}
+.studio .brushes{display:flex;gap:6px;margin:12px auto}
+.studio .brushes button{min-width:44px;padding:0}
+.studio .sizes button:nth-child(5){font-size:26px}
+.pen-target{display:none}
+.paper:focus-visible .pen-target{display:block}
+.studio .switch-art{line-height:48px}
+.sound-options{display:flex;justify-content:center;gap:7px;margin:16px auto}
+.sound-options button{display:flex;align-items:center;justify-content:center;gap:6px;border:3px solid var(--ink);border-radius:16px;box-shadow:0 3px var(--ink);min-height:48px;padding:4px 12px;background:#fffdf6;font-size:17px}
+.sound-options button[aria-pressed=true]{background:#ffda3b;box-shadow:0 1px var(--ink);transform:translateY(2px)}
+.sound-options span{line-height:1;font-size:26px}
+@media(max-width:440px){
+  .sound-options button{flex-direction:column;gap:0;flex:1;padding:2px;font-size:16px}
+  .studio .brushes{gap:4px}
+}

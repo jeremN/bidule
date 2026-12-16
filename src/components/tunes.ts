@@ -2,7 +2,10 @@ import { read } from './progress';
 
 export const notes = ['Do','Ré','Mi','Fa','Sol','La','Si','Do aigu'];
 export const paint = ['#fa7363','#ff9e43','#ffda32','#8bdc6b','#5ce4c4','#70bdff','#ab96ff','#fa98cc'];
-export type Tune = {id:string; keys:number[]};
+export const instruments=['Bois','Cloche','Flûte'];
+export const tempos=['Lent','Modéré','Rapide'];
+export const intervals=[700,440,280];
+export type Tune = {id:string; keys:number[]; tempo?:number; instrument?:number};
 
 export function tunes(): Tune[] {
   try {

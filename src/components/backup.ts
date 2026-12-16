@@ -30,10 +30,12 @@ function valid(key:string,v:string,games:readonly string[]){
     case 'voice':case 'tags':return ['on','off'].includes(v);
     case 'level':return ['auto','easy','plus'].includes(v);
     case 'pairs':return ['auto','2','3'].includes(v);
+    case 'music-settings':return /^[012]{2}$/.test(v);
     case 'music-draft':return /^[0-7]{0,24}$/.test(v);
     case 'tales':return v===''||v.split(',').every(t=>/^t[0-2]{4}$/.test(t));
     case 'rolls':return list(v).every((e,i)=>i<4&&e?.id===i&&typeof e.guess==='boolean');
     case 'tunes':return list(v).every(t=>typeof t?.id==='string'&&/^air-\d+$/.test(t.id)
+      &&[t.tempo,t.instrument].every(n=>n===undefined||[0,1,2].includes(n))
       &&Array.isArray(t.keys)&&t.keys.length<=24&&t.keys.every((k:number)=>Number.isInteger(k)&&k>=0&&k<8));
     case 'drawings':return list(v).every(d=>typeof d?.id==='string'&&/^art-\d+$/.test(d.id)&&strokes(d.strokes));
     default:return false;

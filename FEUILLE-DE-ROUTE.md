@@ -224,11 +224,15 @@ Les 167 tests passent, ainsi que le typage, le lint et la compilation. Route inc
 
 ## Phase 13 · Ateliers
 
-- [ ] Dessin et musique. Regrouper les ateliers, enrichir les outils et vérifier la reprise des créations du carnet.
+- [x] Dessin et musique. Regrouper les ateliers, enrichir les outils et vérifier la reprise des créations du carnet.
 - [ ] Construction libre en 3D. Assembler, tourner, observer sous plusieurs angles et retrouver ses constructions.
 - [ ] Circuits. Tracer un trajet, faire circuler un véhicule et corriger le parcours.
 - [ ] Programmation par blocs. Préparer une suite d’actions, suivre son exécution pas à pas et la modifier.
 - [ ] Logique et mémoire. Varier les défis avec des niveaux progressifs, des indices et du jeu libre.
+
+**Dessin et musique.** « Je crée » mène à la page illustrée des ateliers. Dans le dessin, poser un rond, un carré ou un triangle puis essayer à nouveau en faisant glisser le doigt pour modifier la taille. Les formes sont conservées comme des tracés ordinaires. Au clavier, déplacer le repère avec les flèches et poser une marque avec espace. « Nouvelle feuille » ne masque plus un dessin du carnet avec un brouillon vide. En musique, écouter les mêmes notes avec trois timbres et trois vitesses. Le carnet et les sauvegardes conservent les réglages et acceptent les anciennes créations.
+
+Contrôles du lot avec 169 tests, lint, typage, compilation et présence des ateliers dans le paquet hors connexion. Le script `python scripts/audit-workshops.py` vérifie les gestes, les boutons, le téléchargement SVG, les anciens dessins et mélodies, la séquence des notes et la reprise des réglages dans Chromium à 320 × 650 et 960 × 750. Toucher simulé, clavier et souris. Fréquences et horaires des oscillateurs observés sans écoute sur appareil réel.
 
 ## Parcours à long terme
 
