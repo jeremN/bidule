@@ -21,6 +21,7 @@ import { Route as CarnetRouteImport } from './routes/carnet'
 import { Route as CarriereRouteImport } from './routes/carriere'
 import { Route as ChantierRouteImport } from './routes/chantier'
 import { Route as CielRouteImport } from './routes/ciel'
+import { Route as CircuitsRouteImport } from './routes/circuits'
 import { Route as ComposerRouteImport } from './routes/composer'
 import { Route as ConstruireRouteImport } from './routes/construire'
 import { Route as CorpsRouteImport } from './routes/corps'
@@ -134,6 +135,11 @@ const ChantierRoute = ChantierRouteImport.update({
 const CielRoute = CielRouteImport.update({
   id: '/ciel',
   path: '/ciel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CircuitsRoute = CircuitsRouteImport.update({
+  id: '/circuits',
+  path: '/circuits',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComposerRoute = ComposerRouteImport.update({
@@ -420,6 +426,7 @@ export interface FileRoutesByFullPath {
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
+  '/circuits': typeof CircuitsRoute
   '/composer': typeof ComposerRoute
   '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
@@ -488,6 +495,7 @@ export interface FileRoutesByTo {
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
+  '/circuits': typeof CircuitsRoute
   '/composer': typeof ComposerRoute
   '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
@@ -557,6 +565,7 @@ export interface FileRoutesById {
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
+  '/circuits': typeof CircuitsRoute
   '/composer': typeof ComposerRoute
   '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
@@ -627,6 +636,7 @@ export interface FileRouteTypes {
     | '/carriere'
     | '/chantier'
     | '/ciel'
+    | '/circuits'
     | '/composer'
     | '/construire'
     | '/corps'
@@ -695,6 +705,7 @@ export interface FileRouteTypes {
     | '/carriere'
     | '/chantier'
     | '/ciel'
+    | '/circuits'
     | '/composer'
     | '/construire'
     | '/corps'
@@ -763,6 +774,7 @@ export interface FileRouteTypes {
     | '/carriere'
     | '/chantier'
     | '/ciel'
+    | '/circuits'
     | '/composer'
     | '/construire'
     | '/corps'
@@ -832,6 +844,7 @@ export interface RootRouteChildren {
   CarriereRoute: typeof CarriereRoute
   ChantierRoute: typeof ChantierRoute
   CielRoute: typeof CielRoute
+  CircuitsRoute: typeof CircuitsRoute
   ComposerRoute: typeof ComposerRoute
   ConstruireRoute: typeof ConstruireRoute
   CorpsRoute: typeof CorpsRoute
@@ -972,6 +985,13 @@ declare module '@tanstack/react-router' {
       path: '/ciel'
       fullPath: '/ciel'
       preLoaderRoute: typeof CielRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/circuits': {
+      id: '/circuits'
+      path: '/circuits'
+      fullPath: '/circuits'
+      preLoaderRoute: typeof CircuitsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/composer': {
@@ -1368,6 +1388,7 @@ const rootRouteChildren: RootRouteChildren = {
   CarriereRoute: CarriereRoute,
   ChantierRoute: ChantierRoute,
   CielRoute: CielRoute,
+  CircuitsRoute: CircuitsRoute,
   ComposerRoute: ComposerRoute,
   ConstruireRoute: ConstruireRoute,
   CorpsRoute: CorpsRoute,

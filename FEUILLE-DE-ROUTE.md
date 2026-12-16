@@ -226,7 +226,7 @@ Les 167 tests passent, ainsi que le typage, le lint et la compilation. Route inc
 
 - [x] Dessin et musique. Regrouper les ateliers, enrichir les outils et vérifier la reprise des créations du carnet.
 - [x] Construction libre en 3D. Assembler, tourner, observer sous plusieurs angles et retrouver ses constructions.
-- [ ] Circuits. Tracer un trajet, faire circuler un véhicule et corriger le parcours.
+- [x] Circuits. Tracer un trajet, faire circuler un véhicule et corriger le parcours.
 - [ ] Programmation par blocs. Préparer une suite d’actions, suivre son exécution pas à pas et la modifier.
 - [ ] Logique et mémoire. Varier les défis avec des niveaux progressifs, des indices et du jeu libre.
 
@@ -237,6 +237,10 @@ Contrôles du lot avec 169 tests, lint, typage, compilation et présence des ate
 **Construction libre.** Un plateau de seize cases et quatre niveaux, six couleurs et cinq choix de pièces, dont deux orientations de toit. Toucher une colonne pour ajouter ou retirer sa dernière pièce. Les volumes sont dessinés en projection axonométrique SVG. Quatre vues par quarts de tour et un plan numéroté par hauteur permettent de modifier les piles même quand elles sont masquées. « Annuler » et « Refaire » fonctionnent aussi après « Tout retirer ». Chaque modèle a son brouillon local et sa vignette dans le carnet après « Garder ».
 
 Contrôles du lot avec 172 tests, lint, typage, compilation et présence dans le paquet hors connexion. Le script `python scripts/audit-building.py` construit un château, teste les limites des tours et des toits, les rotations, les corrections, le rechargement et la modification depuis le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, avec toucher simulé, souris et clavier.
+
+**Circuits.** Tracer au doigt, à la souris ou case par case sur une grille de cinq par cinq. Les « + » indiquent les prolongements possibles. Un chemin ouvert suffit pour rouler. Revenir au départ permet de fermer une boucle. La voiture, le bus et le tracteur suivent les virages, par étapes si la réduction des mouvements est activée. Le tracé se corrige même après rechargement. Chaque circuit enregistré a sa vignette dans le carnet, son brouillon et une place dans la sauvegarde du profil.
+
+Contrôles du lot avec 175 tests, lint, typage, compilation et présence dans le paquet hors connexion. Le script `python scripts/audit-roads.py` vérifie le tracé continu et les gestes rapides, le refus des sauts, les corrections, le départ, l’arrêt, l’arrivée et la reprise depuis le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750. Toucher simulé, souris et clavier.
 
 ## Parcours à long terme
 

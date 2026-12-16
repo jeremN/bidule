@@ -1,3 +1,5 @@
+import { RoadScene } from '../components/RoadScene';
+import { demo } from '../components/roadKit';
 import { BlockScene } from '../components/BlockScene';
 import { castle } from '../components/buildingKit';
 import { createFileRoute, Link } from '@tanstack/react-router';
@@ -65,6 +67,18 @@ function Workshops(){
         </div>
         <div className="world-title"><h2>Je construis</h2><b aria-hidden="true"/></div>
         <p>Empile les pièces et tourne ton château.</p>
+      </Link>
+      <Link className="world" to="/circuits" onClick={()=>say('Mon circuit')}>
+        <div className="atlas-cover" aria-hidden="true">
+          <svg viewBox="0 0 320 205">
+            <rect width="320" height="205" fill="#abe0ff"/>
+            <path d="M0 92Q160 18 320 99V205H0" fill="#8fda75"/>
+            <svg x="108" y="5" width="195" height="195"><RoadScene road={{path:demo,vehicle:0}}/></svg>
+            <Pilot x={57} y={160} size={1.22} gesture="cheer"/>
+          </svg>
+        </div>
+        <div className="world-title"><h2>Mon circuit</h2><b aria-hidden="true"/></div>
+        <p>Trace la route et fais rouler ton véhicule.</p>
       </Link>
     </nav>
     <Link className="engins-link" to="/mission/$jeu" params={{jeu:'guided'}}>Dessin guidé →</Link>

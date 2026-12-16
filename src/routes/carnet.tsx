@@ -1,3 +1,5 @@
+import { RoadScene } from '../components/RoadScene';
+import { circuits } from '../components/roadKit';
 import { BlockScene } from '../components/BlockScene';
 import { models } from '../components/buildingKit';
 import { MyTales } from '../components/MyTales';
@@ -25,7 +27,7 @@ function collect() {
     .filter(entry => entry.date > 0).sort((a,b) => b.date-a.date);
   const today=choicesForToday();
   const finished = books.filter(s=>read('story.'+s.id));
-  return {visits,today,finished,builds:models(read('builds')),art:drawings(), music:tunes()};
+  return {visits,today,finished,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -41,6 +43,13 @@ function Notebook() {
       <ReviewShelf today={book.today} refresh={()=>setBook({...book,today:choicesForToday()})}/>
       <TrialHistory/>
       <MyTales/>
+      {book.roads.length>0&&<section>
+        <h2>Mes circuits</h2>
+        <div className="stickers">{book.roads.map((road,i)=>
+          <Link className="world" key={road.id} to="/circuits" search={{circuit:road.id}}>
+            <RoadScene road={road}/><strong>Mon circuit {book.roads.length-i}</strong>
+          </Link>)}</div>
+      </section>}
       {book.builds.length>0&&<section>
         <h2>Mes constructions</h2>
         <div className="stickers">{book.builds.map(({id,board},i)=>

@@ -1793,3 +1793,13 @@ html:not(.in-world) body,.world-loader{
   .builder .block-tools button{padding-inline:6px}
   .builder .bricks button{padding:0}
 }
+
+.road-board{position:relative;overflow:hidden;border:3px solid var(--ink);border-radius:23px;box-shadow:0 5px var(--ink)}
+.road-art{display:block;width:100%}
+.road-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);touch-action:none;user-select:none}
+.road-grid button{padding:0;background:transparent;border:1px dashed #215e4d32}
+.road-grid button:focus-visible{outline:4px solid #282443;outline-offset:-5px;background:#fff3}
+.road-cars button{width:30%;max-width:112px;padding:4px}
+.road-cars svg{display:block;width:100%;margin:auto;max-width:78px}
+.racing .road-go{background:#88edbe;min-width:145px;font-size:23px}
+.racing p{margin:19px auto 10px}
