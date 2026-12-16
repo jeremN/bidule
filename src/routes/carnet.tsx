@@ -1,3 +1,5 @@
+import { frenchStep,readings,stages } from '../components/cpFrench';
+import { WordArt } from '../components/UpperArt';
 import { lights } from '../components/fireflies';
 import { CodeGarden } from '../components/CodeGarden';
 import { gardens,program,run,won } from '../components/piafCode';
@@ -32,7 +34,8 @@ function collect() {
   const finished = books.filter(s=>read('story.'+s.id));
   const codes=gardens.map((g,i)=>program(read('garden.'+(i+1))));
   const grids=[2,3,4].map(size=>({size,cells:lights(read('lights.'+size),size)})).filter(g=>g.cells.length);
-  return {visits,today,finished,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  const french=readings.map((l,i)=>({i,word:l.word,step:frenchStep(read('cp.fr.'+i))})).filter(l=>l.step);
+  return {visits,today,finished,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -45,6 +48,13 @@ function Notebook() {
       <p className="lead">Retrouve tes découvertes et tes jeux.</p>
     </header>
     {book && <>
+      {book.french.length>0&&<section>
+        <h2>Mon CP · Français</h2>
+        <div className="stickers">{book.french.map(({i,word,step})=>
+          <Link className="world" key={word} to="/cp-francais" search={{lecon:i+1}}>
+            <WordArt word={word}/><strong>{word} · {stages[step]||'Terminé'}</strong>
+          </Link>)}</div>
+      </section>}
       <ReviewShelf today={book.today} refresh={()=>setBook({...book,today:choicesForToday()})}/>
       <TrialHistory/>
       <MyTales/>

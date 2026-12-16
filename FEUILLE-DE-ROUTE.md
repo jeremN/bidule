@@ -254,7 +254,7 @@ Contrôles du lot avec 183 tests, lint, typage, compilation et présence dans le
 
 Suivre les [repères par classe](PROGRAMMES.md) et ouvrir progressivement les parcours depuis « J’apprends ». Conserver les accès de maternelle et les créations de chaque profil.
 
-- [ ] CP · Lecture, écriture et langue. Assembler des sons et des lettres, lire une phrase, écrire puis se relire.
+- [x] CP · Lecture, écriture et langue. Assembler des sons et des lettres, lire une phrase, écrire puis se relire.
 - [ ] CP · Mathématiques. Échanger dix unités contre une dizaine, calculer et représenter de petits problèmes jusqu’à 100.
 - [ ] CP · Découverte du monde. Suivre un plan, situer des événements et observer les saisons, le vivant et la température. Comprendre des consignes en anglais et jouer ensemble.
 - [ ] CE1 · Lecture, écriture et langue. Comprendre un récit, produire et corriger des phrases.
@@ -263,6 +263,10 @@ Suivre les [repères par classe](PROGRAMMES.md) et ouvrir progressivement les pa
 - [ ] CE2 · Lecture, écriture et langue. Identifier les personnages désignés par les pronoms, rédiger et réviser les accords.
 - [ ] CE2 · Mathématiques. Nombres jusqu’à 10 000, calcul et problèmes en deux étapes, mesures et constructions géométriques.
 - [ ] CE2 · Découverte du monde. Comparer les paysages, relier les changements à une chronologie et observer les milieux. Préparer un bulletin en anglais et partager les rôles.
+
+**CP · Français.** Six leçons et cinq étapes par leçon. Compléter une première syllabe, assembler un mot, lire deux phrases pour distinguer les actions des personnages, trouver le verbe en comparant avec le passé, écrire un mot puis une phrase avec modèle masquable. Les étiquettes et le clavier permettent de travailler les accents, les espaces, la majuscule et le point. Une proposition sur papier invite à personnaliser la phrase. Le carnet et le fichier de sauvegarde conservent la progression par leçon, sans les réponses saisies. Les correspondances à l’étude sont à choisir avec un adulte selon la progression de la classe.
+
+Contrôles du lot avec 186 tests, lint, typage et compilation. Routes du CP incluses dans le paquet hors connexion. Le script `python scripts/audit-cp-french.py` vérifie les accès de maternelle, les six leçons, les erreurs, les aides, le rechargement et le carnet dans Chromium à 320 × 650 et 960 × 750. Toucher simulé, clavier, souris et contrôle du déclenchement de la synthèse vocale sans écoute réelle.
 
 ## Parcours à long terme
 

@@ -1846,3 +1846,31 @@ html:not(.in-world) body,.world-loader{
 .lanterns p[role=status]{min-height:48px}
 @media(max-width:750px){.lanterns .block-workbench{max-width:350px}.lanterns h1{margin-bottom:5px}.lanterns .block-tools{margin:10px auto}}
 @media(max-width:360px){.fly-board{padding:6px;gap:4px}}
+
+.primary .world>svg{display:block;width:100%;border-bottom:3px solid var(--ink)}
+.primary>p{font:500 19px var(--f-display);margin:8px auto 20px}
+.hub.cp-french{max-width:760px}
+.cp-french h1{font-size:clamp(25px,5vw,42px)}
+.cp-steps,.cp-order,.cp-slots,.cp-choices,.cp-example,.cp-sentence,.cp-picture{display:flex;align-items:center;justify-content:center;gap:8px}
+.cp-steps{margin:0 auto 20px}
+.cp-steps button,.cp-sheet .block-tools button,.cp-sentence button:not(.atlas-replay){min-width:46px;min-height:46px;border:3px solid var(--ink);border-radius:14px;box-shadow:0 3px var(--ink);background:#fffaf0;font:600 19px var(--f-display)}
+.cp-steps button[aria-current],.cp-sheet .block-tools button[type=submit]{background:#ffdf46}
+.cp-sheet{border:3px solid var(--ink);border-radius:24px;padding:18px 12px;background:#fffdf6;box-shadow:0 6px var(--ink)}
+.cp-sheet .atlas-replay{float:none;margin:0;flex-shrink:0}
+.cp-order{margin-bottom:14px;text-wrap:balance}
+.cp-sheet .cp-picture>svg{width:min(190px,70%);border-radius:18px;border:3px solid var(--ink)}
+.cp-slots{margin:12px auto;font:600 28px Arial,sans-serif}
+.cp-slots span{min-width:56px;border-bottom:3px solid #4986b8}
+.cp-sheet .cp-tiles button{background:#ffdf46}
+.cp-sentence,.cp-example{margin:15px auto;flex-wrap:wrap;font:500 clamp(22px,4vw,30px)/1.45 Arial,sans-serif}
+.cp-sentence div{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.cp-sheet .cp-tiles button,.cp-sentence button:not(.atlas-replay){font:500 23px Arial,sans-serif;padding:4px 8px}
+.cp-sentence button:not(.atlas-replay){background:#dbf3ff}
+.cp-choices button{padding:0;border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 4px var(--ink);max-width:220px}
+.cp-choices svg{display:block;width:100%}
+.cp-sheet [data-correct=true]:disabled,.cp-sheet [data-clue=true],.cp-sentence button.heard{outline:4px solid #169667;opacity:1}
+.cp-sheet input{width:100%;max-width:510px;display:block;margin:14px auto;padding:10px 6px;background:#f1faff;color:var(--ink);font:500 clamp(20px,4vw,28px) Arial,sans-serif;text-align:center;border:2px solid;border-radius:12px}
+.cp-sheet p{margin:14px auto}
+.cp-sheet p:empty{margin:0}
+@media(max-width:520px){.school-level{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}.cp-sheet .cp-tiles button,.cp-sentence button:not(.atlas-replay){font-size:20px;padding:3px 5px}}
+.cp-blend{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto;font:500 24px Arial,sans-serif}

@@ -25,6 +25,8 @@ import { Route as CircuitsRouteImport } from './routes/circuits'
 import { Route as ComposerRouteImport } from './routes/composer'
 import { Route as ConstruireRouteImport } from './routes/construire'
 import { Route as CorpsRouteImport } from './routes/corps'
+import { Route as CpRouteImport } from './routes/cp'
+import { Route as CpFrancaisRouteImport } from './routes/cp-francais'
 import { Route as CreerRouteImport } from './routes/creer'
 import { Route as DinosauresRouteImport } from './routes/dinosaures'
 import { Route as EauRouteImport } from './routes/eau'
@@ -157,6 +159,16 @@ const ConstruireRoute = ConstruireRouteImport.update({
 const CorpsRoute = CorpsRouteImport.update({
   id: '/corps',
   path: '/corps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CpRoute = CpRouteImport.update({
+  id: '/cp',
+  path: '/cp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CpFrancaisRoute = CpFrancaisRouteImport.update({
+  id: '/cp-francais',
+  path: '/cp-francais',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreerRoute = CreerRouteImport.update({
@@ -442,6 +454,8 @@ export interface FileRoutesByFullPath {
   '/composer': typeof ComposerRoute
   '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
+  '/cp': typeof CpRoute
+  '/cp-francais': typeof CpFrancaisRoute
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
@@ -513,6 +527,8 @@ export interface FileRoutesByTo {
   '/composer': typeof ComposerRoute
   '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
+  '/cp': typeof CpRoute
+  '/cp-francais': typeof CpFrancaisRoute
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
@@ -585,6 +601,8 @@ export interface FileRoutesById {
   '/composer': typeof ComposerRoute
   '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
+  '/cp': typeof CpRoute
+  '/cp-francais': typeof CpFrancaisRoute
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
@@ -658,6 +676,8 @@ export interface FileRouteTypes {
     | '/composer'
     | '/construire'
     | '/corps'
+    | '/cp'
+    | '/cp-francais'
     | '/creer'
     | '/dinosaures'
     | '/eau'
@@ -729,6 +749,8 @@ export interface FileRouteTypes {
     | '/composer'
     | '/construire'
     | '/corps'
+    | '/cp'
+    | '/cp-francais'
     | '/creer'
     | '/dinosaures'
     | '/eau'
@@ -800,6 +822,8 @@ export interface FileRouteTypes {
     | '/composer'
     | '/construire'
     | '/corps'
+    | '/cp'
+    | '/cp-francais'
     | '/creer'
     | '/dinosaures'
     | '/eau'
@@ -872,6 +896,8 @@ export interface RootRouteChildren {
   ComposerRoute: typeof ComposerRoute
   ConstruireRoute: typeof ConstruireRoute
   CorpsRoute: typeof CorpsRoute
+  CpRoute: typeof CpRoute
+  CpFrancaisRoute: typeof CpFrancaisRoute
   CreerRoute: typeof CreerRoute
   DinosauresRoute: typeof DinosauresRoute
   EauRoute: typeof EauRoute
@@ -1039,6 +1065,20 @@ declare module '@tanstack/react-router' {
       path: '/corps'
       fullPath: '/corps'
       preLoaderRoute: typeof CorpsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cp': {
+      id: '/cp'
+      path: '/cp'
+      fullPath: '/cp'
+      preLoaderRoute: typeof CpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cp-francais': {
+      id: '/cp-francais'
+      path: '/cp-francais'
+      fullPath: '/cp-francais'
+      preLoaderRoute: typeof CpFrancaisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/creer': {
@@ -1432,6 +1472,8 @@ const rootRouteChildren: RootRouteChildren = {
   ComposerRoute: ComposerRoute,
   ConstruireRoute: ConstruireRoute,
   CorpsRoute: CorpsRoute,
+  CpRoute: CpRoute,
+  CpFrancaisRoute: CpFrancaisRoute,
   CreerRoute: CreerRoute,
   DinosauresRoute: DinosauresRoute,
   EauRoute: EauRoute,
