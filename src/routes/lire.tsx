@@ -1,3 +1,4 @@
+import { MyTales } from '../components/MyTales';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { AlbumArt } from '../components/AlbumArt';
@@ -16,6 +17,8 @@ function Library() {
   return <main className="hub activity shelf">
     <Link to="/" className="engins-link">‹ Accueil</Link>
     <h1>Je lis</h1>
+    <div><Link className="engins-link invent-link" to="/inventer">✎ J’invente une histoire</Link></div>
+    <MyTales/>
     {shelves.map(([kind,title])=><section key={kind}>
       <h2>{title}</h2>
       <nav className="doors library" aria-label={title}>

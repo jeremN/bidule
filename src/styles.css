@@ -1358,3 +1358,26 @@ html:not(.in-world) body,.world-loader{
 .short-lines button{font:inherit;color:inherit;background:transparent;min-width:44px;min-height:44px;padding:0 2px;border:0;text-decoration:underline;text-decoration-color:#66b2d8;text-underline-offset:5px;text-decoration-thickness:2px;cursor:pointer}
 .word-tip{margin:0 auto;font-size:17px}
 @media(max-width:390px){.reader .story-bar button.listen{padding-inline:7px;font-size:15px}}
+
+.tale-builder h2{font-size:clamp(21px,4vw,27px);margin:24px auto 16px;text-wrap:balance}
+.tale-strip,.tale-options{display:flex;justify-content:center;gap:12px}
+.tale-strip>*{display:grid;place-items:center;background:#fff8df;border:2px solid;border-radius:15px;width:clamp(52px,15vw,80px);aspect-ratio:1;padding:0;color:inherit;overflow:hidden}
+.tale-strip span{background:#ffffff87;border-style:dashed}
+.tale-strip span[aria-current]{background:#ffdb34;border:3px solid}
+.tale-builder svg{display:block;width:100%;max-height:100%}
+.tale-options button{background:#fffaf0;color:inherit;font:600 clamp(17px,3vw,22px)/1.1 var(--f-display);border:3px solid;box-shadow:0 4px;border-radius:21px;padding:0;overflow:hidden;flex:1}
+.tale-options svg{background:#b4edff;aspect-ratio:1.25}
+.tale-options button:nth-child(2) svg{background:#ffe5a0}
+.tale-options button:nth-child(3) svg{background:#dbcaff}
+.tale-options span{display:grid;place-items:center;padding:8px;min-height:54px;border-top:3px solid}
+.tale-builder .tale-options+button{margin-top:24px}
+.my-tales small{display:block;margin-top:6px;color:#514b6d}
+.my-tales .stickers{grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr))}
+.tale-warning{text-align:center;background:#ffed9a;color:#282443;padding:10px;margin:0}
+@media(max-width:560px){
+  .tale-options{display:grid;max-width:330px;margin:auto;grid-template-columns:1fr}
+  .tale-options button{display:flex;align-items:center}
+  .tale-options svg{width:37%;height:clamp(68px,12vh,94px);border-right:3px solid}
+  .tale-options span{flex:1;border:0}
+  .my-tales .stickers{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

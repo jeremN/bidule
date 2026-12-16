@@ -1,3 +1,4 @@
+import type { Tale } from './tales';
 import type { worlds } from './WorldArt';
 import { albums, type Album } from './albums';
 import { read } from './progress';
@@ -61,7 +62,7 @@ export const stories: Story[] = [
   }
 ];
 
-export type Book = Album | Story;
+export type Book = Album | Story | Tale;
 export const books:Book[]=[...stories,...albums];
 export const lengthOf=(book:Book)=>'pages' in book?book.pages.length:5;
 export function bookmark(story: Book) {

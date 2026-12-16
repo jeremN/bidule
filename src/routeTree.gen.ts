@@ -32,6 +32,7 @@ import { Route as FeuillesGsRouteImport } from './routes/feuilles-gs'
 import { Route as ForetRouteImport } from './routes/foret'
 import { Route as GarageRouteImport } from './routes/garage'
 import { Route as GrandeRouteImport } from './routes/grande'
+import { Route as InventerRouteImport } from './routes/inventer'
 import { Route as JouerRouteImport } from './routes/jouer'
 import { Route as JouetsRouteImport } from './routes/jouets'
 import { Route as LaboratoireRouteImport } from './routes/laboratoire'
@@ -173,6 +174,11 @@ const GarageRoute = GarageRouteImport.update({
 const GrandeRoute = GrandeRouteImport.update({
   id: '/grande',
   path: '/grande',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InventerRoute = InventerRouteImport.update({
+  id: '/inventer',
+  path: '/inventer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JouerRoute = JouerRouteImport.update({
@@ -335,6 +341,7 @@ export interface FileRoutesByFullPath {
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
   '/grande': typeof GrandeRoute
+  '/inventer': typeof InventerRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
   '/laboratoire': typeof LaboratoireRoute
@@ -387,6 +394,7 @@ export interface FileRoutesByTo {
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
   '/grande': typeof GrandeRoute
+  '/inventer': typeof InventerRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
   '/laboratoire': typeof LaboratoireRoute
@@ -440,6 +448,7 @@ export interface FileRoutesById {
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
   '/grande': typeof GrandeRoute
+  '/inventer': typeof InventerRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
   '/laboratoire': typeof LaboratoireRoute
@@ -494,6 +503,7 @@ export interface FileRouteTypes {
     | '/foret'
     | '/garage'
     | '/grande'
+    | '/inventer'
     | '/jouer'
     | '/jouets'
     | '/laboratoire'
@@ -546,6 +556,7 @@ export interface FileRouteTypes {
     | '/foret'
     | '/garage'
     | '/grande'
+    | '/inventer'
     | '/jouer'
     | '/jouets'
     | '/laboratoire'
@@ -598,6 +609,7 @@ export interface FileRouteTypes {
     | '/foret'
     | '/garage'
     | '/grande'
+    | '/inventer'
     | '/jouer'
     | '/jouets'
     | '/laboratoire'
@@ -651,6 +663,7 @@ export interface RootRouteChildren {
   ForetRoute: typeof ForetRoute
   GarageRoute: typeof GarageRoute
   GrandeRoute: typeof GrandeRoute
+  InventerRoute: typeof InventerRoute
   JouerRoute: typeof JouerRoute
   JouetsRoute: typeof JouetsRoute
   LaboratoireRoute: typeof LaboratoireRoute
@@ -841,6 +854,13 @@ declare module '@tanstack/react-router' {
       path: '/grande'
       fullPath: '/grande'
       preLoaderRoute: typeof GrandeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inventer': {
+      id: '/inventer'
+      path: '/inventer'
+      fullPath: '/inventer'
+      preLoaderRoute: typeof InventerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/jouer': {
@@ -1059,6 +1079,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForetRoute: ForetRoute,
   GarageRoute: GarageRoute,
   GrandeRoute: GrandeRoute,
+  InventerRoute: InventerRoute,
   JouerRoute: JouerRoute,
   JouetsRoute: JouetsRoute,
   LaboratoireRoute: LaboratoireRoute,

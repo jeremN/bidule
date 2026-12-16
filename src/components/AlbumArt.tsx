@@ -1,3 +1,4 @@
+import { TaleArt } from './TaleArt';
 import { WorldArt, worlds } from './WorldArt';
 import type { Book } from './stories';
 
@@ -118,6 +119,7 @@ function Rocket({p}:{p:number}){
 const drawings:Record<string,typeof Cat>={mimi:Cat,lulu:Snail,voile:Boat,haricot:Bean,pluie:Rain,decollage:Rocket};
 export function AlbumArt({book,page=0,eager=false}:{book:Book;page?:number;eager?:boolean}){
   if('start' in book)return <WorldArt world={worlds.find(w=>w.to===book.start[0])!} eager={eager}/>;
+  if(book.kind==='invention')return <TaleArt book={book} page={page}/>;
   const Drawing=drawings[book.id];
   return <span className="art"><svg viewBox="0 0 300 200" width="100%" aria-hidden="true" fill="#292447"
     stroke="#292447" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">

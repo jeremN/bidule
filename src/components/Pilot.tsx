@@ -1,6 +1,7 @@
 // The origin is at the feet so the pilot can perch on a roof or a cable.
-export function Pilot({ x, y, size = 1, angle = 0, flip = false, gesture, outfit }: {
+export function Pilot({ x, y, size = 1, angle = 0, flip = false, gesture, outfit, asleep=false }: {
   x: number; y: number; size?: number; angle?: number; flip?: boolean;
+  asleep?: boolean;
   gesture?: 'point' | 'listen' | 'cheer';
   outfit?: 'music' | 'garden' | 'sailor' | 'baker';
 }) {
@@ -20,8 +21,8 @@ export function Pilot({ x, y, size = 1, angle = 0, flip = false, gesture, outfit
         <g key={cx} transform={`translate(${cx} -42)`}>
           <circle r="11.5" fill="#78dcff" />
           <circle r="8" fill="#fffdf3" stroke="none" />
-          <ellipse cx="2" rx="4" ry="6" fill="#282443" stroke="none" />
-          <circle cx="3" cy="-2" r="1.6" fill="white" stroke="none" />
+          {asleep?<path d="M-5 0Q0 6 5 0" fill="none"/>:<><ellipse cx="2" rx="4" ry="6" fill="#282443" stroke="none" />
+          <circle cx="3" cy="-2" r="1.6" fill="white" stroke="none" /></>}
         </g>
       ))}
       {outfit==='music'&&<g>

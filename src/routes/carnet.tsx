@@ -1,3 +1,4 @@
+import { MyTales } from '../components/MyTales';
 import {TrialHistory} from '../components/UpperDiscovery';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
@@ -44,6 +45,7 @@ function Notebook() {
           onClick={() => say(skills[id][1])}>{skills[id][1]} ↻</Link>)}
       </section>}
       <TrialHistory/>
+      <MyTales/>
       {book.music.length > 0 && <section>
         <h2>Mes mélodies</h2>
         <div className="stickers">{book.music.map(({id,keys},i)=>
