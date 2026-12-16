@@ -1,3 +1,4 @@
+import { AnimalPortrait } from '../components/AnimalPortrait';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { say } from '../components/Activity';
 import { Figure } from '../components/BodyMap';
@@ -28,6 +29,11 @@ function Encyclopedia(){
         </div>
         <div className="world-title"><h2>Le corps humain</h2><b aria-hidden="true"/></div>
         <p>Pourquoi mon cœur bat-il ?</p>
+      </Link>
+      <Link className="world" to="/animaux" onClick={()=>say('Les animaux. Choisis un animal.')}>
+        <div className="atlas-cover fauna-cover"><AnimalPortrait id="fox"/></div>
+        <div className="world-title"><h2>Les animaux</h2><b aria-hidden="true"/></div>
+        <p>Que mangent le renard et le lapin ?</p>
       </Link>
     </nav>
   </main>;

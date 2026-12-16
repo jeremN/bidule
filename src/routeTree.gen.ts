@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AeroportRouteImport } from './routes/aeroport'
 import { Route as AnglaisRouteImport } from './routes/anglais'
+import { Route as AnimauxRouteImport } from './routes/animaux'
 import { Route as ApprendreRouteImport } from './routes/apprendre'
 import { Route as AquariumRouteImport } from './routes/aquarium'
 import { Route as BoulangerieRouteImport } from './routes/boulangerie'
@@ -83,6 +84,11 @@ const AeroportRoute = AeroportRouteImport.update({
 const AnglaisRoute = AnglaisRouteImport.update({
   id: '/anglais',
   path: '/anglais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnimauxRoute = AnimauxRouteImport.update({
+  id: '/animaux',
+  path: '/animaux',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApprendreRoute = ApprendreRouteImport.update({
@@ -375,6 +381,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aeroport': typeof AeroportRoute
   '/anglais': typeof AnglaisRoute
+  '/animaux': typeof AnimauxRoute
   '/apprendre': typeof ApprendreRoute
   '/aquarium': typeof AquariumRoute
   '/boulangerie': typeof BoulangerieRoute
@@ -437,6 +444,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aeroport': typeof AeroportRoute
   '/anglais': typeof AnglaisRoute
+  '/animaux': typeof AnimauxRoute
   '/apprendre': typeof ApprendreRoute
   '/aquarium': typeof AquariumRoute
   '/boulangerie': typeof BoulangerieRoute
@@ -500,6 +508,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/aeroport': typeof AeroportRoute
   '/anglais': typeof AnglaisRoute
+  '/animaux': typeof AnimauxRoute
   '/apprendre': typeof ApprendreRoute
   '/aquarium': typeof AquariumRoute
   '/boulangerie': typeof BoulangerieRoute
@@ -564,6 +573,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aeroport'
     | '/anglais'
+    | '/animaux'
     | '/apprendre'
     | '/aquarium'
     | '/boulangerie'
@@ -626,6 +636,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aeroport'
     | '/anglais'
+    | '/animaux'
     | '/apprendre'
     | '/aquarium'
     | '/boulangerie'
@@ -688,6 +699,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aeroport'
     | '/anglais'
+    | '/animaux'
     | '/apprendre'
     | '/aquarium'
     | '/boulangerie'
@@ -751,6 +763,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AeroportRoute: typeof AeroportRoute
   AnglaisRoute: typeof AnglaisRoute
+  AnimauxRoute: typeof AnimauxRoute
   ApprendreRoute: typeof ApprendreRoute
   AquariumRoute: typeof AquariumRoute
   BoulangerieRoute: typeof BoulangerieRoute
@@ -831,6 +844,13 @@ declare module '@tanstack/react-router' {
       path: '/anglais'
       fullPath: '/anglais'
       preLoaderRoute: typeof AnglaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/animaux': {
+      id: '/animaux'
+      path: '/animaux'
+      fullPath: '/animaux'
+      preLoaderRoute: typeof AnimauxRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apprendre': {
@@ -1239,6 +1259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AeroportRoute: AeroportRoute,
   AnglaisRoute: AnglaisRoute,
+  AnimauxRoute: AnimauxRoute,
   ApprendreRoute: ApprendreRoute,
   AquariumRoute: AquariumRoute,
   BoulangerieRoute: BoulangerieRoute,

@@ -1581,3 +1581,53 @@ html:not(.in-world) body,.world-loader{
   .body-atlas .atlas-note h2{font-size:21px}
   .atlas-actions{padding:4px 0}
 }
+
+/* Fiches illustrées et comparaison */
+.fauna-cover img,.fauna img{display:block;width:100%;height:auto;object-fit:cover}
+.fauna-cover img{height:100%}
+.fauna .game-nav .engins-link{font-size:clamp(15px,3vw,17px);padding-inline:12px}
+.fauna h1{scroll-margin:20px}
+.fauna-prompt,.fauna-observe,.fauna-controls,.fauna-topics,.fauna-pair{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto}
+.fauna-prompt,.fauna-observe{font:600 clamp(17px,3vw,23px)/1.2 var(--f-display);max-width:640px;text-wrap:balance}
+.fauna .atlas-replay{float:none;margin:0;flex-shrink:0}
+.fauna-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.1vw,20px);margin:auto;max-width:812px}
+.fauna-gallery button,.fauna-page,.fauna-topics button{overflow:hidden;background:#fffdf6;border:3px solid var(--ink);box-shadow:0 4px var(--ink);border-radius:22px}
+.fauna-gallery button,.fauna-topics button,.fauna-portrait{touch-action:manipulation}
+.fauna-gallery span,.fauna-portrait strong{display:block;font:600 clamp(15px,3vw,22px)/1.12 var(--f-display);border-top:2px solid var(--ink);padding:9px 2px}
+.fauna-topics button{font:600 clamp(15px,3vw,18px)/1.1 var(--f-display);width:min(23%,128px);display:grid;justify-items:center;gap:4px;padding:7px 1px}
+.fauna-topics [aria-pressed=true]{background:#ffda3b}
+.fauna-pair{align-items:stretch;max-width:800px}
+.fauna-page{min-width:0;flex:1;max-width:394px}
+.fauna-page[data-won=true]{outline:5px solid #148c66;outline-offset:3px}
+.fauna-portrait{display:block;width:100%}
+.fauna-portrait:focus-visible{outline-offset:-6px!important}
+.fauna-caption{text-align:left;padding:4px clamp(8px,2vw,18px) 12px}
+.fauna-caption small{font-size:clamp(14px,2vw,16px);font-weight:600;background:#b9f4dc;border-radius:20px;padding:3px 7px}
+.fauna-caption p,.fauna details p{font:750 clamp(16px,2.2vw,20px)/1.27 var(--f-body);margin:9px 0 0}
+.fauna-controls{flex-wrap:wrap}
+.fauna-controls p{margin:0;width:100%}
+.hub .fauna-controls button{margin:0}
+.fauna-controls button+button{background:white}
+.fauna-observe,.fauna details{background:#fffaf0;border-radius:18px;padding:14px;text-align:left}
+.fauna details{margin:12px auto;max-width:640px;padding-block:4px 10px}
+.fauna summary{cursor:pointer;min-height:44px;font:600 18px var(--f-display);padding-block:11px}
+.fauna details small{display:block;font:700 15px var(--f-body);color:#445069;margin-top:12px}
+@media(min-width:710px){
+  .fauna-pair[data-pair=false] .fauna-page{display:grid;grid-template-columns:52% 1fr;align-items:center;max-width:690px}
+  .fauna-pair[data-pair=false] .fauna-portrait{border-right:3px solid var(--ink)}
+}
+@media(max-width:500px){
+  .fauna-gallery button,.fauna-page,.fauna-topics button{border-radius:14px}
+  .fauna-gallery{row-gap:14px}
+  .fauna-gallery span{min-height:50px;display:grid;place-items:center;padding:5px 1px}
+  .fauna-pair,.fauna-topics,.fauna-controls,.fauna-prompt{gap:7px;margin:13px auto}
+  .fauna .engins-link{padding-inline:9px;font-size:15px}
+  .fauna .game-nav .engins-link{padding-inline:9px}
+  .fauna-topics button{flex:1;font-size:14px}
+  .fauna-caption p{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .fauna-gallery button,.fauna-topics button,.fauna-portrait img{transition:scale .16s ease-out}
+  .fauna-gallery button:active,.fauna-topics button:active{scale:.95}
+  .fauna-portrait:active img{scale:1.04}
+}

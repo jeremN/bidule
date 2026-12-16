@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { BodyMap } from '../components/BodyMap';
-import { Replay } from '../components/Atlas';
+import { Replay, useAtlasVoice } from '../components/Atlas';
 import { say } from '../components/Activity';
 import { anatomy, explanation, riddles, type Part } from '../components/anatomy';
 import { skills } from '../components/progress';
@@ -11,6 +11,7 @@ export const Route=createFileRoute('/corps')({
 });
 
 function Body(){
+  useAtlasVoice();
   const [part,select]=useState<Part>(anatomy[3]);
   const [deck,setDeck]=useState<Part[]>([]);
   const [hint,setHint]=useState(false);

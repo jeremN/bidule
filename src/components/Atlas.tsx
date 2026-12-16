@@ -11,11 +11,13 @@ export function AtlasEntry(){
     </svg>Mon encyclopédie →
   </Link>;
 }
+export function useAtlasVoice(){
+  useEffect(()=>()=>window.speechSynthesis?.cancel(),[]);
+}
 export function Replay({text}:{text:string}){
   const [enabled,setEnabled]=useState(false);
   useEffect(()=>{
     setEnabled(!!window.speechSynthesis&&read('voice')!=='off');
-    return ()=>window.speechSynthesis?.cancel();
   },[]);
   return enabled?<button className="atlas-replay" aria-label="Réécouter" onClick={()=>say(text)}>
     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
