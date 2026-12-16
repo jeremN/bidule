@@ -262,7 +262,7 @@ Suivre les [repères par classe](PROGRAMMES.md) et ouvrir progressivement les pa
 - [x] CE1 · Découverte du monde. Comparer des observations datées, explorer la matière, le vivant et les lieux. Échanger en anglais et créer en duo.
 - [x] CE2 · Lecture, écriture et langue. Identifier les personnages désignés par les pronoms, rédiger et réviser les accords.
 - [x] CE2 · Mathématiques. Nombres jusqu’à 10 000, calcul et problèmes en deux étapes, mesures et constructions géométriques.
-- [ ] CE2 · Découverte du monde. Comparer les paysages, relier les changements à une chronologie et observer les milieux. Préparer un bulletin en anglais et partager les rôles.
+- [x] CE2 · Découverte du monde. Comparer les paysages, relier les changements à une chronologie et observer les milieux. Préparer un bulletin en anglais et partager les rôles.
 
 **CP · Français.** Six leçons et cinq étapes par leçon. Compléter une première syllabe, assembler un mot, lire deux phrases pour distinguer les actions des personnages, trouver le verbe en comparant avec le passé, écrire un mot puis une phrase avec modèle masquable. Les étiquettes et le clavier permettent de travailler les accents, les espaces, la majuscule et le point. Une proposition sur papier invite à personnaliser la phrase. Le carnet et le fichier de sauvegarde conservent la progression par leçon, sans les réponses saisies. Les correspondances à l’étude sont à choisir avec un adulte selon la progression de la classe.
 
@@ -295,6 +295,23 @@ Les 210 tests vérifient notamment les pronoms, les transformations, les aides �
 **CE2 · Mathématiques.** Quatre ateliers de six exercices. Le compteur permet de franchir les dizaines, centaines et milliers dans les deux sens jusqu’à 10 000. Dans les problèmes, chaque étape demande de choisir l’opération et de calculer. Le premier résultat sert au second calcul. Sur la règle dessinée, l’enfant aligne le zéro puis mesure en centimètres et millimètres. Les graduations représentent les unités de l’exercice, indépendamment de la taille de l’écran. Sur le géoplan de 25 points, l’enfant trace carrés, rectangles et triangles rectangles avec choix libre du premier sommet et du sens du tracé.
 
 Les 215 tests couvrent notamment les valeurs intermédiaires, les unités de mesure, les translations et rotations des figures et les tracés incorrects. Lint, typage, compilation et paquet hors connexion contrôlés. Le script `python scripts/audit-ce2-maths.py` vérifie les 24 exercices, les aides en cas d’erreur, l’annulation des tracés, la reprise et le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Déclenchement de la synthèse vocale contrôlé sans écoute réelle.
+
+**CE2 · Découverte du monde et anglais.** Cinq thèmes de quatre étapes. Trois vues d’une baie fictive et quatre événements du journal local permettent de distinguer la période visible sur deux dessins de la date attestée par un texte dans ce récit. Les quatre chaînes alimentaires des haies introduisent les relations entre espèces et l’effet possible de la raréfaction d’une ressource. L’enfant prépare un bulletin de trois jours en anglais, pose une question et peut réécouter un modèle. Radio Bidule propose quatre émissions à préparer à deux ou trois, en répartissant dessin, présentation et interview. L’application mémorise les étapes, sans identités ni enregistrement des voix. Les partenaires apprécient ensemble la présentation.
+
+Les 220 tests couvrent notamment les dates, les espèces, le bulletin et la répartition des rôles. Lint, typage, compilation et paquet hors connexion contrôlés. Le script `python scripts/audit-ce2-world.py` vérifie les vingt étapes, les erreurs, les changements de vue, les rôles, la reprise et le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Texte et langue envoyés à la synthèse contrôlés sans écoute réelle.
+
+## Phase 15 · CM1 et CM2
+
+S’appuyer sur les [repères par classe](PROGRAMMES.md). Garder les parcours précédents accessibles, les progrès par profil et les supports consultables en mode silencieux.
+
+- [ ] CM1 · Français. Interpréter le point de vue d’un personnage, choisir deux indices, rédiger et réviser un paragraphe.
+- [ ] CM1 · Mathématiques. Manipuler fractions et décimaux, calculer, mesurer et construire une figure à partir de consignes.
+- [ ] CM1 · Histoire, géographie et arts. Lire une source médiévale, comparer des modes de vie et replacer deux œuvres dans leur contexte.
+- [ ] CM1 · Sciences, citoyenneté et anglais. Décrire des mouvements, expliquer un réseau alimentaire, débattre d’une règle et interagir en anglais à partir d’une description.
+- [ ] CM2 · Français. Confronter deux textes, citer des indices et rédiger un avis argumenté.
+- [ ] CM2 · Mathématiques. Résoudre des problèmes de proportionnalité, calculer avec des fractions et des décimaux, vérifier une construction et expliquer sa méthode.
+- [ ] CM2 · Histoire, géographie et sciences. Relier industrie, transports et territoires. Tester une hypothèse, analyser des mesures et expliquer les limites d’une expérience.
+- [ ] CM2 · Citoyenneté, arts, anglais et autonomie. Vérifier une information, concevoir une exposition, présenter un projet en anglais et répondre aux questions. Préparer le passage au collège.
 
 ## Parcours à long terme
 

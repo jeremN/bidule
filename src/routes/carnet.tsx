@@ -1,3 +1,5 @@
+import {subjects as ce2Subjects} from '../components/ce2Discovery';
+import {CoastCover} from '../components/CE2Coast';
 import {topics as ce2Topics} from '../components/ce2Maths';
 import {WorkshopArt} from '../components/CE2MathArt';
 import {stories as ce2Readings,stages as ce2Stages} from '../components/ce2French';
@@ -54,8 +56,9 @@ function collect() {
   const stories=tales.map(({title,art},i)=>({i,title,art,step:storyStep(read('ce1.fr.'+i))})).filter(l=>l.step);
   const ce2Maths=ce2Topics.map((title,i)=>({i,title,step:mathsProgress(read('ce2.math.'+i))})).filter(l=>l.step);
   const ceMaths=topics.map((title,i)=>({i,title,step:mathsProgress(read('ce1.math.'+i))})).filter(l=>l.step);
+  const ce2World=ce2Subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce2.world.'+i))})).filter(l=>l.step);
   const ceWorld=subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce1.world.'+i))})).filter(l=>l.step);
-  return {visits,today,finished,ce2Maths,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  return {visits,today,finished,ce2World,ce2Maths,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -122,6 +125,13 @@ function Notebook() {
         <div className="stickers">{book.ceWorld.map(({title,i,step})=>
           <Link className="world" key={title} to="/ce1-decouverte" search={{theme:i+1}}>
             <DiscoverCover topic={i}/><strong>{title} · {step===4?'Terminé':(step+1)+'/4'}</strong>
+          </Link>)}</div>
+      </section>}
+      {book.ce2World.length>0&&<section>
+        <h2>Mon CE2 · Monde et anglais</h2>
+        <div className="stickers">{book.ce2World.map(({title,i,step})=>
+          <Link className="world" key={title} to="/ce2-decouverte" search={{theme:i+1}}>
+            <CoastCover topic={i}/><strong>{title} · {step===4?'Terminé':(step+1)+'/4'}</strong>
           </Link>)}</div>
       </section>}
       <ReviewShelf today={book.today} refresh={()=>setBook({...book,today:choicesForToday()})}/>
