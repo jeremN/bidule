@@ -304,7 +304,7 @@ Les 220 tests couvrent notamment les dates, les espèces, le bulletin et la rép
 
 S’appuyer sur les [repères par classe](PROGRAMMES.md). Garder les parcours précédents accessibles, les progrès par profil et les supports consultables en mode silencieux.
 
-- [ ] CM1 · Français. Interpréter le point de vue d’un personnage, choisir deux indices, rédiger et réviser un paragraphe.
+- [x] CM1 · Français. Interpréter le point de vue d’un personnage, choisir deux indices, rédiger et réviser un paragraphe.
 - [ ] CM1 · Mathématiques. Manipuler fractions et décimaux, calculer, mesurer et construire une figure à partir de consignes.
 - [ ] CM1 · Histoire, géographie et arts. Lire une source médiévale, comparer des modes de vie et replacer deux œuvres dans leur contexte.
 - [ ] CM1 · Sciences, citoyenneté et anglais. Décrire des mouvements, expliquer un réseau alimentaire, débattre d’une règle et interagir en anglais à partir d’une description.
@@ -312,6 +312,10 @@ S’appuyer sur les [repères par classe](PROGRAMMES.md). Garder les parcours pr
 - [ ] CM2 · Mathématiques. Résoudre des problèmes de proportionnalité, calculer avec des fractions et des décimaux, vérifier une construction et expliquer sa méthode.
 - [ ] CM2 · Histoire, géographie et sciences. Relier industrie, transports et territoires. Tester une hypothèse, analyser des mesures et expliquer les limites d’une expérience.
 - [ ] CM2 · Citoyenneté, arts, anglais et autonomie. Vérifier une information, concevoir une exposition, présenter un projet en anglais et répondre aux questions. Préparer le passage au collège.
+
+**CM1 · Français.** Six récits originaux avec les illustrations de l’école, du marché, de la mare, du potager, du vétérinaire et de l’hôpital. Les cinq étapes invitent à interpréter une intention ou un sentiment, justifier sa lecture par deux passages, transposer une phrase à la première personne, rédiger au moins trois phrases et les réviser. L’enfant peut consulter les indices pendant la rédaction et comparer sa version révisée au premier jet. Les deux textes restent en mémoire sur la page. Seule la version affichée est téléchargée à la demande. Le carnet et le fichier de sauvegarde conservent les étapes. L’aide automatique vérifie le nombre de phrases simples, les majuscules et la ponctuation finale. Discuter des interprétations possibles, du sens et des accords avec un proche.
+
+Les 224 tests couvrent notamment les combinaisons de passages, les six transpositions, la forme du paragraphe et la sauvegarde. Lint, typage, compilation et paquet hors connexion contrôlés. Le script `python scripts/audit-cm1-french.py` vérifie les trente étapes, les erreurs, les aides, la comparaison, le téléchargement, la reprise et le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Déclenchement de la synthèse vocale contrôlé sans écoute réelle.
 
 ## Parcours à long terme
 

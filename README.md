@@ -24,6 +24,8 @@ Dans **Mon CE2 → Maths**, avance et recule sur le compteur jusqu’à 10 000
 
 Dans **Mon CE2 → Monde et anglais**, compare les paysages d’une baie imaginaire en 1970, 2000 et 2025, puis consulte le journal du port. Reconstitue les chaînes alimentaires de la haie et prépare un bulletin météo de trois jours en anglais. Avec Radio Bidule, répartissez les rôles à deux ou trois et présentez votre émission à voix haute. Le micro reste inutilisé.
 
+Dans **Mon CM1 → Français**, retrouve deux passages qui éclairent les gestes d’un personnage. Prends sa voix et raconte la scène en un paragraphe. Après une première relecture, utilise « Modifier » puis « Comparer avec mon premier jet ». Télécharge la version finale avant de quitter le récit. Le carnet garde uniquement l’étape atteinte.
+
 **Mon encyclopédie** s’ouvre depuis « J’apprends » ou « Je lis ». Dans « Le corps humain », touche la silhouette ou les grandes pastilles. Chaque fiche propose une explication, un geste à essayer, un complément pour les plus grands et des liens vers une activité et l’hôpital. Les six devinettes se jouent sans chronomètre. Les illustrations schématiques reprennent les repères visuels des activités de maternelle.
 
 Dans « Les animaux », neuf illustrations accompagnent les fiches du lapin, du renard, de la souris, du canard, de la chouette, de la mésange, de l’abeille, du papillon et de la coccinelle. Choisis une fiche, puis « Comparer » pour observer deux espèces côte à côte. « Qui suis-je ? » propose une devinette sur les animaux choisis.

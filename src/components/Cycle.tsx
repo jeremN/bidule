@@ -16,6 +16,7 @@ export function Cycle(){
     <p>{cycle===1?'Les enfants avancent à leur rythme. Choisissez une idée à essayer ensemble.':'Des idées à pratiquer en famille. Les liens des rubriques permettent de revoir les premières notions.'}</p>
     {selected==='CE1'&&<Link className="engins-link" to="/ce1">Ouvrir le CE1 →</Link>}
     {selected==='CE2'&&<Link className="engins-link" to="/ce2">Ouvrir le CE2 →</Link>}
+    {selected==='CM1'&&<Link className="engins-link" to="/cm1">Ouvrir le CM1 →</Link>}
     {selected==='CP'&&<Link className="engins-link" to="/cp">Ouvrir le CP →</Link>}
     {topics.map(({title,games,goal,idea,practice})=><details key={selected+title}>
       <summary>{title}</summary>

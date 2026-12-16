@@ -1997,3 +1997,13 @@ html:not(.in-world) body,.world-loader{
 .ce-food button{border:2px solid;box-shadow:0 3px var(--ink);background:#ffea91}
 .ce-food span{display:grid;place-items:center;min-height:60px;font-size:26px}
 .ce-chain div:not(:last-child)::after{content:'→';position:absolute;right:-12px;top:30%;font-size:21px;background:white;border-radius:50%;z-index:1}
+.cm-evidence button[aria-pressed=true]{background:#ffea91;box-shadow:0 3px var(--ink),inset 6px 0 #e78715;padding-left:17px;opacity:1}
+.cm-evidence button[aria-pressed=true]:disabled{background:#aaf1ce}
+.cm-notes{margin:12px auto;background:#fff0af;border-radius:16px;padding:4px 12px}
+.cm-notes p{font:500 18px/1.45 Arial,sans-serif;text-align:left}
+.ce-copy{white-space:pre-wrap}
+@media(max-width:640px){
+  .school-level{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+  .school-level a{grid-column:span 4}
+  .school-level a:nth-child(n+4){grid-column:span 3}
+}
