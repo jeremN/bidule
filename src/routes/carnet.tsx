@@ -1,3 +1,5 @@
+import {trailProgress,trails} from '../components/cpDiscovery';
+import {FieldCover} from '../components/CPFieldArt';
 import {mathStep,tracks} from '../components/cpMaths';
 import {OrchardArt} from '../components/OrchardArt';
 import { frenchStep,readings,stages } from '../components/cpFrench';
@@ -38,7 +40,8 @@ function collect() {
   const grids=[2,3,4].map(size=>({size,cells:lights(read('lights.'+size),size)})).filter(g=>g.cells.length);
   const french=readings.map((l,i)=>({i,word:l.word,step:frenchStep(read('cp.fr.'+i))})).filter(l=>l.step);
   const maths=tracks.map((name,i)=>({i,name,step:mathStep(read('cp.math.'+i))})).filter(l=>l.step);
-  return {visits,today,finished,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  const discovery=trails.map(({title},i)=>({i,title,step:trailProgress(read('cp.world.'+i))})).filter(l=>l.step);
+  return {visits,today,finished,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -63,6 +66,13 @@ function Notebook() {
         <div className="stickers">{book.maths.map(({name,i,step})=>
           <Link className="world" key={name} to="/cp-maths" search={{atelier:i+1}}>
             <OrchardArt track={i}/><strong>{name} · {step===5?'Terminé':(step+1)+'/5'}</strong>
+          </Link>)}</div>
+      </section>}
+      {book.discovery.length>0&&<section>
+        <h2>Mon CP · Monde et anglais</h2>
+        <div className="stickers">{book.discovery.map(({title,i,step})=>
+          <Link className="world" key={title} to="/cp-decouverte" search={{theme:i+1}}>
+            <FieldCover topic={i}/><strong>{title} · {step===4?'Terminé':(step+1)+'/4'}</strong>
           </Link>)}</div>
       </section>}
       <ReviewShelf today={book.today} refresh={()=>setBook({...book,today:choicesForToday()})}/>

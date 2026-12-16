@@ -1889,3 +1889,22 @@ html:not(.in-world) body,.world-loader{
 .cp-equation{font:600 28px var(--f-display);margin:8px auto 15px}
 .orchard-story svg{width:min(270px,90%);border:3px solid var(--ink);border-radius:18px}
 @media(max-width:420px){.orchard .block-tools button{padding-inline:6px}.orchard .cp-sheet{padding-inline:8px}}
+
+.field-options{display:grid;position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;justify-content:center;max-width:365px;margin:14px auto}
+.field-options button{position:relative;min-height:48px;background:#d9f1ff;border:3px solid var(--ink);box-shadow:0 3px var(--ink);border-radius:16px;font:600 19px var(--f-display);padding:6px}
+.field-options button svg,.matter-pots svg,.gauges svg{display:block;width:100%;margin:auto}
+.field-options.theme-0{grid-template-columns:repeat(3,minmax(0,1fr));padding:0;gap:0;border-radius:20px;background:#97dc98;max-width:462px}
+.theme-0>svg{position:absolute;inset:0;width:100%;height:100%}
+.theme-0 button{margin:12% 9%;background:#fffaf0;font-size:clamp(14px,4vw,18px);padding:3px}
+.theme-0 button svg{max-width:80px}
+.theme-1,.theme-3,.theme-4{grid-template-columns:1fr}
+.theme-2 button{padding:0 0 4px;overflow:hidden}
+.theme-5 button svg{max-width:88px}
+.field-options b{position:absolute;top:0;right:0;min-width:24px;padding:1px 3px;border-radius:12px;background:#513794;color:white;font:600 16px var(--f-display)}
+.studio .field-options button:disabled{opacity:1}
+.studio .field-options button[data-picked=true]{background:#98e9be}
+.field-order{font-size:17px}
+.matter-pots{max-width:320px;margin:auto}
+.gauges{display:flex;justify-content:center;gap:18px}
+.gauges>div{width:min(42%,134px)}
+.field-trip .block-tools button{font-size:17px;padding-inline:8px}

@@ -14,12 +14,12 @@ export function AtlasEntry(){
 export function useAtlasVoice(){
   useEffect(()=>()=>window.speechSynthesis?.cancel(),[]);
 }
-export function Replay({text}:{text:string}){
+export function Replay({text,lang}:{text:string;lang?:string}){
   const [enabled,setEnabled]=useState(false);
   useEffect(()=>{
     setEnabled(!!window.speechSynthesis&&read('voice')!=='off');
   },[]);
-  return enabled?<button className="atlas-replay" aria-label="Réécouter" onClick={()=>say(text)}>
+  return enabled?<button className="atlas-replay" aria-label="Réécouter" onClick={()=>say(text,lang)}>
     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M1 9H5L12 3V21L5 15H1Z"/><path d="M16 8Q20 12 16 16M19 4Q26 12 19 20" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round"/>
     </svg>

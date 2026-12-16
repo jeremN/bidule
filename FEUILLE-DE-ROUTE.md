@@ -256,7 +256,7 @@ Suivre les [repères par classe](PROGRAMMES.md) et ouvrir progressivement les pa
 
 - [x] CP · Lecture, écriture et langue. Assembler des sons et des lettres, lire une phrase, écrire puis se relire.
 - [x] CP · Mathématiques. Échanger dix unités contre une dizaine, calculer et représenter de petits problèmes jusqu’à 100.
-- [ ] CP · Découverte du monde. Suivre un plan, situer des événements et observer les saisons, le vivant et la température. Comprendre des consignes en anglais et jouer ensemble.
+- [x] CP · Découverte du monde. Suivre un plan, situer des événements et observer les saisons, le vivant et la température. Comprendre des consignes en anglais et jouer ensemble.
 - [ ] CE1 · Lecture, écriture et langue. Comprendre un récit, produire et corriger des phrases.
 - [ ] CE1 · Mathématiques. Composer des nombres jusqu’à 1 000, calculer, résoudre des problèmes et partager en parts égales.
 - [ ] CE1 · Découverte du monde. Comparer des observations datées, explorer la matière, le vivant et les lieux. Échanger en anglais et créer en duo.
@@ -271,6 +271,10 @@ Contrôles du lot avec 186 tests, lint, typage et compilation. Routes du CP incl
 **CP · Mathématiques.** Quatre ateliers de cinq exercices. Une caisse contient dix pommes visibles, rangées par cinq. L’enfant groupe et dégroupe les pommes, compose des nombres, additionne et soustrait jusqu’à 100. Au verger, il choisit l’opération adaptée à cinq situations de réunion, de retrait, de complément ou de comparaison. Il peut annuler une action, demander un indice ou reprendre un exercice depuis le carnet. Le profil conserve la dernière étape validée dans chaque atelier.
 
 Les 189 tests vérifient notamment que les échanges conservent le total et que les indices conduisent à la solution depuis chaque position accessible. Lint, typage, compilation et présence dans le paquet hors connexion contrôlés. Le script `python scripts/audit-cp-maths.py` parcourt les vingt exercices, les erreurs, les aides et la reprise depuis le carnet à 320 × 650 et 960 × 750. Toucher simulé, clavier et souris dans Chromium. Déclenchement de la voix vérifié sans écoute réelle.
+
+**CP · Découverte du monde et anglais.** Six thèmes en quatre étapes. Suivre les rues d’un plan et faire le trajet inverse, situer des événements de la journée à plusieurs décennies, observer un pommier au fil des saisons, lire et régler un thermomètre, distinguer masse et volume puis exécuter des consignes en anglais. Chaque thème se termine par une activité en famille. Les consignes en anglais utilisent la langue britannique du navigateur si elle est disponible. Les aides restent en français. Le carnet garde la progression par thème.
+
+Les 194 tests couvrent notamment les trajets, les quatre chronologies distinctes, les graduations et les consignes répétées. Lint, typage, compilation et présence dans le paquet hors connexion contrôlés. Le script `python scripts/audit-cp-world.py` vérifie les 24 étapes, les erreurs, les indices et la reprise depuis le carnet dans Chromium à 320 × 650 et 960 × 750. Toucher simulé, clavier et souris. Vérification du texte et du code de langue envoyés au navigateur, sans écoute sur appareil réel.
 
 ## Parcours à long terme
 
