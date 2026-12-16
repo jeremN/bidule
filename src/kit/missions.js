@@ -1,5 +1,21 @@
 // Each scene shows a different part of the process. The child chooses the next machine.
 export const missions = {
+  ecole:{
+    title:'Ma matinée en classe',
+    steps:[
+      ['cartable','Quel sac accroche-t-on en arrivant à l’école ?','Le cartable est rangé. Allons compter avec la maîtresse !'],
+      ['boulier','Où peut-on faire glisser des boules ?','Une, deux, trois ! Montre trois doigts.'],
+      ['tableau','Où dessine-t-on à la craie ?','Bravo ! Un carré et un triangle forment la maison.']
+    ]
+  },
+  hopital:{
+    title:'Une visite avec Doudou',
+    steps:[
+      ['accueil','Où peut-on sonner en arrivant ?','Le piaf nous indique la salle avec un cœur.'],
+      ['coeur','Qui fait boum boum dans la poitrine de Doudou ?','Le médecin écoute avec son stéthoscope.'],
+      ['lit','Où Doudou peut-il se reposer dans sa chambre ?','Bravo ! Le lit est redescendu. Bonne sieste, Doudou !']
+    ]
+  },
   maison:{
     title:'Un brin de toilette',
     steps:[

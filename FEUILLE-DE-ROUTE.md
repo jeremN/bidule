@@ -172,13 +172,17 @@ La compilation produit un service worker avec une liste versionnée des fichiers
 
 ## Phase 11 · Nouveaux mondes
 
-- [ ] École et hôpital. Reconnaître les lieux, les gestes et les personnes qui accompagnent l’enfant.
+- [x] École et hôpital. Reconnaître les lieux, les gestes et les personnes qui accompagnent l’enfant.
 - [ ] Commerces et métiers. Suivre les produits et les échanges du quotidien.
 - [ ] Milieux naturels. Observer les habitants et les transformations d’un milieu complémentaire des scènes existantes.
 - [ ] Industrie et transports. Montrer les étapes d’une fabrication et leurs liens avec le transport.
 - [ ] Histoire et civilisations. Découvrir des scènes de vie quotidienne situées dans le temps et dans l’espace.
 
 Pour chaque lot, vérifier les illustrations, les missions, l’accès tactile, la lisibilité des éléments 3D et le coût de la scène. Garder les nouvelles routes accessibles aux carnets et au téléchargement hors connexion.
+
+**École et hôpital.** Deux cartes BD rejoignent J’explore, le carnet et le téléchargement hors connexion. À l’école, accrocher le cartable, compter trois boules et dessiner une maison, puis retrouver le triangle en musique. À l’hôpital, accompagner Doudou à l’accueil, écouter son cœur et régler son lit, puis découvrir le repas. À essayer ensemble hors écran, retrouver un triangle dans la pièce ou sentir son cœur battre en posant la main sur sa poitrine.
+
+Contrôles du lot avec 150 tests, analyse statique, compilation et vérification des cartes à 390 px. Les deux missions et les objets libres ont été exercés dans Chromium avec toucher simulé, souris et clavier, en 320 × 650 puis 960 × 750. En vue d’ensemble, la passe de rendu de la scène compte 61 appels et 44 562 triangles pour l’école, 67 appels et 62 822 triangles pour l’hôpital. Ces mesures ne donnent pas la fluidité sur tablette. Son coupé pendant le parcours automatisé.
 
 ## Parcours à long terme
 

@@ -285,7 +285,7 @@ export const interests=[
     games:['echo','pulse','syllables','rhymes','melody','beats','firstBeat','soundHunt','actionWords']},
   {name:'Création',cover:'/jouets',worlds:['jouets','espace','orbite','lune-mars'],
     games:['guided','colors','loops','build','shapes','arches','tell','mosaic','motif','tangram','mirror','stainedGlass','retell','rainbow','odd','dominoes']},
-  {name:'Quotidien',cover:'/maison',worlds:['maison','boulangerie'],
+  {name:'Quotidien',cover:'/maison',worlds:['maison','boulangerie','ecole','hopital'],
     games:['setTable','socks','snack','body','senses','actions','objects','dress','moments','wash','days','teeth','foods','market','roomWalk','cursive','homeWords','clothesWords','foodWords','memory']}
 ] as const satisfies readonly {name:string;cover:string;worlds:readonly string[];games:readonly Game[]}[];
 

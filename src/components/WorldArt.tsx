@@ -162,6 +162,16 @@ export const worlds = [
     text: 'Écoute le cœur du chiot, pèse le chaton, soigne le lapin et observe les ailes du perroquet.',
     image: 'veterinaire'
   },
+  {
+    to: '/ecole', title: 'L’école',
+    text: 'Accroche ton cartable, compte les boules, dessine à la craie et fais sonner le triangle.',
+    image: 'ecole'
+  },
+  {
+    to: '/hopital', title: 'L’hôpital',
+    text: 'Accompagne Doudou à l’accueil, écoute son cœur et découvre sa chambre.',
+    image: 'hopital'
+  },
 ] as const;
 
 export function WorldArt({ world: w, eager = false }: { world: typeof worlds[number], eager?: boolean }) {

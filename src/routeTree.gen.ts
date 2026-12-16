@@ -22,6 +22,7 @@ import { Route as ComposerRouteImport } from './routes/composer'
 import { Route as CreerRouteImport } from './routes/creer'
 import { Route as DinosauresRouteImport } from './routes/dinosaures'
 import { Route as EauRouteImport } from './routes/eau'
+import { Route as EcoleRouteImport } from './routes/ecole'
 import { Route as EnergieRouteImport } from './routes/energie'
 import { Route as EnginsRouteImport } from './routes/engins'
 import { Route as EspaceRouteImport } from './routes/espace'
@@ -33,6 +34,7 @@ import { Route as FeuillesGsRouteImport } from './routes/feuilles-gs'
 import { Route as ForetRouteImport } from './routes/foret'
 import { Route as GarageRouteImport } from './routes/garage'
 import { Route as GrandeRouteImport } from './routes/grande'
+import { Route as HopitalRouteImport } from './routes/hopital'
 import { Route as InventerRouteImport } from './routes/inventer'
 import { Route as JouerRouteImport } from './routes/jouer'
 import { Route as JouetsRouteImport } from './routes/jouets'
@@ -127,6 +129,11 @@ const EauRoute = EauRouteImport.update({
   path: '/eau',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EcoleRoute = EcoleRouteImport.update({
+  id: '/ecole',
+  path: '/ecole',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnergieRoute = EnergieRouteImport.update({
   id: '/energie',
   path: '/energie',
@@ -180,6 +187,11 @@ const GarageRoute = GarageRouteImport.update({
 const GrandeRoute = GrandeRouteImport.update({
   id: '/grande',
   path: '/grande',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HopitalRoute = HopitalRouteImport.update({
+  id: '/hopital',
+  path: '/hopital',
   getParentRoute: () => rootRouteImport,
 } as any)
 const InventerRoute = InventerRouteImport.update({
@@ -337,6 +349,7 @@ export interface FileRoutesByFullPath {
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
+  '/ecole': typeof EcoleRoute
   '/energie': typeof EnergieRoute
   '/engins': typeof EnginsRoute
   '/espace': typeof EspaceRoute
@@ -348,6 +361,7 @@ export interface FileRoutesByFullPath {
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
   '/grande': typeof GrandeRoute
+  '/hopital': typeof HopitalRoute
   '/inventer': typeof InventerRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
@@ -391,6 +405,7 @@ export interface FileRoutesByTo {
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
+  '/ecole': typeof EcoleRoute
   '/energie': typeof EnergieRoute
   '/engins': typeof EnginsRoute
   '/espace': typeof EspaceRoute
@@ -402,6 +417,7 @@ export interface FileRoutesByTo {
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
   '/grande': typeof GrandeRoute
+  '/hopital': typeof HopitalRoute
   '/inventer': typeof InventerRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
@@ -446,6 +462,7 @@ export interface FileRoutesById {
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
+  '/ecole': typeof EcoleRoute
   '/energie': typeof EnergieRoute
   '/engins': typeof EnginsRoute
   '/espace': typeof EspaceRoute
@@ -457,6 +474,7 @@ export interface FileRoutesById {
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
   '/grande': typeof GrandeRoute
+  '/hopital': typeof HopitalRoute
   '/inventer': typeof InventerRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
@@ -502,6 +520,7 @@ export interface FileRouteTypes {
     | '/creer'
     | '/dinosaures'
     | '/eau'
+    | '/ecole'
     | '/energie'
     | '/engins'
     | '/espace'
@@ -513,6 +532,7 @@ export interface FileRouteTypes {
     | '/foret'
     | '/garage'
     | '/grande'
+    | '/hopital'
     | '/inventer'
     | '/jouer'
     | '/jouets'
@@ -556,6 +576,7 @@ export interface FileRouteTypes {
     | '/creer'
     | '/dinosaures'
     | '/eau'
+    | '/ecole'
     | '/energie'
     | '/engins'
     | '/espace'
@@ -567,6 +588,7 @@ export interface FileRouteTypes {
     | '/foret'
     | '/garage'
     | '/grande'
+    | '/hopital'
     | '/inventer'
     | '/jouer'
     | '/jouets'
@@ -610,6 +632,7 @@ export interface FileRouteTypes {
     | '/creer'
     | '/dinosaures'
     | '/eau'
+    | '/ecole'
     | '/energie'
     | '/engins'
     | '/espace'
@@ -621,6 +644,7 @@ export interface FileRouteTypes {
     | '/foret'
     | '/garage'
     | '/grande'
+    | '/hopital'
     | '/inventer'
     | '/jouer'
     | '/jouets'
@@ -665,6 +689,7 @@ export interface RootRouteChildren {
   CreerRoute: typeof CreerRoute
   DinosauresRoute: typeof DinosauresRoute
   EauRoute: typeof EauRoute
+  EcoleRoute: typeof EcoleRoute
   EnergieRoute: typeof EnergieRoute
   EnginsRoute: typeof EnginsRoute
   EspaceRoute: typeof EspaceRoute
@@ -676,6 +701,7 @@ export interface RootRouteChildren {
   ForetRoute: typeof ForetRoute
   GarageRoute: typeof GarageRoute
   GrandeRoute: typeof GrandeRoute
+  HopitalRoute: typeof HopitalRoute
   InventerRoute: typeof InventerRoute
   JouerRoute: typeof JouerRoute
   JouetsRoute: typeof JouetsRoute
@@ -799,6 +825,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EauRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ecole': {
+      id: '/ecole'
+      path: '/ecole'
+      fullPath: '/ecole'
+      preLoaderRoute: typeof EcoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/energie': {
       id: '/energie'
       path: '/energie'
@@ -874,6 +907,13 @@ declare module '@tanstack/react-router' {
       path: '/grande'
       fullPath: '/grande'
       preLoaderRoute: typeof GrandeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hopital': {
+      id: '/hopital'
+      path: '/hopital'
+      fullPath: '/hopital'
+      preLoaderRoute: typeof HopitalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/inventer': {
@@ -1089,6 +1129,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreerRoute: CreerRoute,
   DinosauresRoute: DinosauresRoute,
   EauRoute: EauRoute,
+  EcoleRoute: EcoleRoute,
   EnergieRoute: EnergieRoute,
   EnginsRoute: EnginsRoute,
   EspaceRoute: EspaceRoute,
@@ -1100,6 +1141,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForetRoute: ForetRoute,
   GarageRoute: GarageRoute,
   GrandeRoute: GrandeRoute,
+  HopitalRoute: HopitalRoute,
   InventerRoute: InventerRoute,
   JouerRoute: JouerRoute,
   JouetsRoute: JouetsRoute,
