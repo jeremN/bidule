@@ -40,6 +40,11 @@ function Parents() {
     </section>
     <Cycle/>
     <section className="settings">
+      <h2>À imprimer · Grande section</h2>
+      <p>Deux feuilles A4 pour tracer huit lettres et résoudre trois problèmes avec des objets.</p>
+      <Link className="engins-link" to="/feuilles-gs">Écriture et calcul →</Link>
+    </section>
+    <section className="settings">
       <h2>Notions travaillées</h2>
       <small>Parties terminées et suggestions de révision à 1, 3 ou 7 jours. Ces repères ne mesurent pas la maîtrise.</small>
       {report.map(({count,due},i) => {

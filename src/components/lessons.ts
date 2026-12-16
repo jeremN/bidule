@@ -21,5 +21,6 @@ export const middleGroups: [string,Game[]][] = [
 
 export const upperGroups: [string,Game[]][] = [
   ['J’écoute et je raconte',['soundHunt','joinParts','retell']],
-  ['Je découvre l’écrit',['scripts','movable']]
+  ['Je découvre l’écrit',['scripts','movable','cursive']],
+  ['Je cherche et je compte',['burrow','busStop']]
 ];

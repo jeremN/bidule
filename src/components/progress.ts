@@ -8,6 +8,9 @@ export const sections = {
 
 // Cycle 1. Des objectifs d'activité, sans diagnostic de maîtrise.
 export const skills = {
+  cursive: ['grande','Mon cahier cursif','Suivre huit minuscules cursives dans le sens du tracé. Lever le doigt pour le point du i et la barre du t, puis essayer sur papier.','maison'],
+  burrow: ['grande','Les lapins cachés','Trouver le complément d’une collection jusqu’à six puis dix, avec des points et de vrais objets.','ferme'],
+  busStop: ['grande','À l’arrêt de bus','Ajouter ou retirer des passagers puis représenter la quantité avec des points, jusqu’à dix.','ville'],
   soundHunt: ['grande','Où est le son ?','Dire un mot en détachant ses syllabes et localiser un son voyelle, à deux puis trois syllabes.','musique'],
   joinParts: ['grande','Le train des syllabes','Recomposer un mot illustré avec deux puis trois syllabes à écouter et à déplacer.','rail'],
   retell: ['grande','La suite du récit','Remettre trois scènes dans l’ordre et raconter avec des mots de liaison. Inventer une suite en défi.','jouets'],

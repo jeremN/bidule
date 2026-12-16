@@ -39,8 +39,8 @@ export const grades:Record<string,Grade>={
     topic('Éveil aux langues','Associer une action à un mot entendu en anglais.','Mimez une action du jeu à tour de rôle. Les mots d’une autre langue de la famille sont aussi les bienvenus.',['actionWords','petCount'])
   ]},
   GS:{name:'Grande section',cycle:1,topics:[
-    topic('Langage oral et écrit','Repérer des sons, relier les écritures et commencer à encoder un mot.','Prononcez « vélo » lentement. Cherchez une lettre pour le premier son puis écrivez le mot ensemble.',['soundHunt','joinParts','retell','scripts','movable'],true),
-    topic('Premiers outils mathématiques','Chercher une partie cachée dans une collection allant jusqu’à dix.','Comptez sept cubes. Cachez-en quelques-uns. Dessinez ceux qui restent et cherchez combien manquent.',['split','share']),
+    topic('Langage oral et écrit','Repérer des sons, relier les écritures et commencer à encoder un mot.','Prononcez « vélo » lentement. Cherchez une lettre pour le premier son puis écrivez le mot ensemble.',['soundHunt','joinParts','retell','scripts','movable','cursive'],true),
+    topic('Premiers outils mathématiques','Chercher une partie cachée et représenter un ajout ou un retrait dans une collection allant jusqu’à dix.','Comptez sept cubes. Cachez-en quelques-uns. Dessinez ceux qui restent et cherchez combien manquent.',['burrow','busStop'],true),
     topic('Activité physique','Adapter un trajet à une consigne qui change.','Dans un espace dégagé, marchez de repère en repère. Au signal, revenez tranquillement au départ.',['roomWalk']),
     topic('Activités artistiques','Inventer une courte scène et la jouer avec des gestes.','Faites entrer deux peluches en scène. L’une pose une question, l’autre répond en musique.',['tell','melody']),
     topic('Temps et espace','Passer du trajet vécu à sa représentation.','Parcourez la pièce, dessinez le chemin vu du dessus et donnez le plan à un proche.',['nest','roomWalk']),

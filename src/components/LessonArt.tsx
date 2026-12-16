@@ -1,3 +1,5 @@
+import {Bus,Meadow} from './CountScenes';
+import {pen} from './upperWords';
 import {Hand, TrainArt, WordArt} from './UpperArt';
 import { comicCard } from './ComicCard';
 import { Face, Sense } from './Discovery';
@@ -62,8 +64,21 @@ function Pattern({ids}:{ids:number[]}){
   </g>)}</Drawing>;
 }
 
+function DrawingPaper(){
+  return <svg viewBox="0 0 210 140" aria-hidden="true">
+    <rect width="210" height="140" fill="#fffdf3"/>
+    {[29,56,83,110].map(y=><path key={y} d={'M0 '+y+'h210'} stroke="#a4c7e9" strokeWidth="2"/>)}
+    <path d="M22 0v140" stroke="#fc9689" strokeWidth="3"/>
+    <g transform="translate(24 9) scale(1.38)"><path d={pen.l} stroke="#282443" strokeWidth="5" strokeLinecap="round" fill="none"/></g>
+    <Pilot x={165} y={109} size={1.1} flip gesture="point"/>
+  </svg>;
+}
+
 export function lessonArt(id:Game){
   switch(id){
+    case 'burrow':return <Scene><Meadow count={4} hidden/></Scene>;
+    case 'busStop':return <Scene><Bus count={7}/></Scene>;
+    case 'cursive':return <Scene><DrawingPaper/></Scene>;
     case 'joinParts':return <Scene><TrainArt/></Scene>;
     case 'soundHunt':return <Scene><WordArt word="tuba"/></Scene>;
     case 'retell':return <Scene><StoryPanel scene={1} stage={2}/></Scene>;

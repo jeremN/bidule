@@ -28,6 +28,7 @@ import { Route as EspaceRouteImport } from './routes/espace'
 import { Route as ExplorerRouteImport } from './routes/explorer'
 import { Route as FermeRouteImport } from './routes/ferme'
 import { Route as FeteRouteImport } from './routes/fete'
+import { Route as FeuillesGsRouteImport } from './routes/feuilles-gs'
 import { Route as ForetRouteImport } from './routes/foret'
 import { Route as GarageRouteImport } from './routes/garage'
 import { Route as GrandeRouteImport } from './routes/grande'
@@ -152,6 +153,11 @@ const FermeRoute = FermeRouteImport.update({
 const FeteRoute = FeteRouteImport.update({
   id: '/fete',
   path: '/fete',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeuillesGsRoute = FeuillesGsRouteImport.update({
+  id: '/feuilles-gs',
+  path: '/feuilles-gs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForetRoute = ForetRouteImport.update({
@@ -325,6 +331,7 @@ export interface FileRoutesByFullPath {
   '/explorer': typeof ExplorerRoute
   '/ferme': typeof FermeRoute
   '/fete': typeof FeteRoute
+  '/feuilles-gs': typeof FeuillesGsRoute
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
   '/grande': typeof GrandeRoute
@@ -376,6 +383,7 @@ export interface FileRoutesByTo {
   '/explorer': typeof ExplorerRoute
   '/ferme': typeof FermeRoute
   '/fete': typeof FeteRoute
+  '/feuilles-gs': typeof FeuillesGsRoute
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
   '/grande': typeof GrandeRoute
@@ -428,6 +436,7 @@ export interface FileRoutesById {
   '/explorer': typeof ExplorerRoute
   '/ferme': typeof FermeRoute
   '/fete': typeof FeteRoute
+  '/feuilles-gs': typeof FeuillesGsRoute
   '/foret': typeof ForetRoute
   '/garage': typeof GarageRoute
   '/grande': typeof GrandeRoute
@@ -481,6 +490,7 @@ export interface FileRouteTypes {
     | '/explorer'
     | '/ferme'
     | '/fete'
+    | '/feuilles-gs'
     | '/foret'
     | '/garage'
     | '/grande'
@@ -532,6 +542,7 @@ export interface FileRouteTypes {
     | '/explorer'
     | '/ferme'
     | '/fete'
+    | '/feuilles-gs'
     | '/foret'
     | '/garage'
     | '/grande'
@@ -583,6 +594,7 @@ export interface FileRouteTypes {
     | '/explorer'
     | '/ferme'
     | '/fete'
+    | '/feuilles-gs'
     | '/foret'
     | '/garage'
     | '/grande'
@@ -635,6 +647,7 @@ export interface RootRouteChildren {
   ExplorerRoute: typeof ExplorerRoute
   FermeRoute: typeof FermeRoute
   FeteRoute: typeof FeteRoute
+  FeuillesGsRoute: typeof FeuillesGsRoute
   ForetRoute: typeof ForetRoute
   GarageRoute: typeof GarageRoute
   GrandeRoute: typeof GrandeRoute
@@ -800,6 +813,13 @@ declare module '@tanstack/react-router' {
       path: '/fete'
       fullPath: '/fete'
       preLoaderRoute: typeof FeteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feuilles-gs': {
+      id: '/feuilles-gs'
+      path: '/feuilles-gs'
+      fullPath: '/feuilles-gs'
+      preLoaderRoute: typeof FeuillesGsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/foret': {
@@ -1035,6 +1055,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExplorerRoute: ExplorerRoute,
   FermeRoute: FermeRoute,
   FeteRoute: FeteRoute,
+  FeuillesGsRoute: FeuillesGsRoute,
   ForetRoute: ForetRoute,
   GarageRoute: GarageRoute,
   GrandeRoute: GrandeRoute,

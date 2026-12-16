@@ -102,8 +102,8 @@ Le script `scripts/audit-pilot.py` teste le toucher et le clavier, puis les huit
 - [x] Ouvrir la grande section dans « J’apprends », les suggestions du carnet et le guide parents. Conserver les données de petite et de moyenne section.
 - [x] Langage et premières lectures. Repérer un son dans un mot, assembler les syllabes, raconter une histoire illustrée et relier les trois écritures.
 - [x] Écriture. Composer de petits mots avec des lettres mobiles, avec ou sans modèle, et observer le tracé de huit minuscules cursives.
-- [ ] Préparer les gestes de l’écriture par le tracé au doigt sur l’écran et de courtes activités sur feuille.
-- [ ] Quantités et problèmes. Chercher la partie cachée jusqu’à dix, représenter un ajout ou un retrait, expliquer son raisonnement avec du matériel puis un dessin.
+- [x] Préparer les gestes de l’écriture par le tracé au doigt sur l’écran et de courtes activités sur feuille.
+- [x] Quantités et problèmes. Chercher la partie cachée jusqu’à dix, représenter un ajout ou un retrait, expliquer son raisonnement avec du matériel puis un dessin.
 - [ ] Formes et repérage. Reproduire un assemblage, suivre un plan, expliquer le trajet et le jouer avec un proche.
 - [ ] Sciences. Distinguer une prédiction d’une observation, comparer des objets qui roulent et garder une trace des essais. Relier le laboratoire aux activités.
 - [ ] Vérifier les liens avec le programme et proposer aux familles des prolongements de mouvement, d’expression artistique et d’éveil aux langues.
@@ -111,6 +111,10 @@ Le script `scripts/audit-pilot.py` teste le toucher et le clavier, puis les huit
 Le premier lot de grande section comprend cinq jeux. « Où est le son ? » localise une voyelle dans un mot de deux puis trois syllabes. Le train et les lettres mobiles utilisent neuf illustrations originales. Pour le récit, l’enfant ordonne trois images, raconte et invente une suite avec un proche, sans enregistrement ni analyse de sa voix. « Trois écritures » relie huit capitales aux minuscules en script et en cursive. Les lettres tracées sont des modèles à observer et à reproduire, sans évaluation automatique.
 
 Le script `scripts/audit-upper-words.py` joue les parcours de découverte et de défi, vérifie le retour à la bonne rubrique, la conservation de compteurs PS et MS, une suggestion de révision et les liens du guide parents. Les gestes sont simulés dans Chromium. La qualité de prononciation reste dépendante de la voix locale.
+
+Le deuxième lot ajoute un cahier de huit lettres, une recherche de partie cachée avec des lapins et des problèmes d’ajout et de retrait avec un bus. La découverte utilise jusqu’à six cases, le défi jusqu’à dix. Le doigt peut quitter le tracé puis reprendre à la flèche. Le bouton « Un petit pas » et le clavier permettent d’avancer avec de l’aide. Le suivi indique les parties terminées et ne juge pas la qualité de l’écriture.
+
+Les deux fiches A4 sont accessibles depuis l’espace parents. Le script `scripts/audit-upper-practice.py` essaie les tracés, les problèmes et l’impression en PDF dans Chromium. Les essais physiques sur tablette et sur papier restent à faire en famille.
 
 ## Parcours à long terme
 
