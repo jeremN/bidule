@@ -2073,3 +2073,12 @@ html:not(.in-world) body,.world-loader{
 .inquiry th{background:#ffdf80}
 .inquiry td span{position:absolute;background:#abe4ff;inset:0 auto 0 0;z-index:-1}
 .inquiry tr+tr td span{background:#aaf1ce}
+.project .cm-label,.project dl{text-align:left;font:500 17px/1.35 var(--f-display)}
+.project dl{background:#e2f5ff;border-radius:16px;padding:12px}
+.project dt{font-weight:700;margin-top:8px}
+.project dd{margin:0 0 6px}
+.project-art{display:flex;gap:12px;justify-content:center;margin:10px auto}
+.project-art figure{margin:0;flex:1;min-width:0;max-width:400px;font:600 16px/1.3 var(--f-display)}
+.project .ce-options button[aria-pressed=true]{background:#aff1c6;box-shadow:0 3px var(--ink),inset 0 0 0 3px #149760}
+.project>.engins-link{margin:6px}
+@media(max-width:480px){.project-art:has(figure p){flex-direction:column}}

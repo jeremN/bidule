@@ -1,3 +1,5 @@
+import {subjects as projects} from '../components/cm2Project';
+import {ProjectArt} from '../components/ProjectArt';
 import {subjects as inquiries} from '../components/cm2Inquiry';
 import {InquiryArt} from '../components/Valley';
 import {topics as cm2Topics} from '../components/cm2Maths';
@@ -74,12 +76,13 @@ function collect() {
   const cm1Maths=cm1Topics.map((title,i)=>({i,title,step:mathsProgress(read('cm1.math.'+i))})).filter(l=>l.step);
   const ce2Maths=ce2Topics.map((title,i)=>({i,title,step:mathsProgress(read('ce2.math.'+i))})).filter(l=>l.step);
   const ceMaths=topics.map((title,i)=>({i,title,step:mathsProgress(read('ce1.math.'+i))})).filter(l=>l.step);
+  const gallery=projects.map((title,i)=>({i,title,step:discoveryStep(read('cm2.culture.'+i))})).filter(l=>l.step);
   const research=inquiries.map((title,i)=>({i,title,step:discoveryStep(read('cm2.sciences.'+i))})).filter(l=>l.step);
   const cmScience=scienceTopics.map((title,i)=>({i,title,step:discoveryStep(read('cm1.sciences.'+i))})).filter(l=>l.step);
   const museum=culture.map((title,i)=>({i,title,step:discoveryStep(read('cm1.culture.'+i))})).filter(l=>l.step);
   const ce2World=ce2Subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce2.world.'+i))})).filter(l=>l.step);
   const ceWorld=subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce1.world.'+i))})).filter(l=>l.step);
-  return {visits,today,finished,research,cm2Maths,cm2Stories,cmScience,museum,cm1Maths,cm1Stories,ce2World,ce2Maths,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  return {visits,today,finished,gallery,research,cm2Maths,cm2Stories,cmScience,museum,cm1Maths,cm1Stories,ce2World,ce2Maths,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -174,6 +177,13 @@ function Notebook() {
         <div className="stickers">{book.research.map(({title,i,step})=>
           <Link className="world" key={title} to="/cm2-sciences" search={{theme:i+1}}>
             <InquiryArt topic={i}/><strong>{title} · {step===4?'Terminé':(step+1)+'/4'}</strong>
+          </Link>)}</div>
+      </section>}
+      {book.gallery.length>0&&<section>
+        <h2>Mon CM2 · Mon projet</h2>
+        <div className="stickers">{book.gallery.map(({title,i,step})=>
+          <Link className="world" key={title} to="/cm2-culture" search={{theme:i+1}}>
+            <ProjectArt topic={i}/><strong>{title} · {step===4?'Terminé':(step+1)+'/4'}</strong>
           </Link>)}</div>
       </section>}
       {book.ceWorld.length>0&&<section>

@@ -1,3 +1,5 @@
+import {subjects as projects} from '../components/cm2Project';
+import {ProjectArt} from '../components/ProjectArt';
 import {subjects as inquiries} from '../components/cm2Inquiry';
 import {InquiryArt} from '../components/Valley';
 import {discoveryStep} from '../components/ce1Discovery';
@@ -19,6 +21,8 @@ export const Route=createFileRoute('/cm2')({
 });
 
 function Primary(){
+  const [project,showProject]=useState<number[]>([]);
+  useEffect(()=>showProject(projects.map((_,i)=>discoveryStep(read('cm2.culture.'+i)))),[]);
   const [science,showScience]=useState<number[]>([]);
   useEffect(()=>showScience(inquiries.map((_,i)=>discoveryStep(read('cm2.sciences.'+i)))),[]);
   const [maths,setMaths]=useState<number[]>([]);
@@ -30,7 +34,7 @@ function Primary(){
       <Link to="/carnet" className="engins-link">Mon carnet</Link></nav>
     <h1>Mon CM2</h1>
     <SchoolNav/>
-    <nav className="subject-tabs" aria-label="Matières"><a href="#francais">Français</a><a href="#maths">Maths</a><a href="#sciences">Enquêtes</a></nav>
+    <nav className="subject-tabs" aria-label="Matières"><a href="#francais">Français</a><a href="#maths">Maths</a><a href="#sciences">Enquêtes</a><a href="#culture">Mon projet</a></nav>
     <h2 id="francais">Français</h2>
     <p>Compare deux témoignages, cite tes sources et défends ton avis.</p>
     <nav className="atlas-books" aria-label="Français">
@@ -57,6 +61,15 @@ function Primary(){
         <InquiryArt topic={i}/>
         <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
         <p>{science[i]===4?'Terminé · Rejouer':'Étape '+((science[i]||0)+1)+' sur 4'}</p>
+      </Link>)}
+    </nav>
+    <h2 id="culture">Mon projet au collège</h2>
+    <p>Vérifie une annonce, crée ton exposition, guide en anglais et prépare ton sac.</p>
+    <nav className="atlas-books" aria-label="Projet">
+      {projects.map((title,i)=><Link className="world" key={title} to="/cm2-culture" search={{theme:i+1}} onClick={()=>say(title,i===2?'en-GB':'fr-FR')}>
+        <ProjectArt topic={i}/>
+        <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
+        <p>{project[i]===4?'Terminé · Rejouer':'Étape '+((project[i]||0)+1)+' sur 4'}</p>
       </Link>)}
     </nav>
   </main>;

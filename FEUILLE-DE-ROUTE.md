@@ -311,7 +311,7 @@ S’appuyer sur les [repères par classe](PROGRAMMES.md). Garder les parcours pr
 - [x] CM2 · Français. Confronter deux textes, citer des indices et rédiger un avis argumenté.
 - [x] CM2 · Mathématiques. Résoudre des problèmes de proportionnalité, calculer avec des fractions et des décimaux, vérifier une construction et expliquer sa méthode.
 - [x] CM2 · Histoire, géographie et sciences. Relier industrie, transports et territoires. Tester une hypothèse, analyser des mesures et expliquer les limites d’une expérience.
-- [ ] CM2 · Citoyenneté, arts, anglais et autonomie. Vérifier une information, concevoir une exposition, présenter un projet en anglais et répondre aux questions. Préparer le passage au collège.
+- [x] CM2 · Citoyenneté, arts, anglais et autonomie. Vérifier une information, concevoir une exposition, présenter un projet en anglais et répondre aux questions. Préparer le passage au collège.
 
 **CM1 · Français.** Six récits originaux avec les illustrations de l’école, du marché, de la mare, du potager, du vétérinaire et de l’hôpital. Les cinq étapes invitent à interpréter une intention ou un sentiment, justifier sa lecture par deux passages, transposer une phrase à la première personne, rédiger au moins trois phrases et les réviser. L’enfant peut consulter les indices pendant la rédaction et comparer sa version révisée au premier jet. Les deux textes restent en mémoire sur la page. Seule la version affichée est téléchargée à la demande. Le carnet et le fichier de sauvegarde conservent les étapes. L’aide automatique vérifie le nombre de phrases simples, les majuscules et la ponctuation finale. Discuter des interprétations possibles, du sens et des accords avec un proche.
 
@@ -341,7 +341,17 @@ Les 247 tests contrôlent notamment l’équivalence des deux méthodes, la vale
 
 Les 251 tests couvrent notamment les durées, le budget, les variables, les mesures et la sauvegarde. Lint, typage, compilation et paquet hors connexion contrôlés. Le script `python scripts/audit-cm2-science.py` vérifie les 16 étapes, les erreurs, les aides et la reprise depuis le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Déclenchement de la synthèse vocale contrôlé sans écoute réelle. Les liens directs sont contrôlés sur les seize parcours du CP au CM2.
 
-## Parcours à long terme
+**CM2 · Mon projet au collège.** Quatre séries de quatre étapes. Une rumeur d’annulation invite à comparer les auteurs, les dates et le contenu de quatre annonces fictives. Deux œuvres du Met en CC0 donnent lieu à 54 visites possibles selon le titre, l’ordre et les deux détails retenus. Les notices se téléchargent en texte. La présentation en anglais et les questions reprennent l’ordre choisi. L’élève prépare ensuite les tâches de la semaine, son cartable et ses déplacements. Les quatre choix et les étapes restent dans le profil et font partie de la sauvegarde. Aucun son du micro n’est recueilli.
+
+Les 255 tests vérifient notamment les 54 visites, les crédits, l’ordre des phrases, le matériel et la sauvegarde. Lint, typage, compilation et paquet hors connexion contrôlés. Le script `python scripts/audit-cm2-project.py` vérifie les 16 étapes, la reprise, les deux ordres, les indices, les erreurs, le téléchargement et la langue de synthèse demandée. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Les scripts `audit-school-links.py` et `audit-school-nav.py` contrôlent les liens directs des 17 parcours élémentaires et le sélecteur des huit classes à onze largeurs.
+
+## Bilan des quinze phases
+
+Les dix lots prioritaires de maternelle et les quinze phases sont livrés. Les 87 cases décrivent les travaux vérifiés. Les nombres d’activités restent indicatifs. L’accueil réunit 38 mondes. Le catalogue de maternelle comprend 45 activités de petite section, 46 de moyenne section et 11 de grande section. Les cinq classes élémentaires ont chacune un parcours de français, de mathématiques et de découverte, avec des projets complémentaires au cours moyen.
+
+Le [guide des programmes](PROGRAMMES.md) précise la sélection pédagogique. Les essais dans le navigateur ne mesurent ni le confort sur une tablette physique, ni la qualité sonore des voix installées, ni les acquis d’un enfant. Les activités orales, physiques et les créations gagnent à être reprises avec un proche.
+
+## Plan de référence
 
 1. **Petite et moyenne section.** Compléter les lots ci-dessus, puis combler les besoins de langage, manipulation, motricité et autonomie. Viser environ 60 propositions par niveau si elles présentent des objectifs distincts.
 2. **Programmes.** Cartographier les compétences et les manques avec les programmes français en vigueur par classe. Dater les sources, distinguer sensibilisation et apprentissage et vérifier les droits des ressources utilisées. S’inspirer de la progression concret, image, abstraction et de l’apprentissage par l’observation.

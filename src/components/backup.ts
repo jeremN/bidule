@@ -1,3 +1,4 @@
+import {validShow} from "./cm2Project.ts";
 import {validStrip} from './ce1Discovery.ts';
 import { validLights } from './fireflies.ts';
 import { validCode } from './piafCode.ts';
@@ -17,6 +18,7 @@ function strokes(data:unknown){
 
 function valid(key:string,v:string,games:readonly string[]){
   if(typeof v!=='string')return false;
+  if(key==="cm2.show")return validShow(v);
   if(games.includes(key.replace(/^(series|review)\./,'')))return numeric.test(v);
   if(/^visit\.\/[a-z0-9-]+$/.test(key))return numeric.test(v);
   if(/^page\.[a-z0-9-]+$/.test(key))return /^[0-3]:[01]$/.test(v);
@@ -24,7 +26,7 @@ function valid(key:string,v:string,games:readonly string[]){
   if(/^cp\.world\.[0-5]$/.test(key))return /^[0-4]$/.test(v);
   if(/^cp\.math\.[0-3]$/.test(key))return /^[0-5]$/.test(v);
   if(/^ce[12]\.world\.[0-4]$/.test(key))return /^[0-4]$/.test(v);
-  if(/^(cm1\.culture|cm[12]\.sciences)\.[0-3]$/.test(key))return /^[0-4]$/.test(v);
+  if(/^(cm[12]\.culture|cm[12]\.sciences)\.[0-3]$/.test(key))return /^[0-4]$/.test(v);
   if(/^ce1\.strip\.[0-3]$/.test(key))return validStrip(Number(key.at(-1)),v);
   if(/^(ce[12]|cm[12])\.math\.[0-3]$/.test(key))return /^[0-6]$/.test(v);
   if(/^(ce[12]|cm[12])\.fr\.[0-5]$/.test(key))return /^[0-5]$/.test(v);
