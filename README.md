@@ -23,7 +23,9 @@ Dans **Le circuit de l’eau**, les flèches représentent l’évaporation invi
 3. Vérifie le résumé et le nom du profil de destination avant de confirmer. La restauration remplace les données de ce personnage. Pour revenir en arrière, utilise « Version précédente ». Un nouvel import conserve seulement le carnet actif avant cet import.
 4. Si l’appareil manque de place, la copie est interrompue. Le fichier téléchargé reste disponible même si les données du navigateur sont effacées.
 
-**Mon carnet** regroupe les mondes lancés depuis son installation et les activités terminées, y compris les parties précédentes encore enregistrées dans le navigateur. Une suggestion par rubrique apparaît quand une révision est prévue.
+**Mon carnet** regroupe les mondes lancés depuis son installation et les activités terminées, y compris les parties précédentes encore enregistrées dans le navigateur. Une suggestion illustrée par rubrique apparaît quand une révision est prévue. Les activités terminées récemment remontent dans « Mes activités ».
+
+Dans **Ce que j’aime**, touche les thèmes préférés de l’enfant. Les cœurs orientent les révisions et le choix d’un jeu inédit. Sans cœur, les sept derniers jours de jeux et de visites servent de repère. « À découvrir » démarre en petite section puis suit la dernière section jouée. Les parents peuvent fixer la section dans « Suggestions du carnet ». Les réglages sont propres à chaque profil.
 
 Les objectifs et les intervalles de révision sont définis dans `src/components/progress.ts`. Pour vérifier la progression locale, lancer `node --test tests/progress.test.mjs`.
 
@@ -194,3 +196,5 @@ Le script `python scripts/audit-missions.py --english` vérifie les 24 actions e
 Le script `python scripts/audit-profiles.py` vérifie les profils sur deux formats d’écran, dans deux onglets et dans le diorama du vétérinaire.
 
 Le script `python scripts/audit-backups.py` contrôle les téléchargements, les transferts de carnet, les restaurations et la reprise depuis un autre onglet.
+
+Le script `python scripts/audit-revisions.py` teste les thèmes, les choix de section, les suggestions illustrées et le lien avec les menus des jeux.

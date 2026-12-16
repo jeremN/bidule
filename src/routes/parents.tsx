@@ -19,7 +19,7 @@ function ParentReport({changed,restored}:{changed:(done?:boolean)=>void;restored
   const [error, failed] = useState(false);
   useEffect(() => {
     refresh(games.map(progress));
-    update(Object.fromEntries(['voice','pairs','level','firstName'].map(k => [k, read(k) || ''])));
+    update(Object.fromEntries(['voice','pairs','level','firstName','grade'].map(k => [k, read(k) || ''])));
   }, []);
   function change(key: string, value: string) {
     failed(!save(key,value));
@@ -47,6 +47,16 @@ function ParentReport({changed,restored}:{changed:(done?:boolean)=>void;restored
       </select></label>
       <small>En mode automatique, deux parties de suite sans aide ni erreur augmentent la difficulté. Le jeu des paires autorise quelques essais. Le comptage et la météo gardent trois choix. Le tracé se resserre en mode défi. Pour l’eau, seule l’observation compte, quelle que soit la prédiction.</small>
       {error && <small role="alert">Enregistrement indisponible sur cet appareil.</small>}
+    </section>
+    <section className="settings">
+      <h2>Suggestions du carnet</h2>
+      <label>Découvertes<select value={settings.grade||'auto'} onChange={e=>change('grade',e.target.value)}>
+        <option value="auto">Automatique</option><option value="apprendre">Petite section</option>
+        <option value="moyenne">Moyenne section</option><option value="grande">Grande section</option>
+      </select></label>
+      <small>En automatique, le carnet propose un jeu inédit dans la dernière section de maternelle jouée, ou en petite section pour commencer. Les thèmes choisis par l’enfant passent en premier. Sans favoris, le carnet tient compte des jeux et des mondes visités depuis sept jours.</small>
+      <small>Pour les révisions, les échéances les plus anciennes passent en premier. À nombre de jours de retard égal, on privilégie les parties avec aide ou erreur, puis les thèmes préférés. Les autres activités restent accessibles.</small>
+      <Link className="engins-link" to="/carnet">Choisir les thèmes →</Link>
     </section>
     <Backups changed={()=>{changed(true);window.scrollTo(0,0);}}/>
     <Cycle/>

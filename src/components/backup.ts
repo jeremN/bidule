@@ -24,6 +24,8 @@ function valid(key:string,v:string,games:readonly string[]){
       (t.guess===0||t.guess===1||(!t.observed&&t.guess===null));
   }
   switch(key){
+    case 'grade':return ['auto','apprendre','moyenne','grande'].includes(v);
+    case 'interests':return v===''||(/^[0-5](,[0-5]){0,5}$/.test(v)&&new Set(v.split(',')).size===v.split(',').length);
     case 'firstName':return v.length<=32;
     case 'voice':case 'tags':return ['on','off'].includes(v);
     case 'level':return ['auto','easy','plus'].includes(v);

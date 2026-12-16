@@ -144,7 +144,7 @@ Les tests vérifient les liens entre les mots et les actions. Les scripts `scrip
 - [x] Conserver les visites, les activités, les dessins, les mélodies, les histoires et les essais sur la pente dans le carnet local.
 - [x] Ajouter des profils locaux en préservant les données déjà présentes sur l’appareil.
 - [x] Permettre aux parents de sauvegarder, exporter et restaurer le carnet.
-- [ ] Personnaliser les révisions selon le profil, les centres d’intérêt et les activités récentes.
+- [x] Personnaliser les révisions selon le profil, les centres d’intérêt et les activités récentes.
 - [ ] Relier les découvertes à des jeux physiques et à des fiches familiales utilisables hors écran.
 - [ ] Rendre le contenu disponible hors connexion et vérifier les mises à jour.
 
@@ -155,6 +155,12 @@ Le script `scripts/audit-profiles.py` teste le passage d’un carnet à l’autr
 Le deuxième lot ajoute un export JSON par profil depuis l’espace parents. Le fichier contient les réglages, les activités, les échéances, les visites, les lectures et les créations, y compris les brouillons. La restauration affiche un aperçu et demande une confirmation. Le navigateur prépare la copie avant de changer de carnet. Une seule version précédente est conservée localement et peut être rétablie. Un autre onglet ouvert sur le même carnet invite à recharger la page.
 
 Les tests couvrent les fichiers incompatibles, les interruptions d’écriture et la séparation des profils. `scripts/audit-backups.py` reproduit le transfert entre deux contextes Chromium indépendants, l’annulation, le retour arrière et la reprise après rechargement. La sauvegarde reste un fichier privé à conserver par la famille.
+
+Le troisième lot ajoute six thèmes illustrés dans le carnet. « On réessaie ? » reprend une activité arrivée à échéance par rubrique. Les plus anciennes passent en premier, puis, pour un même nombre de jours de retard, celles jouées avec aide ou erreur et les thèmes préférés. Le menu de chaque rubrique indique le même choix. Les intervalles restent de 1, 3 ou 7 jours.
+
+« À découvrir » propose un jeu inédit de la dernière section de maternelle jouée ou de la section choisie dans l’espace parents. Le dernier cœur sélectionné est prioritaire. Sans favoris, le carnet s’appuie sur les visites et activités des sept derniers jours. Les dates de jeu sont déduites des échéances existantes. Les thèmes et le choix de section sont propres à chaque profil et inclus dans le fichier de sauvegarde.
+
+Les scripts `scripts/audit-revisions.py` et `scripts/audit-backups.py` contrôlent au toucher simulé et au clavier les sélections, l’accès aux jeux, les réglages, la persistance, le transfert et le refus d’écriture.
 
 ## Parcours à long terme
 

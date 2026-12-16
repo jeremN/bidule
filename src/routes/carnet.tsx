@@ -2,7 +2,8 @@ import { MyTales } from '../components/MyTales';
 import {TrialHistory} from '../components/UpperDiscovery';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { games, progress, read, review, skills } from '../components/progress';
+import { ReviewShelf } from '../components/ReviewShelf';
+import { choicesForToday, read, skills } from '../components/progress';
 import { AlbumArt } from "../components/AlbumArt";
 import { books } from '../components/stories';
 import { tunes, paint } from '../components/tunes';
@@ -20,13 +21,9 @@ export const Route = createFileRoute('/carnet')({
 function collect() {
   const visits = worlds.map(world => ({world, date:Number(read('visit.'+world.to))}))
     .filter(entry => entry.date > 0).sort((a,b) => b.date-a.date);
-  const played = games.filter(id => progress(id).count > 0);
-  const revisit = (['jouer','apprendre','moyenne','grande','anglais'] as const).flatMap(section => {
-    const id = review(section);
-    return id ? [id] : [];
-  });
+  const today=choicesForToday();
   const finished = books.filter(s=>read('story.'+s.id));
-  return {visits,played,revisit,finished,art:drawings(), music:tunes()};
+  return {visits,today,finished,art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -39,11 +36,7 @@ function Notebook() {
       <p className="lead">Retrouve tes découvertes et tes jeux.</p>
     </header>
     {book && <>
-      {book.revisit.length > 0 && <section className="again-list">
-        <h2>On réessaie ?</h2>
-        {book.revisit.map(id => <Link className="engins-link" key={id} to="/mission/$jeu" params={{jeu:id}}
-          onClick={() => say(skills[id][1])}>{skills[id][1]} ↻</Link>)}
-      </section>}
+      <ReviewShelf today={book.today} refresh={()=>setBook({...book,today:choicesForToday()})}/>
       <TrialHistory/>
       <MyTales/>
       {book.music.length > 0 && <section>
@@ -80,8 +73,8 @@ function Notebook() {
       </section>
       <section>
         <h2>Mes activités</h2>
-        {book.played.length ? <div className="stickers">
-          {book.played.map(id => <Link key={id} className="world" to="/mission/$jeu" params={{jeu:id}}
+        {book.today.played.length ? <div className="stickers">
+          {book.today.played.map(id => <Link key={id} className="world" to="/mission/$jeu" params={{jeu:id}}
             onClick={() => say(skills[id][1])}>
             <WorldArt world={worlds.find(w=>w.to === '/'+skills[id][3])!}/>
             <strong>{skills[id][1]}</strong>

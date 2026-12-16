@@ -261,16 +261,69 @@ export function challenge(id: Game) {
   return mode === 'plus' || (mode !== 'easy' && progress(id).streak >= 2);
 }
 
+const day=86400000;
+function interval(streak:number){
+  return (streak<2?1:streak===2?3:7)*day;
+}
 export function complete(id: Game, helped = false) {
   const before = progress(id);
   const streak = helped ? 0 : before.streak + 1;
-  const days = streak < 2 ? 1 : streak === 2 ? 3 : 7;
   save(id, String(before.count + 1));
   save('series.' + id, String(streak));
-  save('review.' + id, String(Date.now() + days * 86400000));
+  save('review.' + id, String(Date.now() + interval(streak)));
 }
 
-export function review(section: keyof typeof sections) {
-  return games.filter(id => skills[id][0] === section && progress(id).due && progress(id).due <= Date.now())
-    .sort((a,b) => progress(a).due - progress(b).due)[0];
+// Link to the subject of the exercise, which may differ from its cover art.
+export const interests=[
+  {name:'Animaux',cover:'/veterinaire',worlds:['veterinaire','ferme','dinosaures','aquarium'],
+    games:['babies','animals','count','rhymes','ordinal','habitats','animalGroups','foodChain','butterfly','wagon','petCount','burrow','farmWords','puzzle','sudoku','missing','search']},
+  {name:'Engins',cover:'/chantier',worlds:['chantier','garage','carriere','travaux','ville','rail','aeroport','port','secours','livraison','usine'],
+    games:['words','transport','train','pattern','build','crossing','measure','cubes','magnet','wagon','busStop','joinParts','rolling','maze']},
+  {name:'Nature',cover:'/potager',worlds:['foret','potager','montagne','mer','meteo','eau','energie','recyclage'],
+    games:['seasons','bulletin','water','height','living','harvest','beans','changes','butterfly','nest','mix','parkMap','weather','sky','shadow']},
+  {name:'Musique',cover:'/musique',worlds:['musique','fete'],
+    games:['echo','pulse','syllables','rhymes','melody','beats','firstBeat','soundHunt','actionWords']},
+  {name:'Création',cover:'/jouets',worlds:['jouets','espace','orbite','lune-mars'],
+    games:['guided','colors','loops','build','shapes','arches','tell','mosaic','motif','tangram','mirror','stainedGlass','retell','rainbow','odd','dominoes']},
+  {name:'Quotidien',cover:'/maison',worlds:['maison','boulangerie'],
+    games:['setTable','socks','snack','body','senses','actions','objects','dress','moments','wash','days','teeth','foods','market','roomWalk','cursive','homeWords','clothesWords','foodWords','memory']}
+] as const satisfies readonly {name:string;cover:string;worlds:readonly string[];games:readonly Game[]}[];
+
+export function favourites(){
+  return (read('interests')||'').split(',').filter(s=>/^[0-5]$/.test(s)).map(Number);
+}
+type Section=keyof typeof sections;
+const grades=['apprendre','moyenne','grande'] as const;
+export function choicesForToday(now=Date.now()){
+  const likes=favourites();
+  // Estimate the last play from existing review data, without retaining a history.
+  const history=games.map(id=>{
+    const {count,streak,due}=progress(id);
+    return {id,count,streak,due,last:count&&due?due-interval(streak):0,section:skills[id][0]};
+  });
+  const recent=history.filter(g=>g.last>0&&g.last<=now).sort((a,b)=>b.last-a.last);
+  const latest=recent.find(g=>grades.some(grade=>grade===g.section));
+  const preference=read('grade');
+  const grade=grades.find(g=>g===preference)??grades.find(g=>g===latest?.section)??'apprendre';
+  const recentTheme=interests.map((theme,i)=>{
+    const visit=Math.max(...theme.worlds.map(w=>Number(read('visit./'+w))||0));
+    const last=recent.find(g=>theme.games.some(id=>id===g.id))?.last||0;
+    return {i,when:Math.max(last,visit<=now?visit:0)};
+  }).filter(t=>t.when>0&&now-t.when<=7*day).sort((a,b)=>b.when-a.when)[0]?.i;
+  const topics=likes.length?likes:recentTheme===undefined?[]:[recentTheme];
+  const matches=(id:Game)=>topics.some(i=>interests[i].games.some(k=>k===id));
+  const due=history.filter(g=>g.due>0&&g.due<=now).sort((a,b)=>
+    Math.floor((now-b.due)/day)-Math.floor((now-a.due)/day)||
+    Number(a.streak>0)-Number(b.streak>0)||
+    Number(matches(b.id))-Number(matches(a.id))||
+    a.due-b.due);
+  const revisit=due.filter((g,i)=>due.findIndex(other=>other.section===g.section)===i);
+  const unplayed=history.filter(g=>g.section===grade&&!g.count&&!g.due);
+  const candidates=new Set(unplayed.map(g=>g.id));
+  const discovery=[...topics].reverse().flatMap(i=>[...interests[i].games]).find(id=>candidates.has(id));
+  return {grade,revisit,suggestion:discovery??unplayed[0]?.id,played:history.filter(g=>g.count>0).sort((a,b)=>b.last-a.last).map(g=>g.id)};
+}
+
+export function review(section:Section){
+  return choicesForToday().revisit.find(g=>g.section===section)?.id;
 }

@@ -20,6 +20,7 @@ with sync_playwright() as pw:
     source.evaluate("""()=>Object.assign(localStorage,{
       'bidule.profiles':'[1,0]','bidule.firstName':'Autre enfant',
       'bidule.child.1.firstName':'Noé','bidule.child.1.busStop':'4','bidule.child.1.tales':'t1211',
+      'bidule.child.1.grade':'grande','bidule.child.1.interests':'1,0',
       'bidule.child.1.level':'plus','bidule.child.1.visit./ferme':'1765000000000',
       'bidule.child.1.drawings':JSON.stringify([{id:'art-123',strokes:[{size:35,ink:'piaf',points:'360,200'}]}]),
       'bidule.child.1.tunes':JSON.stringify([{id:'air-123',keys:[3,7,0]}])
@@ -31,7 +32,7 @@ with sync_playwright() as pw:
             tab.get_by_role('button',name='Télécharger le carnet').press('Enter')
         return json.loads(save.value.path().read_text())
     data=download(source)
-    assert 'Autre enfant' not in str(data) and len(data['entries'])==7
+    assert 'Autre enfant' not in str(data) and len(data['entries'])==9
     source.locator('.backup').screenshot(path=out/'export.png')
     for width in [320,960]:
         p=visit(width)
@@ -71,6 +72,8 @@ with sync_playwright() as pw:
         p.get_by_role('button',name='Noé · Piaf').wait_for()
         assert p.locator('article:has(a[href*="busStop"]) strong').inner_text()=='4 parties'
         p.goto(base+'carnet/')
+        p.locator('.discovery-pick a[href*="burrow"]').wait_for()
+        assert p.locator('.interest-grid button[aria-pressed=true]').count()==2
         for selector in ['.my-tales a','.tune-preview','a[href*="dessin="]','a[href*="ferme"]']:
             p.locator(selector).first.wait_for()
         p.goto(base+'parents/')
