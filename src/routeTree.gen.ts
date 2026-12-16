@@ -27,6 +27,7 @@ import { Route as ConstruireRouteImport } from './routes/construire'
 import { Route as CorpsRouteImport } from './routes/corps'
 import { Route as CpRouteImport } from './routes/cp'
 import { Route as CpFrancaisRouteImport } from './routes/cp-francais'
+import { Route as CpMathsRouteImport } from './routes/cp-maths'
 import { Route as CreerRouteImport } from './routes/creer'
 import { Route as DinosauresRouteImport } from './routes/dinosaures'
 import { Route as EauRouteImport } from './routes/eau'
@@ -169,6 +170,11 @@ const CpRoute = CpRouteImport.update({
 const CpFrancaisRoute = CpFrancaisRouteImport.update({
   id: '/cp-francais',
   path: '/cp-francais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CpMathsRoute = CpMathsRouteImport.update({
+  id: '/cp-maths',
+  path: '/cp-maths',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreerRoute = CreerRouteImport.update({
@@ -456,6 +462,7 @@ export interface FileRoutesByFullPath {
   '/corps': typeof CorpsRoute
   '/cp': typeof CpRoute
   '/cp-francais': typeof CpFrancaisRoute
+  '/cp-maths': typeof CpMathsRoute
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
@@ -529,6 +536,7 @@ export interface FileRoutesByTo {
   '/corps': typeof CorpsRoute
   '/cp': typeof CpRoute
   '/cp-francais': typeof CpFrancaisRoute
+  '/cp-maths': typeof CpMathsRoute
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
@@ -603,6 +611,7 @@ export interface FileRoutesById {
   '/corps': typeof CorpsRoute
   '/cp': typeof CpRoute
   '/cp-francais': typeof CpFrancaisRoute
+  '/cp-maths': typeof CpMathsRoute
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
@@ -678,6 +687,7 @@ export interface FileRouteTypes {
     | '/corps'
     | '/cp'
     | '/cp-francais'
+    | '/cp-maths'
     | '/creer'
     | '/dinosaures'
     | '/eau'
@@ -751,6 +761,7 @@ export interface FileRouteTypes {
     | '/corps'
     | '/cp'
     | '/cp-francais'
+    | '/cp-maths'
     | '/creer'
     | '/dinosaures'
     | '/eau'
@@ -824,6 +835,7 @@ export interface FileRouteTypes {
     | '/corps'
     | '/cp'
     | '/cp-francais'
+    | '/cp-maths'
     | '/creer'
     | '/dinosaures'
     | '/eau'
@@ -898,6 +910,7 @@ export interface RootRouteChildren {
   CorpsRoute: typeof CorpsRoute
   CpRoute: typeof CpRoute
   CpFrancaisRoute: typeof CpFrancaisRoute
+  CpMathsRoute: typeof CpMathsRoute
   CreerRoute: typeof CreerRoute
   DinosauresRoute: typeof DinosauresRoute
   EauRoute: typeof EauRoute
@@ -1079,6 +1092,13 @@ declare module '@tanstack/react-router' {
       path: '/cp-francais'
       fullPath: '/cp-francais'
       preLoaderRoute: typeof CpFrancaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cp-maths': {
+      id: '/cp-maths'
+      path: '/cp-maths'
+      fullPath: '/cp-maths'
+      preLoaderRoute: typeof CpMathsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/creer': {
@@ -1474,6 +1494,7 @@ const rootRouteChildren: RootRouteChildren = {
   CorpsRoute: CorpsRoute,
   CpRoute: CpRoute,
   CpFrancaisRoute: CpFrancaisRoute,
+  CpMathsRoute: CpMathsRoute,
   CreerRoute: CreerRoute,
   DinosauresRoute: DinosauresRoute,
   EauRoute: EauRoute,

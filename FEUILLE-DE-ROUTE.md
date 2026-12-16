@@ -255,7 +255,7 @@ Contrôles du lot avec 183 tests, lint, typage, compilation et présence dans le
 Suivre les [repères par classe](PROGRAMMES.md) et ouvrir progressivement les parcours depuis « J’apprends ». Conserver les accès de maternelle et les créations de chaque profil.
 
 - [x] CP · Lecture, écriture et langue. Assembler des sons et des lettres, lire une phrase, écrire puis se relire.
-- [ ] CP · Mathématiques. Échanger dix unités contre une dizaine, calculer et représenter de petits problèmes jusqu’à 100.
+- [x] CP · Mathématiques. Échanger dix unités contre une dizaine, calculer et représenter de petits problèmes jusqu’à 100.
 - [ ] CP · Découverte du monde. Suivre un plan, situer des événements et observer les saisons, le vivant et la température. Comprendre des consignes en anglais et jouer ensemble.
 - [ ] CE1 · Lecture, écriture et langue. Comprendre un récit, produire et corriger des phrases.
 - [ ] CE1 · Mathématiques. Composer des nombres jusqu’à 1 000, calculer, résoudre des problèmes et partager en parts égales.
@@ -267,6 +267,10 @@ Suivre les [repères par classe](PROGRAMMES.md) et ouvrir progressivement les pa
 **CP · Français.** Six leçons et cinq étapes par leçon. Compléter une première syllabe, assembler un mot, lire deux phrases pour distinguer les actions des personnages, trouver le verbe en comparant avec le passé, écrire un mot puis une phrase avec modèle masquable. Les étiquettes et le clavier permettent de travailler les accents, les espaces, la majuscule et le point. Une proposition sur papier invite à personnaliser la phrase. Le carnet et le fichier de sauvegarde conservent la progression par leçon, sans les réponses saisies. Les correspondances à l’étude sont à choisir avec un adulte selon la progression de la classe.
 
 Contrôles du lot avec 186 tests, lint, typage et compilation. Routes du CP incluses dans le paquet hors connexion. Le script `python scripts/audit-cp-french.py` vérifie les accès de maternelle, les six leçons, les erreurs, les aides, le rechargement et le carnet dans Chromium à 320 × 650 et 960 × 750. Toucher simulé, clavier, souris et contrôle du déclenchement de la synthèse vocale sans écoute réelle.
+
+**CP · Mathématiques.** Quatre ateliers de cinq exercices. Une caisse contient dix pommes visibles, rangées par cinq. L’enfant groupe et dégroupe les pommes, compose des nombres, additionne et soustrait jusqu’à 100. Au verger, il choisit l’opération adaptée à cinq situations de réunion, de retrait, de complément ou de comparaison. Il peut annuler une action, demander un indice ou reprendre un exercice depuis le carnet. Le profil conserve la dernière étape validée dans chaque atelier.
+
+Les 189 tests vérifient notamment que les échanges conservent le total et que les indices conduisent à la solution depuis chaque position accessible. Lint, typage, compilation et présence dans le paquet hors connexion contrôlés. Le script `python scripts/audit-cp-maths.py` parcourt les vingt exercices, les erreurs, les aides et la reprise depuis le carnet à 320 × 650 et 960 × 750. Toucher simulé, clavier et souris dans Chromium. Déclenchement de la voix vérifié sans écoute réelle.
 
 ## Parcours à long terme
 

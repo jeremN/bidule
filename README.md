@@ -8,6 +8,8 @@ L’accueil donne accès aux 38 mondes dans **J’explore**, à neuf jeux de log
 
 **Mon CP** s’ouvre depuis « J’apprends » ou les repères CP de l’espace parents. En français, six leçons illustrées relient syllabes, lecture, compréhension, verbe et écriture. Touche les mots pour les écouter. Écris avec les étiquettes ou le clavier puis vérifie ta phrase. Le carnet garde ton étape pour chaque leçon, sans conserver le texte saisi.
 
+En **mathématiques au CP**, quatre ateliers proposent vingt exercices au verger. Range dix pommes dans une caisse avec « Grouper ». Utilise « Défaire » pour retrouver dix pommes seules. Prépare une quantité, calcule et choisis comment résoudre les problèmes. Le carnet garde ton étape dans chaque atelier.
+
 **Mon encyclopédie** s’ouvre depuis « J’apprends » ou « Je lis ». Dans « Le corps humain », touche la silhouette ou les grandes pastilles. Chaque fiche propose une explication, un geste à essayer, un complément pour les plus grands et des liens vers une activité et l’hôpital. Les six devinettes se jouent sans chronomètre. Les illustrations schématiques reprennent les repères visuels des activités de maternelle.
 
 Dans « Les animaux », neuf illustrations accompagnent les fiches du lapin, du renard, de la souris, du canard, de la chouette, de la mésange, de l’abeille, du papillon et de la coccinelle. Choisis une fiche, puis « Comparer » pour observer deux espèces côte à côte. « Qui suis-je ? » propose une devinette sur les animaux choisis.
