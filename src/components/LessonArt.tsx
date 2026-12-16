@@ -1,3 +1,4 @@
+import {Glass,Plan,Slope} from './DiscoveryScenes';
 import {Bus,Meadow} from './CountScenes';
 import {pen} from './upperWords';
 import {Hand, TrainArt, WordArt} from './UpperArt';
@@ -76,6 +77,12 @@ function DrawingPaper(){
 
 export function lessonArt(id:Game){
   switch(id){
+    case 'stainedGlass':return <Scene><svg viewBox="0 0 210 140" aria-hidden="true">
+      <rect x="36" y="1" width="138" height="138" rx="8" fill="#282443"/>
+      {[2,3,1,0].map((angle,i)=><svg key={i} x={40+65*(i%2)} y={5+65*Math.floor(i/2)} width="65" height="65"><Glass angle={angle}/></svg>)}
+    </svg></Scene>;
+    case 'parkMap':return <Scene><Plan route={[3,0,1,4,5]}/></Scene>;
+    case 'rolling':return <Scene><Slope id={0} k={.42}/></Scene>;
     case 'burrow':return <Scene><Meadow count={4} hidden/></Scene>;
     case 'busStop':return <Scene><Bus count={7}/></Scene>;
     case 'cursive':return <Scene><DrawingPaper/></Scene>;

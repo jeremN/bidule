@@ -104,9 +104,9 @@ Le script `scripts/audit-pilot.py` teste le toucher et le clavier, puis les huit
 - [x] Écriture. Composer de petits mots avec des lettres mobiles, avec ou sans modèle, et observer le tracé de huit minuscules cursives.
 - [x] Préparer les gestes de l’écriture par le tracé au doigt sur l’écran et de courtes activités sur feuille.
 - [x] Quantités et problèmes. Chercher la partie cachée jusqu’à dix, représenter un ajout ou un retrait, expliquer son raisonnement avec du matériel puis un dessin.
-- [ ] Formes et repérage. Reproduire un assemblage, suivre un plan, expliquer le trajet et le jouer avec un proche.
-- [ ] Sciences. Distinguer une prédiction d’une observation, comparer des objets qui roulent et garder une trace des essais. Relier le laboratoire aux activités.
-- [ ] Vérifier les liens avec le programme et proposer aux familles des prolongements de mouvement, d’expression artistique et d’éveil aux langues.
+- [x] Formes et repérage. Reproduire un assemblage, suivre un plan, expliquer le trajet et le jouer avec un proche.
+- [x] Sciences. Distinguer une prédiction d’une observation, comparer des objets qui roulent et garder une trace des essais. Relier le laboratoire aux activités.
+- [x] Vérifier les liens avec le programme et proposer aux familles des prolongements de mouvement, d’expression artistique et d’éveil aux langues.
 
 Le premier lot de grande section comprend cinq jeux. « Où est le son ? » localise une voyelle dans un mot de deux puis trois syllabes. Le train et les lettres mobiles utilisent neuf illustrations originales. Pour le récit, l’enfant ordonne trois images, raconte et invente une suite avec un proche, sans enregistrement ni analyse de sa voix. « Trois écritures » relie huit capitales aux minuscules en script et en cursive. Les lettres tracées sont des modèles à observer et à reproduire, sans évaluation automatique.
 
@@ -115,6 +115,17 @@ Le script `scripts/audit-upper-words.py` joue les parcours de découverte et de 
 Le deuxième lot ajoute un cahier de huit lettres, une recherche de partie cachée avec des lapins et des problèmes d’ajout et de retrait avec un bus. La découverte utilise jusqu’à six cases, le défi jusqu’à dix. Le doigt peut quitter le tracé puis reprendre à la flèche. Le bouton « Un petit pas » et le clavier permettent d’avancer avec de l’aide. Le suivi indique les parties terminées et ne juge pas la qualité de l’écriture.
 
 Les deux fiches A4 sont accessibles depuis l’espace parents. Le script `scripts/audit-upper-practice.py` essaie les tracés, les problèmes et l’impression en PDF dans Chromium. Les essais physiques sur tablette et sur papier restent à faire en famille.
+
+Le troisième lot porte la grande section à onze jeux. L’enfant tourne quatre ou neuf carreaux pour refaire un vitrail, suit le plan du parc et explique le trajet. Sur la pente, il prédit puis observe le mouvement de la balle, du cube et du même rouleau posé de deux façons. Le carnet garde localement la dernière série, y compris les prédictions contredites. Le guide parents propose de refaire les essais et de comparer les résultats avec le laboratoire.
+
+Le script `scripts/audit-upper-discovery.py` vérifie les deux niveaux, la navigation au clavier, le toucher simulé, la réduction des animations et le carnet après rechargement. Le récit du parcours se fait avec un proche, sans enregistrement.
+
+## Phase 9 · Bibliothèque et langues
+
+- [x] Proposer des aventures à choix avec marque-page et narration synchronisée par phrase.
+- [ ] Ajouter des documentaires illustrés reliés aux mondes et des premières lectures courtes avec suivi de la voix.
+- [ ] Permettre d’inventer et de relire une histoire à partir de scènes et de personnages.
+- [ ] Proposer des moments d’immersion en anglais dans les dioramas avec écoute, recherche et réemploi du vocabulaire.
 
 ## Parcours à long terme
 

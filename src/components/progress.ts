@@ -8,6 +8,9 @@ export const sections = {
 
 // Cycle 1. Des objectifs d'activité, sans diagnostic de maîtrise.
 export const skills = {
+  stainedGlass: ['grande','Les vitraux','Tourner plusieurs carreaux pour reproduire une composition de quatre puis neuf pièces. Comparer les coins et les diagonales.','maison'],
+  parkMap: ['grande','Le plan du parc','Lire un plan, retrouver les étapes dans l’ordre et décrire le trajet à un proche. Le rejouer avec des objets.','ville'],
+  rolling: ['grande','Ça roule ou ça glisse ?','Prévoir, essayer, puis comparer des objets sur une pente. Les deux prédictions sont acceptées. En défi, comparer deux positions du rouleau.','jouets'],
   cursive: ['grande','Mon cahier cursif','Suivre huit minuscules cursives dans le sens du tracé. Lever le doigt pour le point du i et la barre du t, puis essayer sur papier.','maison'],
   burrow: ['grande','Les lapins cachés','Trouver le complément d’une collection jusqu’à six puis dix, avec des points et de vrais objets.','ferme'],
   busStop: ['grande','À l’arrêt de bus','Ajouter ou retirer des passagers puis représenter la quantité avec des points, jusqu’à dix.','ville'],

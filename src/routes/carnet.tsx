@@ -1,3 +1,4 @@
+import {TrialHistory} from '../components/UpperDiscovery';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { games, progress, read, review, skills } from '../components/progress';
@@ -41,6 +42,7 @@ function Notebook() {
         {book.revisit.map(id => <Link className="engins-link" key={id} to="/mission/$jeu" params={{jeu:id}}
           onClick={() => say(skills[id][1])}>{skills[id][1]} ↻</Link>)}
       </section>}
+      <TrialHistory/>
       {book.music.length > 0 && <section>
         <h2>Mes mélodies</h2>
         <div className="stickers">{book.music.map(({id,keys},i)=>

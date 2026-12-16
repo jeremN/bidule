@@ -41,11 +41,11 @@ export const grades:Record<string,Grade>={
   GS:{name:'Grande section',cycle:1,topics:[
     topic('Langage oral et écrit','Repérer des sons, relier les écritures et commencer à encoder un mot.','Prononcez « vélo » lentement. Cherchez une lettre pour le premier son puis écrivez le mot ensemble.',['soundHunt','joinParts','retell','scripts','movable','cursive'],true),
     topic('Premiers outils mathématiques','Chercher une partie cachée et représenter un ajout ou un retrait dans une collection allant jusqu’à dix.','Comptez sept cubes. Cachez-en quelques-uns. Dessinez ceux qui restent et cherchez combien manquent.',['burrow','busStop'],true),
-    topic('Activité physique','Adapter un trajet à une consigne qui change.','Dans un espace dégagé, marchez de repère en repère. Au signal, revenez tranquillement au départ.',['roomWalk']),
-    topic('Activités artistiques','Inventer une courte scène et la jouer avec des gestes.','Faites entrer deux peluches en scène. L’une pose une question, l’autre répond en musique.',['tell','melody']),
-    topic('Temps et espace','Passer du trajet vécu à sa représentation.','Parcourez la pièce, dessinez le chemin vu du dessus et donnez le plan à un proche.',['nest','roomWalk']),
-    topic('Vivant, matière et objets','Décrire comment un objet fonctionne et garder une trace des essais.','Cherchez ce qui roule parmi les jouets. Dessinez les pièces qui tournent et comparez deux modèles.',['magnet']),
-    topic('Éveil aux langues','Jouer avec les sonorités de plusieurs langues.','Choisissez une courte comptine connue de la famille. Repérez ensemble les sons qui reviennent.',['rhymes'])
+    topic('Activité physique','Adapter un trajet à une consigne qui change.','Dans un espace dégagé, marchez de repère en repère. Au signal, revenez tranquillement au départ.',['parkMap','roomWalk']),
+    topic('Activités artistiques','Créer un motif et expliquer ses choix.','Découpez ensemble quatre carrés de papier. Coloriez la moitié de chaque carré le long de la diagonale. Tournez-les pour inventer un vitrail puis faites-le reproduire.',['stainedGlass','tell','melody']),
+    topic('Temps et espace','Passer du trajet vécu à sa représentation.','Parcourez la pièce, dessinez le chemin vu du dessus et donnez le plan à un proche.',['parkMap','stainedGlass'],true),
+    topic('Vivant, matière et objets','Décrire comment un objet fonctionne et garder une trace des essais.','Sur un carton légèrement incliné, comparez un rouleau en carton couché puis debout. Dessinez les deux essais. Le matériau peut changer le résultat.',['rolling'],true),
+    topic('Éveil aux langues','Jouer avec les sonorités de plusieurs langues.','Faites écouter une comptine dans une langue de la famille. Repérez un son qui revient, puis mimez en anglais « walk » et « stop » avec un proche.',['actionWords','rhymes'])
   ]},
   CP:{name:'Cours préparatoire',cycle:2,topics:[
     topic('Français','Relier lettres et sons, lire une phrase et écrire un mot.','Avec les lettres étudiées en classe, composez une syllabe puis un mot. Lisez-le et cachez-le pour le réécrire.',['initial','cases']),

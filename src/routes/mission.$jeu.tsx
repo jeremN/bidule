@@ -1,3 +1,4 @@
+import {WindowPuzzle,ParkMap,Rolling} from '../components/UpperDiscovery';
 import {Cursive} from '../components/Cursive';
 import {UpperCount} from '../components/UpperCount';
 import { UpperWords } from '../components/UpperWords';
@@ -45,6 +46,9 @@ export const Route = createFileRoute('/mission/$jeu')({ component: Mission });
 function Mission() {
   const id = Route.useParams().jeu as Game;
   if (!games.includes(id)) return <Link to="/">Retour à l’accueil</Link>;
+  if(id==='stainedGlass')return <WindowPuzzle/>;
+  if(id==='parkMap')return <ParkMap/>;
+  if(id==='rolling')return <Rolling/>;
   if(id==='cursive')return <Cursive/>;
   if(id==='burrow'||id==='busStop')return <UpperCount key={id} game={id}/>;
   if(id==='scripts'||id==='soundHunt'||id==='joinParts'||id==='movable'||id==='retell')return <UpperWords key={id} game={id}/>;

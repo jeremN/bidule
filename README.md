@@ -4,7 +4,7 @@
 
 Des machines en 3D qu'on fait fonctionner pour comprendre comment marchent les choses. Pour les petits, dès la maternelle.
 
-L’accueil donne accès aux 32 mondes dans **J’explore**, à neuf jeux de logique, d’observation et de mémoire dans **Je joue**, à 45 activités de petite section, 46 de moyenne section et 8 de grande section dans **J’apprends** et à dix jeux d’anglais dans **Je parle**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix, la difficulté et le nombre de paires. Un prénom ou surnom facultatif, enregistré dans le navigateur, personnalise « Mes lettres ». Les compteurs et les dates de révision restent dans le navigateur. L’espace parents présente des repères de la petite section au CM2 et des idées à essayer hors écran, sans évaluer le niveau scolaire.
+L’accueil donne accès aux 32 mondes dans **J’explore**, à neuf jeux de logique, d’observation et de mémoire dans **Je joue**, à 45 activités de petite section, 46 de moyenne section et 11 de grande section dans **J’apprends** et à dix jeux d’anglais dans **Je parle**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix, la difficulté et le nombre de paires. Un prénom ou surnom facultatif, enregistré dans le navigateur, personnalise « Mes lettres ». Les compteurs et les dates de révision restent dans le navigateur. L’espace parents présente des repères de la petite section au CM2 et des idées à essayer hors écran, sans évaluer le niveau scolaire.
 
 **Je lis** propose trois aventures à deux fins. Le lecteur mémorise la page en cours et utilise les voix disponibles dans le navigateur. Dans **Je crée**, dessine, ajoute des tampons et compose une mélodie de 24 notes maximum. « Garder » ajoute la création au carnet local, où elle reste modifiable. Le dessin est téléchargeable en SVG.
 
@@ -171,3 +171,5 @@ Le script `scripts/audit-upper-words.py` joue les deux niveaux des cinq activit�
 Le script `scripts/audit-upper-practice.py` contrôle les huit modèles cursifs, les problèmes du terrier et du bus ainsi que les fiches de grande section accessibles depuis l’espace parents. Le navigateur génère un PDF de contrôle dans le répertoire du rapport.
 
 Le contrôle 3D lit les étapes dans `src/kit/missions.js` avec Node.js et se lance avec `python scripts/audit-missions.py` sur le même serveur local. On peut préciser un ou plusieurs mondes en argument, par exemple `python scripts/audit-missions.py ferme port`. L’horloge est accélérée et le son coupé. Les captures WebGL montrent la question, la première machine et la dernière étape.
+
+Le script `scripts/audit-upper-discovery.py` contrôle les vitraux, le plan du parc, la pente et la restitution des essais dans le carnet, au toucher simulé et au clavier.
