@@ -18,7 +18,9 @@ Dans « Le ciel et l’espace », explore le Soleil, les huit planètes dans l�
 
 **Je lis** propose trois aventures à deux fins, trois premières lectures avec écoute mot par mot et trois documentaires illustrés qui débouchent sur un monde en 3D. Dans **J’invente une histoire**, quatre choix en images donnent 81 récits possibles à retrouver dans la bibliothèque et le carnet sur cet appareil. Le lecteur mémorise la page en cours et utilise les voix disponibles dans le navigateur.
 
-**Je crée** ouvre les ateliers de dessin, de musique, de construction, de circuits et de programmation. Choisis une forme puis touche la feuille ou fais glisser ton doigt pour l’agrandir. Au clavier, utilise les flèches et la barre d’espace. Pour ta mélodie, joue jusqu’à 24 notes puis compare trois timbres et trois vitesses. « Garder » ajoute la création au carnet local, où elle reste modifiable. Le dessin est téléchargeable en SVG.
+**Je crée** ouvre les ateliers de dessin, de musique, de construction, de circuits, de programmation, de logique et de mémoire. Choisis une forme puis touche la feuille ou fais glisser ton doigt pour l’agrandir. Au clavier, utilise les flèches et la barre d’espace. Pour ta mélodie, joue jusqu’à 24 notes puis compare trois timbres et trois vitesses. « Garder » ajoute la création au carnet local, où elle reste modifiable. Le dessin est téléchargeable en SVG.
+
+**Les lucioles** propose trois grilles, de 2 × 2 à 4 × 4. Dans « Indices », cherche où se croisent les deux dessins. Dans « Mémoire », regarde les lucioles aussi longtemps que tu veux, puis cache-les et retrouve leurs places. Dans « Libre », allume tes propres lucioles pour défier un proche. Le carnet garde une grille par taille.
 
 **Je programme** propose six jardins. Prépare le chemin du piaf avec les flèches pour cueillir les cerises et rejoindre le panier. « ×2 » double une instruction. « Un pas » permet de voir chaque déplacement. Touche un bloc pour changer sa direction ou le retirer. Le carnet garde automatiquement le programme de chaque jardin.
 

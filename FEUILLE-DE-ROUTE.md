@@ -228,7 +228,7 @@ Les 167 tests passent, ainsi que le typage, le lint et la compilation. Route inc
 - [x] Construction libre en 3D. Assembler, tourner, observer sous plusieurs angles et retrouver ses constructions.
 - [x] Circuits. Tracer un trajet, faire circuler un véhicule et corriger le parcours.
 - [x] Programmation par blocs. Préparer une suite d’actions, suivre son exécution pas à pas et la modifier.
-- [ ] Logique et mémoire. Varier les défis avec des niveaux progressifs, des indices et du jeu libre.
+- [x] Logique et mémoire. Varier les défis avec des niveaux progressifs, des indices et du jeu libre.
 
 **Dessin et musique.** « Je crée » mène à la page illustrée des ateliers. Dans le dessin, poser un rond, un carré ou un triangle puis essayer à nouveau en faisant glisser le doigt pour modifier la taille. Les formes sont conservées comme des tracés ordinaires. Au clavier, déplacer le repère avec les flèches et poser une marque avec espace. « Nouvelle feuille » ne masque plus un dessin du carnet avec un brouillon vide. En musique, écouter les mêmes notes avec trois timbres et trois vitesses. Le carnet et les sauvegardes conservent les réglages et acceptent les anciennes créations.
 
@@ -245,6 +245,24 @@ Contrôles du lot avec 175 tests, lint, typage, compilation et présence dans le
 **Programmation par blocs.** Dans six jardins, préparer jusqu’à dix instructions pour ramasser les cerises puis rejoindre le panier. Les flèches indiquent des directions à l’écran. « ×2 » répète la flèche sélectionnée, ou la dernière ajoutée. Le dernier jardin nécessite des répétitions. Suivre le bloc en cours, mettre en pause ou avancer d’un seul pas, y compris au milieu d’un bloc double. Une erreur laisse le piaf sur la dernière case accessible. L’indice tient compte des fruits restants et des emplacements disponibles. Chaque programme se retrouve dans le carnet du profil et sa sauvegarde.
 
 Contrôles du lot avec 180 tests, lint, typage, compilation et présence dans le paquet hors connexion. Le script `python scripts/audit-code.py` vérifie les six parcours à 320 × 650 et 960 × 750, la pause, les collisions, les corrections, les indices et la reprise depuis le carnet. Toucher simulé, souris et clavier dans Chromium. Déclenchement et désactivation de la synthèse vocale contrôlés sans écoute réelle.
+
+**Logique et mémoire.** Dans « Les lucioles », croiser deux dessins pour trouver la bonne case ou mémoriser deux à quatre positions. Trois tailles de grille, indices visuels et consignes à écouter. L’enfant choisit quand cacher et revoir le modèle, sans perdre les positions retrouvées. En mode libre, inventer un défi pour un proche. Le carnet et la sauvegarde du profil conservent une grille par taille.
+
+Contrôles du lot avec 183 tests, lint, typage, compilation et présence dans le paquet hors connexion. Le script `python scripts/audit-fireflies.py` vérifie les neuf combinaisons de taille et de mode, la correction, l’indice, le renouvellement des grilles et la reprise depuis le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750. Toucher simulé, souris et clavier, déclenchement de la synthèse vocale contrôlé sans écoute réelle.
+
+## Phase 14 · CP, CE1 et CE2
+
+Suivre les [repères par classe](PROGRAMMES.md) et ouvrir progressivement les parcours depuis « J’apprends ». Conserver les accès de maternelle et les créations de chaque profil.
+
+- [ ] CP · Lecture, écriture et langue. Assembler des sons et des lettres, lire une phrase, écrire puis se relire.
+- [ ] CP · Mathématiques. Échanger dix unités contre une dizaine, calculer et représenter de petits problèmes jusqu’à 100.
+- [ ] CP · Découverte du monde. Suivre un plan, situer des événements et observer les saisons, le vivant et la température. Comprendre des consignes en anglais et jouer ensemble.
+- [ ] CE1 · Lecture, écriture et langue. Comprendre un récit, produire et corriger des phrases.
+- [ ] CE1 · Mathématiques. Composer des nombres jusqu’à 1 000, calculer, résoudre des problèmes et partager en parts égales.
+- [ ] CE1 · Découverte du monde. Comparer des observations datées, explorer la matière, le vivant et les lieux. Échanger en anglais et créer en duo.
+- [ ] CE2 · Lecture, écriture et langue. Identifier les personnages désignés par les pronoms, rédiger et réviser les accords.
+- [ ] CE2 · Mathématiques. Nombres jusqu’à 10 000, calcul et problèmes en deux étapes, mesures et constructions géométriques.
+- [ ] CE2 · Découverte du monde. Comparer les paysages, relier les changements à une chronologie et observer les milieux. Préparer un bulletin en anglais et partager les rôles.
 
 ## Parcours à long terme
 

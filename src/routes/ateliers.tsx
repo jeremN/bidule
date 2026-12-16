@@ -1,3 +1,4 @@
+import { FireflyCover } from '../components/FireflyArt';
 import { CodeGarden } from '../components/CodeGarden';
 import { gardens,initial } from '../components/piafCode';
 import { RoadScene } from '../components/RoadScene';
@@ -95,6 +96,11 @@ function Workshops(){
         </div>
         <div className="world-title"><h2>Je programme</h2><b aria-hidden="true"/></div>
         <p>Guide le piaf jusqu’au panier de cerises.</p>
+      </Link>
+      <Link className="world" to="/lucioles" onClick={()=>say('Les lucioles')}>
+        <div className="atlas-cover" aria-hidden="true"><FireflyCover/></div>
+        <div className="world-title"><h2>Les lucioles</h2><b aria-hidden="true"/></div>
+        <p>Observe les indices et retiens les cachettes.</p>
       </Link>
     </nav>
     <Link className="engins-link" to="/mission/$jeu" params={{jeu:'guided'}}>Dessin guidé →</Link>

@@ -1,3 +1,4 @@
+import { lights } from '../components/fireflies';
 import { CodeGarden } from '../components/CodeGarden';
 import { gardens,program,run,won } from '../components/piafCode';
 import { RoadScene } from '../components/RoadScene';
@@ -30,7 +31,8 @@ function collect() {
   const today=choicesForToday();
   const finished = books.filter(s=>read('story.'+s.id));
   const codes=gardens.map((g,i)=>program(read('garden.'+(i+1))));
-  return {visits,today,finished,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  const grids=[2,3,4].map(size=>({size,cells:lights(read('lights.'+size),size)})).filter(g=>g.cells.length);
+  return {visits,today,finished,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -46,6 +48,17 @@ function Notebook() {
       <ReviewShelf today={book.today} refresh={()=>setBook({...book,today:choicesForToday()})}/>
       <TrialHistory/>
       <MyTales/>
+      {book.grids.length>0&&<section>
+        <h2>Mes lucioles</h2>
+        <div className="stickers">{book.grids.map(({size,cells})=>
+          <Link className="world" key={size} to="/lucioles" search={{taille:size}}>
+            <svg viewBox={`0 0 ${size*50} ${size*50}`} aria-hidden="true">
+              <rect width="100%" height="100%" fill="#342e63"/>
+              {Array.from({length:size*size},(_,i)=><circle key={i} cx={25+50*(i%size)} cy={25+50*Math.floor(i/size)}
+                r={cells.includes(i)?15:6} fill={cells.includes(i)?'#ffdc55':'#665fa0'}/>)}
+            </svg><strong>Grille {size} × {size}</strong>
+          </Link>)}</div>
+      </section>}
       {book.codes.some(code=>code.length>0)&&<section>
         <h2>Mes programmes</h2>
         <div className="stickers">{book.codes.map((code,i)=>{

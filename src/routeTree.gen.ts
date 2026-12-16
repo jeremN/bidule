@@ -51,6 +51,7 @@ import { Route as LaboratoireRouteImport } from './routes/laboratoire'
 import { Route as LaiterieRouteImport } from './routes/laiterie'
 import { Route as LireRouteImport } from './routes/lire'
 import { Route as LivraisonRouteImport } from './routes/livraison'
+import { Route as LuciolesRouteImport } from './routes/lucioles'
 import { Route as LuneMarsRouteImport } from './routes/lune-mars'
 import { Route as MaisonRouteImport } from './routes/maison'
 import { Route as MarcheRouteImport } from './routes/marche'
@@ -288,6 +289,11 @@ const LivraisonRoute = LivraisonRouteImport.update({
   path: '/livraison',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LuciolesRoute = LuciolesRouteImport.update({
+  id: '/lucioles',
+  path: '/lucioles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LuneMarsRoute = LuneMarsRouteImport.update({
   id: '/lune-mars',
   path: '/lune-mars',
@@ -462,6 +468,7 @@ export interface FileRoutesByFullPath {
   '/laiterie': typeof LaiterieRoute
   '/lire': typeof LireRoute
   '/livraison': typeof LivraisonRoute
+  '/lucioles': typeof LuciolesRoute
   '/lune-mars': typeof LuneMarsRoute
   '/maison': typeof MaisonRoute
   '/marche': typeof MarcheRoute
@@ -532,6 +539,7 @@ export interface FileRoutesByTo {
   '/laiterie': typeof LaiterieRoute
   '/lire': typeof LireRoute
   '/livraison': typeof LivraisonRoute
+  '/lucioles': typeof LuciolesRoute
   '/lune-mars': typeof LuneMarsRoute
   '/maison': typeof MaisonRoute
   '/marche': typeof MarcheRoute
@@ -603,6 +611,7 @@ export interface FileRoutesById {
   '/laiterie': typeof LaiterieRoute
   '/lire': typeof LireRoute
   '/livraison': typeof LivraisonRoute
+  '/lucioles': typeof LuciolesRoute
   '/lune-mars': typeof LuneMarsRoute
   '/maison': typeof MaisonRoute
   '/marche': typeof MarcheRoute
@@ -675,6 +684,7 @@ export interface FileRouteTypes {
     | '/laiterie'
     | '/lire'
     | '/livraison'
+    | '/lucioles'
     | '/lune-mars'
     | '/maison'
     | '/marche'
@@ -745,6 +755,7 @@ export interface FileRouteTypes {
     | '/laiterie'
     | '/lire'
     | '/livraison'
+    | '/lucioles'
     | '/lune-mars'
     | '/maison'
     | '/marche'
@@ -815,6 +826,7 @@ export interface FileRouteTypes {
     | '/laiterie'
     | '/lire'
     | '/livraison'
+    | '/lucioles'
     | '/lune-mars'
     | '/maison'
     | '/marche'
@@ -886,6 +898,7 @@ export interface RootRouteChildren {
   LaiterieRoute: typeof LaiterieRoute
   LireRoute: typeof LireRoute
   LivraisonRoute: typeof LivraisonRoute
+  LuciolesRoute: typeof LuciolesRoute
   LuneMarsRoute: typeof LuneMarsRoute
   MaisonRoute: typeof MaisonRoute
   MarcheRoute: typeof MarcheRoute
@@ -1210,6 +1223,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LivraisonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lucioles': {
+      id: '/lucioles'
+      path: '/lucioles'
+      fullPath: '/lucioles'
+      preLoaderRoute: typeof LuciolesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lune-mars': {
       id: '/lune-mars'
       path: '/lune-mars'
@@ -1438,6 +1458,7 @@ const rootRouteChildren: RootRouteChildren = {
   LaiterieRoute: LaiterieRoute,
   LireRoute: LireRoute,
   LivraisonRoute: LivraisonRoute,
+  LuciolesRoute: LuciolesRoute,
   LuneMarsRoute: LuneMarsRoute,
   MaisonRoute: MaisonRoute,
   MarcheRoute: MarcheRoute,
