@@ -306,7 +306,7 @@ S’appuyer sur les [repères par classe](PROGRAMMES.md). Garder les parcours pr
 
 - [x] CM1 · Français. Interpréter le point de vue d’un personnage, choisir deux indices, rédiger et réviser un paragraphe.
 - [x] CM1 · Mathématiques. Manipuler fractions et décimaux, calculer, mesurer et construire une figure à partir de consignes.
-- [ ] CM1 · Histoire, géographie et arts. Lire une source médiévale, comparer des modes de vie et replacer deux œuvres dans leur contexte.
+- [x] CM1 · Histoire, géographie et arts. Lire une source médiévale, comparer des modes de vie et replacer deux œuvres dans leur contexte.
 - [ ] CM1 · Sciences, citoyenneté et anglais. Décrire des mouvements, expliquer un réseau alimentaire, débattre d’une règle et interagir en anglais à partir d’une description.
 - [ ] CM2 · Français. Confronter deux textes, citer des indices et rédiger un avis argumenté.
 - [ ] CM2 · Mathématiques. Résoudre des problèmes de proportionnalité, calculer avec des fractions et des décimaux, vérifier une construction et expliquer sa méthode.
@@ -320,6 +320,10 @@ Les 224 tests couvrent notamment les combinaisons de passages, les six transposi
 **CM1 · Mathématiques.** Quatre ateliers de six exercices. Sur des carrés de cent cases, l’enfant représente une fraction puis écrit sa valeur décimale, y compris au-delà de l’unité. La papeterie fait choisir l’une des quatre opérations puis calculer en euros et centimes. Les jardins reprennent les mêmes parcelles pour distinguer la longueur de la clôture en mètres et la surface à planter en mètres carrés. Sur une grille de 25 points, six programmes de construction guident le tracé sommet par sommet jusqu’à la symétrie axiale. La progression rejoint le carnet et la sauvegarde du profil.
 
 Les 229 tests vérifient notamment les conversions en centièmes, les calculs, les mesures et la position des sommets. Lint, typage, compilation et paquet hors connexion contrôlés. Le script `python scripts/audit-cm1-maths.py` parcourt les 24 exercices, les erreurs, les annulations, la reprise et le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Déclenchement de la synthèse vocale contrôlé sans écoute réelle.
+
+**CM1 · Histoire, géographie et arts.** Quatre thèmes de quatre étapes. Le lexique et la traduction du chapitre 70 du *Capitulaire de villis* permettent de distinguer consigne et pratique réelle. Deux trajets scolaires fictifs comparent contraintes de transport, temps et distance. Les reproductions de Hokusai et Winslow Homer disposent chacune de trois agrandissements et d’une notice pour comparer techniques et contextes. Dans le musée, l’enfant associe les étiquettes, distingue information et interprétation, puis classe quatre documents sur une frise. [Sources et droits](PROGRAMMES.md) consignés pour les deux images et le texte.
+
+Les 233 tests vérifient notamment le lexique, les durées, les détails, les étiquettes, la chronologie et les sauvegardes. Lint, typage, compilation et présence des deux images dans le paquet hors connexion contrôlés. Le script `python scripts/audit-cm1-culture.py` vérifie les seize étapes, le zoom, les erreurs, la reprise et le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Déclenchement de la synthèse vocale contrôlé sans écoute réelle.
 
 ## Parcours à long terme
 

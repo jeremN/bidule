@@ -28,6 +28,8 @@ Dans **Mon CM1 → Français**, retrouve deux passages qui éclairent les gestes
 
 Dans **Mon CM1 → Maths**, colorie des carrés de cent cases pour écrire les fractions en décimaux. Fais les comptes à la papeterie, mesure la clôture du jardin et calcule la surface à planter. Suis ensuite les consignes sur le quadrillage pour tracer six figures, dont une maison symétrique. Le volet « Programme de construction » permet de relire toutes les étapes.
 
+Dans **Mon CM1 → Histoire, géo et arts**, déchiffre un ordre royal avec le lexique latin, compare deux trajets scolaires et explore deux scènes de mer du Metropolitan Museum of Art. Touche les détails pour les agrandir. Dans « Mon petit musée », associe les étiquettes aux documents, distingue les faits des interprétations puis classe le tout sur une frise. Les deux œuvres sont disponibles hors connexion après installation du paquet.
+
 **Mon encyclopédie** s’ouvre depuis « J’apprends » ou « Je lis ». Dans « Le corps humain », touche la silhouette ou les grandes pastilles. Chaque fiche propose une explication, un geste à essayer, un complément pour les plus grands et des liens vers une activité et l’hôpital. Les six devinettes se jouent sans chronomètre. Les illustrations schématiques reprennent les repères visuels des activités de maternelle.
 
 Dans « Les animaux », neuf illustrations accompagnent les fiches du lapin, du renard, de la souris, du canard, de la chouette, de la mésange, de l’abeille, du papillon et de la coccinelle. Choisis une fiche, puis « Comparer » pour observer deux espèces côte à côte. « Qui suis-je ? » propose une devinette sur les animaux choisis.

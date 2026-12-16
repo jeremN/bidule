@@ -1,3 +1,5 @@
+import {subjects as culture} from '../components/cm1Culture';
+import {CultureArt} from '../components/CultureArt';
 import {topics as cm1Topics} from '../components/cm1Maths';
 import {CMGeometry} from '../components/CMGeometry';
 import {stories as cm1Readings,stages as cm1Stages} from '../components/cm1French';
@@ -62,9 +64,10 @@ function collect() {
   const cm1Maths=cm1Topics.map((title,i)=>({i,title,step:mathsProgress(read('cm1.math.'+i))})).filter(l=>l.step);
   const ce2Maths=ce2Topics.map((title,i)=>({i,title,step:mathsProgress(read('ce2.math.'+i))})).filter(l=>l.step);
   const ceMaths=topics.map((title,i)=>({i,title,step:mathsProgress(read('ce1.math.'+i))})).filter(l=>l.step);
+  const museum=culture.map((title,i)=>({i,title,step:discoveryStep(read('cm1.culture.'+i))})).filter(l=>l.step);
   const ce2World=ce2Subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce2.world.'+i))})).filter(l=>l.step);
   const ceWorld=subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce1.world.'+i))})).filter(l=>l.step);
-  return {visits,today,finished,cm1Maths,cm1Stories,ce2World,ce2Maths,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  return {visits,today,finished,museum,cm1Maths,cm1Stories,ce2World,ce2Maths,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -152,6 +155,13 @@ function Notebook() {
         <div className="stickers">{book.ce2World.map(({title,i,step})=>
           <Link className="world" key={title} to="/ce2-decouverte" search={{theme:i+1}}>
             <CoastCover topic={i}/><strong>{title} · {step===4?'Terminé':(step+1)+'/4'}</strong>
+          </Link>)}</div>
+      </section>}
+      {book.museum.length>0&&<section>
+        <h2>Mon CM1 · Histoire, géographie et arts</h2>
+        <div className="stickers">{book.museum.map(({title,i,step})=>
+          <Link className="world" key={title} to="/cm1-culture" search={{theme:i+1}}>
+            <CultureArt topic={i}/><strong>{title} · {step===4?'Terminé':(step+1)+'/4'}</strong>
           </Link>)}</div>
       </section>}
       <ReviewShelf today={book.today} refresh={()=>setBook({...book,today:choicesForToday()})}/>

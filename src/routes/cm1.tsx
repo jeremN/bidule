@@ -1,3 +1,6 @@
+import {discoveryStep} from '../components/ce1Discovery';
+import {subjects as culture} from '../components/cm1Culture';
+import {CultureArt} from '../components/CultureArt';
 import {topics} from '../components/cm1Maths';
 import {mathsProgress} from '../components/ce1Maths';
 import {CMGeometry} from '../components/CMGeometry';
@@ -16,6 +19,8 @@ export const Route=createFileRoute('/cm1')({
 });
 
 function Primary(){
+  const [progress,setProgress]=useState<number[]>([]);
+  useEffect(()=>setProgress(culture.map((_,i)=>discoveryStep(read('cm1.culture.'+i)))),[]);
   const [maths,setMaths]=useState<number[]>([]);
   useEffect(()=>setMaths(topics.map((_,i)=>mathsProgress(read('cm1.math.'+i)))),[]);
   const [steps,show]=useState<number[]>([]);
@@ -25,7 +30,7 @@ function Primary(){
       <Link to="/carnet" className="engins-link">Mon carnet</Link></nav>
     <h1>Mon CM1</h1>
     <SchoolNav/>
-    <nav className="subject-tabs" aria-label="Matières"><a href="#francais">Français</a><a href="#maths">Maths</a></nav>
+    <nav className="subject-tabs" aria-label="Matières"><a href="#francais">Français</a><a href="#maths">Maths</a><a href="#culture">Histoire, géo et arts</a></nav>
     <h2 id="francais">Français</h2>
     <p>Lis entre les lignes et raconte la scène avec les mots du personnage.</p>
     <nav className="atlas-books" aria-label="Français">
@@ -43,6 +48,15 @@ function Primary(){
         <CMGeometry topic={i}/>
         <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
         <p>{maths[i]===6?'Terminé · Rejouer':'Exercice '+((maths[i]||0)+1)+' sur 6'}</p>
+      </Link>)}
+    </nav>
+    <h2 id="culture">Histoire, géographie et arts</h2>
+    <p>Observe les documents et prépare ton petit musée.</p>
+    <nav className="atlas-books" aria-label="Histoire, géographie et arts">
+      {culture.map((title,i)=><Link className="world" key={title} to="/cm1-culture" search={{theme:i+1}} onClick={()=>say(title)}>
+        <CultureArt topic={i}/>
+        <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
+        <p>{progress[i]===4?'Terminé · Rejouer':'Étape '+((progress[i]||0)+1)+' sur 4'}</p>
       </Link>)}
     </nav>
   </main>;
