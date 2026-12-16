@@ -76,12 +76,22 @@ Le script `scripts/audit-engins.py` contrôle la compilation avec Chromium en 32
 
 Depuis « J’apprends », réunir les manipulations scientifiques pour qu’un enfant puisse retrouver un phénomène par son illustration. Pour chaque expérience, lui proposer de faire une prédiction, d’agir, puis de regarder et d’écouter ce qui s’est passé. Accepter toutes les hypothèses, sans attribuer de note à la prédiction.
 
-- [ ] Relier les activités déjà disponibles sur la flottaison, les mélanges, les changements d’état, les aimants, la balance et la pousse des haricots. Vérifier la distinction entre la prédiction et l’observation.
-- [ ] Air et lumière. Faire tourner un moulin avec du vent, puis explorer comment une ombre grandit quand on rapproche un objet d’une lampe.
-- [ ] Couleurs et son. Mélanger deux peintures, comparer des vibrations graves et aiguës avec un repère visible et le son facultatif.
-- [ ] Mécanique et énergie. Faire rouler une voiture sur une pente et alimenter une lampe avec un panneau solaire.
-- [ ] Terre. Tourner un globe devant le Soleil pour retrouver le jour et la nuit au même endroit.
-- [ ] Adapter les questions aux niveaux de l’enfant, de l’observation simple à la comparaison de deux essais. Vérifier consignes vocales, réglages, retour au laboratoire et reprise.
+- [x] Relier les activités déjà disponibles sur la flottaison, les mélanges, les changements d’état, les aimants, la balance et la pousse des haricots. Vérifier la distinction entre la prédiction et l’observation.
+- [x] Air et lumière. Faire tourner un moulin avec du vent, puis explorer comment une ombre grandit quand on rapproche un objet d’une lampe.
+- [x] Couleurs et son. Mélanger deux peintures, comparer des vibrations graves et aiguës avec un repère visible et le son facultatif.
+- [x] Mécanique et énergie. Faire rouler une voiture sur une pente et alimenter une lampe avec un panneau solaire.
+- [x] Terre. Tourner un globe devant le Soleil pour retrouver le jour et la nuit au même endroit.
+- [x] Adapter les questions aux niveaux de l’enfant, de l’observation simple à la comparaison de deux essais. Vérifier consignes vocales, réglages, retour au laboratoire et reprise.
+
+Les sept nouvelles expériences proposent deux essais chacune. Le mode défi rappelle la première observation avant la deuxième prédiction et compare les deux résultats. En mode automatique, cette variante se déclenche après une première expérience complète sur le même sujet. L’enfant peut réinitialiser chaque parcours. Seules les sept nouveautés reprennent à la dernière étape. Les six activités de classe conservent leurs propres règles de progression.
+
+Le script `scripts/audit-lab.py` vérifie les cartes, les deux essais, les commandes, la reprise et la navigation dans Chromium. Il intercepte les demandes de synthèse vocale pour contrôler les textes et le mode silencieux. La qualité sonore et le toucher physique ne sont pas mesurés.
+
+## Phase 7 · Le piaf
+
+- [ ] Décliner le piaf BD avec des tenues adaptées aux activités et des gestes pour montrer, écouter et encourager.
+- [ ] Articuler la tête, les ailes et le bec de la mascotte 3D en conservant un coût réduit dans les huit mondes qui l’accueillent.
+- [ ] Vérifier les silhouettes, les mouvements, les consignes et le mode animations réduites sur petit et grand écran.
 
 ## Parcours à long terme
 

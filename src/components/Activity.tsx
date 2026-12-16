@@ -1,5 +1,5 @@
 import { Pilot } from './Pilot';
-import { Link } from '@tanstack/react-router';
+import { Link, useMatch } from '@tanstack/react-router';
 import { useEffect, useState, type ReactNode } from 'react';
 
 import { skills, read, type Game } from './progress';
@@ -24,6 +24,7 @@ export function ContinueButton({next,replay=false}:{next:()=>void;replay?:boolea
 export function Activity({ game, prompt, spoken=prompt, lang, children, won, praise='Bravo !', praiseLang='fr-FR', restart }: {
   game: Game; prompt: string; spoken?: string; lang?: string; children: ReactNode; won: boolean; praise?: string; praiseLang?: string; restart: () => void
 }) {
+  const lab=useMatch({from:'/experience/$id',shouldThrow:false});
   const [voice, setVoice] = useState(false);
   useEffect(() => {
     setVoice(!!window.speechSynthesis && read('voice') !== 'off');
@@ -33,7 +34,7 @@ export function Activity({ game, prompt, spoken=prompt, lang, children, won, pra
   }, [spoken, lang, won, praise, praiseLang]);
   return <main className="hub activity">
     <nav className="game-nav">
-      <Link to={`/${skills[game][0]}`} hash={'lesson-'+game} className="engins-link">‹ Activités</Link>
+      {lab?<Link to="/laboratoire" hash={'lesson-'+game} className="engins-link">‹ Laboratoire</Link>:<Link to={`/${skills[game][0]}`} hash={'lesson-'+game} className="engins-link">‹ Activités</Link>}
       <Link to="/" className="engins-link">Accueil</Link>
     </nav>
     <h1>{skills[game][1]}</h1>

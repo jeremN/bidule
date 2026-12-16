@@ -32,6 +32,7 @@ import { Route as ForetRouteImport } from './routes/foret'
 import { Route as GarageRouteImport } from './routes/garage'
 import { Route as JouerRouteImport } from './routes/jouer'
 import { Route as JouetsRouteImport } from './routes/jouets'
+import { Route as LaboratoireRouteImport } from './routes/laboratoire'
 import { Route as LireRouteImport } from './routes/lire'
 import { Route as LivraisonRouteImport } from './routes/livraison'
 import { Route as LuneMarsRouteImport } from './routes/lune-mars'
@@ -53,6 +54,7 @@ import { Route as TravauxRouteImport } from './routes/travaux'
 import { Route as UsineRouteImport } from './routes/usine'
 import { Route as VeterinaireRouteImport } from './routes/veterinaire'
 import { Route as VilleRouteImport } from './routes/ville'
+import { Route as ExperienceIdRouteImport } from './routes/experience.$id'
 import { Route as LivreIdRouteImport } from './routes/livre.$id'
 import { Route as MissionJeuRouteImport } from './routes/mission.$jeu'
 
@@ -171,6 +173,11 @@ const JouetsRoute = JouetsRouteImport.update({
   path: '/jouets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LaboratoireRoute = LaboratoireRouteImport.update({
+  id: '/laboratoire',
+  path: '/laboratoire',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LireRoute = LireRouteImport.update({
   id: '/lire',
   path: '/lire',
@@ -276,6 +283,11 @@ const VilleRoute = VilleRouteImport.update({
   path: '/ville',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExperienceIdRoute = ExperienceIdRouteImport.update({
+  id: '/experience/$id',
+  path: '/experience/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LivreIdRoute = LivreIdRouteImport.update({
   id: '/livre/$id',
   path: '/livre/$id',
@@ -311,6 +323,7 @@ export interface FileRoutesByFullPath {
   '/garage': typeof GarageRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
+  '/laboratoire': typeof LaboratoireRoute
   '/lire': typeof LireRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
@@ -332,6 +345,7 @@ export interface FileRoutesByFullPath {
   '/usine': typeof UsineRoute
   '/veterinaire': typeof VeterinaireRoute
   '/ville': typeof VilleRoute
+  '/experience/$id': typeof ExperienceIdRoute
   '/livre/$id': typeof LivreIdRoute
   '/mission/$jeu': typeof MissionJeuRoute
 }
@@ -359,6 +373,7 @@ export interface FileRoutesByTo {
   '/garage': typeof GarageRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
+  '/laboratoire': typeof LaboratoireRoute
   '/lire': typeof LireRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
@@ -380,6 +395,7 @@ export interface FileRoutesByTo {
   '/usine': typeof UsineRoute
   '/veterinaire': typeof VeterinaireRoute
   '/ville': typeof VilleRoute
+  '/experience/$id': typeof ExperienceIdRoute
   '/livre/$id': typeof LivreIdRoute
   '/mission/$jeu': typeof MissionJeuRoute
 }
@@ -408,6 +424,7 @@ export interface FileRoutesById {
   '/garage': typeof GarageRoute
   '/jouer': typeof JouerRoute
   '/jouets': typeof JouetsRoute
+  '/laboratoire': typeof LaboratoireRoute
   '/lire': typeof LireRoute
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
@@ -429,6 +446,7 @@ export interface FileRoutesById {
   '/usine': typeof UsineRoute
   '/veterinaire': typeof VeterinaireRoute
   '/ville': typeof VilleRoute
+  '/experience/$id': typeof ExperienceIdRoute
   '/livre/$id': typeof LivreIdRoute
   '/mission/$jeu': typeof MissionJeuRoute
 }
@@ -458,6 +476,7 @@ export interface FileRouteTypes {
     | '/garage'
     | '/jouer'
     | '/jouets'
+    | '/laboratoire'
     | '/lire'
     | '/livraison'
     | '/lune-mars'
@@ -479,6 +498,7 @@ export interface FileRouteTypes {
     | '/usine'
     | '/veterinaire'
     | '/ville'
+    | '/experience/$id'
     | '/livre/$id'
     | '/mission/$jeu'
   fileRoutesByTo: FileRoutesByTo
@@ -506,6 +526,7 @@ export interface FileRouteTypes {
     | '/garage'
     | '/jouer'
     | '/jouets'
+    | '/laboratoire'
     | '/lire'
     | '/livraison'
     | '/lune-mars'
@@ -527,6 +548,7 @@ export interface FileRouteTypes {
     | '/usine'
     | '/veterinaire'
     | '/ville'
+    | '/experience/$id'
     | '/livre/$id'
     | '/mission/$jeu'
   id:
@@ -554,6 +576,7 @@ export interface FileRouteTypes {
     | '/garage'
     | '/jouer'
     | '/jouets'
+    | '/laboratoire'
     | '/lire'
     | '/livraison'
     | '/lune-mars'
@@ -575,6 +598,7 @@ export interface FileRouteTypes {
     | '/usine'
     | '/veterinaire'
     | '/ville'
+    | '/experience/$id'
     | '/livre/$id'
     | '/mission/$jeu'
   fileRoutesById: FileRoutesById
@@ -603,6 +627,7 @@ export interface RootRouteChildren {
   GarageRoute: typeof GarageRoute
   JouerRoute: typeof JouerRoute
   JouetsRoute: typeof JouetsRoute
+  LaboratoireRoute: typeof LaboratoireRoute
   LireRoute: typeof LireRoute
   LivraisonRoute: typeof LivraisonRoute
   LuneMarsRoute: typeof LuneMarsRoute
@@ -624,6 +649,7 @@ export interface RootRouteChildren {
   UsineRoute: typeof UsineRoute
   VeterinaireRoute: typeof VeterinaireRoute
   VilleRoute: typeof VilleRoute
+  ExperienceIdRoute: typeof ExperienceIdRoute
   LivreIdRoute: typeof LivreIdRoute
   MissionJeuRoute: typeof MissionJeuRoute
 }
@@ -791,6 +817,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JouetsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/laboratoire': {
+      id: '/laboratoire'
+      path: '/laboratoire'
+      fullPath: '/laboratoire'
+      preLoaderRoute: typeof LaboratoireRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lire': {
       id: '/lire'
       path: '/lire'
@@ -938,6 +971,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VilleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/experience/$id': {
+      id: '/experience/$id'
+      path: '/experience/$id'
+      fullPath: '/experience/$id'
+      preLoaderRoute: typeof ExperienceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/livre/$id': {
       id: '/livre/$id'
       path: '/livre/$id'
@@ -979,6 +1019,7 @@ const rootRouteChildren: RootRouteChildren = {
   GarageRoute: GarageRoute,
   JouerRoute: JouerRoute,
   JouetsRoute: JouetsRoute,
+  LaboratoireRoute: LaboratoireRoute,
   LireRoute: LireRoute,
   LivraisonRoute: LivraisonRoute,
   LuneMarsRoute: LuneMarsRoute,
@@ -1000,6 +1041,7 @@ const rootRouteChildren: RootRouteChildren = {
   UsineRoute: UsineRoute,
   VeterinaireRoute: VeterinaireRoute,
   VilleRoute: VilleRoute,
+  ExperienceIdRoute: ExperienceIdRoute,
   LivreIdRoute: LivreIdRoute,
   MissionJeuRoute: MissionJeuRoute,
 }

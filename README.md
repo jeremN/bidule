@@ -12,6 +12,8 @@ Dans **J’explore → La météo**, choisis le temps, la saison et le jour ou l
 
 Dans **Le circuit de l’eau**, les flèches représentent l’évaporation invisible. Regarde le nuage se former puis la pluie alimenter le ruisseau. Dans **L’énergie**, suis l’électricité de l’éolienne à la veilleuse de la maison.
 
+**Mon laboratoire** est accessible depuis les deux sections de « J’apprends ». Il regroupe six activités de sciences existantes et sept nouvelles expériences à deux essais. L’enfant peut proposer une idée, déclencher un mouvement ou utiliser le curseur, puis écouter le résultat. Le bouton « Pourquoi ? » donne une explication. La dernière étape de chaque nouvelle expérience est enregistrée localement.
+
 **Mon carnet** regroupe les mondes lancés depuis son installation et les activités terminées, y compris les parties précédentes encore enregistrées dans le navigateur. Une suggestion par rubrique apparaît quand une révision est prévue.
 
 Les objectifs et les intervalles de révision sont définis dans `src/components/progress.ts`. Pour vérifier la progression locale, lancer `node --test tests/progress.test.mjs`.

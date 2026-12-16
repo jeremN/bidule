@@ -1212,3 +1212,27 @@ html:not(.in-world) body,.world-loader{
 }
 .manual .earth-title{min-height:2em;font-size:clamp(24px,4vw,36px);margin-bottom:6px}
 .machines .manual .earth-controls .earth-action{font-size:clamp(17px,2.4vw,21px)}
+
+.hub .lab-entry{margin:0 auto 22px;gap:12px;min-height:58px}
+.lab-hub .world>svg{width:100%;display:block}
+.lab-hub .world,.lab-trial .lab-demo{scroll-margin:20px}
+.lab-trial{max-width:680px}
+.lab-trial .lab-demo,.lab-guesses button{display:block;position:relative;width:100%;padding:0;overflow:hidden;border:3px solid var(--ink);border-radius:24px;box-shadow:0 4px var(--ink);background:#fffdf6;color:var(--ink);opacity:1}
+.lab-demo>svg{display:block;width:100%}
+.lab-demo span{position:absolute;right:8px;top:8px;border:2px solid;background:#fffdf6;border-radius:20px;font:600 16px var(--f-display);padding:2px 9px}
+.lab-guesses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.lab-guesses button{font:600 clamp(17px,4vw,22px)/1.1 var(--f-display);padding:10px 5px}
+.lab-guesses svg{display:block;width:78px;margin:0 auto 6px}
+.lab-trial button:enabled:active{transform:translateY(2px);box-shadow:none}
+.lab-results,.lab-do{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:20px 0}
+.lab-results span{width:100%;font-size:18px;font-weight:700}
+.lab-trial .engins-link{margin:0}
+.lab-do input{width:100%;height:46px;accent-color:#36316a;touch-action:none}
+.lab-do input::-webkit-slider-thumb{transform:scale(1.7)}
+.lab-results button:first-of-type{background:white}
+.lab-trial .instruction button{max-width:100%;text-wrap:balance}
+@media(min-width:840px){.lab-hub .doors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.lab-trial .game-nav .engins-link{font-size:16px;padding:0 10px}}
+.lab-trial .lab-demo{max-width:min(100%,max(330px,68svh));margin:auto}
+.lab-trial .lab-demo:disabled{cursor:default}
+.lab-trial .lab-demo:enabled{cursor:pointer}
