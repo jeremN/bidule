@@ -20,6 +20,8 @@ Dans **Mon CE1 → Monde et anglais**, classe les dessins par date et touche-les
 
 Dans **Mon CE2 → Français**, lis ou écoute six récits. Repère qui se cache derrière un pronom, touche la phrase qui justifie ta réponse et passe un sujet au pluriel. Écris au moins deux phrases au clavier, relis-les avec les trois questions proposées et télécharge ton texte pour le garder. Le carnet conserve ta progression. Si tu quittes la page avant de télécharger, le brouillon est perdu.
 
+Dans **Mon CE2 → Maths**, avance et recule sur le compteur jusqu’à 10 000. Choisis les opérations pour résoudre six problèmes en deux temps. Fais glisser la règle avec les flèches pour aligner le zéro puis lis la longueur sur ses graduations. Sur le géoplan, touche les sommets dans l’ordre du contour pour tracer carrés, rectangles et triangles rectangles.
+
 **Mon encyclopédie** s’ouvre depuis « J’apprends » ou « Je lis ». Dans « Le corps humain », touche la silhouette ou les grandes pastilles. Chaque fiche propose une explication, un geste à essayer, un complément pour les plus grands et des liens vers une activité et l’hôpital. Les six devinettes se jouent sans chronomètre. Les illustrations schématiques reprennent les repères visuels des activités de maternelle.
 
 Dans « Les animaux », neuf illustrations accompagnent les fiches du lapin, du renard, de la souris, du canard, de la chouette, de la mésange, de l’abeille, du papillon et de la coccinelle. Choisis une fiche, puis « Comparer » pour observer deux espèces côte à côte. « Qui suis-je ? » propose une devinette sur les animaux choisis.

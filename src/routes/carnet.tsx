@@ -1,3 +1,5 @@
+import {topics as ce2Topics} from '../components/ce2Maths';
+import {WorkshopArt} from '../components/CE2MathArt';
 import {stories as ce2Readings,stages as ce2Stages} from '../components/ce2French';
 import {subjects,discoveryStep} from '../components/ce1Discovery';
 import {DiscoverCover} from '../components/CEFieldArt';
@@ -50,9 +52,10 @@ function collect() {
   const discovery=trails.map(({title},i)=>({i,title,step:trailProgress(read('cp.world.'+i))})).filter(l=>l.step);
   const ce2Stories=ce2Readings.map(({title,art},i)=>({i,title,art,step:storyStep(read('ce2.fr.'+i))})).filter(l=>l.step);
   const stories=tales.map(({title,art},i)=>({i,title,art,step:storyStep(read('ce1.fr.'+i))})).filter(l=>l.step);
+  const ce2Maths=ce2Topics.map((title,i)=>({i,title,step:mathsProgress(read('ce2.math.'+i))})).filter(l=>l.step);
   const ceMaths=topics.map((title,i)=>({i,title,step:mathsProgress(read('ce1.math.'+i))})).filter(l=>l.step);
   const ceWorld=subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce1.world.'+i))})).filter(l=>l.step);
-  return {visits,today,finished,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  return {visits,today,finished,ce2Maths,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -105,6 +108,13 @@ function Notebook() {
         <div className="stickers">{book.ceMaths.map(({title,i,step})=>
           <Link className="world" key={title} to="/ce1-maths" search={{atelier:i+1}}>
             <MathsCover track={i}/><strong>{title} · {step===6?'Terminé':(step+1)+'/6'}</strong>
+          </Link>)}</div>
+      </section>}
+      {book.ce2Maths.length>0&&<section>
+        <h2>Mon CE2 · Maths</h2>
+        <div className="stickers">{book.ce2Maths.map(({title,i,step})=>
+          <Link className="world" key={title} to="/ce2-maths" search={{atelier:i+1}}>
+            <WorkshopArt topic={i}/><strong>{title} · {step===6?'Terminé':(step+1)+'/6'}</strong>
           </Link>)}</div>
       </section>}
       {book.ceWorld.length>0&&<section>

@@ -25,6 +25,7 @@ import { Route as Ce1FrancaisRouteImport } from './routes/ce1-francais'
 import { Route as Ce1MathsRouteImport } from './routes/ce1-maths'
 import { Route as Ce2RouteImport } from './routes/ce2'
 import { Route as Ce2FrancaisRouteImport } from './routes/ce2-francais'
+import { Route as Ce2MathsRouteImport } from './routes/ce2-maths'
 import { Route as ChantierRouteImport } from './routes/chantier'
 import { Route as CielRouteImport } from './routes/ciel'
 import { Route as CircuitsRouteImport } from './routes/circuits'
@@ -167,6 +168,11 @@ const Ce2Route = Ce2RouteImport.update({
 const Ce2FrancaisRoute = Ce2FrancaisRouteImport.update({
   id: '/ce2-francais',
   path: '/ce2-francais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Ce2MathsRoute = Ce2MathsRouteImport.update({
+  id: '/ce2-maths',
+  path: '/ce2-maths',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChantierRoute = ChantierRouteImport.update({
@@ -502,6 +508,7 @@ export interface FileRoutesByFullPath {
   '/ce1-maths': typeof Ce1MathsRoute
   '/ce2': typeof Ce2Route
   '/ce2-francais': typeof Ce2FrancaisRoute
+  '/ce2-maths': typeof Ce2MathsRoute
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
   '/circuits': typeof CircuitsRoute
@@ -583,6 +590,7 @@ export interface FileRoutesByTo {
   '/ce1-maths': typeof Ce1MathsRoute
   '/ce2': typeof Ce2Route
   '/ce2-francais': typeof Ce2FrancaisRoute
+  '/ce2-maths': typeof Ce2MathsRoute
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
   '/circuits': typeof CircuitsRoute
@@ -665,6 +673,7 @@ export interface FileRoutesById {
   '/ce1-maths': typeof Ce1MathsRoute
   '/ce2': typeof Ce2Route
   '/ce2-francais': typeof Ce2FrancaisRoute
+  '/ce2-maths': typeof Ce2MathsRoute
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
   '/circuits': typeof CircuitsRoute
@@ -748,6 +757,7 @@ export interface FileRouteTypes {
     | '/ce1-maths'
     | '/ce2'
     | '/ce2-francais'
+    | '/ce2-maths'
     | '/chantier'
     | '/ciel'
     | '/circuits'
@@ -829,6 +839,7 @@ export interface FileRouteTypes {
     | '/ce1-maths'
     | '/ce2'
     | '/ce2-francais'
+    | '/ce2-maths'
     | '/chantier'
     | '/ciel'
     | '/circuits'
@@ -910,6 +921,7 @@ export interface FileRouteTypes {
     | '/ce1-maths'
     | '/ce2'
     | '/ce2-francais'
+    | '/ce2-maths'
     | '/chantier'
     | '/ciel'
     | '/circuits'
@@ -992,6 +1004,7 @@ export interface RootRouteChildren {
   Ce1MathsRoute: typeof Ce1MathsRoute
   Ce2Route: typeof Ce2Route
   Ce2FrancaisRoute: typeof Ce2FrancaisRoute
+  Ce2MathsRoute: typeof Ce2MathsRoute
   ChantierRoute: typeof ChantierRoute
   CielRoute: typeof CielRoute
   CircuitsRoute: typeof CircuitsRoute
@@ -1169,6 +1182,13 @@ declare module '@tanstack/react-router' {
       path: '/ce2-francais'
       fullPath: '/ce2-francais'
       preLoaderRoute: typeof Ce2FrancaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ce2-maths': {
+      id: '/ce2-maths'
+      path: '/ce2-maths'
+      fullPath: '/ce2-maths'
+      preLoaderRoute: typeof Ce2MathsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chantier': {
@@ -1632,6 +1652,7 @@ const rootRouteChildren: RootRouteChildren = {
   Ce1MathsRoute: Ce1MathsRoute,
   Ce2Route: Ce2Route,
   Ce2FrancaisRoute: Ce2FrancaisRoute,
+  Ce2MathsRoute: Ce2MathsRoute,
   ChantierRoute: ChantierRoute,
   CielRoute: CielRoute,
   CircuitsRoute: CircuitsRoute,

@@ -1,3 +1,6 @@
+import {mathsProgress} from '../components/ce1Maths';
+import {topics as ce2Topics} from '../components/ce2Maths';
+import {WorkshopArt} from '../components/CE2MathArt';
 import {createFileRoute,Link} from '@tanstack/react-router';
 import {useEffect,useState} from 'react';
 import {SchoolNav} from '../components/SchoolNav';
@@ -13,6 +16,8 @@ export const Route=createFileRoute('/ce2')({
 });
 
 function Primary(){
+  const [maths,setMaths]=useState<number[]>([]);
+  useEffect(()=>setMaths(ce2Topics.map((_,i)=>mathsProgress(read('ce2.math.'+i)))),[]);
   const [steps,show]=useState<number[]>([]);
   useEffect(()=>show(tales.map((_,i)=>storyStep(read('ce2.fr.'+i)))),[]);
   return <main className="hub activity atlas primary">
@@ -20,6 +25,7 @@ function Primary(){
       <Link to="/carnet" className="engins-link">Mon carnet</Link></nav>
     <h1>Mon CE2</h1>
     <SchoolNav/>
+    <nav className="subject-tabs" aria-label="Matières"><a href="#francais">Français</a><a href="#maths">Maths</a></nav>
     <h2 id="francais">Français</h2>
     <p>Cherche les indices, transforme une phrase puis écris et relis ton texte.</p>
     <nav className="atlas-books" aria-label="Français">
@@ -28,6 +34,15 @@ function Primary(){
         <QuestionArt id={art}/>
         <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
         <p>{i+1} · {steps[i]===5?'Terminé · Rejouer':phases[steps[i]||0]}</p>
+      </Link>)}
+    </nav>
+    <h2 id="maths">Mathématiques</h2>
+    <p>Compte jusqu’à 10 000, résous des problèmes, mesure et construis.</p>
+    <nav className="atlas-books" aria-label="Mathématiques">
+      {ce2Topics.map((title,i)=><Link className="world" key={title} to="/ce2-maths" search={{atelier:i+1}} onClick={()=>say(title)}>
+        <WorkshopArt topic={i}/>
+        <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
+        <p>{maths[i]===6?'Terminé · Rejouer':'Exercice '+((maths[i]||0)+1)+' sur 6'}</p>
       </Link>)}
     </nav>
   </main>;
