@@ -105,3 +105,9 @@ export function TaleArt({book,page}:{book:Tale;page:number}){
     {final&&<g transform="translate(150 48)"><Finale end={book.end}/></g>}
   </svg></span>;
 }
+
+export function Portrait({id}:{id:number}){
+  return <svg className="portrait" viewBox="-61 -108 122 122" aria-hidden="true" {...ink}>
+    {id<3?<Friend hero={id}/>:<Guest object={id-3} closed={false}/>}
+  </svg>;
+}

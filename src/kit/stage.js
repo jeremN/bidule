@@ -1,6 +1,7 @@
 // The stage: DOM shell, renderer + "technicolour" post pass, painterly island, camera, UI and main loop.
 // A world module describes its machines; createStage() does everything else.
 import * as THREE from 'three';
+import { read, save } from '../components/progress';
 import { immersion, englishPlan } from './immersion.js';
 import { missions, journey } from './missions.js';
 import { studioMap } from './finish.js';
@@ -575,9 +576,9 @@ export function createStage(world, root, opts = {}) {
   const setTags = (off) => {
     root.classList.toggle('no-tags', off); const b = $('#tagsBtn');
     b.setAttribute('aria-pressed', String(off)); b.setAttribute('aria-label', off ? 'Montrer les bulles' : 'Cacher les bulles'); $('#tagsX').setAttribute('opacity', off ? '1' : '0');
-    try { localStorage.setItem('bidule.tags', off ? 'off' : 'on'); } catch (e) { /* private mode */ }
+    save('tags', off ? 'off' : 'on');
   };
-  { let off = false; try { off = localStorage.getItem('bidule.tags') === 'off'; } catch (e) { /* */ } setTags(off); }
+  setTags(read('tags') === 'off');
   $('#tagsBtn').addEventListener('click', () => setTags(!root.classList.contains('no-tags')));
   $('#mute').addEventListener('click', (e) => {
     audio.muted = !audio.muted; const b = e.currentTarget;

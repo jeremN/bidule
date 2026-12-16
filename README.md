@@ -14,6 +14,8 @@ Dans **Le circuit de l’eau**, les flèches représentent l’évaporation invi
 
 **Mon laboratoire** est accessible depuis les trois sections de « J’apprends ». Il regroupe six activités de sciences existantes et sept nouvelles expériences à deux essais. L’enfant peut proposer une idée, déclencher un mouvement ou utiliser le curseur, puis écouter le résultat. Le bouton « Pourquoi ? » donne une explication. La dernière étape de chaque nouvelle expérience est enregistrée localement.
 
+**Profils de la famille** se trouve dans l’espace parents. Le piaf garde les anciennes données. Choisis « Ajouter un profil » puis un personnage pour ouvrir un carnet vide. Jusqu’à six enfants peuvent avoir leurs propres créations, visites, réglages et révisions. Le prénom est facultatif. Dès le deuxième profil, les personnages apparaissent sur l’accueil. Les profils sont partagés sur cet appareil dans ce navigateur et accessibles sans code. Le dernier choix est repris à l’ouverture ou au rechargement. Un autre onglet déjà ouvert conserve le joueur avec lequel la partie a commencé.
+
 **Mon carnet** regroupe les mondes lancés depuis son installation et les activités terminées, y compris les parties précédentes encore enregistrées dans le navigateur. Une suggestion par rubrique apparaît quand une révision est prévue.
 
 Les objectifs et les intervalles de révision sont définis dans `src/components/progress.ts`. Pour vérifier la progression locale, lancer `node --test tests/progress.test.mjs`.
@@ -181,3 +183,5 @@ Le script `scripts/audit-tales.py` teste la création et la relecture des histoi
 Depuis **Je parle anglais**, les cartes ouvrent huit mondes avec « Jouer en anglais » au premier plan. La même option est disponible depuis chaque monde concerné. Le bouton de réécoute reprend le mot ou la phrase dans sa langue. Une erreur affiche un indice en français. La voix des missions en anglais respecte le réglage des activités dans l’espace parents. Le micro n’est pas utilisé.
 
 Le script `python scripts/audit-missions.py --english` vérifie les 24 actions en anglais avec une voix simulée. On peut ajouter des noms de mondes après l’option. Le script `python scripts/audit-english-menu.py` vérifie la navigation depuis le menu et le retour.
+
+Le script `python scripts/audit-profiles.py` vérifie les profils sur deux formats d’écran, dans deux onglets et dans le diorama du vétérinaire.

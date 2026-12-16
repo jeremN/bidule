@@ -1404,3 +1404,24 @@ html:not(.in-world) body,.world-loader{
 }
 .start:has(.other-language){background:radial-gradient(ellipse at 50% 45%,rgba(11,18,34,.64),rgba(11,18,34,.88) 75%)}
 .start:has(.other-language) p:not(.kicker){color:white}
+
+.home-profiles{text-align:center;margin:0 auto 26px;font:500 17px/1.1 var(--f-display)}
+.home-profiles h2{font-size:21px;margin:0 auto 12px}
+.profile-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px}
+.profile-row button{display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;
+  border:3px solid var(--ink);background:#fffaf0;color:var(--ink);font:600 17px/1.1 var(--f-display);
+  border-radius:20px;box-shadow:0 4px var(--ink);width:clamp(84px,22vw,108px);min-height:88px;padding:2px 6px 8px}
+.profile-row .portrait{width:64px;height:64px}
+.profile-row span{width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-row button[aria-pressed=true]{background:#ffde52}
+.profile-row button[aria-pressed=true]::after{content:"✓";position:absolute;top:-7px;right:-5px;
+  background:#83ebbc;border:2px solid;border-radius:50%;font:bold 17px/23px system-ui;width:23px}
+.profile-panel .profile-row{justify-content:flex-start}
+.profile-panel h3{font-size:18px;margin-block:22px 14px}
+.profile-panel .profile-row button{width:clamp(87px,29vw,110px)}
+.profile-panel .profile-row+.engins-link{margin-top:22px}
+.profile-panel [role=alert]{color:#8e2c29}
+@media(prefers-reduced-motion:no-preference){
+ .profile-row button{transition:transform 150ms ease-out}
+ .profile-row button:active{transform:scale(.96)}
+}

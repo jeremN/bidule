@@ -1,11 +1,17 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import { Profiles } from '../components/Profiles';
 import { Cycle } from '../components/Cycle';
 import { read, save, skills, games, progress } from '../components/progress';
 
 export const Route = createFileRoute('/parents')({ component: Parents });
 
-function Parents() {
+function Parents(){
+  const [generation,reset]=useState(0);
+  return <ParentReport key={generation} changed={()=>reset(n=>n+1)}/>;
+}
+
+function ParentReport({changed}:{changed:()=>void}) {
   const [report, refresh] = useState<ReturnType<typeof progress>[]>([]);
   const [settings, update] = useState<Record<string,string>>({});
   const [error, failed] = useState(false);
@@ -21,6 +27,7 @@ function Parents() {
   return <main className="hub activity">
     <Link to="/" className="engins-link">‹ Accueil</Link>
     <h1>Espace parents</h1>
+    <Profiles changed={changed} name={settings.firstName}/>
     <section className="settings">
       <h2>Réglages · Maternelle</h2>
       <label>Prénom ou surnom<input className="first-name" type="text" autoComplete="off" spellCheck={false}

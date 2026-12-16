@@ -133,12 +133,56 @@ export const skills = {
 export type Game = keyof typeof skills;
 export const games = Object.keys(skills) as Game[];
 
+// The first child's keys stay exactly where previous versions wrote them.
+// Keep the choice stable in this tab so another tab can't redirect a pending save.
+export const avatars=['Piaf','Lapin','Renarde','Dragon','Robot','Crabe'] as const;
+const directory='bidule.profiles';
+const validId=(id:unknown):id is number=>typeof id==='number' && Number.isInteger(id) && id>=0 && id<avatars.length;
+const prefix=(id:number)=>id===0?'bidule.':'bidule.child.'+id+'.';
+let tab:{storage:Storage;id:number}|undefined;
+
+function roster(storage:Storage){
+  const raw=storage.getItem(directory);
+  if(raw===null)return [0];
+  const ids:unknown=JSON.parse(raw);
+  if(!Array.isArray(ids)||!ids.includes(0)||!ids.every(validId)||new Set(ids).size!==ids.length){
+    throw new Error('Profils illisibles');
+  }
+  return ids as number[];
+}
+
+function active(storage:Storage){
+  if(tab?.storage!==storage)tab={storage,id:roster(storage)[0]};
+  return tab.id;
+}
+
+export function profiles(){
+  try{
+    const id=active(localStorage);
+    return roster(localStorage).sort((a,b)=>a-b).map(i=>({
+      id:i,active:i===id,name:localStorage.getItem(prefix(i)+'firstName')?.trim()||avatars[i]
+    }));
+  }catch{return [];}
+}
+
+// One write records both the roster and the default for the next visit.
+export function chooseProfile(id:number,create=false){
+  if(!validId(id))return false;
+  try{
+    const ids=roster(localStorage);
+    if(ids.includes(id)===create)return false;
+    localStorage.setItem(directory,JSON.stringify([id,...ids.filter(i=>i!==id)]));
+    tab={storage:localStorage,id};
+    return true;
+  }catch{return false;}
+}
+
 export function read(key: string) {
-  try { return localStorage.getItem('bidule.' + key); } catch { return null; }
+  try { return localStorage.getItem(prefix(active(localStorage)) + key); } catch { return null; }
 }
 
 export function save(key: string, value: string) {
-  try { localStorage.setItem('bidule.' + key, value); return true; } catch { return false; }
+  try { localStorage.setItem(prefix(active(localStorage)) + key, value); return true; } catch { return false; }
 }
 
 export function progress(id: Game) {

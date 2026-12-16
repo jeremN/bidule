@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { WorldArt, worlds } from '../components/WorldArt';
+import { Profiles } from '../components/Profiles';
 import { Flight } from '../components/Pilot';
 import { say } from '../components/Activity';
 
@@ -20,6 +21,7 @@ function Home() {
       <h1><Flight /><span>Bi</span>dule</h1>
       <p className="lead">Qu’est-ce qu’on fait aujourd’hui ?</p>
     </header>
+    <Profiles/>
     <nav className="doors" aria-label="Activités">
       {doors.map(([to, label, scene, subtitle]) =>
         <Link key={to} to={to} className="world" onClick={() => say(label)}>
