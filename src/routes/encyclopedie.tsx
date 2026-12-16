@@ -1,3 +1,5 @@
+import { Reconstruction } from '../components/FossilArt';
+import { fossils } from '../components/fossils';
 import { AnimalPortrait } from '../components/AnimalPortrait';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { say } from '../components/Activity';
@@ -34,6 +36,11 @@ function Encyclopedia(){
         <div className="atlas-cover fauna-cover"><AnimalPortrait id="fox"/></div>
         <div className="world-title"><h2>Les animaux</h2><b aria-hidden="true"/></div>
         <p>Que mangent le renard et le lapin ?</p>
+      </Link>
+      <Link className="world" to="/fossiles" onClick={()=>say('Les fossiles. Frotte la terre pour découvrir un indice.')}>
+        <div className="atlas-cover fauna-cover"><Reconstruction item={fossils[0]}/></div>
+        <div className="world-title"><h2>Les fossiles</h2><b aria-hidden="true"/></div>
+        <p>À qui appartient cette dent ?</p>
       </Link>
     </nav>
   </main>;

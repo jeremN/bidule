@@ -196,7 +196,7 @@ Les deux cartes et les deux missions portent le catalogue à 38 mondes. Contrôl
 
 - [x] Le corps humain. Explorer une silhouette par le toucher, écouter le nom et le rôle des organes et les relier aux gestes du quotidien.
 - [x] Les animaux. Comparer les milieux, les façons de se déplacer, les régimes alimentaires et les petits.
-- [ ] Les fossiles et la préhistoire. Distinguer traces observées et reconstitutions, comparer des espèces et retrouver le diorama.
+- [x] Les fossiles et la préhistoire. Distinguer traces observées et reconstitutions, comparer des espèces et retrouver le diorama.
 - [ ] Le ciel et l’espace. Distinguer étoiles, planètes et satellites, relier les observations aux trois mondes spatiaux.
 - [ ] Les grandes questions. Partir d’une question d’enfant, proposer une réponse courte à écouter et une observation à essayer ensemble.
 
@@ -209,6 +209,10 @@ Contrôles du lot avec 156 tests, lint, typage, compilation et présence des deu
 **Les animaux.** Neuf portraits BD avec des explications à écouter, quatre thèmes de comparaison et une observation à faire avec un adulte. « Qui suis-je ? » utilise les deux espèces choisies et alterne les réponses quand on rejoue avec la même paire. Des liens prolongent chaque fiche vers les activités et les mondes concernés. Le nom scientifique permet de retrouver chaque espèce dans l’Inventaire national du patrimoine naturel.
 
 Les 158 tests couvrent notamment les 36 paires. Contrôles de compilation, typage et lint, puis parcours des neuf fiches et des quatre thèmes avec `python scripts/audit-fauna.py`. Comparaison, erreur, indice, nouvelle devinette, changement de partenaire et retour au chapitre du corps testés dans Chromium. Toucher simulé à 320 × 650, clavier à 960 × 750, contrôle des phrases envoyées au navigateur sans écoute réelle.
+
+**Les fossiles et la préhistoire.** Six fouilles illustrées pour découvrir un crâne, une plaque osseuse, une dent, des vertèbres, une empreinte de plume et les os d’une nageoire. Chaque fiche distingue les indices observables des choix de reconstitution. Les comparaisons portent sur des longueurs et des époques approximatives. Le lien vers l’île cadre l’animal après « Jouer ». À la maison, imprimer une feuille dans de la pâte à modeler puis la retirer. Quelles traces restent visibles ?
+
+Contrôles avec 161 tests dont les quinze comparaisons, lint, typage et compilation. Le script `python scripts/audit-fossils.py` exerce chaque fouille, les indices et les six accès à l’île. Retour aux 24 stations et parcours complet de la mission de comptage vérifiés avec `python scripts/audit-missions.py dinosaures`. Toucher simulé, souris et clavier dans Chromium, contrôle des phrases sans écoute réelle.
 
 ## Parcours à long terme
 

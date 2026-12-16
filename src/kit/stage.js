@@ -600,6 +600,10 @@ export function createStage(world, root, opts = {}) {
       mission.click();
       return;
     }
+    if(world.id==='dinosaures'&&location.hash.startsWith('#fossile-')){
+      const specimen=stations.find(s=>s.id===location.hash.slice('#fossile-'.length));
+      if(specimen){select(specimen);return;}
+    }
     resetView(); computeView();
     say(plan ? world.welcome+" Touche l’étoile pour la mission. "+plan.title+"." : world.welcome);
   }

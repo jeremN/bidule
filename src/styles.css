@@ -1589,7 +1589,7 @@ html:not(.in-world) body,.world-loader{
 .fauna h1{scroll-margin:20px}
 .fauna-prompt,.fauna-observe,.fauna-controls,.fauna-topics,.fauna-pair{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto}
 .fauna-prompt,.fauna-observe{font:600 clamp(17px,3vw,23px)/1.2 var(--f-display);max-width:640px;text-wrap:balance}
-.fauna .atlas-replay{float:none;margin:0;flex-shrink:0}
+.fauna .atlas-replay,.fossils .atlas-replay{float:none;margin:0;flex-shrink:0}
 .fauna-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.1vw,20px);margin:auto;max-width:812px}
 .fauna-gallery button,.fauna-page,.fauna-topics button{overflow:hidden;background:#fffdf6;border:3px solid var(--ink);box-shadow:0 4px var(--ink);border-radius:22px}
 .fauna-gallery button,.fauna-topics button,.fauna-portrait{touch-action:manipulation}
@@ -1630,4 +1630,53 @@ html:not(.in-world) body,.world-loader{
   .fauna-gallery button,.fauna-topics button,.fauna-portrait img{transition:scale .16s ease-out}
   .fauna-gallery button:active,.fauna-topics button:active{scale:.95}
   .fauna-portrait:active img{scale:1.04}
+}
+
+/* Le chantier de fouille */
+.fossils h1{scroll-margin:20px}
+.sites,.find-owner,.fossil-notes,.other-fossils{display:flex;justify-content:center;gap:12px;margin:12px auto}
+.sites button,.other-fossils button,.quarry,.specimen,.find-owner button,.fossil-notes article{border:3px solid var(--ink);background:#fffaf0;border-radius:20px;box-shadow:0 4px var(--ink);overflow:hidden}
+.sites button{width:48px;height:48px;border-radius:50%;font-weight:650}
+.sites [aria-current=step]{background:#ffda3b}
+.quarry,.specimen{margin:auto;position:relative;max-width:480px;isolation:isolate}
+.specimen{max-width:340px}
+.fossils img,.fossils svg:not(.atlas-replay svg){display:block;width:100%;height:auto}
+.quarry{margin:auto;touch-action:none;user-select:none;cursor:grab}
+.clods{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+.clods button{background:#bc733d;cursor:inherit;min-width:0;min-height:0}
+.clods button:disabled{opacity:0}
+.clods button:focus-visible,.fossil-size:focus-visible{outline-offset:-5px}
+.fossil-intro{max-width:560px;font:700 17px/1.3 var(--f-body);margin:18px auto}
+.find-owner{max-width:450px;margin-top:18px}
+.find-owner button{flex:1;min-width:0;font:600 clamp(16px,3vw,20px) var(--f-display);padding-bottom:9px}
+.find-owner img{margin-bottom:7px}
+.fossil-notes{max-width:730px}
+.fossil-notes article{min-width:0;flex:1;text-align:left}
+.fossil-notes article>svg{aspect-ratio:621/393;background:#cd8959}
+.fossil-notes h2,.fossil-size strong{font:650 clamp(18px,3vw,24px)/1.1 var(--f-display);margin:12px}
+.fossil-notes p,.fossils details,.fossil-size span{font:750 clamp(16px,2.4vw,19px)/1.28 var(--f-body);margin:12px}
+.fossils details{max-width:640px;margin:auto;background:#fffaf0;text-align:left;border-radius:16px;padding:4px 14px}
+.fossils summary{display:flex;align-items:center;min-height:46px;cursor:pointer}
+.fossils summary:before{content:'＋';margin-right:8px}
+.fossils details[open] summary:before{content:'−'}
+.fossils details small{display:block;margin:10px auto}
+.fossil-size{width:100%}
+.fossil-size :is(strong,span,i){display:block}
+.fossil-size i{height:13px;background:#1583d1;border-radius:0 12px 12px 0}
+.other-fossils{max-width:605px;margin:22px auto}
+.other-fossils button{flex:1;min-width:0;min-height:48px;border-radius:12px}
+.other-fossils img{height:100%;object-fit:cover}
+.other-fossils button[aria-pressed=true]{outline:4px solid #e47419;outline-offset:2px}
+.fossils .fauna-controls button{margin:0}
+@media(max-width:500px){
+  .sites,.find-owner,.fossil-notes,.other-fossils{gap:6px}
+  .sites button{width:44px;height:44px}
+  .fossils .engins-link{font-size:15px;padding-inline:9px}
+  .fossils .fauna-controls{gap:6px}
+  .fossil-notes p,.fossil-notes h2,.fossil-size span,.fossil-size strong{margin:10px 7px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .clods button{transition:opacity .17s ease-out,scale .17s ease-out}
+  .clods button:disabled{scale:.68}
+  .fossil-size i{transition:width .23s ease-out}
 }
