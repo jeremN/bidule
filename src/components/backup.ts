@@ -24,7 +24,7 @@ function valid(key:string,v:string,games:readonly string[]){
   if(/^cp\.world\.[0-5]$/.test(key))return /^[0-4]$/.test(v);
   if(/^cp\.math\.[0-3]$/.test(key))return /^[0-5]$/.test(v);
   if(/^ce[12]\.world\.[0-4]$/.test(key))return /^[0-4]$/.test(v);
-  if(/^cm1\.(culture|sciences)\.[0-3]$/.test(key))return /^[0-4]$/.test(v);
+  if(/^(cm1\.culture|cm[12]\.sciences)\.[0-3]$/.test(key))return /^[0-4]$/.test(v);
   if(/^ce1\.strip\.[0-3]$/.test(key))return validStrip(Number(key.at(-1)),v);
   if(/^(ce[12]|cm[12])\.math\.[0-3]$/.test(key))return /^[0-6]$/.test(v);
   if(/^(ce[12]|cm[12])\.fr\.[0-5]$/.test(key))return /^[0-5]$/.test(v);

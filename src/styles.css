@@ -2067,3 +2067,9 @@ html:not(.in-world) body,.world-loader{
 .cm-tapes{max-width:465px;margin:12px auto}
 .cm-tapes svg{width:100%;display:block}
 .ce-board button[data-moving=true] span{background:#79dafa;outline:3px dashed var(--ink);outline-offset:3px}
+.inquiry>svg{display:block;width:min(100%,440px);margin:10px auto;border:2px solid var(--ink);border-radius:16px}
+.inquiry table{width:100%;margin:12px auto;border-collapse:collapse;font:600 clamp(14px,3vw,18px)/1.3 var(--f-display)}
+.inquiry td,.inquiry th{border:2px solid var(--ink);padding:7px 3px;position:relative;isolation:isolate}
+.inquiry th{background:#ffdf80}
+.inquiry td span{position:absolute;background:#abe4ff;inset:0 auto 0 0;z-index:-1}
+.inquiry tr+tr td span{background:#aaf1ce}

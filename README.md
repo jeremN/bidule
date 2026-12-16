@@ -36,6 +36,8 @@ Dans **Mon CM2 → Français**, confronte deux témoignages imaginaires sur un m
 
 Dans **Mon CM2 → Maths**, choisis une méthode pour compléter les tableaux de proportionnalité, puis explique le calcul. Découpe les rubans en parts égales pour additionner ou soustraire des fractions. Estime le résultat avant de calculer avec les décimaux. Au bureau de contrôle, trouve le sommet mal placé, corrige sa position et justifie ton tracé.
 
+Dans **Mon CM2 → Enquêtes**, observe une vallée imaginaire à trois dates du XIXᵉ siècle, puis compare les trajets vers le musée aujourd’hui. Au laboratoire, modifie une seule condition pour étudier la fonte des glaçons et la distance parcourue par une voiture miniature. Les résultats sont simulés. Pour prolonger l’activité, compare avec un proche les distances obtenues par ta propre voiture sur deux sols en gardant la même rampe et le même départ.
+
 **Mon encyclopédie** s’ouvre depuis « J’apprends » ou « Je lis ». Dans « Le corps humain », touche la silhouette ou les grandes pastilles. Chaque fiche propose une explication, un geste à essayer, un complément pour les plus grands et des liens vers une activité et l’hôpital. Les six devinettes se jouent sans chronomètre. Les illustrations schématiques reprennent les repères visuels des activités de maternelle.
 
 Dans « Les animaux », neuf illustrations accompagnent les fiches du lapin, du renard, de la souris, du canard, de la chouette, de la mésange, de l’abeille, du papillon et de la coccinelle. Choisis une fiche, puis « Comparer » pour observer deux espèces côte à côte. « Qui suis-je ? » propose une devinette sur les animaux choisis.
