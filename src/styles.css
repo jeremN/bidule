@@ -1349,3 +1349,12 @@ html:not(.in-world) body,.world-loader{
 .trial-list svg{width:62px;flex:none}
 @media(min-width:640px){.trial-list{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:359px){.glass-pair[data-hard=true]{margin-inline:-6px}}
+
+.shelf section{margin:28px auto 42px}
+.shelf section>h2{font-size:clamp(23px,5vw,29px);margin:0 auto 15px}
+.shelf .world-title h3{font:600 clamp(18px,4vw,25px)/1.12 var(--f-display);margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.short-lines{font:600 clamp(22px,3.8vh,29px)/1.65 Arial,sans-serif;text-align:center}
+.short-lines>span{display:block;text-wrap:balance}
+.short-lines button{font:inherit;color:inherit;background:transparent;min-width:44px;min-height:44px;padding:0 2px;border:0;text-decoration:underline;text-decoration-color:#66b2d8;text-underline-offset:5px;text-decoration-thickness:2px;cursor:pointer}
+.word-tip{margin:0 auto;font-size:17px}
+@media(max-width:390px){.reader .story-bar button.listen{padding-inline:7px;font-size:15px}}

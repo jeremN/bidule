@@ -2,7 +2,8 @@ import {TrialHistory} from '../components/UpperDiscovery';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { games, progress, read, review, skills } from '../components/progress';
-import { stories } from '../components/stories';
+import { AlbumArt } from "../components/AlbumArt";
+import { books } from '../components/stories';
 import { tunes, paint } from '../components/tunes';
 import { drawings, Marks } from '../components/Sketch';
 import { Flight } from '../components/Pilot';
@@ -23,7 +24,7 @@ function collect() {
     const id = review(section);
     return id ? [id] : [];
   });
-  const finished = stories.filter(s=>read('story.'+s.id));
+  const finished = books.filter(s=>read('story.'+s.id));
   return {visits,played,revisit,finished,art:drawings(), music:tunes()};
 }
 
@@ -63,7 +64,7 @@ function Notebook() {
         <h2>Mes histoires</h2>
         <div className="stickers">{book.finished.map(s=>
           <Link className="world" key={s.id} to="/livre/$id" params={{id:s.id}}>
-            <WorldArt world={worlds.find(w=>w.to === s.start[0])!}/><strong>{s.title}</strong>
+            <AlbumArt book={s}/><strong>{s.title}</strong>
           </Link>)}</div>
       </section>}
       <section>

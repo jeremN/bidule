@@ -123,9 +123,13 @@ Le script `scripts/audit-upper-discovery.py` vérifie les deux niveaux, la navig
 ## Phase 9 · Bibliothèque et langues
 
 - [x] Proposer des aventures à choix avec marque-page et narration synchronisée par phrase.
-- [ ] Ajouter des documentaires illustrés reliés aux mondes et des premières lectures courtes avec suivi de la voix.
+- [x] Ajouter des documentaires illustrés reliés aux mondes et des premières lectures courtes avec suivi de la voix.
 - [ ] Permettre d’inventer et de relire une histoire à partir de scènes et de personnages.
 - [ ] Proposer des moments d’immersion en anglais dans les dioramas avec écoute, recherche et réemploi du vocabulaire.
+
+Les trois premières lectures racontent les aventures de Mimi, Lulu et Lila. Chaque mot peut être écouté à part si la voix est activée. Trois documentaires montrent la germination du haricot, le cycle de l’eau et le lancement d’un satellite. Les six albums comprennent chacun quatre illustrations originales, un marque-page, la narration par phrase, un lien vers un diorama et une entrée dans le carnet après lecture.
+
+Le script `scripts/audit-albums.py` contrôle les 24 pages au toucher simulé et au clavier, la reprise, la désactivation de la voix, les changements de mot et une aventure à choix. La simulation vérifie la synchronisation, la prononciation reste celle de l’appareil.
 
 ## Parcours à long terme
 

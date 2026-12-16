@@ -6,7 +6,7 @@ Des machines en 3D qu'on fait fonctionner pour comprendre comment marchent les c
 
 L’accueil donne accès aux 32 mondes dans **J’explore**, à neuf jeux de logique, d’observation et de mémoire dans **Je joue**, à 45 activités de petite section, 46 de moyenne section et 11 de grande section dans **J’apprends** et à dix jeux d’anglais dans **Je parle**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix, la difficulté et le nombre de paires. Un prénom ou surnom facultatif, enregistré dans le navigateur, personnalise « Mes lettres ». Les compteurs et les dates de révision restent dans le navigateur. L’espace parents présente des repères de la petite section au CM2 et des idées à essayer hors écran, sans évaluer le niveau scolaire.
 
-**Je lis** propose trois aventures à deux fins. Le lecteur mémorise la page en cours et utilise les voix disponibles dans le navigateur. Dans **Je crée**, dessine, ajoute des tampons et compose une mélodie de 24 notes maximum. « Garder » ajoute la création au carnet local, où elle reste modifiable. Le dessin est téléchargeable en SVG.
+**Je lis** propose trois aventures à deux fins, trois premières lectures avec écoute mot par mot et trois documentaires illustrés qui débouchent sur un monde en 3D. Le lecteur mémorise la page en cours et utilise les voix disponibles dans le navigateur. Dans **Je crée**, dessine, ajoute des tampons et compose une mélodie de 24 notes maximum. « Garder » ajoute la création au carnet local, où elle reste modifiable. Le dessin est téléchargeable en SVG.
 
 Dans **J’explore → La météo**, choisis le temps, la saison et le jour ou la nuit. La station permet de modifier le vent, la température et la quantité de pluie avec un curseur. Les valeurs illustrent la scène et ne proviennent pas de relevés réels. La pluie et le vent ont de courts effets sonores. La mission « Les secrets du ciel » permet de retrouver la pluie, l’arc-en-ciel et la neige. En revenant à la vallée, tu retrouves le temps que tu avais choisi.
 
@@ -173,3 +173,5 @@ Le script `scripts/audit-upper-practice.py` contrôle les huit modèles cursifs,
 Le contrôle 3D lit les étapes dans `src/kit/missions.js` avec Node.js et se lance avec `python scripts/audit-missions.py` sur le même serveur local. On peut préciser un ou plusieurs mondes en argument, par exemple `python scripts/audit-missions.py ferme port`. L’horloge est accélérée et le son coupé. Les captures WebGL montrent la question, la première machine et la dernière étape.
 
 Le script `scripts/audit-upper-discovery.py` contrôle les vitraux, le plan du parc, la pente et la restitution des essais dans le carnet, au toucher simulé et au clavier.
+
+Le script `scripts/audit-albums.py` parcourt les premières lectures et les documentaires avec et sans voix simulée. Il vérifie la reprise, les mots à toucher, la navigation au clavier et la présence des albums lus dans le carnet.

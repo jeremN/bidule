@@ -1,4 +1,5 @@
 import type { worlds } from './WorldArt';
+import { albums, type Album } from './albums';
 import { read } from './progress';
 
 type Scene = typeof worlds[number]['to'];
@@ -60,8 +61,11 @@ export const stories: Story[] = [
   }
 ];
 
-export function bookmark(story: Story) {
+export type Book = Album | Story;
+export const books:Book[]=[...stories,...albums];
+export const lengthOf=(book:Book)=>'pages' in book?book.pages.length:5;
+export function bookmark(story: Book) {
   const saved = read('page.' + story.id);
-  if (!saved || !/^[0-3]:[01]$/.test(saved)) return {page:0,branch:0};
+  if (!saved || !/^[0-9]:[01]$/.test(saved) || Number(saved[0])>=lengthOf(story)-1 || ('pages' in story && saved[2]!=='0')) return {page:0,branch:0};
   return {page:Number(saved[0]),branch:Number(saved[2])};
 }
