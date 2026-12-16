@@ -10,5 +10,6 @@ export function SchoolNav(){
     <Link to="/ce1" activeProps={{'aria-current':'page'}} onClick={()=>say('Cours élémentaire première année')}>CE1</Link>
     <Link to="/ce2" activeProps={{'aria-current':'page'}} onClick={()=>say('Cours élémentaire deuxième année')}>CE2</Link>
     <Link to="/cm1" activeProps={{'aria-current':'page'}} onClick={()=>say('Cours moyen première année')}>CM1</Link>
+    <Link to="/cm2" activeProps={{'aria-current':'page'}} onClick={()=>say('Cours moyen deuxième année')}>CM2</Link>
   </nav>;
 }

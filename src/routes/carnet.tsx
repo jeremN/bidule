@@ -1,3 +1,5 @@
+import {stories as cm2Readings,stages as cm2Stages} from '../components/cm2French';
+import {DossierArt} from '../components/DossierArt';
 import {subjects as scienceTopics} from '../components/cm1Science';
 import {FieldLabArt} from '../components/FieldLabArt';
 import {subjects as culture} from '../components/cm1Culture';
@@ -60,6 +62,7 @@ function collect() {
   const french=readings.map((l,i)=>({i,word:l.word,step:frenchStep(read('cp.fr.'+i))})).filter(l=>l.step);
   const maths=tracks.map((name,i)=>({i,name,step:mathStep(read('cp.math.'+i))})).filter(l=>l.step);
   const discovery=trails.map(({title},i)=>({i,title,step:trailProgress(read('cp.world.'+i))})).filter(l=>l.step);
+  const cm2Stories=cm2Readings.map(({title,art},i)=>({i,title,art,step:storyStep(read('cm2.fr.'+i))})).filter(l=>l.step);
   const cm1Stories=cm1Readings.map(({title,art},i)=>({i,title,art,step:storyStep(read('cm1.fr.'+i))})).filter(l=>l.step);
   const ce2Stories=ce2Readings.map(({title,art},i)=>({i,title,art,step:storyStep(read('ce2.fr.'+i))})).filter(l=>l.step);
   const stories=tales.map(({title,art},i)=>({i,title,art,step:storyStep(read('ce1.fr.'+i))})).filter(l=>l.step);
@@ -70,7 +73,7 @@ function collect() {
   const museum=culture.map((title,i)=>({i,title,step:discoveryStep(read('cm1.culture.'+i))})).filter(l=>l.step);
   const ce2World=ce2Subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce2.world.'+i))})).filter(l=>l.step);
   const ceWorld=subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce1.world.'+i))})).filter(l=>l.step);
-  return {visits,today,finished,cmScience,museum,cm1Maths,cm1Stories,ce2World,ce2Maths,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  return {visits,today,finished,cm2Stories,cmScience,museum,cm1Maths,cm1Stories,ce2World,ce2Maths,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -123,6 +126,13 @@ function Notebook() {
         <div className="stickers">{book.cm1Stories.map(({title,art,i,step})=>
           <Link className="world" key={title} to="/cm1-francais" search={{recit:i+1}}>
             <ReadingArt id={art}/><strong>{title} · {cm1Stages[step]||'Terminé'}</strong>
+          </Link>)}</div>
+      </section>}
+      {book.cm2Stories.length>0&&<section>
+        <h2>Mon CM2 · Français</h2>
+        <div className="stickers">{book.cm2Stories.map(({title,art,i,step})=>
+          <Link className="world" key={title} to="/cm2-francais" search={{recit:i+1}}>
+            <DossierArt id={art}/><strong>{title} · {cm2Stages[step]||'Terminé'}</strong>
           </Link>)}</div>
       </section>}
       {book.ceMaths.length>0&&<section>

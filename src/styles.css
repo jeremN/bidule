@@ -2005,7 +2005,8 @@ html:not(.in-world) body,.world-loader{
 @media(max-width:640px){
   .school-level{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
   .school-level a{grid-column:span 4}
-  .school-level a:nth-child(n+4){grid-column:span 3}
+  .school-level a:nth-child(n+4){grid-column:span 2}
+  .school-level a:nth-child(n+7){grid-column:span 3}
 }
 .cm-squares,.cm-paint{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px auto}
 .cm-squares svg{width:min(46%,180px)}
@@ -2044,3 +2045,19 @@ html:not(.in-world) body,.world-loader{
 .lab-web button[aria-pressed=true]{background:#ffdf46;box-shadow:0 3px var(--ink)}
 .lab-guess{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:380px;margin:16px auto}
 .lab-guess svg{width:100%;display:block;max-height:105px}
+.cm-cover svg{display:block;width:min(192px,80%);margin:auto;border:3px solid var(--ink);border-radius:16px}
+.cm-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px;margin:12px auto}
+.cm-docs article{background:#ffedc1;border-radius:16px;padding:12px 8px}
+.cm-docs article+article{background:#dbf2ff}
+.cm-docs article p,.cm-part blockquote{margin:8px 0;font:500 18px/1.5 Arial,sans-serif;text-align:left}
+.cm-part{margin:16px auto;text-align:left}
+.cm-part blockquote{white-space:pre-line;background:#ffedc1;padding:12px;border-radius:14px}
+.cm-part textarea{display:block;margin:6px 0}
+.cm-proof{background:#fff;text-decoration:underline;text-underline-offset:3px}
+.cm-step-title{scroll-margin-top:85px}
+.cm-field-help{background:#ffedc1;border-radius:12px;padding:8px}
+.cm-part[data-source="2"] blockquote{background:#dbf2ff}
+@media(min-width:641px){
+  .school-level{display:grid;grid-template-columns:repeat(3,1.65fr) repeat(5,1fr);gap:3px}
+  .school-level a{font-size:clamp(16px,2.4vw,19px)}
+}

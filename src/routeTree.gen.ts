@@ -35,6 +35,8 @@ import { Route as Cm1CultureRouteImport } from './routes/cm1-culture'
 import { Route as Cm1FrancaisRouteImport } from './routes/cm1-francais'
 import { Route as Cm1MathsRouteImport } from './routes/cm1-maths'
 import { Route as Cm1SciencesRouteImport } from './routes/cm1-sciences'
+import { Route as Cm2RouteImport } from './routes/cm2'
+import { Route as Cm2FrancaisRouteImport } from './routes/cm2-francais'
 import { Route as ComposerRouteImport } from './routes/composer'
 import { Route as ConstruireRouteImport } from './routes/construire'
 import { Route as CorpsRouteImport } from './routes/corps'
@@ -224,6 +226,16 @@ const Cm1MathsRoute = Cm1MathsRouteImport.update({
 const Cm1SciencesRoute = Cm1SciencesRouteImport.update({
   id: '/cm1-sciences',
   path: '/cm1-sciences',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Cm2Route = Cm2RouteImport.update({
+  id: '/cm2',
+  path: '/cm2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Cm2FrancaisRoute = Cm2FrancaisRouteImport.update({
+  id: '/cm2-francais',
+  path: '/cm2-francais',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComposerRoute = ComposerRouteImport.update({
@@ -554,6 +566,8 @@ export interface FileRoutesByFullPath {
   '/cm1-francais': typeof Cm1FrancaisRoute
   '/cm1-maths': typeof Cm1MathsRoute
   '/cm1-sciences': typeof Cm1SciencesRoute
+  '/cm2': typeof Cm2Route
+  '/cm2-francais': typeof Cm2FrancaisRoute
   '/composer': typeof ComposerRoute
   '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
@@ -642,6 +656,8 @@ export interface FileRoutesByTo {
   '/cm1-francais': typeof Cm1FrancaisRoute
   '/cm1-maths': typeof Cm1MathsRoute
   '/cm1-sciences': typeof Cm1SciencesRoute
+  '/cm2': typeof Cm2Route
+  '/cm2-francais': typeof Cm2FrancaisRoute
   '/composer': typeof ComposerRoute
   '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
@@ -731,6 +747,8 @@ export interface FileRoutesById {
   '/cm1-francais': typeof Cm1FrancaisRoute
   '/cm1-maths': typeof Cm1MathsRoute
   '/cm1-sciences': typeof Cm1SciencesRoute
+  '/cm2': typeof Cm2Route
+  '/cm2-francais': typeof Cm2FrancaisRoute
   '/composer': typeof ComposerRoute
   '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
@@ -821,6 +839,8 @@ export interface FileRouteTypes {
     | '/cm1-francais'
     | '/cm1-maths'
     | '/cm1-sciences'
+    | '/cm2'
+    | '/cm2-francais'
     | '/composer'
     | '/construire'
     | '/corps'
@@ -909,6 +929,8 @@ export interface FileRouteTypes {
     | '/cm1-francais'
     | '/cm1-maths'
     | '/cm1-sciences'
+    | '/cm2'
+    | '/cm2-francais'
     | '/composer'
     | '/construire'
     | '/corps'
@@ -997,6 +1019,8 @@ export interface FileRouteTypes {
     | '/cm1-francais'
     | '/cm1-maths'
     | '/cm1-sciences'
+    | '/cm2'
+    | '/cm2-francais'
     | '/composer'
     | '/construire'
     | '/corps'
@@ -1086,6 +1110,8 @@ export interface RootRouteChildren {
   Cm1FrancaisRoute: typeof Cm1FrancaisRoute
   Cm1MathsRoute: typeof Cm1MathsRoute
   Cm1SciencesRoute: typeof Cm1SciencesRoute
+  Cm2Route: typeof Cm2Route
+  Cm2FrancaisRoute: typeof Cm2FrancaisRoute
   ComposerRoute: typeof ComposerRoute
   ConstruireRoute: typeof ConstruireRoute
   CorpsRoute: typeof CorpsRoute
@@ -1330,6 +1356,20 @@ declare module '@tanstack/react-router' {
       path: '/cm1-sciences'
       fullPath: '/cm1-sciences'
       preLoaderRoute: typeof Cm1SciencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cm2': {
+      id: '/cm2'
+      path: '/cm2'
+      fullPath: '/cm2'
+      preLoaderRoute: typeof Cm2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cm2-francais': {
+      id: '/cm2-francais'
+      path: '/cm2-francais'
+      fullPath: '/cm2-francais'
+      preLoaderRoute: typeof Cm2FrancaisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/composer': {
@@ -1782,6 +1822,8 @@ const rootRouteChildren: RootRouteChildren = {
   Cm1FrancaisRoute: Cm1FrancaisRoute,
   Cm1MathsRoute: Cm1MathsRoute,
   Cm1SciencesRoute: Cm1SciencesRoute,
+  Cm2Route: Cm2Route,
+  Cm2FrancaisRoute: Cm2FrancaisRoute,
   ComposerRoute: ComposerRoute,
   ConstruireRoute: ConstruireRoute,
   CorpsRoute: CorpsRoute,
