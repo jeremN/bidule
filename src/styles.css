@@ -1959,3 +1959,14 @@ html:not(.in-world) body,.world-loader{
 .fraction-entry input{max-width:62px}
 .fraction-entry input+input{border-top:5px solid var(--ink)}
 @media(max-width:380px){.ce-maths .cp-sheet{padding-inline:7px}.abacus span{font-size:13px}}
+.ce-timeline,.ce-symbols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px auto;max-width:620px}
+.ce-timeline button,.ce-symbols button{position:relative;background:white;border:2px solid var(--ink);border-radius:13px;overflow:hidden;padding:0;box-shadow:0 3px var(--ink);font:600 clamp(14px,3vw,20px)/1.8 var(--f-display)}
+.ce-timeline button[aria-pressed=true]{background:#ffdf46;opacity:1}
+.ce-timeline svg,.ce-symbols svg,.ce-strip svg{width:100%;display:block}
+.ce-timeline b{position:absolute;top:3px;left:3px;background:#ffdf46;border:2px solid;border-radius:50%;width:26px;line-height:22px}
+.ce-zoom{flex-direction:column}
+.ce-symbols{grid-template-columns:repeat(4,1fr);max-width:310px;gap:10px}
+.ce-strip{display:flex;justify-content:center;gap:6px;margin:10px auto}
+.ce-strip span{width:min(20%,68px);aspect-ratio:1;border:2px solid #aeb9c8;border-radius:12px;background:#eef9ff;display:grid;place-items:center;font-size:22px}
+.ce-strip span[data-active=true]{border:3px dashed var(--ink);background:#ffed93}
+.cp-sheet details summary{cursor:pointer;line-height:46px}

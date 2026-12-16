@@ -1,3 +1,5 @@
+import {subjects,discoveryStep} from '../components/ce1Discovery';
+import {DiscoverCover} from '../components/CEFieldArt';
 import {mathsProgress,topics} from '../components/ce1Maths';
 import {MathsCover} from '../components/AbacusArt';
 import {phases,storyStep,tales} from '../components/ce1French';
@@ -47,7 +49,8 @@ function collect() {
   const discovery=trails.map(({title},i)=>({i,title,step:trailProgress(read('cp.world.'+i))})).filter(l=>l.step);
   const stories=tales.map(({title,art},i)=>({i,title,art,step:storyStep(read('ce1.fr.'+i))})).filter(l=>l.step);
   const ceMaths=topics.map((title,i)=>({i,title,step:mathsProgress(read('ce1.math.'+i))})).filter(l=>l.step);
-  return {visits,today,finished,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  const ceWorld=subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce1.world.'+i))})).filter(l=>l.step);
+  return {visits,today,finished,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -93,6 +96,13 @@ function Notebook() {
         <div className="stickers">{book.ceMaths.map(({title,i,step})=>
           <Link className="world" key={title} to="/ce1-maths" search={{atelier:i+1}}>
             <MathsCover track={i}/><strong>{title} · {step===6?'Terminé':(step+1)+'/6'}</strong>
+          </Link>)}</div>
+      </section>}
+      {book.ceWorld.length>0&&<section>
+        <h2>Mon CE1 · Monde et anglais</h2>
+        <div className="stickers">{book.ceWorld.map(({title,i,step})=>
+          <Link className="world" key={title} to="/ce1-decouverte" search={{theme:i+1}}>
+            <DiscoverCover topic={i}/><strong>{title} · {step===4?'Terminé':(step+1)+'/4'}</strong>
           </Link>)}</div>
       </section>}
       <ReviewShelf today={book.today} refresh={()=>setBook({...book,today:choicesForToday()})}/>

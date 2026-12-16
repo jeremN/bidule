@@ -259,7 +259,7 @@ Suivre les [repères par classe](PROGRAMMES.md) et ouvrir progressivement les pa
 - [x] CP · Découverte du monde. Suivre un plan, situer des événements et observer les saisons, le vivant et la température. Comprendre des consignes en anglais et jouer ensemble.
 - [x] CE1 · Lecture, écriture et langue. Comprendre un récit, produire et corriger des phrases.
 - [x] CE1 · Mathématiques. Composer des nombres jusqu’à 1 000, calculer, résoudre des problèmes et partager en parts égales.
-- [ ] CE1 · Découverte du monde. Comparer des observations datées, explorer la matière, le vivant et les lieux. Échanger en anglais et créer en duo.
+- [x] CE1 · Découverte du monde. Comparer des observations datées, explorer la matière, le vivant et les lieux. Échanger en anglais et créer en duo.
 - [ ] CE2 · Lecture, écriture et langue. Identifier les personnages désignés par les pronoms, rédiger et réviser les accords.
 - [ ] CE2 · Mathématiques. Nombres jusqu’à 10 000, calcul et problèmes en deux étapes, mesures et constructions géométriques.
 - [ ] CE2 · Découverte du monde. Comparer les paysages, relier les changements à une chronologie et observer les milieux. Préparer un bulletin en anglais et partager les rôles.
@@ -283,6 +283,10 @@ Contrôles du lot avec 198 tests, lint, typage, compilation et présence des deu
 **CE1 · Mathématiques.** Quatre ateliers de six exercices. Le boulier permet de composer des nombres jusqu’à 1 000, puis de suivre les additions et les soustractions en échangeant des boules entre colonnes. Trois problèmes demandent de choisir l’opération. Les assiettes de biscuits servent à représenter les groupes égaux et les partages. Enfin, l’enfant partage une tablette en parts égales, colorie des parts puis écrit la fraction. Les aides distinguent le nombre de parts coloriées et le nombre total de parts. Le carnet garde la progression dans chaque atelier.
 
 Les 202 tests vérifient notamment les échanges de 0 à 1 000, les calculs avec retenues et les fractions. Lint, typage, compilation et présence dans le paquet hors connexion contrôlés. Le script `python scripts/audit-ce1-maths.py` vérifie les 24 exercices, la correction d’un partage inégal, les erreurs de numérateur et de dénominateur, le rechargement et la reprise depuis le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750. Toucher simulé, clavier et souris. Déclenchement de la synthèse vocale contrôlé sans écoute réelle.
+
+**CE1 · Découverte du monde et anglais.** Cinq thèmes de quatre étapes. Trois séries de dessins datés à ordonner, agrandir et comparer pour observer la germination, comprendre la fusion et repérer les transformations d’un village. Quatre dialogues en anglais avec échange des rôles et aide en français. Quatre motifs à créer puis reproduire en duo. Chaque thème se prolonge par une activité en famille. Le carnet permet de reprendre les étapes. La sauvegarde inclut les quatre dernières frises, une par motif.
+
+Les 206 tests couvrent notamment les dessins et les réponses en anglais, les chronologies, les 504 combinaisons de frises et leur format de sauvegarde. Lint, typage, compilation et paquet hors connexion contrôlés. Le script `python scripts/audit-ce1-world.py` parcourt les vingt étapes, les indices, les erreurs, les agrandissements, la reprise et la consultation des frises. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Langue et texte de la synthèse contrôlés sans écoute réelle.
 
 ## Parcours à long terme
 

@@ -20,6 +20,7 @@ import { Route as BoulangerieRouteImport } from './routes/boulangerie'
 import { Route as CarnetRouteImport } from './routes/carnet'
 import { Route as CarriereRouteImport } from './routes/carriere'
 import { Route as Ce1RouteImport } from './routes/ce1'
+import { Route as Ce1DecouverteRouteImport } from './routes/ce1-decouverte'
 import { Route as Ce1FrancaisRouteImport } from './routes/ce1-francais'
 import { Route as Ce1MathsRouteImport } from './routes/ce1-maths'
 import { Route as ChantierRouteImport } from './routes/chantier'
@@ -139,6 +140,11 @@ const CarriereRoute = CarriereRouteImport.update({
 const Ce1Route = Ce1RouteImport.update({
   id: '/ce1',
   path: '/ce1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Ce1DecouverteRoute = Ce1DecouverteRouteImport.update({
+  id: '/ce1-decouverte',
+  path: '/ce1-decouverte',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Ce1FrancaisRoute = Ce1FrancaisRouteImport.update({
@@ -479,6 +485,7 @@ export interface FileRoutesByFullPath {
   '/carnet': typeof CarnetRoute
   '/carriere': typeof CarriereRoute
   '/ce1': typeof Ce1Route
+  '/ce1-decouverte': typeof Ce1DecouverteRoute
   '/ce1-francais': typeof Ce1FrancaisRoute
   '/ce1-maths': typeof Ce1MathsRoute
   '/chantier': typeof ChantierRoute
@@ -557,6 +564,7 @@ export interface FileRoutesByTo {
   '/carnet': typeof CarnetRoute
   '/carriere': typeof CarriereRoute
   '/ce1': typeof Ce1Route
+  '/ce1-decouverte': typeof Ce1DecouverteRoute
   '/ce1-francais': typeof Ce1FrancaisRoute
   '/ce1-maths': typeof Ce1MathsRoute
   '/chantier': typeof ChantierRoute
@@ -636,6 +644,7 @@ export interface FileRoutesById {
   '/carnet': typeof CarnetRoute
   '/carriere': typeof CarriereRoute
   '/ce1': typeof Ce1Route
+  '/ce1-decouverte': typeof Ce1DecouverteRoute
   '/ce1-francais': typeof Ce1FrancaisRoute
   '/ce1-maths': typeof Ce1MathsRoute
   '/chantier': typeof ChantierRoute
@@ -716,6 +725,7 @@ export interface FileRouteTypes {
     | '/carnet'
     | '/carriere'
     | '/ce1'
+    | '/ce1-decouverte'
     | '/ce1-francais'
     | '/ce1-maths'
     | '/chantier'
@@ -794,6 +804,7 @@ export interface FileRouteTypes {
     | '/carnet'
     | '/carriere'
     | '/ce1'
+    | '/ce1-decouverte'
     | '/ce1-francais'
     | '/ce1-maths'
     | '/chantier'
@@ -872,6 +883,7 @@ export interface FileRouteTypes {
     | '/carnet'
     | '/carriere'
     | '/ce1'
+    | '/ce1-decouverte'
     | '/ce1-francais'
     | '/ce1-maths'
     | '/chantier'
@@ -951,6 +963,7 @@ export interface RootRouteChildren {
   CarnetRoute: typeof CarnetRoute
   CarriereRoute: typeof CarriereRoute
   Ce1Route: typeof Ce1Route
+  Ce1DecouverteRoute: typeof Ce1DecouverteRoute
   Ce1FrancaisRoute: typeof Ce1FrancaisRoute
   Ce1MathsRoute: typeof Ce1MathsRoute
   ChantierRoute: typeof ChantierRoute
@@ -1095,6 +1108,13 @@ declare module '@tanstack/react-router' {
       path: '/ce1'
       fullPath: '/ce1'
       preLoaderRoute: typeof Ce1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ce1-decouverte': {
+      id: '/ce1-decouverte'
+      path: '/ce1-decouverte'
+      fullPath: '/ce1-decouverte'
+      preLoaderRoute: typeof Ce1DecouverteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ce1-francais': {
@@ -1567,6 +1587,7 @@ const rootRouteChildren: RootRouteChildren = {
   CarnetRoute: CarnetRoute,
   CarriereRoute: CarriereRoute,
   Ce1Route: Ce1Route,
+  Ce1DecouverteRoute: Ce1DecouverteRoute,
   Ce1FrancaisRoute: Ce1FrancaisRoute,
   Ce1MathsRoute: Ce1MathsRoute,
   ChantierRoute: ChantierRoute,

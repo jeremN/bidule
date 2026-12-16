@@ -1,3 +1,4 @@
+import {validStrip} from './ce1Discovery.ts';
 import { validLights } from './fireflies.ts';
 import { validCode } from './piafCode.ts';
 import { validRoad, validCircuits } from './roadKit.ts';
@@ -22,6 +23,8 @@ function valid(key:string,v:string,games:readonly string[]){
   if(/^story\.[a-z0-9-]+$/.test(key))return v==='1';
   if(/^cp\.world\.[0-5]$/.test(key))return /^[0-4]$/.test(v);
   if(/^cp\.math\.[0-3]$/.test(key))return /^[0-5]$/.test(v);
+  if(/^ce1\.world\.[0-4]$/.test(key))return /^[0-4]$/.test(v);
+  if(/^ce1\.strip\.[0-3]$/.test(key))return validStrip(Number(key.at(-1)),v);
   if(/^ce1\.math\.[0-3]$/.test(key))return /^[0-6]$/.test(v);
   if(/^ce1\.fr\.[0-5]$/.test(key))return /^[0-5]$/.test(v);
   if(/^cp\.fr\.[0-5]$/.test(key))return /^[0-5]$/.test(v);
