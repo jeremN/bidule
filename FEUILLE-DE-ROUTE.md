@@ -89,9 +89,23 @@ Le script `scripts/audit-lab.py` vérifie les cartes, les deux essais, les comma
 
 ## Phase 7 · Le piaf
 
-- [ ] Décliner le piaf BD avec des tenues adaptées aux activités et des gestes pour montrer, écouter et encourager.
-- [ ] Articuler la tête, les ailes et le bec de la mascotte 3D en conservant un coût réduit dans les huit mondes qui l’accueillent.
-- [ ] Vérifier les silhouettes, les mouvements, les consignes et le mode animations réduites sur petit et grand écran.
+- [x] Décliner le piaf BD avec des tenues adaptées aux activités et des gestes pour montrer, écouter et encourager.
+- [x] Articuler la tête, les ailes et le bec de la mascotte 3D en conservant un coût réduit dans les huit mondes qui l’accueillent.
+- [x] Vérifier les silhouettes, les mouvements, les consignes et le mode animations réduites sur petit et grand écran.
+
+Le piaf BD montre le détail à choisir puis écoute le récit au pique-nique. Il indique le tour de jeu aux tambours et encourage l’enfant quand l’observation est terminée. Les accessoires distinguent le jardin, la musique, l’eau et le goûter. Dans les mondes 3D, la tenue est liée à la scène. Les gestes sont conservés en pose fixe si l’appareil réduit les animations.
+
+Le script `scripts/audit-pilot.py` teste le toucher et le clavier, puis les huit apparitions 3D. Il vérifie les positions des pièces et le passage du mode animé au mode fixe. Les gros plans isolent le piaf de son décor pour vérifier la silhouette. Ils ne mesurent pas la fluidité du monde complet sur tablette.
+
+## Phase 8 · Grande section
+
+- [ ] Ouvrir la grande section dans « J’apprends », les suggestions du carnet et le guide parents. Conserver les données de petite et de moyenne section.
+- [ ] Langage et premières lectures. Repérer un son dans un mot, assembler les syllabes, raconter une histoire illustrée et relier les trois écritures.
+- [ ] Écriture. Composer de petits mots avec des lettres mobiles, puis préparer les gestes de l’écriture sur support réel et à l’écran.
+- [ ] Quantités et problèmes. Chercher la partie cachée jusqu’à dix, représenter un ajout ou un retrait, expliquer son raisonnement avec du matériel puis un dessin.
+- [ ] Formes et repérage. Reproduire un assemblage, suivre un plan, expliquer le trajet et le jouer avec un proche.
+- [ ] Sciences. Distinguer une prédiction d’une observation, comparer des objets qui roulent et garder une trace des essais. Relier le laboratoire aux activités.
+- [ ] Vérifier les liens avec le programme et proposer aux familles des prolongements de mouvement, d’expression artistique et d’éveil aux langues.
 
 ## Parcours à long terme
 

@@ -113,7 +113,7 @@ export default discovery('aquarium','L’aquarium','Plonge avec les poissons et 
       cylX(sub,.19,.09,blue,.59,2.95,0);
       cylY(sub,.31,.16,red,-.55,2.23,0);
       cylX(sub,.15,1,ink,-3.36,0,0);freeze(sub);
-      pilot(sub,ctx.onUpdate,-.8,1.99,.52,1);
+      pilot(sub,ctx.onUpdate,-.8,1.99,.52,1,'diver','point');
       const prop=grp(sub,-3.81,0,0);
       for(let i=0;i<3;i++){
         const arm=grp(prop);arm.rotation.x=2*Math.PI*i/3;

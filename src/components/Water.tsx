@@ -47,7 +47,7 @@ export function Water() {
     won={won} restart={() => {setOrder(samples()); advance(0); predict(undefined); finish(false);}}>
     <svg viewBox="0 0 360 238" className="water-tank" role="img" aria-label={tested ? result : item.name}>
       <rect width="360" height="238" fill="#fff6da"/>
-      <Pilot x={62} y={80} size={.98}/>
+      <Pilot x={62} y={81} size={.92} outfit="sailor" gesture={tested?"cheer":"point"}/>
       <path d="M12 85H348V214Q348 225 332 225H28Q12 225 12 214Z" fill="#97e2fa"/>
       <path d="M16 208Q49 187 101 207T228 211T344 196V221H16Z" fill="#f6ce7b"/>
       <g fill="#fff" opacity=".8">{[0,1,2,3].map(i => <circle key={i} cx={280+12*(i%2)} cy={173-18*i} r={7-i}/>)}</g>

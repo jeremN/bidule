@@ -161,7 +161,7 @@ export default discovery('eau','Le circuit de l’eau','Suis la rivière ! Fais 
       }
       cylY(boat,.037,.89,ink,-.99,2.31,0);
       box(boat,.57,.31,.05,gold,-1.26,2.55,0);
-      freeze(boat);pilot(boat,ctx.onUpdate,.02,1.84,0,.92);
+      freeze(boat);pilot(boat,ctx.onUpdate,.02,1.84,0,.92,'sailor','point');
       const gates=sides.map(s=>{
         const gate=grp(g,4,0,2*s);
         for(let i=0;i<5;i++)box(gate,.25,2.28,.39,wood,0,1.14,-s*(.2+.4*i));

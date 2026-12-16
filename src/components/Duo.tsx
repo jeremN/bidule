@@ -35,7 +35,7 @@ export function Describe(){
         <g stroke="#282443" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
           <path d="M5 0H63L57 85L158 75L157 94L57 106Q59 138 79 161H-5Z" fill="#b8794e"/>
           <path d="M-5 66Q24 87 39 59Q96 78 86 31Q113 37 117 -5H-5Z" fill="#53be76"/>
-          <Pilot x={124} y={78} size={.98}/>
+          <Pilot x={124} y={78} size={.95} outfit="garden" gesture={won?"cheer":topic?"listen":"point"}/>
           <path d="M103 153L278 144L333 220L60 229Z" fill="#ff8877"/>
           <path d="M99 175L283 166M83 205L306 195M150 158L134 220M202 156L207 216M246 155L272 211" stroke="#ffe2c6" strokeWidth="7"/>
         </g>

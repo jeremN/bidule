@@ -22,7 +22,7 @@ function clinic(g,ctx){
   }
   rbox(g,4.7,2.58,2.56,.23,mint,0,1.3,-7);
   rbox(g,5,.24,2.82,.11,white,0,2.63,-7);
-  pilot(g,ctx.onUpdate,0,2.75,-7,2.35);
+  pilot(g,ctx.onUpdate,0,2.75,-7,2.35,'medic','listen');
   for(let i=0;i<7;i++){
     const paw=grp(g,.48*Math.cos(i*Math.PI),.05,-4+i*2.35);
     oval(paw,blue,0,0,.19,.4,.04,.32);

@@ -1236,3 +1236,14 @@ html:not(.in-world) body,.world-loader{
 .lab-trial .lab-demo{max-width:min(100%,max(330px,68svh));margin:auto}
 .lab-trial .lab-demo:disabled{cursor:default}
 .lab-trial .lab-demo:enabled{cursor:pointer}
+
+.feedback button:has(.echo-guide){gap:6px;padding:6px 12px}
+.echo-guide{pointer-events:none;flex:none}
+@media(prefers-reduced-motion:no-preference){
+ .piaf-point{transform-origin:14px -14px;animation:piaf-show 280ms ease-out}
+ .piaf-listen{transform-origin:-12px -18px;animation:piaf-hear 240ms ease-out}
+ .piaf-wave{transform-origin:0 -16px;animation:piaf-cheer 300ms ease-out}
+}
+@keyframes piaf-show{from{transform:rotate(22deg)}60%{transform:rotate(-7deg)}}
+@keyframes piaf-hear{from{transform:rotate(-34deg)}}
+@keyframes piaf-cheer{from{transform:scaleY(.5)}60%{transform:scaleY(1.09)}}

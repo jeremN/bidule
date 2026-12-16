@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Pilot } from './Pilot';
 import { Activity } from './Activity';
 import { challenge, complete, read } from './progress';
 
@@ -99,6 +100,9 @@ export function Echo() {
     <div className="feedback" aria-live="polite">
       {done ? !won && <button className="engins-link" onClick={next}>Bravo ! Suite →</button> :
         <button className="engins-link" disabled={playing} onClick={listen}>
+          <svg className="echo-guide" width="56" viewBox="0 0 118 82" aria-hidden="true">
+            <Pilot x={60} y={78} outfit="music" gesture={playing||!notes.length?'listen':'point'}/>
+          </svg>
           {playing ? 'Écoute…' : !notes.length ? '▶ Écouter' : retry ? 'Encore ? ↻ Réécouter' : 'À toi ! ↻ Réécouter'}
         </button>}
     </div>

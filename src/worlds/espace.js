@@ -444,7 +444,7 @@ const base = {
       const st = makeStation('rover'), S = st.g, START = -4.5, END = 4;
       const m = grp(S, START, 0, 0); st.m = m; st.lastX = START;
       const body = grp(m, 0, 1.0, 0);
-      pilot(body, onUpdate, -.17, .3, .27, .65);
+      pilot(body, onUpdate, -.17, .3, .27, .65,'space','wave');
       rbox(body, 1.9, 0.45, 1.25, 0.06, SM.white, 0, 0, 0); rbox(body, 1.95, 0.08, 1.3, 0.03, SM.gold, 0, 0.26, 0, 0.01);
       fittings(body, d => {
         for (const x of [-.854,.854]) {

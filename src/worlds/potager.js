@@ -35,7 +35,7 @@ function landscape(g,ctx){
     rbox(g,10,.34,5.48,.15,soil,s*7,.36,-5);
   }
   for(let i=0;i<8;i++)rbox(g,2.48,.18,1.94,.08,0xffd798,0,.1,-8.6+2.53*i);
-  pilot(g,ctx.onUpdate,-.2,.22,-4,2.4);
+  pilot(g,ctx.onUpdate,-.2,.22,-4,2.4,'garden','point');
 }
 function bed(g){
   const frame=grp(g);

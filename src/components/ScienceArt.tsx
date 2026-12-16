@@ -27,7 +27,7 @@ function Figure({topic,second,k}:{topic:Investigation;second:boolean;k:number}){
           <path d="M170 58Q181 36 201 29"/>
           {second&&<path d="M168 43Q178 26 195 20M295 114Q284 136 264 143M300 127Q289 145 272 152"/>}
         </g>}
-        <Pilot x={98} y={175} size={.65}/>
+        <Pilot x={98} y={175} size={.65} outfit="garden" gesture="point"/>
       </>;
     case 'shadowSize': {
       const x=second?202-87*k:202;

@@ -26,7 +26,7 @@ export default discovery('boulangerie','La boulangerie','Du grain de blé au pai
       loaf(g,x,1.21+i*1.44,7).scale.setScalar(.67);
       for(const s of sides)box(g,.17,4.7,.17,wood,x+s*1.88,2.35,6.1);
     }
-    pilot(g,ctx.onUpdate,1,0,-6,2.5);
+    pilot(g,ctx.onUpdate,1,0,-6,2.5,'baker','wave');
   },{
     moulin:{name:'Le moulin',verb:'Moudre',at:[-8,-4],height:8,elevation:.94,width:11,
       use:'Le moulin transforme le blé en farine.',how:'Le vent fait tourner les ailes. Elles entraînent des pierres qui écrasent les grains.',

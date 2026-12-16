@@ -141,7 +141,7 @@ export default discovery('musique','La musique','Écoute le tambour, le piano, l
       for(let i=0;i<4;i++)cylY(g,.56,.53,0x60317e,s*14,.25,-5+4*i);
     }
     for(let i=-6;i<=6;i++)oval(g,gold,i*2.15,6.42,-8.94,.26,.26,.26);
-    pilot(g,ctx.onUpdate,0,0,-5,2.3);
+    pilot(g,ctx.onUpdate,0,0,-5,2.3,'music','sing');
   },{
     tambour:{name:'Le tambour',verb:'Jouer',at:[-7,-3],height:6,
       use:'Il donne le rythme de la musique.',how:'Les baguettes frappent la peau tendue. Elle vibre et on entend le son.',

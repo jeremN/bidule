@@ -89,7 +89,7 @@ export function comicCard(id:Scene){
       <path d="M126 73Q102 38 135 17Q184 -3 194 43Q201 84 153 85L129 100Z" fill="#fffdf2"/>
       <path d="M141 37Q146 22 162 29Q176 40 158 48L155 54M155 66V67" strokeWidth="8"/>
     </Panel>;
-    case 'snack':return <Panel sky="#ffe7ad"><Pilot x={58} y={102} size={1.04}/><Pilot x={152} y={102} size={1.04} flip/>
+    case 'snack':return <Panel sky="#ffe7ad"><Pilot x={58} y={102} size={1} outfit="baker"/><Pilot x={152} y={102} size={1.04} flip/>
       <path d="M0 96H210V140H0Z" fill="#ff8973"/>
       {[62,148].map(x=><g key={x} transform={'translate('+x+' 107)'}><ellipse rx="39" ry="17" fill="#fffdf6"/><ellipse cy="-6" rx="25" ry="14" fill="#f3a955"/><path d="M-9 -6H-8M4 -12H5M10 -4H11" strokeWidth="6"/></g>)}</Panel>;
     case 'actions':return <Panel sky="#fbb0a0"><Pilot x={104} y={103} size={1.32}/><Book/><path d="M34 34L22 23M169 37L184 27" stroke="white" strokeWidth="7"/></Panel>;

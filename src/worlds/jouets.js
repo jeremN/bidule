@@ -76,7 +76,7 @@ export default discovery('jouets','La fabrique de jouets','De la première roue 
     }
     const desk=grp(g,0,0,-6);
     rbox(desk,3,1.5,2,.2,blue,0,.75,0);
-    pilot(desk,ctx.onUpdate,0,1.5,0,2);
+    pilot(desk,ctx.onUpdate,0,1.5,0,2,'pilot','wave');
   },{
     roues:{name:'Les roues',verb:'Assembler',at:[-7,-3],height:4.7,width:13,
       use:'Avec quatre roues, la petite voiture peut rouler.',how:'La machine place chaque roue sur une petite barre appelée axe.',
