@@ -1,3 +1,4 @@
+import { family } from './family';
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { lessonArt } from './LessonArt';
@@ -50,6 +51,9 @@ export function ReviewShelf({today,refresh}:{today:ReturnType<typeof choicesForT
         <h3>À découvrir <small>{grades[today.grade]}</small></h3>
         <GameCard id={today.suggestion}/>
       </div>}
+      <Link className="engins-link family-choice" to="/famille" onClick={()=>say(family[today.theme].title)}>
+        En famille · {family[today.theme].title} →
+      </Link>
     </section>
   </>;
 }

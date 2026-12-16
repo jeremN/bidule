@@ -145,7 +145,7 @@ Les tests vérifient les liens entre les mots et les actions. Les scripts `scrip
 - [x] Ajouter des profils locaux en préservant les données déjà présentes sur l’appareil.
 - [x] Permettre aux parents de sauvegarder, exporter et restaurer le carnet.
 - [x] Personnaliser les révisions selon le profil, les centres d’intérêt et les activités récentes.
-- [ ] Relier les découvertes à des jeux physiques et à des fiches familiales utilisables hors écran.
+- [x] Relier les découvertes à des jeux physiques et à des fiches familiales utilisables hors écran.
 - [ ] Rendre le contenu disponible hors connexion et vérifier les mises à jour.
 
 Le premier lot de la phase 10 propose six personnages dans l’espace parents. Le piaf conserve les données des versions précédentes sans déplacer les clés. Les nouveaux carnets sont vides et indépendants. À partir du deuxième profil, l’accueil propose de choisir qui joue. Un onglet ouvert conserve son joueur jusqu’au prochain choix ou rechargement. Les profils sont accessibles à toute la famille sur le même navigateur.
@@ -161,6 +161,10 @@ Le troisième lot ajoute six thèmes illustrés dans le carnet. « On réessaie 
 « À découvrir » propose un jeu inédit de la dernière section de maternelle jouée ou de la section choisie dans l’espace parents. Le dernier cœur sélectionné est prioritaire. Sans favoris, le carnet s’appuie sur les visites et activités des sept derniers jours. Les dates de jeu sont déduites des échéances existantes. Les thèmes et le choix de section sont propres à chaque profil et inclus dans le fichier de sauvegarde.
 
 Les scripts `scripts/audit-revisions.py` et `scripts/audit-backups.py` contrôlent au toucher simulé et au clavier les sélections, l’accès aux jeux, les réglages, la persistance, le transfert et le refus d’écriture.
+
+Le quatrième lot relie les six thèmes du carnet aux fiches « En famille ». Les jeux de déplacement, de transport, d’observation du vent, de rythme, d’assemblage et de tri se pratiquent avec un adulte et du matériel courant. Chaque fiche présente trois variantes, un objectif, une question pour discuter et une zone à compléter au crayon. La première proposition suit le profil. Le choix du niveau sur la fiche est temporaire. On peut écouter la consigne, imprimer une fiche ou le livret et retrouver un jeu de la même section.
+
+Le script `scripts/audit-family.py` vérifie les 18 variantes au toucher simulé et au clavier, le choix du carnet, les liens, les consignes avec une voix simulée et la programmation des quatre sons du rythme. Les PDF produits dans Chromium comptent une page A4 par fiche. L’essai des jeux en famille, la restitution sonore et l’impression sur papier restent à apprécier sur place.
 
 ## Parcours à long terme
 

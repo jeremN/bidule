@@ -16,6 +16,8 @@ Dans **Le circuit de l’eau**, les flèches représentent l’évaporation invi
 
 **Profils de la famille** se trouve dans l’espace parents. Le piaf garde les anciennes données. Choisis « Ajouter un profil » puis un personnage pour ouvrir un carnet vide. Jusqu’à six enfants peuvent avoir leurs propres créations, visites, réglages et révisions. Le prénom est facultatif. Dès le deuxième profil, les personnages apparaissent sur l’accueil. Les profils sont partagés sur cet appareil dans ce navigateur et accessibles sans code. Le dernier choix est repris à l’ouverture ou au rechargement. Un autre onglet déjà ouvert conserve le joueur avec lequel la partie a commencé.
 
+**En famille** est accessible depuis le carnet et l’espace parents. Le défilé des animaux, le chantier des coussins, l’arbre dans le vent, l’écho du piaf, les vitraux de papier et la tournée des chaussettes se jouent sans imprimante. Le sélecteur met en évidence la variante de petite, moyenne ou grande section et adapte la consigne vocale pour cette séance. « Imprimer la fiche » garde les trois niveaux sur une page A4. « Imprimer les 6 fiches » prépare le livret entier.
+
 **Sauvegarde du carnet** dans l’espace parents permet de transférer un profil vers un autre appareil.
 
 1. Sélectionne le personnage et touche « Télécharger le carnet ». Le fichier JSON contient le surnom éventuel et les créations en clair. Conserve-le dans un endroit privé.
@@ -198,3 +200,5 @@ Le script `python scripts/audit-profiles.py` vérifie les profils sur deux forma
 Le script `python scripts/audit-backups.py` contrôle les téléchargements, les transferts de carnet, les restaurations et la reprise depuis un autre onglet.
 
 Le script `python scripts/audit-revisions.py` teste les thèmes, les choix de section, les suggestions illustrées et le lien avec les menus des jeux.
+
+Le script `python scripts/audit-family.py` parcourt les fiches et contrôle la pagination et le texte des PDF avec `pdfinfo` et `pdftotext`.

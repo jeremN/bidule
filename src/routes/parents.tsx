@@ -58,6 +58,11 @@ function ParentReport({changed,restored}:{changed:(done?:boolean)=>void;restored
       <small>Pour les révisions, les échéances les plus anciennes passent en premier. À nombre de jours de retard égal, on privilégie les parties avec aide ou erreur, puis les thèmes préférés. Les autres activités restent accessibles.</small>
       <Link className="engins-link" to="/carnet">Choisir les thèmes →</Link>
     </section>
+    <section className="settings">
+      <h2>Jouer hors écran</h2>
+      <p>Six fiches à faire ensemble, avec une variante par section de maternelle. À lire, écouter ou imprimer.</p>
+      <Link className="engins-link" to="/famille">Fiches en famille →</Link>
+    </section>
     <Backups changed={()=>{changed(true);window.scrollTo(0,0);}}/>
     <Cycle/>
     <section className="settings">

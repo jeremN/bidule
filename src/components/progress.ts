@@ -321,7 +321,7 @@ export function choicesForToday(now=Date.now()){
   const unplayed=history.filter(g=>g.section===grade&&!g.count&&!g.due);
   const candidates=new Set(unplayed.map(g=>g.id));
   const discovery=[...topics].reverse().flatMap(i=>[...interests[i].games]).find(id=>candidates.has(id));
-  return {grade,revisit,suggestion:discovery??unplayed[0]?.id,played:history.filter(g=>g.count>0).sort((a,b)=>b.last-a.last).map(g=>g.id)};
+  return {grade,revisit,theme:topics.at(-1)??0,suggestion:discovery??unplayed[0]?.id,played:history.filter(g=>g.count>0).sort((a,b)=>b.last-a.last).map(g=>g.id)};
 }
 
 export function review(section:Section){
