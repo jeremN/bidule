@@ -1803,3 +1803,26 @@ html:not(.in-world) body,.world-loader{
 .road-cars svg{display:block;width:100%;margin:auto;max-width:78px}
 .racing .road-go{background:#88edbe;min-width:145px;font-size:23px}
 .racing p{margin:19px auto 10px}
+
+.code-garden{display:block;width:100%}
+.coding .code-garden{border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px var(--ink);overflow:hidden}
+.code-level{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:10px auto 14px;gap:6px}
+.code-level .engins-link{font-size:16px;padding:4px;justify-content:center}
+.code-strip,.code-pad{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:12px auto}
+.code-strip{background:#fffaf0;border:3px solid var(--ink);border-radius:18px;padding:10px 5px;max-width:320px;min-height:74px}
+.code-strip button,.code-pad button{position:relative;width:48px;height:48px;border-radius:12px;border:3px solid var(--ink);box-shadow:0 3px var(--ink);font:800 29px/1 system-ui;padding:0}
+.code-pad button{width:58px;height:53px;font-size:34px}
+.code-strip small{position:absolute;bottom:-4px;right:-5px;font:600 14px var(--f-display);background:#fff8ce;border:2px solid;border-radius:9px;padding-inline:2px}
+.coding [data-dir="0"]{background:#ffc761}
+.coding [data-dir="1"]{background:#ff8681}
+.coding [data-dir="2"]{background:#7ee6ad}
+.coding [data-dir="3"]{background:#7ed5ff}
+.coding .code-strip button:disabled{opacity:1}
+.code-strip [aria-current],.code-strip [aria-pressed=true],.code-pad [data-hint=true]{outline:4px solid #6c2baf;outline-offset:1px;z-index:1}
+.code-strip [data-error=true]{outline-color:#e22b23}
+.code-play button:first-child{background:#95eebe}
+.coding p[role=status]{min-height:45px;margin:14px auto 0}
+@media(prefers-reduced-motion:no-preference){.code-pilot{transition:transform .28s cubic-bezier(.22,1,.36,1)}}
+@media(max-width:420px){.coding h1{font-size:26px}.code-strip{gap:6px}.code-level strong{font-size:17px}}
+.code-strip button,.code-pad button{display:grid;place-items:center}
+.code-strip button:has(small) svg{width:24px;transform:translate(-3px,-4px)}

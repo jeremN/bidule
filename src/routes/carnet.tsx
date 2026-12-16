@@ -1,3 +1,5 @@
+import { CodeGarden } from '../components/CodeGarden';
+import { gardens,program,run,won } from '../components/piafCode';
 import { RoadScene } from '../components/RoadScene';
 import { circuits } from '../components/roadKit';
 import { BlockScene } from '../components/BlockScene';
@@ -27,7 +29,8 @@ function collect() {
     .filter(entry => entry.date > 0).sort((a,b) => b.date-a.date);
   const today=choicesForToday();
   const finished = books.filter(s=>read('story.'+s.id));
-  return {visits,today,finished,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  const codes=gardens.map((g,i)=>program(read('garden.'+(i+1))));
+  return {visits,today,finished,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -43,6 +46,16 @@ function Notebook() {
       <ReviewShelf today={book.today} refresh={()=>setBook({...book,today:choicesForToday()})}/>
       <TrialHistory/>
       <MyTales/>
+      {book.codes.some(code=>code.length>0)&&<section>
+        <h2>Mes programmes</h2>
+        <div className="stickers">{book.codes.map((code,i)=>{
+          if(!code.length)return null;
+          const garden=gardens[i],state=run(garden,code).at(-1)!;
+          return <Link className="world" key={i} to="/programmer" search={{jardin:i+1}}>
+            <CodeGarden garden={garden} state={state} done={won(garden,state)}/><strong>Jardin {i+1}</strong>
+          </Link>;
+        })}</div>
+      </section>}
       {book.roads.length>0&&<section>
         <h2>Mes circuits</h2>
         <div className="stickers">{book.roads.map((road,i)=>

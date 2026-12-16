@@ -1,3 +1,5 @@
+import { CodeGarden } from '../components/CodeGarden';
+import { gardens,initial } from '../components/piafCode';
 import { RoadScene } from '../components/RoadScene';
 import { demo } from '../components/roadKit';
 import { BlockScene } from '../components/BlockScene';
@@ -79,6 +81,20 @@ function Workshops(){
         </div>
         <div className="world-title"><h2>Mon circuit</h2><b aria-hidden="true"/></div>
         <p>Trace la route et fais rouler ton véhicule.</p>
+      </Link>
+      <Link className="world" to="/programmer" onClick={()=>say('Je programme')}>
+        <div className="atlas-cover" aria-hidden="true">
+          <svg viewBox="0 0 320 205">
+            <rect width="320" height="205" fill="#ffdd94"/>
+            <svg x="35" y="0" width="250" height="150"><CodeGarden garden={gardens[1]} state={initial(gardens[1])} done={false}/></svg>
+            {[0,1,2,3].map(i=><g key={i} transform={'translate('+(85+i*50)+' 177)'}>
+              <rect x="-21" y="-21" width="42" height="42" rx="8" fill={i<2?'#7ed5ff':'#ff8681'} stroke="#282443" strokeWidth="3"/>
+              <path d="M-12 0H12M3-9L12 0L3 9" transform={i<2?'':'rotate(-90)'} stroke="#282443" strokeWidth="5" strokeLinecap="round" fill="none"/>
+            </g>)}
+          </svg>
+        </div>
+        <div className="world-title"><h2>Je programme</h2><b aria-hidden="true"/></div>
+        <p>Guide le piaf jusqu’au panier de cerises.</p>
       </Link>
     </nav>
     <Link className="engins-link" to="/mission/$jeu" params={{jeu:'guided'}}>Dessin guidé →</Link>

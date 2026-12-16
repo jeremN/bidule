@@ -1,3 +1,4 @@
+import { validCode } from './piafCode.ts';
 import { validRoad, validCircuits } from './roadKit.ts';
 import { validBoard, validModels } from './buildingKit.ts';
 // The file contains relative keys only. Never accept a profile selector from a file.
@@ -18,6 +19,7 @@ function valid(key:string,v:string,games:readonly string[]){
   if(/^visit\.\/[a-z0-9-]+$/.test(key))return numeric.test(v);
   if(/^page\.[a-z0-9-]+$/.test(key))return /^[0-3]:[01]$/.test(v);
   if(/^story\.[a-z0-9-]+$/.test(key))return v==='1';
+  if(/^garden\.[1-6]$/.test(key))return validCode(JSON.parse(v));
   if(/^track\.(new|road-\d+)$/.test(key))return v==='null'||validRoad(JSON.parse(v));
   if(/^bricks\.(new|blocks-\d+)$/.test(key))return v==='null'||validBoard(JSON.parse(v));
   if(/^draft\.(new|art-\d+)$/.test(key))return v==='null'||strokes(JSON.parse(v));

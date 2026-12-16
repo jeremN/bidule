@@ -227,7 +227,7 @@ Les 167 tests passent, ainsi que le typage, le lint et la compilation. Route inc
 - [x] Dessin et musique. Regrouper les ateliers, enrichir les outils et vérifier la reprise des créations du carnet.
 - [x] Construction libre en 3D. Assembler, tourner, observer sous plusieurs angles et retrouver ses constructions.
 - [x] Circuits. Tracer un trajet, faire circuler un véhicule et corriger le parcours.
-- [ ] Programmation par blocs. Préparer une suite d’actions, suivre son exécution pas à pas et la modifier.
+- [x] Programmation par blocs. Préparer une suite d’actions, suivre son exécution pas à pas et la modifier.
 - [ ] Logique et mémoire. Varier les défis avec des niveaux progressifs, des indices et du jeu libre.
 
 **Dessin et musique.** « Je crée » mène à la page illustrée des ateliers. Dans le dessin, poser un rond, un carré ou un triangle puis essayer à nouveau en faisant glisser le doigt pour modifier la taille. Les formes sont conservées comme des tracés ordinaires. Au clavier, déplacer le repère avec les flèches et poser une marque avec espace. « Nouvelle feuille » ne masque plus un dessin du carnet avec un brouillon vide. En musique, écouter les mêmes notes avec trois timbres et trois vitesses. Le carnet et les sauvegardes conservent les réglages et acceptent les anciennes créations.
@@ -241,6 +241,10 @@ Contrôles du lot avec 172 tests, lint, typage, compilation et présence dans le
 **Circuits.** Tracer au doigt, à la souris ou case par case sur une grille de cinq par cinq. Les « + » indiquent les prolongements possibles. Un chemin ouvert suffit pour rouler. Revenir au départ permet de fermer une boucle. La voiture, le bus et le tracteur suivent les virages, par étapes si la réduction des mouvements est activée. Le tracé se corrige même après rechargement. Chaque circuit enregistré a sa vignette dans le carnet, son brouillon et une place dans la sauvegarde du profil.
 
 Contrôles du lot avec 175 tests, lint, typage, compilation et présence dans le paquet hors connexion. Le script `python scripts/audit-roads.py` vérifie le tracé continu et les gestes rapides, le refus des sauts, les corrections, le départ, l’arrêt, l’arrivée et la reprise depuis le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750. Toucher simulé, souris et clavier.
+
+**Programmation par blocs.** Dans six jardins, préparer jusqu’à dix instructions pour ramasser les cerises puis rejoindre le panier. Les flèches indiquent des directions à l’écran. « ×2 » répète la flèche sélectionnée, ou la dernière ajoutée. Le dernier jardin nécessite des répétitions. Suivre le bloc en cours, mettre en pause ou avancer d’un seul pas, y compris au milieu d’un bloc double. Une erreur laisse le piaf sur la dernière case accessible. L’indice tient compte des fruits restants et des emplacements disponibles. Chaque programme se retrouve dans le carnet du profil et sa sauvegarde.
+
+Contrôles du lot avec 180 tests, lint, typage, compilation et présence dans le paquet hors connexion. Le script `python scripts/audit-code.py` vérifie les six parcours à 320 × 650 et 960 × 750, la pause, les collisions, les corrections, les indices et la reprise depuis le carnet. Toucher simulé, souris et clavier dans Chromium. Déclenchement et désactivation de la synthèse vocale contrôlés sans écoute réelle.
 
 ## Parcours à long terme
 
