@@ -14,6 +14,8 @@ Dans « Les fossiles », six fouilles se font au doigt, à la souris ou au clavi
 
 Dans « Le ciel et l’espace », explore le Soleil, les huit planètes dans l’ordre, la Lune et un satellite artificiel. Fais glisser un objet sur son orbite, avance avec le bouton ou utilise les flèches du clavier sur le curseur. Onze devinettes et cinq liens vers les trois dioramas spatiaux prolongent la découverte.
 
+**Les grandes questions** réunit neuf questions à écouter. Touche l’image pour avancer à ton rythme dans l’explication en trois étapes. Chaque fiche propose une observation en famille, une expérience au laboratoire et un monde à visiter.
+
 **Je lis** propose trois aventures à deux fins, trois premières lectures avec écoute mot par mot et trois documentaires illustrés qui débouchent sur un monde en 3D. Dans **J’invente une histoire**, quatre choix en images donnent 81 récits possibles à retrouver dans la bibliothèque et le carnet sur cet appareil. Le lecteur mémorise la page en cours et utilise les voix disponibles dans le navigateur. Dans **Je crée**, dessine, ajoute des tampons et compose une mélodie de 24 notes maximum. « Garder » ajoute la création au carnet local, où elle reste modifiable. Le dessin est téléchargeable en SVG.
 
 Dans **J’explore → La météo**, choisis le temps, la saison et le jour ou la nuit. La station permet de modifier le vent, la température et la quantité de pluie avec un curseur. Les valeurs illustrent la scène et ne proviennent pas de relevés réels. La pluie et le vent ont de courts effets sonores. La mission « Les secrets du ciel » permet de retrouver la pluie, l’arc-en-ciel et la neige. En revenant à la vallée, tu retrouves le temps que tu avais choisi.

@@ -1,3 +1,4 @@
+import { QuestionArt } from '../components/QuestionArt';
 import { SkyCover } from '../components/SkyArt';
 import { Reconstruction } from '../components/FossilArt';
 import { fossils } from '../components/fossils';
@@ -47,6 +48,11 @@ function Encyclopedia(){
         <div className="atlas-cover"><SkyCover/></div>
         <div className="world-title"><h2>Le ciel et l’espace</h2><b aria-hidden="true"/></div>
         <p>Qui tourne autour de la Terre ?</p>
+      </Link>
+      <Link className="world" to="/questions" onClick={()=>say('Les grandes questions. Choisis un dessin.')}>
+        <div className="atlas-cover fauna-cover"><QuestionArt id="rainbow"/></div>
+        <div className="world-title"><h2>Les grandes questions</h2><b aria-hidden="true"/></div>
+        <p>Pourquoi il pleut ? Le vent, c’est quoi ?</p>
       </Link>
     </nav>
   </main>;

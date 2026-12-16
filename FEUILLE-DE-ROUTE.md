@@ -198,7 +198,7 @@ Les deux cartes et les deux missions portent le catalogue à 38 mondes. Contrôl
 - [x] Les animaux. Comparer les milieux, les façons de se déplacer, les régimes alimentaires et les petits.
 - [x] Les fossiles et la préhistoire. Distinguer traces observées et reconstitutions, comparer des espèces et retrouver le diorama.
 - [x] Le ciel et l’espace. Distinguer étoiles, planètes et satellites, relier les observations aux trois mondes spatiaux.
-- [ ] Les grandes questions. Partir d’une question d’enfant, proposer une réponse courte à écouter et une observation à essayer ensemble.
+- [x] Les grandes questions. Partir d’une question d’enfant, proposer une réponse courte à écouter et une observation à essayer ensemble.
 
 Relier les fiches aux mondes et aux activités existantes, garder les entrées illustrées accessibles sans lecture et proposer un approfondissement facultatif avec des références pour les adultes.
 
@@ -217,6 +217,18 @@ Contrôles avec 161 tests dont les quinze comparaisons, lint, typage et compilat
 **Le ciel et l’espace.** Onze fiches à écouter, les huit planètes numérotées à partir du Soleil et des devinettes avec indices. Le modèle d’orbite distingue le trajet d’une planète autour du Soleil de celui de la Lune et d’un satellite artificiel autour de la Terre. Pour faciliter la manipulation, les orbites sont circulaires et les tailles et distances sont simplifiées. Cinq accès permettent de retrouver la fusée, le satellite, le télescope, l’habitat lunaire et le rover après « Jouer ». À refaire ensemble, tourner autour d’un adulte qui représente le Soleil puis faire tourner une balle autour d’un globe.
 
 Vérifications avec 165 tests, lint, typage et compilation. Le script `python scripts/audit-sky.py` contrôle les onze fiches, les déplacements, les indices, les réponses et les cinq cadrages 3D. Les neuf étapes des trois missions spatiales ont été rejouées avec `scripts/audit-missions.py`. Toucher simulé à 320 × 650, souris et clavier à 960 × 750, contrôle des phrases sans écoute réelle.
+
+**Les grandes questions.** Neuf scènes BD sur la pluie, l’arc-en-ciel, le vent, les ombres, la voix, la flottaison, les abeilles, la germination et les étoiles. Une réponse courte à écouter et trois images à parcourir à son rythme. Chaque question mène à une observation avec un adulte, un complément avec référence, une expérience et un diorama.
+
+Les 167 tests passent, ainsi que le typage, le lint et la compilation. Route incluse dans le paquet hors connexion. Le script `python scripts/audit-questions.py` vérifie les 27 étapes, les liens, la relecture et les réglages de voix à 320 × 650 et 960 × 750. Toucher simulé, clavier et souris dans Chromium. Phrases vérifiées sans écoute réelle.
+
+## Phase 13 · Ateliers
+
+- [ ] Dessin et musique. Regrouper les ateliers, enrichir les outils et vérifier la reprise des créations du carnet.
+- [ ] Construction libre en 3D. Assembler, tourner, observer sous plusieurs angles et retrouver ses constructions.
+- [ ] Circuits. Tracer un trajet, faire circuler un véhicule et corriger le parcours.
+- [ ] Programmation par blocs. Préparer une suite d’actions, suivre son exécution pas à pas et la modifier.
+- [ ] Logique et mémoire. Varier les défis avec des niveaux progressifs, des indices et du jeu libre.
 
 ## Parcours à long terme
 
