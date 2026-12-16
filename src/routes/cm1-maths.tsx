@@ -40,7 +40,7 @@ function Lesson({topic}:{topic:number}){
   return <main className="hub studio cp-french ce-maths">
     <nav className="game-nav"><Link className="engins-link" to="/cm1" hash="maths">‹ Mon CM1</Link>
       <Link to="/carnet" className="engins-link">Mon carnet</Link></nav>
-    <h1>{topics[topic]}</h1>
+    <h1>{loaded?topics[topic]:'Mathématiques'}</h1>
     <nav className="cp-steps" aria-label="Étapes">
       {Array.from({length:levels},(_,i)=><button key={i} aria-label={'Exercice '+(i+1)} aria-current={step===i?'step':undefined}
         disabled={!loaded||i>best} onClick={()=>go(i)}>{i+1}</button>)}

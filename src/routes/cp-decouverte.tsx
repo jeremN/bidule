@@ -41,7 +41,7 @@ function Lesson({topic}:{topic:number}){
   return <main className="hub studio cp-french field-trip">
     <nav className="game-nav"><Link className="engins-link" to="/cp" hash="monde">‹ Mon CP</Link>
       <Link to="/carnet" className="engins-link">Mon carnet</Link></nav>
-    <h1>{title}</h1>
+    <h1>{loaded?title:'Découverte du monde'}</h1>
     <nav className="cp-steps" aria-label="Étapes">
       {tasks.map((_,i)=><button key={i} aria-label={'Étape '+(i+1)} aria-current={step===i?'step':undefined}
         disabled={!loaded||i>best} onClick={()=>go(i)}>{i+1}</button>)}

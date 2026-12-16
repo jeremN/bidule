@@ -38,7 +38,7 @@ function Lesson({i}:{i:number}){
   return <main className="hub studio cp-french">
     <nav className="game-nav"><Link className="engins-link" to="/cp">‹ Mon CP</Link>
       <Link to="/carnet" className="engins-link">Mon carnet</Link></nav>
-    <h1>{i+1} · {stages[stage]}</h1>
+    <h1>{ready?(i+1)+' · '+stages[stage]:'Français'}</h1>
     <nav className="cp-steps" aria-label="Étapes">
       {stages.map((s,n)=><button key={s} aria-label={s} aria-current={stage===n?'step':undefined}
         disabled={!ready||n>best} onClick={()=>go(n)}>{n+1}</button>)}

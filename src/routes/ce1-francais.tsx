@@ -40,7 +40,7 @@ function Reader({i}:{i:number}){
   return <main className="hub studio cp-french ce-reader">
     <nav className="game-nav"><Link className="engins-link" to="/ce1" hash="francais">‹ Mon CE1</Link>
       <Link to="/carnet" className="engins-link">Mon carnet</Link></nav>
-    <h1>{tale.title}</h1>
+    <h1>{loaded?tale.title:'Français'}</h1>
     <nav className="cp-steps" aria-label="Étapes">
       {phases.map((label,j)=><button key={j} aria-label={label} aria-current={step===j?'step':undefined}
         disabled={!loaded||j>best} onClick={()=>go(j)}>{j+1}</button>)}

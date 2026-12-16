@@ -37,6 +37,7 @@ import { Route as Cm1MathsRouteImport } from './routes/cm1-maths'
 import { Route as Cm1SciencesRouteImport } from './routes/cm1-sciences'
 import { Route as Cm2RouteImport } from './routes/cm2'
 import { Route as Cm2FrancaisRouteImport } from './routes/cm2-francais'
+import { Route as Cm2MathsRouteImport } from './routes/cm2-maths'
 import { Route as ComposerRouteImport } from './routes/composer'
 import { Route as ConstruireRouteImport } from './routes/construire'
 import { Route as CorpsRouteImport } from './routes/corps'
@@ -236,6 +237,11 @@ const Cm2Route = Cm2RouteImport.update({
 const Cm2FrancaisRoute = Cm2FrancaisRouteImport.update({
   id: '/cm2-francais',
   path: '/cm2-francais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Cm2MathsRoute = Cm2MathsRouteImport.update({
+  id: '/cm2-maths',
+  path: '/cm2-maths',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComposerRoute = ComposerRouteImport.update({
@@ -568,6 +574,7 @@ export interface FileRoutesByFullPath {
   '/cm1-sciences': typeof Cm1SciencesRoute
   '/cm2': typeof Cm2Route
   '/cm2-francais': typeof Cm2FrancaisRoute
+  '/cm2-maths': typeof Cm2MathsRoute
   '/composer': typeof ComposerRoute
   '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
@@ -658,6 +665,7 @@ export interface FileRoutesByTo {
   '/cm1-sciences': typeof Cm1SciencesRoute
   '/cm2': typeof Cm2Route
   '/cm2-francais': typeof Cm2FrancaisRoute
+  '/cm2-maths': typeof Cm2MathsRoute
   '/composer': typeof ComposerRoute
   '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
@@ -749,6 +757,7 @@ export interface FileRoutesById {
   '/cm1-sciences': typeof Cm1SciencesRoute
   '/cm2': typeof Cm2Route
   '/cm2-francais': typeof Cm2FrancaisRoute
+  '/cm2-maths': typeof Cm2MathsRoute
   '/composer': typeof ComposerRoute
   '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
@@ -841,6 +850,7 @@ export interface FileRouteTypes {
     | '/cm1-sciences'
     | '/cm2'
     | '/cm2-francais'
+    | '/cm2-maths'
     | '/composer'
     | '/construire'
     | '/corps'
@@ -931,6 +941,7 @@ export interface FileRouteTypes {
     | '/cm1-sciences'
     | '/cm2'
     | '/cm2-francais'
+    | '/cm2-maths'
     | '/composer'
     | '/construire'
     | '/corps'
@@ -1021,6 +1032,7 @@ export interface FileRouteTypes {
     | '/cm1-sciences'
     | '/cm2'
     | '/cm2-francais'
+    | '/cm2-maths'
     | '/composer'
     | '/construire'
     | '/corps'
@@ -1112,6 +1124,7 @@ export interface RootRouteChildren {
   Cm1SciencesRoute: typeof Cm1SciencesRoute
   Cm2Route: typeof Cm2Route
   Cm2FrancaisRoute: typeof Cm2FrancaisRoute
+  Cm2MathsRoute: typeof Cm2MathsRoute
   ComposerRoute: typeof ComposerRoute
   ConstruireRoute: typeof ConstruireRoute
   CorpsRoute: typeof CorpsRoute
@@ -1370,6 +1383,13 @@ declare module '@tanstack/react-router' {
       path: '/cm2-francais'
       fullPath: '/cm2-francais'
       preLoaderRoute: typeof Cm2FrancaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cm2-maths': {
+      id: '/cm2-maths'
+      path: '/cm2-maths'
+      fullPath: '/cm2-maths'
+      preLoaderRoute: typeof Cm2MathsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/composer': {
@@ -1824,6 +1844,7 @@ const rootRouteChildren: RootRouteChildren = {
   Cm1SciencesRoute: Cm1SciencesRoute,
   Cm2Route: Cm2Route,
   Cm2FrancaisRoute: Cm2FrancaisRoute,
+  Cm2MathsRoute: Cm2MathsRoute,
   ComposerRoute: ComposerRoute,
   ConstruireRoute: ConstruireRoute,
   CorpsRoute: CorpsRoute,

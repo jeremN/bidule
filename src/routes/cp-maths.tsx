@@ -38,7 +38,7 @@ function Lesson({track}:{track:number}){
   return <main className="hub studio cp-french orchard">
     <nav className="game-nav"><Link className="engins-link" to="/cp" hash="maths">‹ Mon CP</Link>
       <Link to="/carnet" className="engins-link">Mon carnet</Link></nav>
-    <h1>{tracks[track]}</h1>
+    <h1>{loaded?tracks[track]:'Mathématiques'}</h1>
     <nav className="cp-steps" aria-label="Étapes">
       {problems[track].map((_,i)=><button key={i} aria-label={'Exercice '+(i+1)} aria-current={step===i?'step':undefined}
         disabled={!loaded||i>best} onClick={()=>go(i)}>{i+1}</button>)}
