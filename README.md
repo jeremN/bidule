@@ -18,7 +18,9 @@ Dans « Le ciel et l’espace », explore le Soleil, les huit planètes dans l�
 
 **Je lis** propose trois aventures à deux fins, trois premières lectures avec écoute mot par mot et trois documentaires illustrés qui débouchent sur un monde en 3D. Dans **J’invente une histoire**, quatre choix en images donnent 81 récits possibles à retrouver dans la bibliothèque et le carnet sur cet appareil. Le lecteur mémorise la page en cours et utilise les voix disponibles dans le navigateur.
 
-**Je crée** ouvre les ateliers de dessin et de musique. Choisis une forme puis touche la feuille ou fais glisser ton doigt pour l’agrandir. Au clavier, utilise les flèches et la barre d’espace. Pour ta mélodie, joue jusqu’à 24 notes puis compare trois timbres et trois vitesses. « Garder » ajoute la création au carnet local, où elle reste modifiable. Le dessin est téléchargeable en SVG.
+**Je crée** ouvre les ateliers de dessin, de musique et de construction. Choisis une forme puis touche la feuille ou fais glisser ton doigt pour l’agrandir. Au clavier, utilise les flèches et la barre d’espace. Pour ta mélodie, joue jusqu’à 24 notes puis compare trois timbres et trois vitesses. « Garder » ajoute la création au carnet local, où elle reste modifiable. Le dessin est téléchargeable en SVG.
+
+**Je construis** propose seize cases, quatre niveaux et six couleurs. Touche une case plusieurs fois pour empiler, puis ajoute un toit. Les flèches tournent le plateau par quarts de tour. « Vue du dessus » permet de retrouver une case cachée derrière une tour. Les chiffres indiquent la hauteur de chaque pile. Retrouve ta construction dans le carnet après avoir touché « Garder ».
 
 Dans **J’explore → La météo**, choisis le temps, la saison et le jour ou la nuit. La station permet de modifier le vent, la température et la quantité de pluie avec un curseur. Les valeurs illustrent la scène et ne proviennent pas de relevés réels. La pluie et le vent ont de courts effets sonores. La mission « Les secrets du ciel » permet de retrouver la pluie, l’arc-en-ciel et la neige. En revenant à la vallée, tu retrouves le temps que tu avais choisi.
 

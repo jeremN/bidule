@@ -225,7 +225,7 @@ Les 167 tests passent, ainsi que le typage, le lint et la compilation. Route inc
 ## Phase 13 · Ateliers
 
 - [x] Dessin et musique. Regrouper les ateliers, enrichir les outils et vérifier la reprise des créations du carnet.
-- [ ] Construction libre en 3D. Assembler, tourner, observer sous plusieurs angles et retrouver ses constructions.
+- [x] Construction libre en 3D. Assembler, tourner, observer sous plusieurs angles et retrouver ses constructions.
 - [ ] Circuits. Tracer un trajet, faire circuler un véhicule et corriger le parcours.
 - [ ] Programmation par blocs. Préparer une suite d’actions, suivre son exécution pas à pas et la modifier.
 - [ ] Logique et mémoire. Varier les défis avec des niveaux progressifs, des indices et du jeu libre.
@@ -233,6 +233,10 @@ Les 167 tests passent, ainsi que le typage, le lint et la compilation. Route inc
 **Dessin et musique.** « Je crée » mène à la page illustrée des ateliers. Dans le dessin, poser un rond, un carré ou un triangle puis essayer à nouveau en faisant glisser le doigt pour modifier la taille. Les formes sont conservées comme des tracés ordinaires. Au clavier, déplacer le repère avec les flèches et poser une marque avec espace. « Nouvelle feuille » ne masque plus un dessin du carnet avec un brouillon vide. En musique, écouter les mêmes notes avec trois timbres et trois vitesses. Le carnet et les sauvegardes conservent les réglages et acceptent les anciennes créations.
 
 Contrôles du lot avec 169 tests, lint, typage, compilation et présence des ateliers dans le paquet hors connexion. Le script `python scripts/audit-workshops.py` vérifie les gestes, les boutons, le téléchargement SVG, les anciens dessins et mélodies, la séquence des notes et la reprise des réglages dans Chromium à 320 × 650 et 960 × 750. Toucher simulé, clavier et souris. Fréquences et horaires des oscillateurs observés sans écoute sur appareil réel.
+
+**Construction libre.** Un plateau de seize cases et quatre niveaux, six couleurs et cinq choix de pièces, dont deux orientations de toit. Toucher une colonne pour ajouter ou retirer sa dernière pièce. Les volumes sont dessinés en projection axonométrique SVG. Quatre vues par quarts de tour et un plan numéroté par hauteur permettent de modifier les piles même quand elles sont masquées. « Annuler » et « Refaire » fonctionnent aussi après « Tout retirer ». Chaque modèle a son brouillon local et sa vignette dans le carnet après « Garder ».
+
+Contrôles du lot avec 172 tests, lint, typage, compilation et présence dans le paquet hors connexion. Le script `python scripts/audit-building.py` construit un château, teste les limites des tours et des toits, les rotations, les corrections, le rechargement et la modification depuis le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, avec toucher simulé, souris et clavier.
 
 ## Parcours à long terme
 

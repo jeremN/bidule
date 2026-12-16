@@ -22,6 +22,7 @@ import { Route as CarriereRouteImport } from './routes/carriere'
 import { Route as ChantierRouteImport } from './routes/chantier'
 import { Route as CielRouteImport } from './routes/ciel'
 import { Route as ComposerRouteImport } from './routes/composer'
+import { Route as ConstruireRouteImport } from './routes/construire'
 import { Route as CorpsRouteImport } from './routes/corps'
 import { Route as CreerRouteImport } from './routes/creer'
 import { Route as DinosauresRouteImport } from './routes/dinosaures'
@@ -138,6 +139,11 @@ const CielRoute = CielRouteImport.update({
 const ComposerRoute = ComposerRouteImport.update({
   id: '/composer',
   path: '/composer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConstruireRoute = ConstruireRouteImport.update({
+  id: '/construire',
+  path: '/construire',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CorpsRoute = CorpsRouteImport.update({
@@ -415,6 +421,7 @@ export interface FileRoutesByFullPath {
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
   '/composer': typeof ComposerRoute
+  '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
@@ -482,6 +489,7 @@ export interface FileRoutesByTo {
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
   '/composer': typeof ComposerRoute
+  '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
@@ -550,6 +558,7 @@ export interface FileRoutesById {
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
   '/composer': typeof ComposerRoute
+  '/construire': typeof ConstruireRoute
   '/corps': typeof CorpsRoute
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
@@ -619,6 +628,7 @@ export interface FileRouteTypes {
     | '/chantier'
     | '/ciel'
     | '/composer'
+    | '/construire'
     | '/corps'
     | '/creer'
     | '/dinosaures'
@@ -686,6 +696,7 @@ export interface FileRouteTypes {
     | '/chantier'
     | '/ciel'
     | '/composer'
+    | '/construire'
     | '/corps'
     | '/creer'
     | '/dinosaures'
@@ -753,6 +764,7 @@ export interface FileRouteTypes {
     | '/chantier'
     | '/ciel'
     | '/composer'
+    | '/construire'
     | '/corps'
     | '/creer'
     | '/dinosaures'
@@ -821,6 +833,7 @@ export interface RootRouteChildren {
   ChantierRoute: typeof ChantierRoute
   CielRoute: typeof CielRoute
   ComposerRoute: typeof ComposerRoute
+  ConstruireRoute: typeof ConstruireRoute
   CorpsRoute: typeof CorpsRoute
   CreerRoute: typeof CreerRoute
   DinosauresRoute: typeof DinosauresRoute
@@ -966,6 +979,13 @@ declare module '@tanstack/react-router' {
       path: '/composer'
       fullPath: '/composer'
       preLoaderRoute: typeof ComposerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/construire': {
+      id: '/construire'
+      path: '/construire'
+      fullPath: '/construire'
+      preLoaderRoute: typeof ConstruireRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/corps': {
@@ -1349,6 +1369,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChantierRoute: ChantierRoute,
   CielRoute: CielRoute,
   ComposerRoute: ComposerRoute,
+  ConstruireRoute: ConstruireRoute,
   CorpsRoute: CorpsRoute,
   CreerRoute: CreerRoute,
   DinosauresRoute: DinosauresRoute,

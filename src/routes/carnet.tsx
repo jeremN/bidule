@@ -1,3 +1,5 @@
+import { BlockScene } from '../components/BlockScene';
+import { models } from '../components/buildingKit';
 import { MyTales } from '../components/MyTales';
 import {TrialHistory} from '../components/UpperDiscovery';
 import { createFileRoute, Link } from '@tanstack/react-router';
@@ -23,7 +25,7 @@ function collect() {
     .filter(entry => entry.date > 0).sort((a,b) => b.date-a.date);
   const today=choicesForToday();
   const finished = books.filter(s=>read('story.'+s.id));
-  return {visits,today,finished,art:drawings(), music:tunes()};
+  return {visits,today,finished,builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -39,6 +41,13 @@ function Notebook() {
       <ReviewShelf today={book.today} refresh={()=>setBook({...book,today:choicesForToday()})}/>
       <TrialHistory/>
       <MyTales/>
+      {book.builds.length>0&&<section>
+        <h2>Mes constructions</h2>
+        <div className="stickers">{book.builds.map(({id,board},i)=>
+          <Link className="world" key={id} to="/construire" search={{modele:id}}>
+            <BlockScene board={board}/><strong>Ma construction {book.builds.length-i}</strong>
+          </Link>)}</div>
+      </section>}
       {book.music.length > 0 && <section>
         <h2>Mes mélodies</h2>
         <div className="stickers">{book.music.map(({id,keys},i)=>

@@ -11,6 +11,7 @@
     "checkJs": false,
     "skipLibCheck": true,
     "strict": true,
+    "allowImportingTsExtensions": true,
     "noEmit": true
   }
 }

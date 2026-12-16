@@ -1,3 +1,4 @@
+import { validBoard, validModels } from './buildingKit.ts';
 // The file contains relative keys only. Never accept a profile selector from a file.
 export type Entries=Record<string,string>;
 export const sizeLimit=16*1024*1024;
@@ -16,6 +17,7 @@ function valid(key:string,v:string,games:readonly string[]){
   if(/^visit\.\/[a-z0-9-]+$/.test(key))return numeric.test(v);
   if(/^page\.[a-z0-9-]+$/.test(key))return /^[0-3]:[01]$/.test(v);
   if(/^story\.[a-z0-9-]+$/.test(key))return v==='1';
+  if(/^bricks\.(new|blocks-\d+)$/.test(key))return v==='null'||validBoard(JSON.parse(v));
   if(/^draft\.(new|art-\d+)$/.test(key))return v==='null'||strokes(JSON.parse(v));
   if(/^lab\.[a-zA-Z]+\.done$/.test(key))return v==='yes';
   if(/^lab\.[a-zA-Z]+$/.test(key)){
@@ -24,6 +26,7 @@ function valid(key:string,v:string,games:readonly string[]){
       (t.guess===0||t.guess===1||(!t.observed&&t.guess===null));
   }
   switch(key){
+    case 'builds':return validModels(JSON.parse(v));
     case 'grade':return ['auto','apprendre','moyenne','grande'].includes(v);
     case 'interests':return v===''||(/^[0-5](,[0-5]){0,5}$/.test(v)&&new Set(v.split(',')).size===v.split(',').length);
     case 'firstName':return v.length<=32;
@@ -64,6 +67,7 @@ export function totals(entries:Entries,games:readonly string[]){
   return [
     ['Parties',games.reduce((n,id)=>n+Number(entries[id]||0),0)],
     ['Mondes',Object.keys(entries).filter(k=>k.startsWith('visit.')).length],
+    ...(entries.builds?[['Constructions',list(entries.builds).length] as const]:[]),
     ['Dessins',list(entries.drawings||'[]').length],
     ['Mélodies',list(entries.tunes||'[]').length],
     ['Histoires inventées',entries.tales?.split(',').filter(Boolean).length||0]

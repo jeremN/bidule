@@ -1,3 +1,5 @@
+import { BlockScene } from '../components/BlockScene';
+import { castle } from '../components/buildingKit';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { say } from '../components/Activity';
 import { Pilot } from '../components/Pilot';
@@ -51,6 +53,18 @@ function Workshops(){
         </div>
         <div className="world-title"><h2>Je compose</h2><b aria-hidden="true"/></div>
         <p>Joue ton air à trois vitesses.</p>
+      </Link>
+      <Link className="world" to="/construire" onClick={()=>say('Je construis')}>
+        <div className="atlas-cover" aria-hidden="true">
+          <svg viewBox="0 0 320 205">
+            <rect width="320" height="205" fill="#abe0ff"/>
+            <path d="M0 130Q180 56 320 120V205H0" fill="#8fda75"/>
+            <svg x="83" y="-34" width="237" height="237"><BlockScene board={castle}/></svg>
+            <Pilot x={61} y={172} size={1.3} gesture="point"/>
+          </svg>
+        </div>
+        <div className="world-title"><h2>Je construis</h2><b aria-hidden="true"/></div>
+        <p>Empile les pièces et tourne ton château.</p>
       </Link>
     </nav>
     <Link className="engins-link" to="/mission/$jeu" params={{jeu:'guided'}}>Dessin guidé →</Link>

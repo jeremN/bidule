@@ -12,7 +12,7 @@ const doors = [
   ['/apprendre', 'J’apprends', '/ferme', 'Mots, maths et sciences'],
   ['/anglais', 'Je parle', '/meteo', 'Mes mots en anglais'],
   ['/lire', 'Je lis', '/espace', 'Histoires à choisir'],
-  ['/ateliers', 'Je crée', '/musique', 'Dessin et musique'],
+  ['/ateliers', 'Je crée', '/musique', 'Dessin, musique et construction'],
 ] as const;
 
 function Home() {
