@@ -275,6 +275,7 @@ machine('pelleteuse', st=>{
   part(st,'chenilles','les chenilles',anchor(st.tracks[0].g,0,.5,.5),true);
   st.az=S.rotation.y+.37;st.el=rad(24);st.focus=new V3(1.65,2,-.55);st.size={w:10.4,h:6.8};st.tagAt=anchor(S,0,5,0);
   st.update=dt=>roll(st,dt);
+  if (ctx.only) st.setPose=setPose;
   if (ctx.only) st.control = k => { setPose({boom:14+29*k,stick:-75-28*k,bucket:-28-62*k}); };
   st.action=async function(){
     engineOn(52);
@@ -355,7 +356,10 @@ machine('camion', st=>{
   st.focus=new V3(-1.6,1.7,0);st.size={w:12,h:7.2};st.tagAt=anchor(S,0,4.5,0);
   const rear=anchor(bed,.1,.5,0);
   st.update=dt=>{roll(st,dt);gate.rotation.z=-bed.rotation.z*.92;st.A.verin.position.y=1.5+bed.rotation.z*1.6;};
-  if (ctx.only) st.control = k => { dirt.visible=false; bed.rotation.z=.95*k; };
+  if (ctx.only) {
+    Object.assign(st,{bed,dirt});
+    st.control = k => { dirt.visible=false; bed.rotation.z=.95*k; };
+  }
   st.action=async function(){
     engineOn(60);
     st.reversing=true;st.beepT=0;

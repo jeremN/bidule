@@ -64,9 +64,24 @@ Les 32 mondes proposent chacun une mission de trois étapes. Le test du catalogu
 
 La page « Les engins » contient déjà 18 modèles à faire pivoter et une commande par véhicule. Conserver cette exploration libre.
 
-- [ ] Pelleteuse et camion-benne. Manipuler les pièces et déplacer les véhicules pour charger, transporter et vider de la terre.
-- [ ] Rendre les missions accessibles sans lecture avec des consignes vocales, des cibles visibles et des commandes au toucher, à la souris et au clavier.
-- [ ] Vérifier les 18 engins, les changements de modèle, le retour au jeu libre et la fluidité sur tablette dans les conditions disponibles.
+- [x] Pelleteuse et camion-benne. Manipuler les pièces et déplacer les véhicules pour charger, transporter et vider de la terre.
+- [x] Rendre les missions accessibles sans lecture avec des consignes vocales, des cibles visibles et des commandes au toucher, à la souris et au clavier.
+- [x] Vérifier les 18 engins, les changements de modèle, le retour au jeu libre et la fluidité sur tablette dans les conditions disponibles.
+
+« Au chantier ! » enchaîne cinq gestes. Avancer la pelleteuse, ramasser la terre, remplir le camion, le conduire puis lever la benne. L’enfant peut agir dans la scène, utiliser le curseur ou déclencher le mouvement avec un bouton. Le réglage de la voix et la réduction des animations sont respectés.
+
+Le script `scripts/audit-engins.py` contrôle la compilation avec Chromium en 320 × 650 et 1 024 × 768. Le rendu logiciel et le toucher simulé permettent de vérifier les gestes et le cadrage. La fluidité sur tablette physique et la restitution sonore restent à apprécier sur appareil réel.
+
+## Phase 6 · Le laboratoire
+
+Depuis « J’apprends », réunir les manipulations scientifiques pour qu’un enfant puisse retrouver un phénomène par son illustration. Pour chaque expérience, lui proposer de faire une prédiction, d’agir, puis de regarder et d’écouter ce qui s’est passé. Accepter toutes les hypothèses, sans attribuer de note à la prédiction.
+
+- [ ] Relier les activités déjà disponibles sur la flottaison, les mélanges, les changements d’état, les aimants, la balance et la pousse des haricots. Vérifier la distinction entre la prédiction et l’observation.
+- [ ] Air et lumière. Faire tourner un moulin avec du vent, puis explorer comment une ombre grandit quand on rapproche un objet d’une lampe.
+- [ ] Couleurs et son. Mélanger deux peintures, comparer des vibrations graves et aiguës avec un repère visible et le son facultatif.
+- [ ] Mécanique et énergie. Faire rouler une voiture sur une pente et alimenter une lampe avec un panneau solaire.
+- [ ] Terre. Tourner un globe devant le Soleil pour retrouver le jour et la nuit au même endroit.
+- [ ] Adapter les questions aux niveaux de l’enfant, de l’observation simple à la comparaison de deux essais. Vérifier consignes vocales, réglages, retour au laboratoire et reprise.
 
 ## Parcours à long terme
 

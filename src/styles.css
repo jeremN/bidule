@@ -220,8 +220,8 @@ html:not(.in-world) body,.world-loader{
 .machines h1 svg{width:1.75em}
 .machines header{margin-bottom:18px}
 .machines a{background:#fffdf6}
-.workbench,.machines nav button{border:3px solid #282443;box-shadow:0 5px #282443;background:#fffdf6;border-radius:24px;overflow:hidden}
-.workbench{display:grid;grid-template-columns:1.9fr 1fr}
+.machine-bench,.machines nav button{border:3px solid #282443;box-shadow:0 5px #282443;background:#fffdf6;border-radius:24px;overflow:hidden}
+.machine-bench{display:grid;grid-template-columns:1.9fr 1fr}
 .model{position:relative;min-width:0;background:radial-gradient(ellipse at 50% 88%,#89c7bc 0%,#bce3d6 26%,#def5ff 64%,#a7def9)}
 .model canvas{display:block;width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}
 .model canvas:active{cursor:grabbing}
@@ -244,7 +244,7 @@ html:not(.in-world) body,.world-loader{
 @media(max-width:739px){
   .machines{padding:12px}
   .machines header{justify-content:space-between;margin-bottom:12px}
-  .workbench{display:block}
+  .machine-bench{display:block}
   .model{height:clamp(200px,33svh,340px)}
   .manual{padding:12px 14px}
   .manual p{font-size:15px;min-height:0;margin:6px 0}
@@ -1189,3 +1189,26 @@ html:not(.in-world) body,.world-loader{
 @media(prefers-reduced-motion:reduce){
  .world-root .tag,.world-root .card{transition:none}
 }
+
+.machine-bench{min-height:380px}
+.machine-actions,.earth-controls{display:flex;flex-wrap:wrap;gap:12px}
+.machine-actions button{flex:auto;padding:0 8px;background:white}
+.earth-controls button{background:white}
+.machines .manual .earth-action{background:#ffda3b}
+.earth-controls .earth-action{width:100%;font-size:20px;gap:12px;min-height:62px;padding:4px 10px}
+.earth-action span{font-size:32px}
+.earth-steps{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 16px}
+.earth-steps li{display:grid;place-items:center;border-radius:50%;width:32px;height:32px;border:2px solid;background:#92e6ab;font:700 18px var(--f-display)}
+.earth-steps [aria-current]{background:#ffda3b;box-shadow:0 3px}
+.earth-steps [aria-current]~li{background:#fff}
+.machines button:active{transform:translateY(2px);box-shadow:none}
+@media(max-width:739px){
+  .machine-bench{min-height:0}
+  .machines h1{font-size:21px;gap:4px}
+  .machines header{gap:4px}
+  .machines nav{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+  .manual{padding-bottom:18px}
+  .earth-steps{margin-bottom:8px}
+}
+.manual .earth-title{min-height:2em;font-size:clamp(24px,4vw,36px);margin-bottom:6px}
+.machines .manual .earth-controls .earth-action{font-size:clamp(17px,2.4vw,21px)}
