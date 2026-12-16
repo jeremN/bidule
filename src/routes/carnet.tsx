@@ -1,3 +1,5 @@
+import {topics as cm1Topics} from '../components/cm1Maths';
+import {CMGeometry} from '../components/CMGeometry';
 import {stories as cm1Readings,stages as cm1Stages} from '../components/cm1French';
 import {ReadingArt} from '../components/CMReadingArt';
 import {subjects as ce2Subjects} from '../components/ce2Discovery';
@@ -57,11 +59,12 @@ function collect() {
   const cm1Stories=cm1Readings.map(({title,art},i)=>({i,title,art,step:storyStep(read('cm1.fr.'+i))})).filter(l=>l.step);
   const ce2Stories=ce2Readings.map(({title,art},i)=>({i,title,art,step:storyStep(read('ce2.fr.'+i))})).filter(l=>l.step);
   const stories=tales.map(({title,art},i)=>({i,title,art,step:storyStep(read('ce1.fr.'+i))})).filter(l=>l.step);
+  const cm1Maths=cm1Topics.map((title,i)=>({i,title,step:mathsProgress(read('cm1.math.'+i))})).filter(l=>l.step);
   const ce2Maths=ce2Topics.map((title,i)=>({i,title,step:mathsProgress(read('ce2.math.'+i))})).filter(l=>l.step);
   const ceMaths=topics.map((title,i)=>({i,title,step:mathsProgress(read('ce1.math.'+i))})).filter(l=>l.step);
   const ce2World=ce2Subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce2.world.'+i))})).filter(l=>l.step);
   const ceWorld=subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce1.world.'+i))})).filter(l=>l.step);
-  return {visits,today,finished,cm1Stories,ce2World,ce2Maths,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  return {visits,today,finished,cm1Maths,cm1Stories,ce2World,ce2Maths,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -128,6 +131,13 @@ function Notebook() {
         <div className="stickers">{book.ce2Maths.map(({title,i,step})=>
           <Link className="world" key={title} to="/ce2-maths" search={{atelier:i+1}}>
             <WorkshopArt topic={i}/><strong>{title} · {step===6?'Terminé':(step+1)+'/6'}</strong>
+          </Link>)}</div>
+      </section>}
+      {book.cm1Maths.length>0&&<section>
+        <h2>Mon CM1 · Maths</h2>
+        <div className="stickers">{book.cm1Maths.map(({title,i,step})=>
+          <Link className="world" key={title} to="/cm1-maths" search={{atelier:i+1}}>
+            <CMGeometry topic={i}/><strong>{title} · {step===6?'Terminé':(step+1)+'/6'}</strong>
           </Link>)}</div>
       </section>}
       {book.ceWorld.length>0&&<section>

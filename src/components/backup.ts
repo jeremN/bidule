@@ -25,7 +25,7 @@ function valid(key:string,v:string,games:readonly string[]){
   if(/^cp\.math\.[0-3]$/.test(key))return /^[0-5]$/.test(v);
   if(/^ce[12]\.world\.[0-4]$/.test(key))return /^[0-4]$/.test(v);
   if(/^ce1\.strip\.[0-3]$/.test(key))return validStrip(Number(key.at(-1)),v);
-  if(/^ce[12]\.math\.[0-3]$/.test(key))return /^[0-6]$/.test(v);
+  if(/^(ce[12]|cm1)\.math\.[0-3]$/.test(key))return /^[0-6]$/.test(v);
   if(/^(ce[12]|cm1)\.fr\.[0-5]$/.test(key))return /^[0-5]$/.test(v);
   if(/^cp\.fr\.[0-5]$/.test(key))return /^[0-5]$/.test(v);
   if(/^lights\.[2-4]$/.test(key))return validLights(JSON.parse(v),Number(key.at(-1)));

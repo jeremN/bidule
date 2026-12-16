@@ -2007,3 +2007,18 @@ html:not(.in-world) body,.world-loader{
   .school-level a{grid-column:span 4}
   .school-level a:nth-child(n+4){grid-column:span 3}
 }
+.cm-squares,.cm-paint{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px auto}
+.cm-squares svg{width:min(46%,180px)}
+.cm-frac{display:inline-block;font:600 24px/1.1 var(--f-display)}
+.cm-frac span{display:block;border-bottom:2px solid;padding-inline:5px}
+.cm-paint>div{flex:1;max-width:132px;min-width:0;font:500 clamp(15px,3vw,19px) var(--f-display)}
+.cm-paint button{display:block;width:100%;margin-top:5px;padding:0;min-height:46px;color:inherit;background:#80e1d3;border:2px solid;border-radius:12px;font:inherit}
+.cm-paint button+button{background:#ffafa2}
+.cm-receipt{margin:auto;max-width:360px;background:#ffedbb;padding:16px;border-block:2px dashed;font:600 23px monospace}
+.cm-plot{width:100%;max-width:360px;display:block;margin:auto}
+.cm-instructions{text-align:left;font:500 18px/1.45 Arial,sans-serif}
+.cm-coordinates{margin:8px auto;display:grid;grid-template-columns:22px 1fr;grid-template-rows:24px auto;max-width:392px}
+.cm-coordinates .ce-board{width:100%;margin:0;grid-column:2;grid-row:2}
+.cm-columns,.cm-rows{display:grid;align-items:center;font:500 17px var(--f-display)}
+.cm-columns{grid-template-columns:repeat(5,1fr);grid-column:2;padding-inline:3px}
+.cm-rows{grid-template-rows:repeat(5,1fr);grid-column:1;padding-block:3px}
