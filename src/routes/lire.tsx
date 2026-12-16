@@ -1,3 +1,4 @@
+import { AtlasEntry } from '../components/Atlas';
 import { MyTales } from '../components/MyTales';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
@@ -18,6 +19,7 @@ function Library() {
     <Link to="/" className="engins-link">‹ Accueil</Link>
     <h1>Je lis</h1>
     <div><Link className="engins-link invent-link" to="/inventer">✎ J’invente une histoire</Link></div>
+    <AtlasEntry/>
     <MyTales/>
     {shelves.map(([kind,title])=><section key={kind}>
       <h2>{title}</h2>

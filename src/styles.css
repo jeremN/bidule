@@ -1519,3 +1519,65 @@ html:not(.in-world) body,.world-loader{
 .offline-pack:is([data-state=failed],[data-state=missing]) .offline-state{background:#ffdfbd}
 .offline-pack progress{margin-top:16px;width:100%;height:20px;accent-color:#25886e}
 .offline-pack .engins-link{max-width:100%;text-wrap:balance;padding:6px 12px}
+
+/* Encyclopédie */
+.school-discover,.atlas-actions,.atlas-related{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.school-discover{margin:0 auto 22px}
+.hub .atlas-entry,.hub .school-discover .lab-entry{gap:9px;min-height:54px}
+.hub .atlas-entry{background:#88edce}
+.hub .school-discover .engins-link{margin:0}
+.hub.activity.atlas{max-width:980px;padding-inline:clamp(10px,3vw,24px)}
+.atlas h1{font-size:clamp(30px,7vw,54px);margin:23px 0}
+.atlas-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),355px));justify-content:center;gap:24px;text-align:left}
+.atlas-cover,.atlas-spread{background:radial-gradient(ellipse at 42% 42%,#ecfff9,#a2ebdd 73%);position:relative}
+.atlas-cover{aspect-ratio:320/205;overflow:hidden;border-bottom:3px solid var(--ink)}
+.atlas-cover>svg{position:absolute;inset:0;width:100%;height:100%}
+.atlas-cover .body-figure{height:142%;width:79%;left:5%}
+.atlas-spread{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;border:3px solid var(--ink);box-shadow:0 6px var(--ink);border-radius:28px;padding:12px;gap:14px}
+.body-map{position:relative;aspect-ratio:360/420;width:100%;max-width:430px;justify-self:center}
+.body-figure{display:block;width:100%;height:100%}
+.body-map [data-part]{cursor:pointer;transform-box:fill-box;transform-origin:center}
+.body-map [data-active=true]{filter:drop-shadow(0 0 2px white) drop-shadow(0 1px 3px #ffd225)}
+.body-map button,.atlas-replay{border-radius:50%;background:#fffaf0;border:3px solid var(--ink);box-shadow:0 3px var(--ink);display:grid;place-items:center;touch-action:manipulation}
+.body-map button{position:absolute;translate:-50% -50%;width:21%;min-width:48px;aspect-ratio:1;padding:1%}
+.body-map button svg{width:100%;display:block}
+.body-map button[aria-pressed=true]{background:#ffda3b;outline:4px solid white;outline-offset:3px}
+.body-map button:focus-visible{outline:4px solid #185ca8}
+.atlas-note{background:#fffdf6;padding:clamp(14px,2.4vw,25px);text-align:left;border:3px solid var(--ink);border-radius:20px;min-width:0}
+.atlas-note h2{font-size:clamp(23px,3vw,32px);line-height:1.08;margin:5px 0 12px;text-wrap:balance}
+.atlas-note p{font:700 clamp(17px,2.25vw,21px)/1.3 var(--f-body);margin:8px 0 14px}
+.atlas-note .atlas-try{padding:10px 12px;background:#ffeeb2;border-radius:13px;font-size:clamp(16px,2vw,19px)}
+.atlas-replay{float:right;width:48px;height:48px;margin:0 0 9px 10px;background:#aff0ff}
+.atlas-actions{clear:both;justify-content:start;padding:6px 0}
+.hub .atlas-actions button{margin:0}
+.atlas-actions .plain,.atlas-note summary{font:600 17px var(--f-display);cursor:pointer;min-height:46px;padding:12px 4px}
+.atlas-note details{margin-top:8px;border-top:2px solid #e8dfcd}
+.atlas-note small{font:750 15px/1.35 var(--f-body);color:#445069}
+.atlas-related{margin-top:24px}
+.hub .atlas-related a{margin:0}
+@media(max-width:680px){
+  .body-atlas .engins-link{font-size:16px;padding:0 12px}
+  .body-atlas h1{margin:15px auto 13px}
+  .atlas-spread{grid-template-columns:minmax(0,1fr);gap:0;padding:6px}
+  .body-map{max-width:344px}
+  .atlas-note{padding:12px}
+  .atlas-note h2{margin:0 0 7px}
+  .atlas-note p{margin:6px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .body-map button,.atlas-replay{transition:scale .16s ease-out,background-color .16s}
+  .body-map button:active,.atlas-replay:active{scale:.93}
+  .body-map [data-active=true]{animation:body-pulse .48s ease-out}
+  @keyframes body-pulse{35%{transform:scale(1.13)}}
+}
+@media(prefers-reduced-motion:no-preference){
+  .body-map [data-part=heart][data-active=true]{animation:atlas-heart 1.1s ease-in-out 2}
+  .body-map [data-part=lungs][data-active=true]{animation:atlas-breathe 3s ease-in-out}
+  @keyframes atlas-heart{12%,40%{transform:scale(1.19)} 26%,58%{transform:scale(1)}}
+  @keyframes atlas-breathe{50%{transform:scale(1.16,1.08)}}
+}
+@media(max-width:680px){
+  .body-atlas .body-map{max-width:min(344px,max(240px,44svh))}
+  .body-atlas .atlas-note h2{font-size:21px}
+  .atlas-actions{padding:4px 0}
+}

@@ -19,10 +19,12 @@ import { Route as CarnetRouteImport } from './routes/carnet'
 import { Route as CarriereRouteImport } from './routes/carriere'
 import { Route as ChantierRouteImport } from './routes/chantier'
 import { Route as ComposerRouteImport } from './routes/composer'
+import { Route as CorpsRouteImport } from './routes/corps'
 import { Route as CreerRouteImport } from './routes/creer'
 import { Route as DinosauresRouteImport } from './routes/dinosaures'
 import { Route as EauRouteImport } from './routes/eau'
 import { Route as EcoleRouteImport } from './routes/ecole'
+import { Route as EncyclopedieRouteImport } from './routes/encyclopedie'
 import { Route as EnergieRouteImport } from './routes/energie'
 import { Route as EnginsRouteImport } from './routes/engins'
 import { Route as EspaceRouteImport } from './routes/espace'
@@ -118,6 +120,11 @@ const ComposerRoute = ComposerRouteImport.update({
   path: '/composer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CorpsRoute = CorpsRouteImport.update({
+  id: '/corps',
+  path: '/corps',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CreerRoute = CreerRouteImport.update({
   id: '/creer',
   path: '/creer',
@@ -136,6 +143,11 @@ const EauRoute = EauRouteImport.update({
 const EcoleRoute = EcoleRouteImport.update({
   id: '/ecole',
   path: '/ecole',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EncyclopedieRoute = EncyclopedieRouteImport.update({
+  id: '/encyclopedie',
+  path: '/encyclopedie',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnergieRoute = EnergieRouteImport.update({
@@ -370,10 +382,12 @@ export interface FileRoutesByFullPath {
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
   '/composer': typeof ComposerRoute
+  '/corps': typeof CorpsRoute
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
   '/ecole': typeof EcoleRoute
+  '/encyclopedie': typeof EncyclopedieRoute
   '/energie': typeof EnergieRoute
   '/engins': typeof EnginsRoute
   '/espace': typeof EspaceRoute
@@ -430,10 +444,12 @@ export interface FileRoutesByTo {
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
   '/composer': typeof ComposerRoute
+  '/corps': typeof CorpsRoute
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
   '/ecole': typeof EcoleRoute
+  '/encyclopedie': typeof EncyclopedieRoute
   '/energie': typeof EnergieRoute
   '/engins': typeof EnginsRoute
   '/espace': typeof EspaceRoute
@@ -491,10 +507,12 @@ export interface FileRoutesById {
   '/carriere': typeof CarriereRoute
   '/chantier': typeof ChantierRoute
   '/composer': typeof ComposerRoute
+  '/corps': typeof CorpsRoute
   '/creer': typeof CreerRoute
   '/dinosaures': typeof DinosauresRoute
   '/eau': typeof EauRoute
   '/ecole': typeof EcoleRoute
+  '/encyclopedie': typeof EncyclopedieRoute
   '/energie': typeof EnergieRoute
   '/engins': typeof EnginsRoute
   '/espace': typeof EspaceRoute
@@ -553,10 +571,12 @@ export interface FileRouteTypes {
     | '/carriere'
     | '/chantier'
     | '/composer'
+    | '/corps'
     | '/creer'
     | '/dinosaures'
     | '/eau'
     | '/ecole'
+    | '/encyclopedie'
     | '/energie'
     | '/engins'
     | '/espace'
@@ -613,10 +633,12 @@ export interface FileRouteTypes {
     | '/carriere'
     | '/chantier'
     | '/composer'
+    | '/corps'
     | '/creer'
     | '/dinosaures'
     | '/eau'
     | '/ecole'
+    | '/encyclopedie'
     | '/energie'
     | '/engins'
     | '/espace'
@@ -673,10 +695,12 @@ export interface FileRouteTypes {
     | '/carriere'
     | '/chantier'
     | '/composer'
+    | '/corps'
     | '/creer'
     | '/dinosaures'
     | '/eau'
     | '/ecole'
+    | '/encyclopedie'
     | '/energie'
     | '/engins'
     | '/espace'
@@ -734,10 +758,12 @@ export interface RootRouteChildren {
   CarriereRoute: typeof CarriereRoute
   ChantierRoute: typeof ChantierRoute
   ComposerRoute: typeof ComposerRoute
+  CorpsRoute: typeof CorpsRoute
   CreerRoute: typeof CreerRoute
   DinosauresRoute: typeof DinosauresRoute
   EauRoute: typeof EauRoute
   EcoleRoute: typeof EcoleRoute
+  EncyclopedieRoute: typeof EncyclopedieRoute
   EnergieRoute: typeof EnergieRoute
   EnginsRoute: typeof EnginsRoute
   EspaceRoute: typeof EspaceRoute
@@ -856,6 +882,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComposerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/corps': {
+      id: '/corps'
+      path: '/corps'
+      fullPath: '/corps'
+      preLoaderRoute: typeof CorpsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/creer': {
       id: '/creer'
       path: '/creer'
@@ -882,6 +915,13 @@ declare module '@tanstack/react-router' {
       path: '/ecole'
       fullPath: '/ecole'
       preLoaderRoute: typeof EcoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/encyclopedie': {
+      id: '/encyclopedie'
+      path: '/encyclopedie'
+      fullPath: '/encyclopedie'
+      preLoaderRoute: typeof EncyclopedieRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/energie': {
@@ -1206,10 +1246,12 @@ const rootRouteChildren: RootRouteChildren = {
   CarriereRoute: CarriereRoute,
   ChantierRoute: ChantierRoute,
   ComposerRoute: ComposerRoute,
+  CorpsRoute: CorpsRoute,
   CreerRoute: CreerRoute,
   DinosauresRoute: DinosauresRoute,
   EauRoute: EauRoute,
   EcoleRoute: EcoleRoute,
+  EncyclopedieRoute: EncyclopedieRoute,
   EnergieRoute: EnergieRoute,
   EnginsRoute: EnginsRoute,
   EspaceRoute: EspaceRoute,

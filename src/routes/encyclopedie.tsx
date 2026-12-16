@@ -1,0 +1,34 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { say } from '../components/Activity';
+import { Figure } from '../components/BodyMap';
+import { Pilot } from '../components/Pilot';
+import { Organ } from '../components/Organ';
+
+export const Route=createFileRoute('/encyclopedie')({
+  head:()=>({meta:[{title:'Bidule · Mon encyclopédie'}]}),
+  component:Encyclopedia
+});
+
+function Encyclopedia(){
+  return <main className="hub activity atlas">
+    <nav className="game-nav"><Link className="engins-link" to="/apprendre">‹ J’apprends</Link>
+      <Link className="engins-link" to="/">Accueil</Link></nav>
+    <h1>Mon encyclopédie</h1>
+    <nav className="atlas-books" aria-label="Thèmes">
+      <Link className="world" to="/corps" onClick={()=>say('Le corps humain. Touche un dessin pour découvrir son rôle.')}>
+        <div className="atlas-cover" aria-hidden="true">
+          <Figure/>
+          <svg viewBox="0 0 320 205">
+            <Pilot x={251} y={179} size={1.18} flip gesture="point"/>
+            <g transform="translate(52 79) rotate(-12)">
+              <circle r="39" stroke="#282443" strokeWidth="3" fill="white"/>
+              <svg x="-35" y="-32" width="70" height="62" viewBox="0 0 160 140"><Organ kind={0}/></svg>
+            </g>
+          </svg>
+        </div>
+        <div className="world-title"><h2>Le corps humain</h2><b aria-hidden="true"/></div>
+        <p>Pourquoi mon cœur bat-il ?</p>
+      </Link>
+    </nav>
+  </main>;
+}
