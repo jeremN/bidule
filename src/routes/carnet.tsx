@@ -1,3 +1,5 @@
+import {mathsProgress,topics} from '../components/ce1Maths';
+import {MathsCover} from '../components/AbacusArt';
 import {phases,storyStep,tales} from '../components/ce1French';
 import {QuestionArt} from '../components/QuestionArt';
 import {trailProgress,trails} from '../components/cpDiscovery';
@@ -44,7 +46,8 @@ function collect() {
   const maths=tracks.map((name,i)=>({i,name,step:mathStep(read('cp.math.'+i))})).filter(l=>l.step);
   const discovery=trails.map(({title},i)=>({i,title,step:trailProgress(read('cp.world.'+i))})).filter(l=>l.step);
   const stories=tales.map(({title,art},i)=>({i,title,art,step:storyStep(read('ce1.fr.'+i))})).filter(l=>l.step);
-  return {visits,today,finished,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  const ceMaths=topics.map((title,i)=>({i,title,step:mathsProgress(read('ce1.math.'+i))})).filter(l=>l.step);
+  return {visits,today,finished,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -83,6 +86,13 @@ function Notebook() {
         <div className="stickers">{book.stories.map(({title,art,i,step})=>
           <Link className="world" key={title} to="/ce1-francais" search={{recit:i+1}}>
             <QuestionArt id={art}/><strong>{title} · {phases[step]||'Terminé'}</strong>
+          </Link>)}</div>
+      </section>}
+      {book.ceMaths.length>0&&<section>
+        <h2>Mon CE1 · Maths</h2>
+        <div className="stickers">{book.ceMaths.map(({title,i,step})=>
+          <Link className="world" key={title} to="/ce1-maths" search={{atelier:i+1}}>
+            <MathsCover track={i}/><strong>{title} · {step===6?'Terminé':(step+1)+'/6'}</strong>
           </Link>)}</div>
       </section>}
       <ReviewShelf today={book.today} refresh={()=>setBook({...book,today:choicesForToday()})}/>

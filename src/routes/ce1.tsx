@@ -1,3 +1,5 @@
+import {mathsProgress,topics} from '../components/ce1Maths';
+import {MathsCover} from '../components/AbacusArt';
 import {createFileRoute,Link} from '@tanstack/react-router';
 import {useEffect,useState} from 'react';
 import {SchoolNav} from '../components/SchoolNav';
@@ -12,6 +14,8 @@ export const Route=createFileRoute('/ce1')({
 });
 
 function Primary(){
+  const [maths,setMaths]=useState<number[]>([]);
+  useEffect(()=>setMaths(topics.map((_,i)=>mathsProgress(read('ce1.math.'+i)))),[]);
   const [steps,show]=useState<number[]>([]);
   useEffect(()=>show(tales.map((_,i)=>storyStep(read('ce1.fr.'+i)))),[]);
   return <main className="hub activity atlas primary">
@@ -19,6 +23,7 @@ function Primary(){
       <Link to="/carnet" className="engins-link">Mon carnet</Link></nav>
     <h1>Mon CE1</h1>
     <SchoolNav/>
+    <nav className="subject-tabs" aria-label="Matières"><a href="#francais">Français</a><a href="#maths">Maths</a></nav>
     <h2 id="francais">Français</h2>
     <p>Lis une aventure du piaf et invente la suite.</p>
     <nav className="atlas-books" aria-label="Français">
@@ -27,6 +32,15 @@ function Primary(){
         <QuestionArt id={art}/>
         <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
         <p>{i+1} · {steps[i]===5?'Terminé · Rejouer':phases[steps[i]||0]}</p>
+      </Link>)}
+    </nav>
+    <h2 id="maths">Mathématiques</h2>
+    <p>Du boulier aux premières fractions.</p>
+    <nav className="atlas-books" aria-label="Mathématiques">
+      {topics.map((title,i)=><Link className="world" key={title} to="/ce1-maths" search={{atelier:i+1}} onClick={()=>say(title)}>
+        <MathsCover track={i}/>
+        <div className="world-title"><h2>{title}</h2><b aria-hidden="true"/></div>
+        <p>{maths[i]===6?'Terminé · Rejouer':'Exercice '+((maths[i]||0)+1)+' sur 6'}</p>
       </Link>)}
     </nav>
   </main>;

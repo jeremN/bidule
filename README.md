@@ -14,6 +14,8 @@ Dans **Monde et anglais au CP**, suis le chemin de l’école, range des événe
 
 **Mon CE1** s’ouvre depuis « J’apprends » et les repères de l’espace parents. Lis ou écoute six aventures du piaf. Les indices surlignent les passages utiles. Retrouve la chronologie, corrige les accords et invente la suite au clavier ou avec les étiquettes. Le carnet garde ta progression. Télécharge ta rédaction après relecture pour la garder sur ton appareil.
 
+En **mathématiques au CE1**, utilise le boulier pour composer des nombres jusqu’à 1 000 et calculer avec des échanges. Forme des groupes de biscuits et partage-les entre les assiettes. Coupe la tablette en parts égales, colorie les parts demandées et écris ta première fraction.
+
 **Mon encyclopédie** s’ouvre depuis « J’apprends » ou « Je lis ». Dans « Le corps humain », touche la silhouette ou les grandes pastilles. Chaque fiche propose une explication, un geste à essayer, un complément pour les plus grands et des liens vers une activité et l’hôpital. Les six devinettes se jouent sans chronomètre. Les illustrations schématiques reprennent les repères visuels des activités de maternelle.
 
 Dans « Les animaux », neuf illustrations accompagnent les fiches du lapin, du renard, de la souris, du canard, de la chouette, de la mésange, de l’abeille, du papillon et de la coccinelle. Choisis une fiche, puis « Comparer » pour observer deux espèces côte à côte. « Qui suis-je ? » propose une devinette sur les animaux choisis.

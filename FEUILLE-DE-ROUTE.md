@@ -258,7 +258,7 @@ Suivre les [repères par classe](PROGRAMMES.md) et ouvrir progressivement les pa
 - [x] CP · Mathématiques. Échanger dix unités contre une dizaine, calculer et représenter de petits problèmes jusqu’à 100.
 - [x] CP · Découverte du monde. Suivre un plan, situer des événements et observer les saisons, le vivant et la température. Comprendre des consignes en anglais et jouer ensemble.
 - [x] CE1 · Lecture, écriture et langue. Comprendre un récit, produire et corriger des phrases.
-- [ ] CE1 · Mathématiques. Composer des nombres jusqu’à 1 000, calculer, résoudre des problèmes et partager en parts égales.
+- [x] CE1 · Mathématiques. Composer des nombres jusqu’à 1 000, calculer, résoudre des problèmes et partager en parts égales.
 - [ ] CE1 · Découverte du monde. Comparer des observations datées, explorer la matière, le vivant et les lieux. Échanger en anglais et créer en duo.
 - [ ] CE2 · Lecture, écriture et langue. Identifier les personnages désignés par les pronoms, rédiger et réviser les accords.
 - [ ] CE2 · Mathématiques. Nombres jusqu’à 10 000, calcul et problèmes en deux étapes, mesures et constructions géométriques.
@@ -279,6 +279,10 @@ Les 194 tests couvrent notamment les trajets, les quatre chronologies distinctes
 **CE1 · Français.** Six récits originaux illustrés avec les images BD de « Grandes questions ». Cinq étapes par récit pour retrouver une information explicite, faire une déduction en revenant au texte, ordonner trois événements, réviser les accords et écrire une suite. Les étiquettes sont facultatives pour écrire. Le contrôle du texte libre se limite à la présence de mots, à la majuscule initiale et à la ponctuation finale. La relecture du sens et des accords se fait avec un proche. Le carnet garde l’étape atteinte. Seul un téléchargement volontaire permet de garder la rédaction en fichier texte.
 
 Contrôles du lot avec 198 tests, lint, typage, compilation et présence des deux routes dans le paquet hors connexion. Le script `python scripts/audit-ce1-french.py` vérifie les 30 étapes, les passages surlignés, les corrections, les fichiers téléchargés et la reprise depuis le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Déclenchement de la synthèse vocale contrôlé sans écoute réelle.
+
+**CE1 · Mathématiques.** Quatre ateliers de six exercices. Le boulier permet de composer des nombres jusqu’à 1 000, puis de suivre les additions et les soustractions en échangeant des boules entre colonnes. Trois problèmes demandent de choisir l’opération. Les assiettes de biscuits servent à représenter les groupes égaux et les partages. Enfin, l’enfant partage une tablette en parts égales, colorie des parts puis écrit la fraction. Les aides distinguent le nombre de parts coloriées et le nombre total de parts. Le carnet garde la progression dans chaque atelier.
+
+Les 202 tests vérifient notamment les échanges de 0 à 1 000, les calculs avec retenues et les fractions. Lint, typage, compilation et présence dans le paquet hors connexion contrôlés. Le script `python scripts/audit-ce1-maths.py` vérifie les 24 exercices, la correction d’un partage inégal, les erreurs de numérateur et de dénominateur, le rechargement et la reprise depuis le carnet. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750. Toucher simulé, clavier et souris. Déclenchement de la synthèse vocale contrôlé sans écoute réelle.
 
 ## Parcours à long terme
 

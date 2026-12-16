@@ -22,6 +22,7 @@ function valid(key:string,v:string,games:readonly string[]){
   if(/^story\.[a-z0-9-]+$/.test(key))return v==='1';
   if(/^cp\.world\.[0-5]$/.test(key))return /^[0-4]$/.test(v);
   if(/^cp\.math\.[0-3]$/.test(key))return /^[0-5]$/.test(v);
+  if(/^ce1\.math\.[0-3]$/.test(key))return /^[0-6]$/.test(v);
   if(/^ce1\.fr\.[0-5]$/.test(key))return /^[0-5]$/.test(v);
   if(/^cp\.fr\.[0-5]$/.test(key))return /^[0-5]$/.test(v);
   if(/^lights\.[2-4]$/.test(key))return validLights(JSON.parse(v),Number(key.at(-1)));
