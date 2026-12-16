@@ -4,7 +4,7 @@
 
 Des machines en 3D qu'on fait fonctionner pour comprendre comment marchent les choses. Pour les petits, dès la maternelle.
 
-L’accueil donne accès aux 34 mondes dans **J’explore**, à neuf jeux de logique, d’observation et de mémoire dans **Je joue**, à 45 activités de petite section, 46 de moyenne section et 11 de grande section dans **J’apprends** et à dix jeux de mots et huit missions en 3D dans **Je parle anglais**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix, la difficulté et le nombre de paires. Un prénom ou surnom facultatif, enregistré dans le navigateur, personnalise « Mes lettres ». Les compteurs et les dates de révision restent dans le navigateur. L’espace parents présente des repères de la petite section au CM2 et des idées à essayer hors écran, sans évaluer le niveau scolaire.
+L’accueil donne accès aux 36 mondes dans **J’explore**, à neuf jeux de logique, d’observation et de mémoire dans **Je joue**, à 45 activités de petite section, 46 de moyenne section et 11 de grande section dans **J’apprends** et à dix jeux de mots et huit missions en 3D dans **Je parle anglais**. Les consignes se réécoutent au toucher si la synthèse vocale est disponible. L’espace parents règle la voix, la difficulté et le nombre de paires. Un prénom ou surnom facultatif, enregistré dans le navigateur, personnalise « Mes lettres ». Les compteurs et les dates de révision restent dans le navigateur. L’espace parents présente des repères de la petite section au CM2 et des idées à essayer hors écran, sans évaluer le niveau scolaire.
 
 **Je lis** propose trois aventures à deux fins, trois premières lectures avec écoute mot par mot et trois documentaires illustrés qui débouchent sur un monde en 3D. Dans **J’invente une histoire**, quatre choix en images donnent 81 récits possibles à retrouver dans la bibliothèque et le carnet sur cet appareil. Le lecteur mémorise la page en cours et utilise les voix disponibles dans le navigateur. Dans **Je crée**, dessine, ajoute des tampons et compose une mélodie de 24 notes maximum. « Garder » ajoute la création au carnet local, où elle reste modifiable. Le dessin est téléchargeable en SVG.
 
@@ -41,13 +41,15 @@ Dans **Les dinosaures**, « Compte sur l’île » permet de montrer du doigt le
 
 À **L’école**, accroche le cartable, compte trois boules, trace une maison et fais sonner le triangle. À **L’hôpital**, accompagne Doudou de l’accueil à sa chambre et découvre le chariot du repas.
 
+Au **marché**, demande deux pommes au marchand, pèse-les et paie à la caisse. À **la mare**, observe les étapes de la vie de la grenouille et le vol de la libellule.
+
 Dans **La forêt**, suis le bois jusqu’à la scierie puis cherche le rouge-gorge près des jeunes arbres. Dans **La montagne**, prépare la piste avant l’arrivée des skieurs. Dans **La mer**, le cône bleu et l’anneau jaune représentent le trajet du son et de son écho. **L’aquarium**, **Le potager** et **Chez le vétérinaire** invitent à chercher un trésor, observer ce qui se passe sous terre et prendre soin de trois animaux.
 
 Dans **La carrière**, suis les rochers jusqu’aux trois tas triés par taille. Dans **L’usine**, retrouve la couleur de la voiture peinte sur la chaîne de montage. Dans **Le recyclage**, suis les bouteilles en plastique du tri au chargement du camion. **La fabrique de jouets** propose de compter les roues, puis de peindre et emballer la voiture. Dans **La boulangerie**, regarde tomber la farine, gonfler la pâte et dorer la croûte.
 
 À **La maison**, suis le lavage et le séchage du linge. Dans **La musique**, tape le rythme et suis les notes, même sans le son. À **La fête**, découvre les manèges puis la fabrication de la barbe à papa. Dans **Les secours**, retrouve le chaton avec les pompiers. Sous la maquette de **La base**, cherche une goutte, des cristaux et une salamandre dans la grotte.
 
-Après « Jouer », l’étoile propose une mission dans chacun des 34 mondes. À chaque étape, choisissez une image parmi trois, observez son action et touchez « Suite ». Touchez la question pour obtenir un indice. La bonne carte est surlignée et, si les bulles sont activées, un repère jaune permet de toucher directement le bon élément sur la maquette. La flèche de retour permet de reprendre l’exploration libre entre les actions.
+Après « Jouer », l’étoile propose une mission dans chacun des 36 mondes. À chaque étape, choisissez une image parmi trois, observez son action et touchez « Suite ». Touchez la question pour obtenir un indice. La bonne carte est surlignée et, si les bulles sont activées, un repère jaune permet de toucher directement le bon élément sur la maquette. La flèche de retour permet de reprendre l’exploration libre entre les actions.
 
 | Monde | Machines |
 | --- | --- |

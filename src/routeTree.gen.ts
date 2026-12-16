@@ -43,6 +43,8 @@ import { Route as LireRouteImport } from './routes/lire'
 import { Route as LivraisonRouteImport } from './routes/livraison'
 import { Route as LuneMarsRouteImport } from './routes/lune-mars'
 import { Route as MaisonRouteImport } from './routes/maison'
+import { Route as MarcheRouteImport } from './routes/marche'
+import { Route as MareRouteImport } from './routes/mare'
 import { Route as MerRouteImport } from './routes/mer'
 import { Route as MeteoRouteImport } from './routes/meteo'
 import { Route as MilitaireRouteImport } from './routes/militaire'
@@ -234,6 +236,16 @@ const MaisonRoute = MaisonRouteImport.update({
   path: '/maison',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarcheRoute = MarcheRouteImport.update({
+  id: '/marche',
+  path: '/marche',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MareRoute = MareRouteImport.update({
+  id: '/mare',
+  path: '/mare',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MerRoute = MerRouteImport.update({
   id: '/mer',
   path: '/mer',
@@ -370,6 +382,8 @@ export interface FileRoutesByFullPath {
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
   '/maison': typeof MaisonRoute
+  '/marche': typeof MarcheRoute
+  '/mare': typeof MareRoute
   '/mer': typeof MerRoute
   '/meteo': typeof MeteoRoute
   '/militaire': typeof MilitaireRoute
@@ -426,6 +440,8 @@ export interface FileRoutesByTo {
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
   '/maison': typeof MaisonRoute
+  '/marche': typeof MarcheRoute
+  '/mare': typeof MareRoute
   '/mer': typeof MerRoute
   '/meteo': typeof MeteoRoute
   '/militaire': typeof MilitaireRoute
@@ -483,6 +499,8 @@ export interface FileRoutesById {
   '/livraison': typeof LivraisonRoute
   '/lune-mars': typeof LuneMarsRoute
   '/maison': typeof MaisonRoute
+  '/marche': typeof MarcheRoute
+  '/mare': typeof MareRoute
   '/mer': typeof MerRoute
   '/meteo': typeof MeteoRoute
   '/militaire': typeof MilitaireRoute
@@ -541,6 +559,8 @@ export interface FileRouteTypes {
     | '/livraison'
     | '/lune-mars'
     | '/maison'
+    | '/marche'
+    | '/mare'
     | '/mer'
     | '/meteo'
     | '/militaire'
@@ -597,6 +617,8 @@ export interface FileRouteTypes {
     | '/livraison'
     | '/lune-mars'
     | '/maison'
+    | '/marche'
+    | '/mare'
     | '/mer'
     | '/meteo'
     | '/militaire'
@@ -653,6 +675,8 @@ export interface FileRouteTypes {
     | '/livraison'
     | '/lune-mars'
     | '/maison'
+    | '/marche'
+    | '/mare'
     | '/mer'
     | '/meteo'
     | '/militaire'
@@ -710,6 +734,8 @@ export interface RootRouteChildren {
   LivraisonRoute: typeof LivraisonRoute
   LuneMarsRoute: typeof LuneMarsRoute
   MaisonRoute: typeof MaisonRoute
+  MarcheRoute: typeof MarcheRoute
+  MareRoute: typeof MareRoute
   MerRoute: typeof MerRoute
   MeteoRoute: typeof MeteoRoute
   MilitaireRoute: typeof MilitaireRoute
@@ -972,6 +998,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MaisonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/marche': {
+      id: '/marche'
+      path: '/marche'
+      fullPath: '/marche'
+      preLoaderRoute: typeof MarcheRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mare': {
+      id: '/mare'
+      path: '/mare'
+      fullPath: '/mare'
+      preLoaderRoute: typeof MareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mer': {
       id: '/mer'
       path: '/mer'
@@ -1150,6 +1190,8 @@ const rootRouteChildren: RootRouteChildren = {
   LivraisonRoute: LivraisonRoute,
   LuneMarsRoute: LuneMarsRoute,
   MaisonRoute: MaisonRoute,
+  MarcheRoute: MarcheRoute,
+  MareRoute: MareRoute,
   MerRoute: MerRoute,
   MeteoRoute: MeteoRoute,
   MilitaireRoute: MilitaireRoute,

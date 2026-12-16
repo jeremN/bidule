@@ -172,6 +172,16 @@ export const worlds = [
     text: 'Accompagne Doudou à l’accueil, écoute son cœur et découvre sa chambre.',
     image: 'hopital'
   },
+  {
+    to: '/marche', title: 'Le marché',
+    text: 'Choisis deux pommes, pèse-les, passe à la caisse et compose un bouquet.',
+    image: 'marche'
+  },
+  {
+    to: '/mare', title: 'La mare',
+    text: 'Suis le têtard qui devient grenouille et observe les quatre ailes de la libellule.',
+    image: 'mare'
+  },
 ] as const;
 
 export function WorldArt({ world: w, eager = false }: { world: typeof worlds[number], eager?: boolean }) {

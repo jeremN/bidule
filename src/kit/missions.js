@@ -1,5 +1,21 @@
 // Each scene shows a different part of the process. The child chooses the next machine.
 export const missions = {
+  marche:{
+    title:'Deux pommes, s’il vous plaît !',
+    steps:[
+      ['etal','Où sont les pommes du marchand ?','Une, deux ! Le marchand a mis deux pommes rouges dans le panier.'],
+      ['balance','Qui peut peser les pommes ?','L’aiguille a tourné davantage avec deux pommes.'],
+      ['caisse','Où donne-t-on la pièce pour payer ?','Merci pour les pommes ! Au revoir !']
+    ]
+  },
+  mare:{
+    title:'De l’œuf à la grenouille',
+    steps:[
+      ['oeufs','Dans quelles petites boules les bébés grandissent-ils ?','Deux têtards sont sortis des œufs.'],
+      ['tetard','Qui nage avec sa longue queue ?','Quatre pattes ont poussé et la queue a presque disparu.'],
+      ['grenouille','Qui peut sauter d’une feuille à l’autre ?','Bravo ! La grenouille peut sauter et nager.']
+    ]
+  },
   ecole:{
     title:'Ma matinée en classe',
     steps:[

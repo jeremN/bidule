@@ -275,7 +275,7 @@ export function complete(id: Game, helped = false) {
 
 // Link to the subject of the exercise, which may differ from its cover art.
 export const interests=[
-  {name:'Animaux',cover:'/veterinaire',worlds:['veterinaire','ferme','dinosaures','aquarium'],
+  {name:'Animaux',cover:'/veterinaire',worlds:['veterinaire','ferme','dinosaures','aquarium','mare'],
     games:['babies','animals','count','rhymes','ordinal','habitats','animalGroups','foodChain','butterfly','wagon','petCount','burrow','farmWords','puzzle','sudoku','missing','search']},
   {name:'Engins',cover:'/chantier',worlds:['chantier','garage','carriere','travaux','ville','rail','aeroport','port','secours','livraison','usine'],
     games:['words','transport','train','pattern','build','crossing','measure','cubes','magnet','wagon','busStop','joinParts','rolling','maze']},
@@ -285,7 +285,7 @@ export const interests=[
     games:['echo','pulse','syllables','rhymes','melody','beats','firstBeat','soundHunt','actionWords']},
   {name:'Création',cover:'/jouets',worlds:['jouets','espace','orbite','lune-mars'],
     games:['guided','colors','loops','build','shapes','arches','tell','mosaic','motif','tangram','mirror','stainedGlass','retell','rainbow','odd','dominoes']},
-  {name:'Quotidien',cover:'/maison',worlds:['maison','boulangerie','ecole','hopital'],
+  {name:'Quotidien',cover:'/maison',worlds:['maison','boulangerie','ecole','hopital','marche'],
     games:['setTable','socks','snack','body','senses','actions','objects','dress','moments','wash','days','teeth','foods','market','roomWalk','cursive','homeWords','clothesWords','foodWords','memory']}
 ] as const satisfies readonly {name:string;cover:string;worlds:readonly string[];games:readonly Game[]}[];
 

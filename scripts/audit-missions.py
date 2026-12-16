@@ -175,13 +175,13 @@ with sync_playwright() as pw:
    assert p.locator('#goTxt').inner_text()==('Suite' if i<2 else 'Rejouer'),(errors,p.locator('#goTxt').inner_text())
    assert p.locator('#sUse').inner_text()==result
    if i==2:snap('end')
-   elif slug in ('ecole','hopital','militaire','maison','musique','secours','fete','mer','potager','montagne','veterinaire','jouets','usine','boulangerie','recyclage'):snap(name+'-done')
+   elif slug in ('marche','mare','ecole','hopital','militaire','maison','musique','secours','fete','mer','potager','montagne','veterinaire','jouets','usine','boulangerie','recyclage'):snap(name+'-done')
    p.locator('#go').tap()
    print(slug,name,'ok',flush=True)
   assert p.locator('.mission-past').count()==0
   p.locator('#back').tap()
   assert p.locator('.card:visible').count()==before
-  if slug in ('ecole','hopital'):
+  if slug in ('marche','mare','ecole','hopital'):
    assert before==4
    p.set_viewport_size({'width':960,'height':750})
    p.wait_for_timeout(300)

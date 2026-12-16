@@ -173,8 +173,8 @@ La compilation produit un service worker avec une liste versionnée des fichiers
 ## Phase 11 · Nouveaux mondes
 
 - [x] École et hôpital. Reconnaître les lieux, les gestes et les personnes qui accompagnent l’enfant.
-- [ ] Commerces et métiers. Suivre les produits et les échanges du quotidien.
-- [ ] Milieux naturels. Observer les habitants et les transformations d’un milieu complémentaire des scènes existantes.
+- [x] Commerces et métiers. Suivre les produits et les échanges du quotidien.
+- [x] Milieux naturels. Observer les habitants et les transformations d’un milieu complémentaire des scènes existantes.
 - [ ] Industrie et transports. Montrer les étapes d’une fabrication et leurs liens avec le transport.
 - [ ] Histoire et civilisations. Découvrir des scènes de vie quotidienne situées dans le temps et dans l’espace.
 
@@ -183,6 +183,10 @@ Pour chaque lot, vérifier les illustrations, les missions, l’accès tactile, 
 **École et hôpital.** Deux cartes BD rejoignent J’explore, le carnet et le téléchargement hors connexion. À l’école, accrocher le cartable, compter trois boules et dessiner une maison, puis retrouver le triangle en musique. À l’hôpital, accompagner Doudou à l’accueil, écouter son cœur et régler son lit, puis découvrir le repas. À essayer ensemble hors écran, retrouver un triangle dans la pièce ou sentir son cœur battre en posant la main sur sa poitrine.
 
 Contrôles du lot avec 150 tests, analyse statique, compilation et vérification des cartes à 390 px. Les deux missions et les objets libres ont été exercés dans Chromium avec toucher simulé, souris et clavier, en 320 × 650 puis 960 × 750. En vue d’ensemble, la passe de rendu de la scène compte 61 appels et 44 562 triangles pour l’école, 67 appels et 62 822 triangles pour l’hôpital. Ces mesures ne donnent pas la fluidité sur tablette. Son coupé pendant le parcours automatisé.
+
+**Le marché et la mare.** Le marchand prépare deux pommes, la balance indique la différence de masse et la caissière rend un ticket. La fleuriste compose un bouquet en exploration libre. À la mare, suivre l’éclosion, la pousse des pattes et le raccourcissement de la queue avant le saut de la grenouille. La libellule invite à compter ses ailes. Hors écran, jouer au marchand avec un panier et deux fruits ou remettre dans l’ordre les dessins de l’œuf, du têtard et de la grenouille.
+
+Les deux cartes BD, le carnet et le paquet hors connexion intègrent ces mondes. Vérifications du lot avec 152 tests, analyse statique, compilation, cartes à 390 px, deux missions et deux scènes libres dans Chromium à 320 × 650 et 960 × 750. En vue d’ensemble, 83 appels de rendu et 72 654 triangles au marché, 78 appels et 78 414 triangles à la mare après allègement du décor. Toucher simulé et son coupé, sans mesure de fluidité sur appareil réel.
 
 ## Parcours à long terme
 
