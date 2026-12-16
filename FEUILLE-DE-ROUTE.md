@@ -260,7 +260,7 @@ Suivre les [repères par classe](PROGRAMMES.md) et ouvrir progressivement les pa
 - [x] CE1 · Lecture, écriture et langue. Comprendre un récit, produire et corriger des phrases.
 - [x] CE1 · Mathématiques. Composer des nombres jusqu’à 1 000, calculer, résoudre des problèmes et partager en parts égales.
 - [x] CE1 · Découverte du monde. Comparer des observations datées, explorer la matière, le vivant et les lieux. Échanger en anglais et créer en duo.
-- [ ] CE2 · Lecture, écriture et langue. Identifier les personnages désignés par les pronoms, rédiger et réviser les accords.
+- [x] CE2 · Lecture, écriture et langue. Identifier les personnages désignés par les pronoms, rédiger et réviser les accords.
 - [ ] CE2 · Mathématiques. Nombres jusqu’à 10 000, calcul et problèmes en deux étapes, mesures et constructions géométriques.
 - [ ] CE2 · Découverte du monde. Comparer les paysages, relier les changements à une chronologie et observer les milieux. Préparer un bulletin en anglais et partager les rôles.
 
@@ -287,6 +287,10 @@ Les 202 tests vérifient notamment les échanges de 0 à 1 000, les calculs avec
 **CE1 · Découverte du monde et anglais.** Cinq thèmes de quatre étapes. Trois séries de dessins datés à ordonner, agrandir et comparer pour observer la germination, comprendre la fusion et repérer les transformations d’un village. Quatre dialogues en anglais avec échange des rôles et aide en français. Quatre motifs à créer puis reproduire en duo. Chaque thème se prolonge par une activité en famille. Le carnet permet de reprendre les étapes. La sauvegarde inclut les quatre dernières frises, une par motif.
 
 Les 206 tests couvrent notamment les dessins et les réponses en anglais, les chronologies, les 504 combinaisons de frises et leur format de sauvegarde. Lint, typage, compilation et paquet hors connexion contrôlés. Le script `python scripts/audit-ce1-world.py` parcourt les vingt étapes, les indices, les erreurs, les agrandissements, la reprise et la consultation des frises. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Langue et texte de la synthèse contrôlés sans écoute réelle.
+
+**CE2 · Français.** Six récits illustrés réemploient les images de « Grandes questions ». Chaque lecture propose cinq étapes. Identifier un pronom dans un récit ou un dialogue, choisir une phrase qui justifie une réponse, mettre un sujet au pluriel et réviser les accords, rédiger au moins deux phrases et relire le texte avec trois questions. Les amorces complètent la saisie au clavier. Le contrôle automatique porte sur la longueur minimale, les majuscules et la ponctuation finale de phrases simples. Le sens, la grammaire et l’orthographe de la rédaction sont à revoir avec un proche. Le brouillon reste en mémoire sur la page, avec téléchargement volontaire en texte brut. Le carnet et le fichier de sauvegarde gardent la progression seule.
+
+Les 210 tests vérifient notamment les pronoms, les transformations, les aides à la rédaction et la validation des sauvegardes. Lint, typage, compilation et paquet hors connexion contrôlés. Le script `python scripts/audit-ce2-french.py` parcourt les trente étapes, les erreurs, les indices, la reprise, la modification et le téléchargement. Captures vérifiées dans Chromium à 320 × 650 et 960 × 750, toucher simulé, clavier et souris. Déclenchement de la synthèse vocale contrôlé sans écoute réelle.
 
 ## Parcours à long terme
 

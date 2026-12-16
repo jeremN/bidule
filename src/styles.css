@@ -1934,7 +1934,6 @@ html:not(.in-world) body,.world-loader{
 @media(max-width:520px){
   .school-level{grid-template-columns:repeat(6,1fr)}
   .school-level a{grid-column:span 2}
-  .school-level a:nth-child(n+4){grid-column:span 3}
 }
 
 .ce-maths .cp-steps{gap:5px}
@@ -1970,3 +1969,8 @@ html:not(.in-world) body,.world-loader{
 .ce-strip span{width:min(20%,68px);aspect-ratio:1;border:2px solid #aeb9c8;border-radius:12px;background:#eef9ff;display:grid;place-items:center;font-size:22px}
 .ce-strip span[data-active=true]{border:3px dashed var(--ink);background:#ffed93}
 .cp-sheet details summary{cursor:pointer;line-height:46px}
+.ce-evidence button,.ce-review button{text-align:left;font:500 18px/1.35 Arial,sans-serif}
+.ce-evidence button{background:#fffaf0}
+.ce-evidence button[data-clue=true]{background:#ffea91}
+.ce-review button[aria-pressed=true]{background:#aaf1ce;opacity:1}
+.ce-story .proof strong{text-decoration:underline;text-underline-offset:3px}

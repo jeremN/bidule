@@ -1,3 +1,4 @@
+import {stories as ce2Readings,stages as ce2Stages} from '../components/ce2French';
 import {subjects,discoveryStep} from '../components/ce1Discovery';
 import {DiscoverCover} from '../components/CEFieldArt';
 import {mathsProgress,topics} from '../components/ce1Maths';
@@ -47,10 +48,11 @@ function collect() {
   const french=readings.map((l,i)=>({i,word:l.word,step:frenchStep(read('cp.fr.'+i))})).filter(l=>l.step);
   const maths=tracks.map((name,i)=>({i,name,step:mathStep(read('cp.math.'+i))})).filter(l=>l.step);
   const discovery=trails.map(({title},i)=>({i,title,step:trailProgress(read('cp.world.'+i))})).filter(l=>l.step);
+  const ce2Stories=ce2Readings.map(({title,art},i)=>({i,title,art,step:storyStep(read('ce2.fr.'+i))})).filter(l=>l.step);
   const stories=tales.map(({title,art},i)=>({i,title,art,step:storyStep(read('ce1.fr.'+i))})).filter(l=>l.step);
   const ceMaths=topics.map((title,i)=>({i,title,step:mathsProgress(read('ce1.math.'+i))})).filter(l=>l.step);
   const ceWorld=subjects.map((title,i)=>({i,title,step:discoveryStep(read('ce1.world.'+i))})).filter(l=>l.step);
-  return {visits,today,finished,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
+  return {visits,today,finished,ce2Stories,ceWorld,ceMaths,stories,discovery,maths,french,grids,codes,roads:circuits(read('circuits')),builds:models(read('builds')),art:drawings(), music:tunes()};
 }
 
 function Notebook() {
@@ -89,6 +91,13 @@ function Notebook() {
         <div className="stickers">{book.stories.map(({title,art,i,step})=>
           <Link className="world" key={title} to="/ce1-francais" search={{recit:i+1}}>
             <QuestionArt id={art}/><strong>{title} · {phases[step]||'Terminé'}</strong>
+          </Link>)}</div>
+      </section>}
+      {book.ce2Stories.length>0&&<section>
+        <h2>Mon CE2 · Français</h2>
+        <div className="stickers">{book.ce2Stories.map(({title,art,i,step})=>
+          <Link className="world" key={title} to="/ce2-francais" search={{recit:i+1}}>
+            <QuestionArt id={art}/><strong>{title} · {ce2Stages[step]||'Terminé'}</strong>
           </Link>)}</div>
       </section>}
       {book.ceMaths.length>0&&<section>

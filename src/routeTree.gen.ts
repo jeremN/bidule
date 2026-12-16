@@ -23,6 +23,8 @@ import { Route as Ce1RouteImport } from './routes/ce1'
 import { Route as Ce1DecouverteRouteImport } from './routes/ce1-decouverte'
 import { Route as Ce1FrancaisRouteImport } from './routes/ce1-francais'
 import { Route as Ce1MathsRouteImport } from './routes/ce1-maths'
+import { Route as Ce2RouteImport } from './routes/ce2'
+import { Route as Ce2FrancaisRouteImport } from './routes/ce2-francais'
 import { Route as ChantierRouteImport } from './routes/chantier'
 import { Route as CielRouteImport } from './routes/ciel'
 import { Route as CircuitsRouteImport } from './routes/circuits'
@@ -155,6 +157,16 @@ const Ce1FrancaisRoute = Ce1FrancaisRouteImport.update({
 const Ce1MathsRoute = Ce1MathsRouteImport.update({
   id: '/ce1-maths',
   path: '/ce1-maths',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Ce2Route = Ce2RouteImport.update({
+  id: '/ce2',
+  path: '/ce2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Ce2FrancaisRoute = Ce2FrancaisRouteImport.update({
+  id: '/ce2-francais',
+  path: '/ce2-francais',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChantierRoute = ChantierRouteImport.update({
@@ -488,6 +500,8 @@ export interface FileRoutesByFullPath {
   '/ce1-decouverte': typeof Ce1DecouverteRoute
   '/ce1-francais': typeof Ce1FrancaisRoute
   '/ce1-maths': typeof Ce1MathsRoute
+  '/ce2': typeof Ce2Route
+  '/ce2-francais': typeof Ce2FrancaisRoute
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
   '/circuits': typeof CircuitsRoute
@@ -567,6 +581,8 @@ export interface FileRoutesByTo {
   '/ce1-decouverte': typeof Ce1DecouverteRoute
   '/ce1-francais': typeof Ce1FrancaisRoute
   '/ce1-maths': typeof Ce1MathsRoute
+  '/ce2': typeof Ce2Route
+  '/ce2-francais': typeof Ce2FrancaisRoute
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
   '/circuits': typeof CircuitsRoute
@@ -647,6 +663,8 @@ export interface FileRoutesById {
   '/ce1-decouverte': typeof Ce1DecouverteRoute
   '/ce1-francais': typeof Ce1FrancaisRoute
   '/ce1-maths': typeof Ce1MathsRoute
+  '/ce2': typeof Ce2Route
+  '/ce2-francais': typeof Ce2FrancaisRoute
   '/chantier': typeof ChantierRoute
   '/ciel': typeof CielRoute
   '/circuits': typeof CircuitsRoute
@@ -728,6 +746,8 @@ export interface FileRouteTypes {
     | '/ce1-decouverte'
     | '/ce1-francais'
     | '/ce1-maths'
+    | '/ce2'
+    | '/ce2-francais'
     | '/chantier'
     | '/ciel'
     | '/circuits'
@@ -807,6 +827,8 @@ export interface FileRouteTypes {
     | '/ce1-decouverte'
     | '/ce1-francais'
     | '/ce1-maths'
+    | '/ce2'
+    | '/ce2-francais'
     | '/chantier'
     | '/ciel'
     | '/circuits'
@@ -886,6 +908,8 @@ export interface FileRouteTypes {
     | '/ce1-decouverte'
     | '/ce1-francais'
     | '/ce1-maths'
+    | '/ce2'
+    | '/ce2-francais'
     | '/chantier'
     | '/ciel'
     | '/circuits'
@@ -966,6 +990,8 @@ export interface RootRouteChildren {
   Ce1DecouverteRoute: typeof Ce1DecouverteRoute
   Ce1FrancaisRoute: typeof Ce1FrancaisRoute
   Ce1MathsRoute: typeof Ce1MathsRoute
+  Ce2Route: typeof Ce2Route
+  Ce2FrancaisRoute: typeof Ce2FrancaisRoute
   ChantierRoute: typeof ChantierRoute
   CielRoute: typeof CielRoute
   CircuitsRoute: typeof CircuitsRoute
@@ -1129,6 +1155,20 @@ declare module '@tanstack/react-router' {
       path: '/ce1-maths'
       fullPath: '/ce1-maths'
       preLoaderRoute: typeof Ce1MathsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ce2': {
+      id: '/ce2'
+      path: '/ce2'
+      fullPath: '/ce2'
+      preLoaderRoute: typeof Ce2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ce2-francais': {
+      id: '/ce2-francais'
+      path: '/ce2-francais'
+      fullPath: '/ce2-francais'
+      preLoaderRoute: typeof Ce2FrancaisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chantier': {
@@ -1590,6 +1630,8 @@ const rootRouteChildren: RootRouteChildren = {
   Ce1DecouverteRoute: Ce1DecouverteRoute,
   Ce1FrancaisRoute: Ce1FrancaisRoute,
   Ce1MathsRoute: Ce1MathsRoute,
+  Ce2Route: Ce2Route,
+  Ce2FrancaisRoute: Ce2FrancaisRoute,
   ChantierRoute: ChantierRoute,
   CielRoute: CielRoute,
   CircuitsRoute: CircuitsRoute,
