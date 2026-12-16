@@ -1,3 +1,4 @@
+import { SkyCover } from '../components/SkyArt';
 import { Reconstruction } from '../components/FossilArt';
 import { fossils } from '../components/fossils';
 import { AnimalPortrait } from '../components/AnimalPortrait';
@@ -41,6 +42,11 @@ function Encyclopedia(){
         <div className="atlas-cover fauna-cover"><Reconstruction item={fossils[0]}/></div>
         <div className="world-title"><h2>Les fossiles</h2><b aria-hidden="true"/></div>
         <p>À qui appartient cette dent ?</p>
+      </Link>
+      <Link className="world" to="/ciel" onClick={()=>say('Le ciel et l’espace. Choisis un dessin.')}>
+        <div className="atlas-cover"><SkyCover/></div>
+        <div className="world-title"><h2>Le ciel et l’espace</h2><b aria-hidden="true"/></div>
+        <p>Qui tourne autour de la Terre ?</p>
       </Link>
     </nav>
   </main>;

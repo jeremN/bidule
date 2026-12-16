@@ -197,7 +197,7 @@ Les deux cartes et les deux missions portent le catalogue à 38 mondes. Contrôl
 - [x] Le corps humain. Explorer une silhouette par le toucher, écouter le nom et le rôle des organes et les relier aux gestes du quotidien.
 - [x] Les animaux. Comparer les milieux, les façons de se déplacer, les régimes alimentaires et les petits.
 - [x] Les fossiles et la préhistoire. Distinguer traces observées et reconstitutions, comparer des espèces et retrouver le diorama.
-- [ ] Le ciel et l’espace. Distinguer étoiles, planètes et satellites, relier les observations aux trois mondes spatiaux.
+- [x] Le ciel et l’espace. Distinguer étoiles, planètes et satellites, relier les observations aux trois mondes spatiaux.
 - [ ] Les grandes questions. Partir d’une question d’enfant, proposer une réponse courte à écouter et une observation à essayer ensemble.
 
 Relier les fiches aux mondes et aux activités existantes, garder les entrées illustrées accessibles sans lecture et proposer un approfondissement facultatif avec des références pour les adultes.
@@ -213,6 +213,10 @@ Les 158 tests couvrent notamment les 36 paires. Contrôles de compilation, typag
 **Les fossiles et la préhistoire.** Six fouilles illustrées pour découvrir un crâne, une plaque osseuse, une dent, des vertèbres, une empreinte de plume et les os d’une nageoire. Chaque fiche distingue les indices observables des choix de reconstitution. Les comparaisons portent sur des longueurs et des époques approximatives. Le lien vers l’île cadre l’animal après « Jouer ». À la maison, imprimer une feuille dans de la pâte à modeler puis la retirer. Quelles traces restent visibles ?
 
 Contrôles avec 161 tests dont les quinze comparaisons, lint, typage et compilation. Le script `python scripts/audit-fossils.py` exerce chaque fouille, les indices et les six accès à l’île. Retour aux 24 stations et parcours complet de la mission de comptage vérifiés avec `python scripts/audit-missions.py dinosaures`. Toucher simulé, souris et clavier dans Chromium, contrôle des phrases sans écoute réelle.
+
+**Le ciel et l’espace.** Onze fiches à écouter, les huit planètes numérotées à partir du Soleil et des devinettes avec indices. Le modèle d’orbite distingue le trajet d’une planète autour du Soleil de celui de la Lune et d’un satellite artificiel autour de la Terre. Pour faciliter la manipulation, les orbites sont circulaires et les tailles et distances sont simplifiées. Cinq accès permettent de retrouver la fusée, le satellite, le télescope, l’habitat lunaire et le rover après « Jouer ». À refaire ensemble, tourner autour d’un adulte qui représente le Soleil puis faire tourner une balle autour d’un globe.
+
+Vérifications avec 165 tests, lint, typage et compilation. Le script `python scripts/audit-sky.py` contrôle les onze fiches, les déplacements, les indices, les réponses et les cinq cadrages 3D. Les neuf étapes des trois missions spatiales ont été rejouées avec `scripts/audit-missions.py`. Toucher simulé à 320 × 650, souris et clavier à 960 × 750, contrôle des phrases sans écoute réelle.
 
 ## Parcours à long terme
 

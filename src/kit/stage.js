@@ -600,9 +600,10 @@ export function createStage(world, root, opts = {}) {
       mission.click();
       return;
     }
-    if(world.id==='dinosaures'&&location.hash.startsWith('#fossile-')){
-      const specimen=stations.find(s=>s.id===location.hash.slice('#fossile-'.length));
-      if(specimen){select(specimen);return;}
+    const prefix=world.id==='dinosaures'?'#fossile-':world.id==='espace'?'#ciel-':null;
+    if(prefix&&!opts.skipStart&&location.hash.startsWith(prefix)){
+      const destination=stations.find(s=>s.id===location.hash.slice(prefix.length));
+      if(destination){select(destination);return;}
     }
     resetView(); computeView();
     say(plan ? world.welcome+" Touche l’étoile pour la mission. "+plan.title+"." : world.welcome);

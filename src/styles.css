@@ -1680,3 +1680,44 @@ html:not(.in-world) body,.world-loader{
   .clods button:disabled{scale:.68}
   .fossil-size i{transition:width .23s ease-out}
 }
+
+/* Le ciel et l’espace */
+.sky-field,.sky-tiles button{background:radial-gradient(ellipse at 70% 20%,#36357b,#13264e 65%,#0b1633)}
+.sky-catalog{display:grid;grid-template-columns:1fr 2fr;gap:14px;max-width:760px;margin:0 auto}
+.sky-catalog section:last-child{grid-column:1/-1}
+.sky-catalog h2,.sky-visits h2{font-size:clamp(18px,3vw,26px);margin:8px 0}
+.sky-catalog p,.sky-scale{font:750 clamp(15px,2.1vw,18px)/1.2 var(--f-body);margin:10px auto;text-wrap:balance}
+.sky-tiles{display:flex;justify-content:center;gap:12px;margin:8px auto 16px}
+.sky-tiles button,.sky-next button{border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px var(--ink);overflow:hidden;touch-action:manipulation;flex:1;max-width:160px;min-width:0}
+.sky-tiles svg{display:block;width:100%;height:auto;max-height:126px}
+.sky-tiles span{display:block;background:#fffcf0;font:600 clamp(15px,2.4vw,21px)/1.1 var(--f-display);padding:9px 0}
+.sky-tiles.planets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:planet}
+.planets button{counter-increment:planet;position:relative;max-width:none}
+.planets button:before{content:counter(planet);position:absolute;top:3px;left:4px;color:#fff4af;font-size:16px}
+.sky-visits{margin:28px auto 0}
+.sky-visits nav{margin:12px auto}
+.sky-question{max-width:610px;margin:auto}
+.sky-question .atlas-replay{flex-shrink:0;margin:0}
+.sky-tiles [data-answer=hint]{outline:4px dashed #af4a10;outline-offset:3px}
+.sky-tiles [data-answer=correct] span{background:#72efb8}
+.sky-spread .sky-field{display:block;width:100%;border-radius:18px}
+.sky-spread .orbit svg{cursor:grab;touch-action:none;user-select:none}
+.sky-spread{background:#bbdbfc}
+.orbit-control,.sky-next{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px auto}
+.orbit-control input{flex:1;min-width:0;height:46px;accent-color:#36357b;cursor:pointer}
+.hub .orbit-control button{margin:0}
+.sky-next button{background:#fffaf0;min-height:48px;max-width:180px;font-size:18px}
+@media(max-width:680px){
+  .sky-atlas .engins-link{font-size:16px;padding-inline:10px}
+  .sky-spread .sky-field,.orbit{max-width:338px;margin:auto;width:100%}
+  .sky-spread>.sky-field{margin-bottom:6px;max-height:32svh}
+  .sky-tiles,.sky-catalog{gap:7px}
+  .sky-tiles button{border-radius:14px}
+  .sky-tiles span{font-size:clamp(13px,3.8vw,17px)}
+  .planets button:before{font-size:13px;top:0;left:2px}
+  .sky-next button{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sky-tiles button,.sky-next button{transition:scale .16s ease-out}
+  .sky-tiles button:active,.sky-next button:active{scale:.95}
+}
